@@ -6,7 +6,7 @@
     },
     {
       "Subject": "Cloud Provider Evaluation",
-      "URL Of Full Evaluation EXCEL or JSON file": "https://example.com/cloud.json"
+      "URL Of Full Evaluation EXCEL or JSON file": "https://itlec.github.io/tools/Evaluation/templates/CloudProviders.json"
     }
   ]
 }
