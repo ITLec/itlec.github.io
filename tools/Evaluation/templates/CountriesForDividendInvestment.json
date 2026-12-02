@@ -1,0 +1,1031 @@
+{
+  "format": "universal-evaluation",
+  "version": 3,
+  "title": "International Countries for Dividend Retirement Investing",
+  "context": "Scope: comparative screening of 16 national equity markets for a foreign individual investor (Egyptian citizen, Saudi work residency) planning long-term dividend income and eventual retirement in Egypt. Evaluation date: 2026-12-03. Countries are assessed as investment markets, not as general places to live. Ten weighted criteria cover market classification, depth/liquidity, foreign access, income opportunity breadth, dividend withholding, distribution sustainability, currency/macro resilience, governance, sector diversification and geopolitical/regulatory/repatriation risk. Scores are qualitative 0–5 judgments based on public country-level evidence and professional screening; unknowns are not scored as zero. Broker onboarding, individual treaty eligibility, tax residence, issuer fundamentals and custody are not conclusively verified. Three criteria (distribution sustainability, currency/inflation resilience, and geopolitical/repatriation risk) are intentionally left unscored for every country because the country-by-country evidence gathered for this run was insufficient. Their related questions are marked 'Not sufficiently verified'.",
+  "rankingSummaryNotes": "Preliminary research priorities: Singapore, Hong Kong, Malaysia and the UK combine developed or investable market infrastructure with relatively favorable dividend withholding frameworks (subject to security and tax-residence details). The US has exceptional depth and income instrument breadth but materially higher non-treaty dividend withholding and separate US estate-tax considerations. Canada and Australia have substantial income sectors but non-resident tax/franking complexity. India offers depth and growth but source dividend withholding can reduce net income. Saudi Arabia and UAE provide regional diversification; investor eligibility and issuer-specific ownership rules need checking. Egypt may provide home-market familiarity but has elevated currency/inflation risk. This is not an optimized portfolio allocation or a buy recommendation. IMPORTANT COMPLETENESS QUALIFICATION: only 112 of 160 country-criterion cells have defensible scores in this research pass; the remaining 48 are intentionally unscored rather than filled with guesses. In particular, country-level distribution history, quantitative FX/inflation resilience and geopolitical/repatriation risk need deeper country-specific research.",
+  "criteria": [
+    {
+      "id": "c001",
+      "name": "Market maturity and classification",
+      "weight": 5,
+      "comment": "Use MSCI/FTSE classification as a comparable proxy for market development, not a guarantee of safety. Higher weight because mature market infrastructure and investability matter for retirement capital."
+    },
+    {
+      "id": "c002",
+      "name": "Market depth and liquidity",
+      "weight": 5,
+      "comment": "Assess exchange scale, trading activity, breadth and ability to enter/exit without excessive friction. High weight for portfolio implementation and rebalancing."
+    },
+    {
+      "id": "c003",
+      "name": "Foreign investor accessibility",
+      "weight": 5,
+      "comment": "Assess whether non-residents can open accounts, own listed securities, repatriate proceeds and obtain reliable custody. Critical because the investor is an Egyptian citizen resident in Saudi Arabia."
+    },
+    {
+      "id": "c004",
+      "name": "Dividend opportunity breadth",
+      "weight": 5,
+      "comment": "Assess breadth of dividend-paying sectors, REITs, infrastructure, income funds and security types. Critical to diversified cash distributions."
+    },
+    {
+      "id": "c005",
+      "name": "Dividend tax efficiency",
+      "weight": 5,
+      "comment": "Assess source-country withholding on dividends and practical treaty relief. Critical because the objective is net spendable income, not headline yield."
+    },
+    {
+      "id": "c006",
+      "name": "Distribution sustainability and issuer quality",
+      "weight": 5,
+      "comment": "Assess market composition and governance conditions that support recurring distributions; country-level score is only a proxy and cannot replace security-level payout analysis."
+    },
+    {
+      "id": "c007",
+      "name": "Currency and inflation resilience",
+      "weight": 5,
+      "comment": "Assess currency stability, inflation history and linkage to intended spending currency (USD/Egyptian pound). High weight because retirement income must preserve purchasing power."
+    },
+    {
+      "id": "c008",
+      "name": "Governance and shareholder protection",
+      "weight": 4,
+      "comment": "Assess transparency, disclosure, minority shareholder protections, enforcement and market-accessibility concerns using recognized frameworks and market evidence."
+    },
+    {
+      "id": "c009",
+      "name": "Sector diversification",
+      "weight": 4,
+      "comment": "Assess exposure across sectors and concentration risk. Higher breadth reduces dependence on one industry or economic driver."
+    },
+    {
+      "id": "c010",
+      "name": "Geopolitical, regulatory and repatriation risk",
+      "weight": 5,
+      "comment": "Assess sanctions exposure, capital controls, policy uncertainty, market closures and cross-border custody risks. Critical for a multi-decade retirement plan."
+    }
+  ],
+  "questions": [
+    {
+      "id": "q001",
+      "criterionId": "c001",
+      "text": "How is the market classified by major index providers?",
+      "type": "single",
+      "choices": [
+        "Developed",
+        "Emerging",
+        "Frontier / Standalone",
+        "Provider classifications differ",
+        "Not sufficiently verified"
+      ]
+    },
+    {
+      "id": "q002",
+      "criterionId": "c002",
+      "text": "How would you characterize market depth and liquidity for a diversified foreign investor?",
+      "type": "single",
+      "choices": [
+        "Very deep",
+        "Deep",
+        "Moderate",
+        "Limited",
+        "Not sufficiently verified"
+      ]
+    },
+    {
+      "id": "q003",
+      "criterionId": "c003",
+      "text": "What is the practical accessibility position for a non-resident individual investor?",
+      "type": "single",
+      "choices": [
+        "Generally accessible subject to KYC/broker onboarding",
+        "Accessible with registration or investor-category requirements",
+        "Material ownership or access restrictions",
+        "Access depends heavily on broker/custodian",
+        "Not sufficiently verified"
+      ]
+    },
+    {
+      "id": "q004",
+      "criterionId": "c004",
+      "text": "Which income-producing listed instruments are present?",
+      "type": "multiple",
+      "choices": [
+        "Dividend-paying common shares",
+        "REITs / property trusts",
+        "Infrastructure or business trusts",
+        "Preferred / income securities",
+        "Listed income funds / ETFs",
+        "Limited or not verified"
+      ]
+    },
+    {
+      "id": "q005",
+      "criterionId": "c005",
+      "text": "How attractive is source-country dividend withholding for a non-resident?",
+      "type": "single",
+      "choices": [
+        "Generally 0% domestic withholding",
+        "Generally 1–10%",
+        "Generally 11–20%",
+        "Generally above 20%",
+        "Treaty/instrument dependent or not sufficiently verified"
+      ]
+    },
+    {
+      "id": "q006",
+      "criterionId": "c006",
+      "text": "What is the country-level outlook for sustainable dividend opportunities?",
+      "type": "single",
+      "choices": [
+        "Broad, established income sectors",
+        "Several established income sectors",
+        "Some opportunities but material concentration/cyclicality",
+        "Limited evidence or highly concentrated",
+        "Not sufficiently verified"
+      ]
+    },
+    {
+      "id": "q007",
+      "criterionId": "c007",
+      "text": "How resilient is the currency/macro environment for a long-term foreign income investor?",
+      "type": "single",
+      "choices": [
+        "Strong",
+        "Above average",
+        "Mixed",
+        "Weak / elevated volatility",
+        "Not sufficiently verified"
+      ]
+    },
+    {
+      "id": "q008",
+      "criterionId": "c008",
+      "text": "What is the broad governance and market-accessibility assessment?",
+      "type": "single",
+      "choices": [
+        "Strong",
+        "Generally strong",
+        "Mixed / reform-dependent",
+        "Material concerns",
+        "Not sufficiently verified"
+      ]
+    },
+    {
+      "id": "q009",
+      "criterionId": "c009",
+      "text": "How diversified is the listed market by income-relevant sectors?",
+      "type": "single",
+      "choices": [
+        "Broad cross-sector exposure",
+        "Good but with notable concentration",
+        "Moderate concentration",
+        "Highly concentrated",
+        "Not sufficiently verified"
+      ]
+    },
+    {
+      "id": "q010",
+      "criterionId": "c010",
+      "text": "What is the broad geopolitical, regulatory and repatriation risk?",
+      "type": "single",
+      "choices": [
+        "Low",
+        "Moderate-low",
+        "Moderate",
+        "Elevated",
+        "High / material uncertainty",
+        "Not sufficiently verified"
+      ]
+    }
+  ],
+  "solutions": [
+    {
+      "id": "s001",
+      "name": "United States",
+      "comment": "Classification: Developed. Trading currency: USD. Description: NYSE/Nasdaq; deepest global equity market; broad dividend, REIT, preferred and ETF universe.\nDividend tax and access considerations: Non-treaty US-source dividends generally face 30% withholding; treaty relief depends on the investor's tax residence and eligibility. US-situs estate-tax exposure is a separate material issue for non-US persons.\nScope note: Country-market screening for a foreign individual investor seeking long-term dividend income while expecting to retire in Egypt. Not a recommendation to buy securities. Country scores are qualitative comparative judgments; they do not substitute for issuer-level analysis, broker eligibility checks, Egyptian tax advice, Saudi tax-residency analysis, or custody/estate-tax review.\nReferences: https://taxsummaries.pwc.com/united-states/corporate/withholding-taxes; https://www.msci.com/indexes/index-resources/market-classification; https://www.world-exchanges.org/news/articles/new-wfe-data-public-markets-post-strong-growth-2025-despite-geopolitical-instability",
+      "scores": {
+        "c001": 5,
+        "c002": 5,
+        "c003": 5,
+        "c004": 5,
+        "c005": 2,
+        "c008": 5,
+        "c009": 5
+      },
+      "cellComments": {
+        "c001": "Assessment: United States is treated as Developed for this screening. MSCI's 2026 benchmark materials classify major developed and emerging markets; FTSE may differ for some markets. Classification is a market-structure proxy, not a safety rating.\nScore Justification: 5/5 reflects the relative screening position for this criterion, not a forecast or a security-level rating.\nStrengths: NYSE/Nasdaq; deepest global equity market; broad dividend, REIT, preferred and ETF universe.\nLimitations: Country-level evidence cannot replace security-specific due diligence; current broker eligibility, custody, costs and tax treatment require confirmation.\nConfidence: High.\nReferences: https://www.msci.com/indexes/index-resources/market-classification; https://www.lseg.com/content/dam/ftse-russell/en_us/documents/country-classification/matrix-of-markets.pdf\nVerified Date: 2026-12-03.",
+        "c002": "Assessment: Country-level liquidity assessment: Very deep. The assessment is a relative qualitative screen; exchange market cap and trading value vary with market prices and reporting dates.\nScore Justification: 5/5 reflects the relative screening position for this criterion, not a forecast or a security-level rating.\nStrengths: NYSE/Nasdaq; deepest global equity market; broad dividend, REIT, preferred and ETF universe.\nLimitations: Country-level evidence cannot replace security-specific due diligence; current broker eligibility, custody, costs and tax treatment require confirmation.\nConfidence: Medium.\nReferences: https://www.world-exchanges.org/news/articles/new-wfe-data-public-markets-post-strong-growth-2025-despite-geopolitical-instability\nVerified Date: 2026-12-03.",
+        "c003": "Assessment: Non-resident access should be confirmed with a regulated broker/custodian before funding. United States: NYSE/Nasdaq; deepest global equity market; broad dividend, REIT, preferred and ETF universe. The score reflects general market investability, not confirmation that every Egyptian citizen resident in Saudi Arabia can open a direct local account.\nScore Justification: 5/5 reflects the relative screening position for this criterion, not a forecast or a security-level rating.\nStrengths: NYSE/Nasdaq; deepest global equity market; broad dividend, REIT, preferred and ETF universe.\nLimitations: Country-level evidence cannot replace security-specific due diligence; current broker eligibility, custody, costs and tax treatment require confirmation.\nConfidence: Low.\nReferences: https://www.msci.com/indexes/index-resources/market-classification\nVerified Date: 2026-12-03.",
+        "c004": "Assessment: Income universe: NYSE/Nasdaq; deepest global equity market; broad dividend, REIT, preferred and ETF universe. Country-level availability does not establish the sustainability or suitability of any individual security.\nScore Justification: 5/5 reflects the relative screening position for this criterion, not a forecast or a security-level rating.\nStrengths: NYSE/Nasdaq; deepest global equity market; broad dividend, REIT, preferred and ETF universe.\nLimitations: Country-level evidence cannot replace security-specific due diligence; current broker eligibility, custody, costs and tax treatment require confirmation.\nConfidence: Medium.\nReferences: https://www.world-exchanges.org/news/articles/new-wfe-data-public-markets-post-strong-growth-2025-despite-geopolitical-instability\nVerified Date: 2026-12-03.",
+        "c005": "Assessment: Dividend tax note: Non-treaty US-source dividends generally face 30% withholding; treaty relief depends on the investor's tax residence and eligibility. US-situs estate-tax exposure is a separate material issue for non-US persons. The exact net rate depends on beneficial ownership, investor tax residence, treaty entitlement, security type and documentation; verify before investing.\nScore Justification: 2/5 reflects the relative screening position for this criterion, not a forecast or a security-level rating.\nStrengths: NYSE/Nasdaq; deepest global equity market; broad dividend, REIT, preferred and ETF universe.\nLimitations: Non-treaty US-source dividends generally face 30% withholding; treaty relief depends on the investor's tax residence and eligibility. US-situs estate-tax exposure is a separate material issue for non-US persons.\nConfidence: High.\nReferences: https://taxsummaries.pwc.com/united-states/corporate/withholding-taxes\nVerified Date: 2026-12-03.",
+        "c008": "Assessment: Governance/accessibility is a broad country-level screen. MSCI evaluates accessibility alongside size/liquidity; its 2026 review specifically noted ongoing monitoring of Korean market reforms and concerns relating to Indonesia. Individual issuer governance can differ materially.\nScore Justification: 5/5 reflects the relative screening position for this criterion, not a forecast or a security-level rating.\nStrengths: NYSE/Nasdaq; deepest global equity market; broad dividend, REIT, preferred and ETF universe.\nLimitations: Country-level evidence cannot replace security-specific due diligence; current broker eligibility, custody, costs and tax treatment require confirmation.\nConfidence: Medium.\nReferences: https://www.msci.com/downloads/web/msci-com/indexes/index-resources/market-classification/MSCI%202026%20GLOBAL%20MARKET%20ACCESSIBILITY%20REVIEW%20REPORT.pdf; https://app2.msci.com/webapp/index_ann/DocGet?format=html&lang=en&pub_key=ZPma4fa7hJo%3D\nVerified Date: 2026-12-03.",
+        "c009": "Assessment: Sector breadth is inferred from the market's major listed industries and income-oriented instruments; concentration remains a key portfolio construction risk. NYSE/Nasdaq; deepest global equity market; broad dividend, REIT, preferred and ETF universe.\nScore Justification: 5/5 reflects the relative screening position for this criterion, not a forecast or a security-level rating.\nStrengths: NYSE/Nasdaq; deepest global equity market; broad dividend, REIT, preferred and ETF universe.\nLimitations: Country-level evidence cannot replace security-specific due diligence; current broker eligibility, custody, costs and tax treatment require confirmation.\nConfidence: Medium.\nReferences: https://www.world-exchanges.org/news/articles/new-wfe-data-public-markets-post-strong-growth-2025-despite-geopolitical-instability\nVerified Date: 2026-12-03."
+      },
+      "questionAnswers": {
+        "q001": "Developed",
+        "q002": "Very deep",
+        "q003": "Generally accessible subject to KYC/broker onboarding",
+        "q004": [
+          "Dividend-paying common shares",
+          "REITs / property trusts",
+          "Infrastructure or business trusts",
+          "Listed income funds / ETFs",
+          "Preferred / income securities"
+        ],
+        "q005": "Generally above 20%",
+        "q006": "Not sufficiently verified",
+        "q007": "Not sufficiently verified",
+        "q008": "Strong",
+        "q009": "Broad cross-sector exposure",
+        "q010": "Not sufficiently verified"
+      }
+    },
+    {
+      "id": "s002",
+      "name": "United Kingdom",
+      "comment": "Classification: Developed. Trading currency: GBP. Description: London Stock Exchange; broad international listings, income equities, investment trusts and REITs.\nDividend tax and access considerations: Ordinary UK company dividends are generally paid without UK withholding tax; REIT property income distributions can have separate withholding/tax treatment. Confirm instrument type.\nScope note: Country-market screening for a foreign individual investor seeking long-term dividend income while expecting to retire in Egypt. Not a recommendation to buy securities. Country scores are qualitative comparative judgments; they do not substitute for issuer-level analysis, broker eligibility checks, Egyptian tax advice, Saudi tax-residency analysis, or custody/estate-tax review.\nReferences: https://www.gov.uk/tax-on-dividends; https://www.msci.com/indexes/index-resources/market-classification; https://www.world-exchanges.org/news/articles/new-wfe-data-public-markets-post-strong-growth-2025-despite-geopolitical-instability",
+      "scores": {
+        "c001": 5,
+        "c002": 4,
+        "c003": 5,
+        "c004": 5,
+        "c005": 5,
+        "c008": 5,
+        "c009": 5
+      },
+      "cellComments": {
+        "c001": "Assessment: United Kingdom is treated as Developed for this screening. MSCI's 2026 benchmark materials classify major developed and emerging markets; FTSE may differ for some markets. Classification is a market-structure proxy, not a safety rating.\nScore Justification: 5/5 reflects the relative screening position for this criterion, not a forecast or a security-level rating.\nStrengths: London Stock Exchange; broad international listings, income equities, investment trusts and REITs.\nLimitations: Country-level evidence cannot replace security-specific due diligence; current broker eligibility, custody, costs and tax treatment require confirmation.\nConfidence: Medium.\nReferences: https://www.msci.com/indexes/index-resources/market-classification; https://www.lseg.com/content/dam/ftse-russell/en_us/documents/country-classification/matrix-of-markets.pdf\nVerified Date: 2026-12-03.",
+        "c002": "Assessment: Country-level liquidity assessment: Deep. The assessment is a relative qualitative screen; exchange market cap and trading value vary with market prices and reporting dates.\nScore Justification: 4/5 reflects the relative screening position for this criterion, not a forecast or a security-level rating.\nStrengths: London Stock Exchange; broad international listings, income equities, investment trusts and REITs.\nLimitations: Country-level evidence cannot replace security-specific due diligence; current broker eligibility, custody, costs and tax treatment require confirmation.\nConfidence: Medium.\nReferences: https://www.world-exchanges.org/news/articles/new-wfe-data-public-markets-post-strong-growth-2025-despite-geopolitical-instability\nVerified Date: 2026-12-03.",
+        "c003": "Assessment: Non-resident access should be confirmed with a regulated broker/custodian before funding. United Kingdom: London Stock Exchange; broad international listings, income equities, investment trusts and REITs. The score reflects general market investability, not confirmation that every Egyptian citizen resident in Saudi Arabia can open a direct local account.\nScore Justification: 5/5 reflects the relative screening position for this criterion, not a forecast or a security-level rating.\nStrengths: London Stock Exchange; broad international listings, income equities, investment trusts and REITs.\nLimitations: Country-level evidence cannot replace security-specific due diligence; current broker eligibility, custody, costs and tax treatment require confirmation.\nConfidence: Low.\nReferences: https://www.msci.com/indexes/index-resources/market-classification\nVerified Date: 2026-12-03.",
+        "c004": "Assessment: Income universe: London Stock Exchange; broad international listings, income equities, investment trusts and REITs. Country-level availability does not establish the sustainability or suitability of any individual security.\nScore Justification: 5/5 reflects the relative screening position for this criterion, not a forecast or a security-level rating.\nStrengths: London Stock Exchange; broad international listings, income equities, investment trusts and REITs.\nLimitations: Country-level evidence cannot replace security-specific due diligence; current broker eligibility, custody, costs and tax treatment require confirmation.\nConfidence: Medium.\nReferences: https://www.world-exchanges.org/news/articles/new-wfe-data-public-markets-post-strong-growth-2025-despite-geopolitical-instability\nVerified Date: 2026-12-03.",
+        "c005": "Assessment: Dividend tax note: Ordinary UK company dividends are generally paid without UK withholding tax; REIT property income distributions can have separate withholding/tax treatment. Confirm instrument type. The exact net rate depends on beneficial ownership, investor tax residence, treaty entitlement, security type and documentation; verify before investing.\nScore Justification: 5/5 reflects the relative screening position for this criterion, not a forecast or a security-level rating.\nStrengths: London Stock Exchange; broad international listings, income equities, investment trusts and REITs.\nLimitations: Ordinary UK company dividends are generally paid without UK withholding tax; REIT property income distributions can have separate withholding/tax treatment. Confirm instrument type.\nConfidence: Medium.\nReferences: https://www.gov.uk/tax-on-dividends\nVerified Date: 2026-12-03.",
+        "c008": "Assessment: Governance/accessibility is a broad country-level screen. MSCI evaluates accessibility alongside size/liquidity; its 2026 review specifically noted ongoing monitoring of Korean market reforms and concerns relating to Indonesia. Individual issuer governance can differ materially.\nScore Justification: 5/5 reflects the relative screening position for this criterion, not a forecast or a security-level rating.\nStrengths: London Stock Exchange; broad international listings, income equities, investment trusts and REITs.\nLimitations: Country-level evidence cannot replace security-specific due diligence; current broker eligibility, custody, costs and tax treatment require confirmation.\nConfidence: Medium.\nReferences: https://www.msci.com/downloads/web/msci-com/indexes/index-resources/market-classification/MSCI%202026%20GLOBAL%20MARKET%20ACCESSIBILITY%20REVIEW%20REPORT.pdf; https://app2.msci.com/webapp/index_ann/DocGet?format=html&lang=en&pub_key=ZPma4fa7hJo%3D\nVerified Date: 2026-12-03.",
+        "c009": "Assessment: Sector breadth is inferred from the market's major listed industries and income-oriented instruments; concentration remains a key portfolio construction risk. London Stock Exchange; broad international listings, income equities, investment trusts and REITs.\nScore Justification: 5/5 reflects the relative screening position for this criterion, not a forecast or a security-level rating.\nStrengths: London Stock Exchange; broad international listings, income equities, investment trusts and REITs.\nLimitations: Country-level evidence cannot replace security-specific due diligence; current broker eligibility, custody, costs and tax treatment require confirmation.\nConfidence: Medium.\nReferences: https://www.world-exchanges.org/news/articles/new-wfe-data-public-markets-post-strong-growth-2025-despite-geopolitical-instability\nVerified Date: 2026-12-03."
+      },
+      "questionAnswers": {
+        "q001": "Developed",
+        "q002": "Deep",
+        "q003": "Generally accessible subject to KYC/broker onboarding",
+        "q004": [
+          "Dividend-paying common shares",
+          "REITs / property trusts",
+          "Infrastructure or business trusts",
+          "Listed income funds / ETFs"
+        ],
+        "q005": "Generally 1–10%",
+        "q006": "Not sufficiently verified",
+        "q007": "Not sufficiently verified",
+        "q008": "Strong",
+        "q009": "Broad cross-sector exposure",
+        "q010": "Not sufficiently verified"
+      }
+    },
+    {
+      "id": "s003",
+      "name": "Canada",
+      "comment": "Classification: Developed. Trading currency: CAD. Description: Toronto Stock Exchange; banks, utilities, pipelines, telecoms, infrastructure and REITs create a meaningful income universe.\nDividend tax and access considerations: Canadian non-resident dividend withholding is generally 25% domestically, often reduced by treaty. Treaty eligibility and beneficial ownership documentation matter.\nScope note: Country-market screening for a foreign individual investor seeking long-term dividend income while expecting to retire in Egypt. Not a recommendation to buy securities. Country scores are qualitative comparative judgments; they do not substitute for issuer-level analysis, broker eligibility checks, Egyptian tax advice, Saudi tax-residency analysis, or custody/estate-tax review.\nReferences: https://www.canada.ca/en/revenue-agency/services/tax/international-non-residents/withholding-tax/non-resident-tax.html; https://www.msci.com/indexes/index-resources/market-classification; https://www.world-exchanges.org/news/articles/new-wfe-data-public-markets-post-strong-growth-2025-despite-geopolitical-instability",
+      "scores": {
+        "c001": 5,
+        "c002": 4,
+        "c003": 5,
+        "c004": 5,
+        "c005": 3,
+        "c008": 5,
+        "c009": 4
+      },
+      "cellComments": {
+        "c001": "Assessment: Canada is treated as Developed for this screening. MSCI's 2026 benchmark materials classify major developed and emerging markets; FTSE may differ for some markets. Classification is a market-structure proxy, not a safety rating.\nScore Justification: 5/5 reflects the relative screening position for this criterion, not a forecast or a security-level rating.\nStrengths: Toronto Stock Exchange; banks, utilities, pipelines, telecoms, infrastructure and REITs create a meaningful income universe.\nLimitations: Country-level evidence cannot replace security-specific due diligence; current broker eligibility, custody, costs and tax treatment require confirmation.\nConfidence: Medium.\nReferences: https://www.msci.com/indexes/index-resources/market-classification; https://www.lseg.com/content/dam/ftse-russell/en_us/documents/country-classification/matrix-of-markets.pdf\nVerified Date: 2026-12-03.",
+        "c002": "Assessment: Country-level liquidity assessment: Deep. The assessment is a relative qualitative screen; exchange market cap and trading value vary with market prices and reporting dates.\nScore Justification: 4/5 reflects the relative screening position for this criterion, not a forecast or a security-level rating.\nStrengths: Toronto Stock Exchange; banks, utilities, pipelines, telecoms, infrastructure and REITs create a meaningful income universe.\nLimitations: Country-level evidence cannot replace security-specific due diligence; current broker eligibility, custody, costs and tax treatment require confirmation.\nConfidence: Medium.\nReferences: https://www.world-exchanges.org/news/articles/new-wfe-data-public-markets-post-strong-growth-2025-despite-geopolitical-instability\nVerified Date: 2026-12-03.",
+        "c003": "Assessment: Non-resident access should be confirmed with a regulated broker/custodian before funding. Canada: Toronto Stock Exchange; banks, utilities, pipelines, telecoms, infrastructure and REITs create a meaningful income universe. The score reflects general market investability, not confirmation that every Egyptian citizen resident in Saudi Arabia can open a direct local account.\nScore Justification: 5/5 reflects the relative screening position for this criterion, not a forecast or a security-level rating.\nStrengths: Toronto Stock Exchange; banks, utilities, pipelines, telecoms, infrastructure and REITs create a meaningful income universe.\nLimitations: Country-level evidence cannot replace security-specific due diligence; current broker eligibility, custody, costs and tax treatment require confirmation.\nConfidence: Low.\nReferences: https://www.msci.com/indexes/index-resources/market-classification\nVerified Date: 2026-12-03.",
+        "c004": "Assessment: Income universe: Toronto Stock Exchange; banks, utilities, pipelines, telecoms, infrastructure and REITs create a meaningful income universe. Country-level availability does not establish the sustainability or suitability of any individual security.\nScore Justification: 5/5 reflects the relative screening position for this criterion, not a forecast or a security-level rating.\nStrengths: Toronto Stock Exchange; banks, utilities, pipelines, telecoms, infrastructure and REITs create a meaningful income universe.\nLimitations: Country-level evidence cannot replace security-specific due diligence; current broker eligibility, custody, costs and tax treatment require confirmation.\nConfidence: Medium.\nReferences: https://www.world-exchanges.org/news/articles/new-wfe-data-public-markets-post-strong-growth-2025-despite-geopolitical-instability\nVerified Date: 2026-12-03.",
+        "c005": "Assessment: Dividend tax note: Canadian non-resident dividend withholding is generally 25% domestically, often reduced by treaty. Treaty eligibility and beneficial ownership documentation matter. The exact net rate depends on beneficial ownership, investor tax residence, treaty entitlement, security type and documentation; verify before investing.\nScore Justification: 3/5 reflects the relative screening position for this criterion, not a forecast or a security-level rating.\nStrengths: Toronto Stock Exchange; banks, utilities, pipelines, telecoms, infrastructure and REITs create a meaningful income universe.\nLimitations: Canadian non-resident dividend withholding is generally 25% domestically, often reduced by treaty. Treaty eligibility and beneficial ownership documentation matter.\nConfidence: Medium.\nReferences: https://www.canada.ca/en/revenue-agency/services/tax/international-non-residents/withholding-tax/non-resident-tax.html\nVerified Date: 2026-12-03.",
+        "c008": "Assessment: Governance/accessibility is a broad country-level screen. MSCI evaluates accessibility alongside size/liquidity; its 2026 review specifically noted ongoing monitoring of Korean market reforms and concerns relating to Indonesia. Individual issuer governance can differ materially.\nScore Justification: 5/5 reflects the relative screening position for this criterion, not a forecast or a security-level rating.\nStrengths: Toronto Stock Exchange; banks, utilities, pipelines, telecoms, infrastructure and REITs create a meaningful income universe.\nLimitations: Country-level evidence cannot replace security-specific due diligence; current broker eligibility, custody, costs and tax treatment require confirmation.\nConfidence: Medium.\nReferences: https://www.msci.com/downloads/web/msci-com/indexes/index-resources/market-classification/MSCI%202026%20GLOBAL%20MARKET%20ACCESSIBILITY%20REVIEW%20REPORT.pdf; https://app2.msci.com/webapp/index_ann/DocGet?format=html&lang=en&pub_key=ZPma4fa7hJo%3D\nVerified Date: 2026-12-03.",
+        "c009": "Assessment: Sector breadth is inferred from the market's major listed industries and income-oriented instruments; concentration remains a key portfolio construction risk. Toronto Stock Exchange; banks, utilities, pipelines, telecoms, infrastructure and REITs create a meaningful income universe.\nScore Justification: 4/5 reflects the relative screening position for this criterion, not a forecast or a security-level rating.\nStrengths: Toronto Stock Exchange; banks, utilities, pipelines, telecoms, infrastructure and REITs create a meaningful income universe.\nLimitations: Country-level evidence cannot replace security-specific due diligence; current broker eligibility, custody, costs and tax treatment require confirmation.\nConfidence: Medium.\nReferences: https://www.world-exchanges.org/news/articles/new-wfe-data-public-markets-post-strong-growth-2025-despite-geopolitical-instability\nVerified Date: 2026-12-03."
+      },
+      "questionAnswers": {
+        "q001": "Developed",
+        "q002": "Deep",
+        "q003": "Generally accessible subject to KYC/broker onboarding",
+        "q004": [
+          "Dividend-paying common shares",
+          "REITs / property trusts",
+          "Infrastructure or business trusts",
+          "Listed income funds / ETFs",
+          "Preferred / income securities"
+        ],
+        "q005": "Treaty/instrument dependent or not sufficiently verified",
+        "q006": "Not sufficiently verified",
+        "q007": "Not sufficiently verified",
+        "q008": "Strong",
+        "q009": "Good but with notable concentration",
+        "q010": "Not sufficiently verified"
+      }
+    },
+    {
+      "id": "s004",
+      "name": "Australia",
+      "comment": "Classification: Developed. Trading currency: AUD. Description: ASX; banks, miners, infrastructure and REITs; dividend imputation/franking is important to domestic investors.\nDividend tax and access considerations: Franking status materially affects non-resident tax treatment; unfranked dividends may attract withholding. A headline yield is not equivalent to a foreign investor's net yield.\nScope note: Country-market screening for a foreign individual investor seeking long-term dividend income while expecting to retire in Egypt. Not a recommendation to buy securities. Country scores are qualitative comparative judgments; they do not substitute for issuer-level analysis, broker eligibility checks, Egyptian tax advice, Saudi tax-residency analysis, or custody/estate-tax review.\nReferences: https://www.ato.gov.au/individuals-and-families/investments-and-assets/shares-and-dividends; https://www.msci.com/indexes/index-resources/market-classification; https://www.world-exchanges.org/news/articles/new-wfe-data-public-markets-post-strong-growth-2025-despite-geopolitical-instability",
+      "scores": {
+        "c001": 5,
+        "c002": 4,
+        "c003": 5,
+        "c004": 5,
+        "c005": 3,
+        "c008": 5,
+        "c009": 4
+      },
+      "cellComments": {
+        "c001": "Assessment: Australia is treated as Developed for this screening. MSCI's 2026 benchmark materials classify major developed and emerging markets; FTSE may differ for some markets. Classification is a market-structure proxy, not a safety rating.\nScore Justification: 5/5 reflects the relative screening position for this criterion, not a forecast or a security-level rating.\nStrengths: ASX; banks, miners, infrastructure and REITs; dividend imputation/franking is important to domestic investors.\nLimitations: Country-level evidence cannot replace security-specific due diligence; current broker eligibility, custody, costs and tax treatment require confirmation.\nConfidence: Medium.\nReferences: https://www.msci.com/indexes/index-resources/market-classification; https://www.lseg.com/content/dam/ftse-russell/en_us/documents/country-classification/matrix-of-markets.pdf\nVerified Date: 2026-12-03.",
+        "c002": "Assessment: Country-level liquidity assessment: Deep. The assessment is a relative qualitative screen; exchange market cap and trading value vary with market prices and reporting dates.\nScore Justification: 4/5 reflects the relative screening position for this criterion, not a forecast or a security-level rating.\nStrengths: ASX; banks, miners, infrastructure and REITs; dividend imputation/franking is important to domestic investors.\nLimitations: Country-level evidence cannot replace security-specific due diligence; current broker eligibility, custody, costs and tax treatment require confirmation.\nConfidence: Medium.\nReferences: https://www.world-exchanges.org/news/articles/new-wfe-data-public-markets-post-strong-growth-2025-despite-geopolitical-instability\nVerified Date: 2026-12-03.",
+        "c003": "Assessment: Non-resident access should be confirmed with a regulated broker/custodian before funding. Australia: ASX; banks, miners, infrastructure and REITs; dividend imputation/franking is important to domestic investors. The score reflects general market investability, not confirmation that every Egyptian citizen resident in Saudi Arabia can open a direct local account.\nScore Justification: 5/5 reflects the relative screening position for this criterion, not a forecast or a security-level rating.\nStrengths: ASX; banks, miners, infrastructure and REITs; dividend imputation/franking is important to domestic investors.\nLimitations: Country-level evidence cannot replace security-specific due diligence; current broker eligibility, custody, costs and tax treatment require confirmation.\nConfidence: Low.\nReferences: https://www.msci.com/indexes/index-resources/market-classification\nVerified Date: 2026-12-03.",
+        "c004": "Assessment: Income universe: ASX; banks, miners, infrastructure and REITs; dividend imputation/franking is important to domestic investors. Country-level availability does not establish the sustainability or suitability of any individual security.\nScore Justification: 5/5 reflects the relative screening position for this criterion, not a forecast or a security-level rating.\nStrengths: ASX; banks, miners, infrastructure and REITs; dividend imputation/franking is important to domestic investors.\nLimitations: Country-level evidence cannot replace security-specific due diligence; current broker eligibility, custody, costs and tax treatment require confirmation.\nConfidence: Medium.\nReferences: https://www.world-exchanges.org/news/articles/new-wfe-data-public-markets-post-strong-growth-2025-despite-geopolitical-instability\nVerified Date: 2026-12-03.",
+        "c005": "Assessment: Dividend tax note: Franking status materially affects non-resident tax treatment; unfranked dividends may attract withholding. A headline yield is not equivalent to a foreign investor's net yield. The exact net rate depends on beneficial ownership, investor tax residence, treaty entitlement, security type and documentation; verify before investing.\nScore Justification: 3/5 reflects the relative screening position for this criterion, not a forecast or a security-level rating.\nStrengths: ASX; banks, miners, infrastructure and REITs; dividend imputation/franking is important to domestic investors.\nLimitations: Franking status materially affects non-resident tax treatment; unfranked dividends may attract withholding. A headline yield is not equivalent to a foreign investor's net yield.\nConfidence: Medium.\nReferences: https://www.ato.gov.au/individuals-and-families/investments-and-assets/shares-and-dividends\nVerified Date: 2026-12-03.",
+        "c008": "Assessment: Governance/accessibility is a broad country-level screen. MSCI evaluates accessibility alongside size/liquidity; its 2026 review specifically noted ongoing monitoring of Korean market reforms and concerns relating to Indonesia. Individual issuer governance can differ materially.\nScore Justification: 5/5 reflects the relative screening position for this criterion, not a forecast or a security-level rating.\nStrengths: ASX; banks, miners, infrastructure and REITs; dividend imputation/franking is important to domestic investors.\nLimitations: Country-level evidence cannot replace security-specific due diligence; current broker eligibility, custody, costs and tax treatment require confirmation.\nConfidence: Medium.\nReferences: https://www.msci.com/downloads/web/msci-com/indexes/index-resources/market-classification/MSCI%202026%20GLOBAL%20MARKET%20ACCESSIBILITY%20REVIEW%20REPORT.pdf; https://app2.msci.com/webapp/index_ann/DocGet?format=html&lang=en&pub_key=ZPma4fa7hJo%3D\nVerified Date: 2026-12-03.",
+        "c009": "Assessment: Sector breadth is inferred from the market's major listed industries and income-oriented instruments; concentration remains a key portfolio construction risk. ASX; banks, miners, infrastructure and REITs; dividend imputation/franking is important to domestic investors.\nScore Justification: 4/5 reflects the relative screening position for this criterion, not a forecast or a security-level rating.\nStrengths: ASX; banks, miners, infrastructure and REITs; dividend imputation/franking is important to domestic investors.\nLimitations: Country-level evidence cannot replace security-specific due diligence; current broker eligibility, custody, costs and tax treatment require confirmation.\nConfidence: Medium.\nReferences: https://www.world-exchanges.org/news/articles/new-wfe-data-public-markets-post-strong-growth-2025-despite-geopolitical-instability\nVerified Date: 2026-12-03."
+      },
+      "questionAnswers": {
+        "q001": "Developed",
+        "q002": "Deep",
+        "q003": "Generally accessible subject to KYC/broker onboarding",
+        "q004": [
+          "Dividend-paying common shares",
+          "REITs / property trusts",
+          "Infrastructure or business trusts",
+          "Listed income funds / ETFs"
+        ],
+        "q005": "Treaty/instrument dependent or not sufficiently verified",
+        "q006": "Not sufficiently verified",
+        "q007": "Not sufficiently verified",
+        "q008": "Strong",
+        "q009": "Good but with notable concentration",
+        "q010": "Not sufficiently verified"
+      }
+    },
+    {
+      "id": "s005",
+      "name": "Japan",
+      "comment": "Classification: Developed. Trading currency: JPY. Description: Tokyo Stock Exchange; large and liquid market with industrial, financial, consumer and technology exposure.\nDividend tax and access considerations: Domestic portfolio dividend withholding is commonly 15% national plus local tax for residents; non-resident rates and treaty relief differ. Verify the applicable treaty rate and custody route.\nScope note: Country-market screening for a foreign individual investor seeking long-term dividend income while expecting to retire in Egypt. Not a recommendation to buy securities. Country scores are qualitative comparative judgments; they do not substitute for issuer-level analysis, broker eligibility checks, Egyptian tax advice, Saudi tax-residency analysis, or custody/estate-tax review.\nReferences: https://taxsummaries.pwc.com/japan/corporate/withholding-taxes; https://www.msci.com/indexes/index-resources/market-classification; https://www.world-exchanges.org/news/articles/new-wfe-data-public-markets-post-strong-growth-2025-despite-geopolitical-instability",
+      "scores": {
+        "c001": 5,
+        "c002": 5,
+        "c003": 4,
+        "c004": 4,
+        "c005": 3,
+        "c008": 4,
+        "c009": 5
+      },
+      "cellComments": {
+        "c001": "Assessment: Japan is treated as Developed for this screening. MSCI's 2026 benchmark materials classify major developed and emerging markets; FTSE may differ for some markets. Classification is a market-structure proxy, not a safety rating.\nScore Justification: 5/5 reflects the relative screening position for this criterion, not a forecast or a security-level rating.\nStrengths: Tokyo Stock Exchange; large and liquid market with industrial, financial, consumer and technology exposure.\nLimitations: Country-level evidence cannot replace security-specific due diligence; current broker eligibility, custody, costs and tax treatment require confirmation.\nConfidence: Medium.\nReferences: https://www.msci.com/indexes/index-resources/market-classification; https://www.lseg.com/content/dam/ftse-russell/en_us/documents/country-classification/matrix-of-markets.pdf\nVerified Date: 2026-12-03.",
+        "c002": "Assessment: Country-level liquidity assessment: Very deep. The assessment is a relative qualitative screen; exchange market cap and trading value vary with market prices and reporting dates.\nScore Justification: 5/5 reflects the relative screening position for this criterion, not a forecast or a security-level rating.\nStrengths: Tokyo Stock Exchange; large and liquid market with industrial, financial, consumer and technology exposure.\nLimitations: Country-level evidence cannot replace security-specific due diligence; current broker eligibility, custody, costs and tax treatment require confirmation.\nConfidence: Medium.\nReferences: https://www.world-exchanges.org/news/articles/new-wfe-data-public-markets-post-strong-growth-2025-despite-geopolitical-instability\nVerified Date: 2026-12-03.",
+        "c003": "Assessment: Non-resident access should be confirmed with a regulated broker/custodian before funding. Japan: Tokyo Stock Exchange; large and liquid market with industrial, financial, consumer and technology exposure. The score reflects general market investability, not confirmation that every Egyptian citizen resident in Saudi Arabia can open a direct local account.\nScore Justification: 4/5 reflects the relative screening position for this criterion, not a forecast or a security-level rating.\nStrengths: Tokyo Stock Exchange; large and liquid market with industrial, financial, consumer and technology exposure.\nLimitations: Country-level evidence cannot replace security-specific due diligence; current broker eligibility, custody, costs and tax treatment require confirmation.\nConfidence: Low.\nReferences: https://www.msci.com/indexes/index-resources/market-classification\nVerified Date: 2026-12-03.",
+        "c004": "Assessment: Income universe: Tokyo Stock Exchange; large and liquid market with industrial, financial, consumer and technology exposure. Country-level availability does not establish the sustainability or suitability of any individual security.\nScore Justification: 4/5 reflects the relative screening position for this criterion, not a forecast or a security-level rating.\nStrengths: Tokyo Stock Exchange; large and liquid market with industrial, financial, consumer and technology exposure.\nLimitations: Country-level evidence cannot replace security-specific due diligence; current broker eligibility, custody, costs and tax treatment require confirmation.\nConfidence: Medium.\nReferences: https://www.world-exchanges.org/news/articles/new-wfe-data-public-markets-post-strong-growth-2025-despite-geopolitical-instability\nVerified Date: 2026-12-03.",
+        "c005": "Assessment: Dividend tax note: Domestic portfolio dividend withholding is commonly 15% national plus local tax for residents; non-resident rates and treaty relief differ. Verify the applicable treaty rate and custody route. The exact net rate depends on beneficial ownership, investor tax residence, treaty entitlement, security type and documentation; verify before investing.\nScore Justification: 3/5 reflects the relative screening position for this criterion, not a forecast or a security-level rating.\nStrengths: Tokyo Stock Exchange; large and liquid market with industrial, financial, consumer and technology exposure.\nLimitations: Domestic portfolio dividend withholding is commonly 15% national plus local tax for residents; non-resident rates and treaty relief differ. Verify the applicable treaty rate and custody route.\nConfidence: Medium.\nReferences: https://taxsummaries.pwc.com/japan/corporate/withholding-taxes\nVerified Date: 2026-12-03.",
+        "c008": "Assessment: Governance/accessibility is a broad country-level screen. MSCI evaluates accessibility alongside size/liquidity; its 2026 review specifically noted ongoing monitoring of Korean market reforms and concerns relating to Indonesia. Individual issuer governance can differ materially.\nScore Justification: 4/5 reflects the relative screening position for this criterion, not a forecast or a security-level rating.\nStrengths: Tokyo Stock Exchange; large and liquid market with industrial, financial, consumer and technology exposure.\nLimitations: Country-level evidence cannot replace security-specific due diligence; current broker eligibility, custody, costs and tax treatment require confirmation.\nConfidence: Medium.\nReferences: https://www.msci.com/downloads/web/msci-com/indexes/index-resources/market-classification/MSCI%202026%20GLOBAL%20MARKET%20ACCESSIBILITY%20REVIEW%20REPORT.pdf; https://app2.msci.com/webapp/index_ann/DocGet?format=html&lang=en&pub_key=ZPma4fa7hJo%3D\nVerified Date: 2026-12-03.",
+        "c009": "Assessment: Sector breadth is inferred from the market's major listed industries and income-oriented instruments; concentration remains a key portfolio construction risk. Tokyo Stock Exchange; large and liquid market with industrial, financial, consumer and technology exposure.\nScore Justification: 5/5 reflects the relative screening position for this criterion, not a forecast or a security-level rating.\nStrengths: Tokyo Stock Exchange; large and liquid market with industrial, financial, consumer and technology exposure.\nLimitations: Country-level evidence cannot replace security-specific due diligence; current broker eligibility, custody, costs and tax treatment require confirmation.\nConfidence: Medium.\nReferences: https://www.world-exchanges.org/news/articles/new-wfe-data-public-markets-post-strong-growth-2025-despite-geopolitical-instability\nVerified Date: 2026-12-03."
+      },
+      "questionAnswers": {
+        "q001": "Developed",
+        "q002": "Very deep",
+        "q003": "Generally accessible subject to KYC/broker onboarding",
+        "q004": [
+          "Dividend-paying common shares"
+        ],
+        "q005": "Treaty/instrument dependent or not sufficiently verified",
+        "q006": "Not sufficiently verified",
+        "q007": "Not sufficiently verified",
+        "q008": "Generally strong",
+        "q009": "Broad cross-sector exposure",
+        "q010": "Not sufficiently verified"
+      }
+    },
+    {
+      "id": "s006",
+      "name": "Singapore",
+      "comment": "Classification: Developed. Trading currency: SGD. Description: SGX; established financial centre with banks, REITs, business trusts and regional companies.\nDividend tax and access considerations: Singapore generally imposes no withholding tax on dividends paid to non-residents under its one-tier corporate tax system.\nScope note: Country-market screening for a foreign individual investor seeking long-term dividend income while expecting to retire in Egypt. Not a recommendation to buy securities. Country scores are qualitative comparative judgments; they do not substitute for issuer-level analysis, broker eligibility checks, Egyptian tax advice, Saudi tax-residency analysis, or custody/estate-tax review.\nReferences: https://taxsummaries.pwc.com/singapore/corporate/withholding-taxes; https://www.msci.com/indexes/index-resources/market-classification; https://www.world-exchanges.org/news/articles/new-wfe-data-public-markets-post-strong-growth-2025-despite-geopolitical-instability",
+      "scores": {
+        "c001": 5,
+        "c002": 4,
+        "c003": 5,
+        "c004": 5,
+        "c005": 5,
+        "c008": 5,
+        "c009": 4
+      },
+      "cellComments": {
+        "c001": "Assessment: Singapore is treated as Developed for this screening. MSCI's 2026 benchmark materials classify major developed and emerging markets; FTSE may differ for some markets. Classification is a market-structure proxy, not a safety rating.\nScore Justification: 5/5 reflects the relative screening position for this criterion, not a forecast or a security-level rating.\nStrengths: SGX; established financial centre with banks, REITs, business trusts and regional companies.\nLimitations: Country-level evidence cannot replace security-specific due diligence; current broker eligibility, custody, costs and tax treatment require confirmation.\nConfidence: High.\nReferences: https://www.msci.com/indexes/index-resources/market-classification; https://www.lseg.com/content/dam/ftse-russell/en_us/documents/country-classification/matrix-of-markets.pdf\nVerified Date: 2026-12-03.",
+        "c002": "Assessment: Country-level liquidity assessment: Deep. The assessment is a relative qualitative screen; exchange market cap and trading value vary with market prices and reporting dates.\nScore Justification: 4/5 reflects the relative screening position for this criterion, not a forecast or a security-level rating.\nStrengths: SGX; established financial centre with banks, REITs, business trusts and regional companies.\nLimitations: Country-level evidence cannot replace security-specific due diligence; current broker eligibility, custody, costs and tax treatment require confirmation.\nConfidence: Medium.\nReferences: https://www.world-exchanges.org/news/articles/new-wfe-data-public-markets-post-strong-growth-2025-despite-geopolitical-instability\nVerified Date: 2026-12-03.",
+        "c003": "Assessment: Non-resident access should be confirmed with a regulated broker/custodian before funding. Singapore: SGX; established financial centre with banks, REITs, business trusts and regional companies. The score reflects general market investability, not confirmation that every Egyptian citizen resident in Saudi Arabia can open a direct local account.\nScore Justification: 5/5 reflects the relative screening position for this criterion, not a forecast or a security-level rating.\nStrengths: SGX; established financial centre with banks, REITs, business trusts and regional companies.\nLimitations: Country-level evidence cannot replace security-specific due diligence; current broker eligibility, custody, costs and tax treatment require confirmation.\nConfidence: Low.\nReferences: https://www.msci.com/indexes/index-resources/market-classification\nVerified Date: 2026-12-03.",
+        "c004": "Assessment: Income universe: SGX; established financial centre with banks, REITs, business trusts and regional companies. Country-level availability does not establish the sustainability or suitability of any individual security.\nScore Justification: 5/5 reflects the relative screening position for this criterion, not a forecast or a security-level rating.\nStrengths: SGX; established financial centre with banks, REITs, business trusts and regional companies.\nLimitations: Country-level evidence cannot replace security-specific due diligence; current broker eligibility, custody, costs and tax treatment require confirmation.\nConfidence: Medium.\nReferences: https://www.world-exchanges.org/news/articles/new-wfe-data-public-markets-post-strong-growth-2025-despite-geopolitical-instability\nVerified Date: 2026-12-03.",
+        "c005": "Assessment: Dividend tax note: Singapore generally imposes no withholding tax on dividends paid to non-residents under its one-tier corporate tax system. The exact net rate depends on beneficial ownership, investor tax residence, treaty entitlement, security type and documentation; verify before investing.\nScore Justification: 5/5 reflects the relative screening position for this criterion, not a forecast or a security-level rating.\nStrengths: SGX; established financial centre with banks, REITs, business trusts and regional companies.\nLimitations: Singapore generally imposes no withholding tax on dividends paid to non-residents under its one-tier corporate tax system.\nConfidence: High.\nReferences: https://taxsummaries.pwc.com/singapore/corporate/withholding-taxes\nVerified Date: 2026-12-03.",
+        "c008": "Assessment: Governance/accessibility is a broad country-level screen. MSCI evaluates accessibility alongside size/liquidity; its 2026 review specifically noted ongoing monitoring of Korean market reforms and concerns relating to Indonesia. Individual issuer governance can differ materially.\nScore Justification: 5/5 reflects the relative screening position for this criterion, not a forecast or a security-level rating.\nStrengths: SGX; established financial centre with banks, REITs, business trusts and regional companies.\nLimitations: Country-level evidence cannot replace security-specific due diligence; current broker eligibility, custody, costs and tax treatment require confirmation.\nConfidence: Medium.\nReferences: https://www.msci.com/downloads/web/msci-com/indexes/index-resources/market-classification/MSCI%202026%20GLOBAL%20MARKET%20ACCESSIBILITY%20REVIEW%20REPORT.pdf; https://app2.msci.com/webapp/index_ann/DocGet?format=html&lang=en&pub_key=ZPma4fa7hJo%3D\nVerified Date: 2026-12-03.",
+        "c009": "Assessment: Sector breadth is inferred from the market's major listed industries and income-oriented instruments; concentration remains a key portfolio construction risk. SGX; established financial centre with banks, REITs, business trusts and regional companies.\nScore Justification: 4/5 reflects the relative screening position for this criterion, not a forecast or a security-level rating.\nStrengths: SGX; established financial centre with banks, REITs, business trusts and regional companies.\nLimitations: Country-level evidence cannot replace security-specific due diligence; current broker eligibility, custody, costs and tax treatment require confirmation.\nConfidence: Medium.\nReferences: https://www.world-exchanges.org/news/articles/new-wfe-data-public-markets-post-strong-growth-2025-despite-geopolitical-instability\nVerified Date: 2026-12-03."
+      },
+      "questionAnswers": {
+        "q001": "Developed",
+        "q002": "Deep",
+        "q003": "Generally accessible subject to KYC/broker onboarding",
+        "q004": [
+          "Dividend-paying common shares",
+          "REITs / property trusts",
+          "Infrastructure or business trusts",
+          "Listed income funds / ETFs"
+        ],
+        "q005": "Generally 0% domestic withholding",
+        "q006": "Not sufficiently verified",
+        "q007": "Not sufficiently verified",
+        "q008": "Strong",
+        "q009": "Good but with notable concentration",
+        "q010": "Not sufficiently verified"
+      }
+    },
+    {
+      "id": "s007",
+      "name": "Hong Kong",
+      "comment": "Classification: Developed. Trading currency: HKD. Description: Hong Kong Exchange; large international gateway with banks, property, utilities and China-linked issuers.\nDividend tax and access considerations: Hong Kong currently imposes no withholding tax on dividends. Issuer domicile and underlying business exposure may nevertheless be mainland-China related.\nScope note: Country-market screening for a foreign individual investor seeking long-term dividend income while expecting to retire in Egypt. Not a recommendation to buy securities. Country scores are qualitative comparative judgments; they do not substitute for issuer-level analysis, broker eligibility checks, Egyptian tax advice, Saudi tax-residency analysis, or custody/estate-tax review.\nReferences: https://taxsummaries.pwc.com/hong-kong-sar/corporate/withholding-taxes; https://www.msci.com/indexes/index-resources/market-classification; https://www.world-exchanges.org/news/articles/new-wfe-data-public-markets-post-strong-growth-2025-despite-geopolitical-instability",
+      "scores": {
+        "c001": 5,
+        "c002": 5,
+        "c003": 5,
+        "c004": 4,
+        "c005": 5,
+        "c008": 4,
+        "c009": 4
+      },
+      "cellComments": {
+        "c001": "Assessment: Hong Kong is treated as Developed for this screening. MSCI's 2026 benchmark materials classify major developed and emerging markets; FTSE may differ for some markets. Classification is a market-structure proxy, not a safety rating.\nScore Justification: 5/5 reflects the relative screening position for this criterion, not a forecast or a security-level rating.\nStrengths: Hong Kong Exchange; large international gateway with banks, property, utilities and China-linked issuers.\nLimitations: Country-level evidence cannot replace security-specific due diligence; current broker eligibility, custody, costs and tax treatment require confirmation.\nConfidence: High.\nReferences: https://www.msci.com/indexes/index-resources/market-classification; https://www.lseg.com/content/dam/ftse-russell/en_us/documents/country-classification/matrix-of-markets.pdf\nVerified Date: 2026-12-03.",
+        "c002": "Assessment: Country-level liquidity assessment: Very deep. The assessment is a relative qualitative screen; exchange market cap and trading value vary with market prices and reporting dates.\nScore Justification: 5/5 reflects the relative screening position for this criterion, not a forecast or a security-level rating.\nStrengths: Hong Kong Exchange; large international gateway with banks, property, utilities and China-linked issuers.\nLimitations: Country-level evidence cannot replace security-specific due diligence; current broker eligibility, custody, costs and tax treatment require confirmation.\nConfidence: Medium.\nReferences: https://www.world-exchanges.org/news/articles/new-wfe-data-public-markets-post-strong-growth-2025-despite-geopolitical-instability\nVerified Date: 2026-12-03.",
+        "c003": "Assessment: Non-resident access should be confirmed with a regulated broker/custodian before funding. Hong Kong: Hong Kong Exchange; large international gateway with banks, property, utilities and China-linked issuers. The score reflects general market investability, not confirmation that every Egyptian citizen resident in Saudi Arabia can open a direct local account.\nScore Justification: 5/5 reflects the relative screening position for this criterion, not a forecast or a security-level rating.\nStrengths: Hong Kong Exchange; large international gateway with banks, property, utilities and China-linked issuers.\nLimitations: Country-level evidence cannot replace security-specific due diligence; current broker eligibility, custody, costs and tax treatment require confirmation.\nConfidence: Low.\nReferences: https://www.msci.com/indexes/index-resources/market-classification\nVerified Date: 2026-12-03.",
+        "c004": "Assessment: Income universe: Hong Kong Exchange; large international gateway with banks, property, utilities and China-linked issuers. Country-level availability does not establish the sustainability or suitability of any individual security.\nScore Justification: 4/5 reflects the relative screening position for this criterion, not a forecast or a security-level rating.\nStrengths: Hong Kong Exchange; large international gateway with banks, property, utilities and China-linked issuers.\nLimitations: Country-level evidence cannot replace security-specific due diligence; current broker eligibility, custody, costs and tax treatment require confirmation.\nConfidence: Medium.\nReferences: https://www.world-exchanges.org/news/articles/new-wfe-data-public-markets-post-strong-growth-2025-despite-geopolitical-instability\nVerified Date: 2026-12-03.",
+        "c005": "Assessment: Dividend tax note: Hong Kong currently imposes no withholding tax on dividends. Issuer domicile and underlying business exposure may nevertheless be mainland-China related. The exact net rate depends on beneficial ownership, investor tax residence, treaty entitlement, security type and documentation; verify before investing.\nScore Justification: 5/5 reflects the relative screening position for this criterion, not a forecast or a security-level rating.\nStrengths: Hong Kong Exchange; large international gateway with banks, property, utilities and China-linked issuers.\nLimitations: Hong Kong currently imposes no withholding tax on dividends. Issuer domicile and underlying business exposure may nevertheless be mainland-China related.\nConfidence: High.\nReferences: https://taxsummaries.pwc.com/hong-kong-sar/corporate/withholding-taxes\nVerified Date: 2026-12-03.",
+        "c008": "Assessment: Governance/accessibility is a broad country-level screen. MSCI evaluates accessibility alongside size/liquidity; its 2026 review specifically noted ongoing monitoring of Korean market reforms and concerns relating to Indonesia. Individual issuer governance can differ materially.\nScore Justification: 4/5 reflects the relative screening position for this criterion, not a forecast or a security-level rating.\nStrengths: Hong Kong Exchange; large international gateway with banks, property, utilities and China-linked issuers.\nLimitations: Country-level evidence cannot replace security-specific due diligence; current broker eligibility, custody, costs and tax treatment require confirmation.\nConfidence: Medium.\nReferences: https://www.msci.com/downloads/web/msci-com/indexes/index-resources/market-classification/MSCI%202026%20GLOBAL%20MARKET%20ACCESSIBILITY%20REVIEW%20REPORT.pdf; https://app2.msci.com/webapp/index_ann/DocGet?format=html&lang=en&pub_key=ZPma4fa7hJo%3D\nVerified Date: 2026-12-03.",
+        "c009": "Assessment: Sector breadth is inferred from the market's major listed industries and income-oriented instruments; concentration remains a key portfolio construction risk. Hong Kong Exchange; large international gateway with banks, property, utilities and China-linked issuers.\nScore Justification: 4/5 reflects the relative screening position for this criterion, not a forecast or a security-level rating.\nStrengths: Hong Kong Exchange; large international gateway with banks, property, utilities and China-linked issuers.\nLimitations: Country-level evidence cannot replace security-specific due diligence; current broker eligibility, custody, costs and tax treatment require confirmation.\nConfidence: Medium.\nReferences: https://www.world-exchanges.org/news/articles/new-wfe-data-public-markets-post-strong-growth-2025-despite-geopolitical-instability\nVerified Date: 2026-12-03."
+      },
+      "questionAnswers": {
+        "q001": "Developed",
+        "q002": "Very deep",
+        "q003": "Generally accessible subject to KYC/broker onboarding",
+        "q004": [
+          "Dividend-paying common shares",
+          "REITs / property trusts"
+        ],
+        "q005": "Generally 0% domestic withholding",
+        "q006": "Not sufficiently verified",
+        "q007": "Not sufficiently verified",
+        "q008": "Generally strong",
+        "q009": "Good but with notable concentration",
+        "q010": "Not sufficiently verified"
+      }
+    },
+    {
+      "id": "s008",
+      "name": "Malaysia",
+      "comment": "Classification: Emerging. Trading currency: MYR. Description: Bursa Malaysia; banks, telecoms, utilities, consumer businesses and REITs provide income opportunities.\nDividend tax and access considerations: PwC reports 0% dividend withholding tax for non-resident recipients under the reviewed rules; check the current single-tier/dividend-tax rules and instrument-specific exceptions.\nScope note: Country-market screening for a foreign individual investor seeking long-term dividend income while expecting to retire in Egypt. Not a recommendation to buy securities. Country scores are qualitative comparative judgments; they do not substitute for issuer-level analysis, broker eligibility checks, Egyptian tax advice, Saudi tax-residency analysis, or custody/estate-tax review.\nReferences: https://taxsummaries.pwc.com/malaysia/corporate/withholding-taxes; https://www.msci.com/indexes/index-resources/market-classification; https://www.world-exchanges.org/news/articles/new-wfe-data-public-markets-post-strong-growth-2025-despite-geopolitical-instability",
+      "scores": {
+        "c001": 4,
+        "c002": 3,
+        "c003": 4,
+        "c004": 5,
+        "c005": 5,
+        "c008": 4,
+        "c009": 4
+      },
+      "cellComments": {
+        "c001": "Assessment: Malaysia is treated as Emerging for this screening. MSCI's 2026 benchmark materials classify major developed and emerging markets; FTSE may differ for some markets. Classification is a market-structure proxy, not a safety rating.\nScore Justification: 4/5 reflects the relative screening position for this criterion, not a forecast or a security-level rating.\nStrengths: Bursa Malaysia; banks, telecoms, utilities, consumer businesses and REITs provide income opportunities.\nLimitations: Country-level evidence cannot replace security-specific due diligence; current broker eligibility, custody, costs and tax treatment require confirmation.\nConfidence: High.\nReferences: https://www.msci.com/indexes/index-resources/market-classification; https://www.lseg.com/content/dam/ftse-russell/en_us/documents/country-classification/matrix-of-markets.pdf\nVerified Date: 2026-12-03.",
+        "c002": "Assessment: Country-level liquidity assessment: Moderate. The assessment is a relative qualitative screen; exchange market cap and trading value vary with market prices and reporting dates.\nScore Justification: 3/5 reflects the relative screening position for this criterion, not a forecast or a security-level rating.\nStrengths: Bursa Malaysia; banks, telecoms, utilities, consumer businesses and REITs provide income opportunities.\nLimitations: Country-level evidence cannot replace security-specific due diligence; current broker eligibility, custody, costs and tax treatment require confirmation.\nConfidence: Medium.\nReferences: https://www.world-exchanges.org/news/articles/new-wfe-data-public-markets-post-strong-growth-2025-despite-geopolitical-instability\nVerified Date: 2026-12-03.",
+        "c003": "Assessment: Non-resident access should be confirmed with a regulated broker/custodian before funding. Malaysia: Bursa Malaysia; banks, telecoms, utilities, consumer businesses and REITs provide income opportunities. The score reflects general market investability, not confirmation that every Egyptian citizen resident in Saudi Arabia can open a direct local account.\nScore Justification: 4/5 reflects the relative screening position for this criterion, not a forecast or a security-level rating.\nStrengths: Bursa Malaysia; banks, telecoms, utilities, consumer businesses and REITs provide income opportunities.\nLimitations: Country-level evidence cannot replace security-specific due diligence; current broker eligibility, custody, costs and tax treatment require confirmation.\nConfidence: Low.\nReferences: https://www.msci.com/indexes/index-resources/market-classification\nVerified Date: 2026-12-03.",
+        "c004": "Assessment: Income universe: Bursa Malaysia; banks, telecoms, utilities, consumer businesses and REITs provide income opportunities. Country-level availability does not establish the sustainability or suitability of any individual security.\nScore Justification: 5/5 reflects the relative screening position for this criterion, not a forecast or a security-level rating.\nStrengths: Bursa Malaysia; banks, telecoms, utilities, consumer businesses and REITs provide income opportunities.\nLimitations: Country-level evidence cannot replace security-specific due diligence; current broker eligibility, custody, costs and tax treatment require confirmation.\nConfidence: Medium.\nReferences: https://www.world-exchanges.org/news/articles/new-wfe-data-public-markets-post-strong-growth-2025-despite-geopolitical-instability\nVerified Date: 2026-12-03.",
+        "c005": "Assessment: Dividend tax note: PwC reports 0% dividend withholding tax for non-resident recipients under the reviewed rules; check the current single-tier/dividend-tax rules and instrument-specific exceptions. The exact net rate depends on beneficial ownership, investor tax residence, treaty entitlement, security type and documentation; verify before investing.\nScore Justification: 5/5 reflects the relative screening position for this criterion, not a forecast or a security-level rating.\nStrengths: Bursa Malaysia; banks, telecoms, utilities, consumer businesses and REITs provide income opportunities.\nLimitations: PwC reports 0% dividend withholding tax for non-resident recipients under the reviewed rules; check the current single-tier/dividend-tax rules and instrument-specific exceptions.\nConfidence: High.\nReferences: https://taxsummaries.pwc.com/malaysia/corporate/withholding-taxes\nVerified Date: 2026-12-03.",
+        "c008": "Assessment: Governance/accessibility is a broad country-level screen. MSCI evaluates accessibility alongside size/liquidity; its 2026 review specifically noted ongoing monitoring of Korean market reforms and concerns relating to Indonesia. Individual issuer governance can differ materially.\nScore Justification: 4/5 reflects the relative screening position for this criterion, not a forecast or a security-level rating.\nStrengths: Bursa Malaysia; banks, telecoms, utilities, consumer businesses and REITs provide income opportunities.\nLimitations: Country-level evidence cannot replace security-specific due diligence; current broker eligibility, custody, costs and tax treatment require confirmation.\nConfidence: Medium.\nReferences: https://www.msci.com/downloads/web/msci-com/indexes/index-resources/market-classification/MSCI%202026%20GLOBAL%20MARKET%20ACCESSIBILITY%20REVIEW%20REPORT.pdf; https://app2.msci.com/webapp/index_ann/DocGet?format=html&lang=en&pub_key=ZPma4fa7hJo%3D\nVerified Date: 2026-12-03.",
+        "c009": "Assessment: Sector breadth is inferred from the market's major listed industries and income-oriented instruments; concentration remains a key portfolio construction risk. Bursa Malaysia; banks, telecoms, utilities, consumer businesses and REITs provide income opportunities.\nScore Justification: 4/5 reflects the relative screening position for this criterion, not a forecast or a security-level rating.\nStrengths: Bursa Malaysia; banks, telecoms, utilities, consumer businesses and REITs provide income opportunities.\nLimitations: Country-level evidence cannot replace security-specific due diligence; current broker eligibility, custody, costs and tax treatment require confirmation.\nConfidence: Medium.\nReferences: https://www.world-exchanges.org/news/articles/new-wfe-data-public-markets-post-strong-growth-2025-despite-geopolitical-instability\nVerified Date: 2026-12-03."
+      },
+      "questionAnswers": {
+        "q001": "Emerging",
+        "q002": "Moderate",
+        "q003": "Generally accessible subject to KYC/broker onboarding",
+        "q004": [
+          "Dividend-paying common shares",
+          "REITs / property trusts"
+        ],
+        "q005": "Generally 0% domestic withholding",
+        "q006": "Not sufficiently verified",
+        "q007": "Not sufficiently verified",
+        "q008": "Generally strong",
+        "q009": "Good but with notable concentration",
+        "q010": "Not sufficiently verified"
+      }
+    },
+    {
+      "id": "s009",
+      "name": "India",
+      "comment": "Classification: Emerging. Trading currency: INR. Description: NSE/BSE; large and growing market with banks, IT, consumer, industrial and infrastructure exposure.\nDividend tax and access considerations: Domestic non-resident dividend withholding is generally 20%, with potentially lower treaty rates where requirements and documentation are met.\nScope note: Country-market screening for a foreign individual investor seeking long-term dividend income while expecting to retire in Egypt. Not a recommendation to buy securities. Country scores are qualitative comparative judgments; they do not substitute for issuer-level analysis, broker eligibility checks, Egyptian tax advice, Saudi tax-residency analysis, or custody/estate-tax review.\nReferences: https://taxsummaries.pwc.com/india/corporate/withholding-taxes; https://www.msci.com/indexes/index-resources/market-classification; https://www.world-exchanges.org/news/articles/new-wfe-data-public-markets-post-strong-growth-2025-despite-geopolitical-instability",
+      "scores": {
+        "c001": 4,
+        "c002": 5,
+        "c003": 4,
+        "c004": 4,
+        "c005": 2,
+        "c008": 3,
+        "c009": 4
+      },
+      "cellComments": {
+        "c001": "Assessment: India is treated as Emerging for this screening. MSCI's 2026 benchmark materials classify major developed and emerging markets; FTSE may differ for some markets. Classification is a market-structure proxy, not a safety rating.\nScore Justification: 4/5 reflects the relative screening position for this criterion, not a forecast or a security-level rating.\nStrengths: NSE/BSE; large and growing market with banks, IT, consumer, industrial and infrastructure exposure.\nLimitations: Country-level evidence cannot replace security-specific due diligence; current broker eligibility, custody, costs and tax treatment require confirmation.\nConfidence: High.\nReferences: https://www.msci.com/indexes/index-resources/market-classification; https://www.lseg.com/content/dam/ftse-russell/en_us/documents/country-classification/matrix-of-markets.pdf\nVerified Date: 2026-12-03.",
+        "c002": "Assessment: Country-level liquidity assessment: Very deep. The assessment is a relative qualitative screen; exchange market cap and trading value vary with market prices and reporting dates.\nScore Justification: 5/5 reflects the relative screening position for this criterion, not a forecast or a security-level rating.\nStrengths: NSE/BSE; large and growing market with banks, IT, consumer, industrial and infrastructure exposure.\nLimitations: Country-level evidence cannot replace security-specific due diligence; current broker eligibility, custody, costs and tax treatment require confirmation.\nConfidence: Medium.\nReferences: https://www.world-exchanges.org/news/articles/new-wfe-data-public-markets-post-strong-growth-2025-despite-geopolitical-instability\nVerified Date: 2026-12-03.",
+        "c003": "Assessment: Non-resident access should be confirmed with a regulated broker/custodian before funding. India: NSE/BSE; large and growing market with banks, IT, consumer, industrial and infrastructure exposure. The score reflects general market investability, not confirmation that every Egyptian citizen resident in Saudi Arabia can open a direct local account.\nScore Justification: 4/5 reflects the relative screening position for this criterion, not a forecast or a security-level rating.\nStrengths: NSE/BSE; large and growing market with banks, IT, consumer, industrial and infrastructure exposure.\nLimitations: Country-level evidence cannot replace security-specific due diligence; current broker eligibility, custody, costs and tax treatment require confirmation.\nConfidence: Low.\nReferences: https://www.msci.com/indexes/index-resources/market-classification\nVerified Date: 2026-12-03.",
+        "c004": "Assessment: Income universe: NSE/BSE; large and growing market with banks, IT, consumer, industrial and infrastructure exposure. Country-level availability does not establish the sustainability or suitability of any individual security.\nScore Justification: 4/5 reflects the relative screening position for this criterion, not a forecast or a security-level rating.\nStrengths: NSE/BSE; large and growing market with banks, IT, consumer, industrial and infrastructure exposure.\nLimitations: Country-level evidence cannot replace security-specific due diligence; current broker eligibility, custody, costs and tax treatment require confirmation.\nConfidence: Medium.\nReferences: https://www.world-exchanges.org/news/articles/new-wfe-data-public-markets-post-strong-growth-2025-despite-geopolitical-instability\nVerified Date: 2026-12-03.",
+        "c005": "Assessment: Dividend tax note: Domestic non-resident dividend withholding is generally 20%, with potentially lower treaty rates where requirements and documentation are met. The exact net rate depends on beneficial ownership, investor tax residence, treaty entitlement, security type and documentation; verify before investing.\nScore Justification: 2/5 reflects the relative screening position for this criterion, not a forecast or a security-level rating.\nStrengths: NSE/BSE; large and growing market with banks, IT, consumer, industrial and infrastructure exposure.\nLimitations: Domestic non-resident dividend withholding is generally 20%, with potentially lower treaty rates where requirements and documentation are met.\nConfidence: High.\nReferences: https://taxsummaries.pwc.com/india/corporate/withholding-taxes\nVerified Date: 2026-12-03.",
+        "c008": "Assessment: Governance/accessibility is a broad country-level screen. MSCI evaluates accessibility alongside size/liquidity; its 2026 review specifically noted ongoing monitoring of Korean market reforms and concerns relating to Indonesia. Individual issuer governance can differ materially.\nScore Justification: 3/5 reflects the relative screening position for this criterion, not a forecast or a security-level rating.\nStrengths: NSE/BSE; large and growing market with banks, IT, consumer, industrial and infrastructure exposure.\nLimitations: Country-level evidence cannot replace security-specific due diligence; current broker eligibility, custody, costs and tax treatment require confirmation.\nConfidence: Medium.\nReferences: https://www.msci.com/downloads/web/msci-com/indexes/index-resources/market-classification/MSCI%202026%20GLOBAL%20MARKET%20ACCESSIBILITY%20REVIEW%20REPORT.pdf; https://app2.msci.com/webapp/index_ann/DocGet?format=html&lang=en&pub_key=ZPma4fa7hJo%3D\nVerified Date: 2026-12-03.",
+        "c009": "Assessment: Sector breadth is inferred from the market's major listed industries and income-oriented instruments; concentration remains a key portfolio construction risk. NSE/BSE; large and growing market with banks, IT, consumer, industrial and infrastructure exposure.\nScore Justification: 4/5 reflects the relative screening position for this criterion, not a forecast or a security-level rating.\nStrengths: NSE/BSE; large and growing market with banks, IT, consumer, industrial and infrastructure exposure.\nLimitations: Country-level evidence cannot replace security-specific due diligence; current broker eligibility, custody, costs and tax treatment require confirmation.\nConfidence: Medium.\nReferences: https://www.world-exchanges.org/news/articles/new-wfe-data-public-markets-post-strong-growth-2025-despite-geopolitical-instability\nVerified Date: 2026-12-03."
+      },
+      "questionAnswers": {
+        "q001": "Emerging",
+        "q002": "Very deep",
+        "q003": "Generally accessible subject to KYC/broker onboarding",
+        "q004": [
+          "Dividend-paying common shares"
+        ],
+        "q005": "Generally 11–20%",
+        "q006": "Not sufficiently verified",
+        "q007": "Not sufficiently verified",
+        "q008": "Mixed / reform-dependent",
+        "q009": "Good but with notable concentration",
+        "q010": "Not sufficiently verified"
+      }
+    },
+    {
+      "id": "s010",
+      "name": "Taiwan",
+      "comment": "Classification: Emerging. Trading currency: TWD. Description: TWSE/TPEx; strong semiconductor and electronics concentration with export-oriented exposure.\nDividend tax and access considerations: Foreign shareholder dividend tax treatment depends on non-resident status, withholding rules and any applicable treaty; confirm current rate with broker/tax adviser.\nScope note: Country-market screening for a foreign individual investor seeking long-term dividend income while expecting to retire in Egypt. Not a recommendation to buy securities. Country scores are qualitative comparative judgments; they do not substitute for issuer-level analysis, broker eligibility checks, Egyptian tax advice, Saudi tax-residency analysis, or custody/estate-tax review.\nReferences: https://www.twse.com.tw/en/; https://www.msci.com/indexes/index-resources/market-classification; https://www.world-exchanges.org/news/articles/new-wfe-data-public-markets-post-strong-growth-2025-despite-geopolitical-instability",
+      "scores": {
+        "c001": 4,
+        "c002": 4,
+        "c003": 3,
+        "c004": 3,
+        "c005": 3,
+        "c008": 4,
+        "c009": 2
+      },
+      "cellComments": {
+        "c001": "Assessment: Taiwan is treated as Emerging for this screening. MSCI's 2026 benchmark materials classify major developed and emerging markets; FTSE may differ for some markets. Classification is a market-structure proxy, not a safety rating.\nScore Justification: 4/5 reflects the relative screening position for this criterion, not a forecast or a security-level rating.\nStrengths: TWSE/TPEx; strong semiconductor and electronics concentration with export-oriented exposure.\nLimitations: Country-level evidence cannot replace security-specific due diligence; current broker eligibility, custody, costs and tax treatment require confirmation.\nConfidence: Medium.\nReferences: https://www.msci.com/indexes/index-resources/market-classification; https://www.lseg.com/content/dam/ftse-russell/en_us/documents/country-classification/matrix-of-markets.pdf\nVerified Date: 2026-12-03.",
+        "c002": "Assessment: Country-level liquidity assessment: Deep. The assessment is a relative qualitative screen; exchange market cap and trading value vary with market prices and reporting dates.\nScore Justification: 4/5 reflects the relative screening position for this criterion, not a forecast or a security-level rating.\nStrengths: TWSE/TPEx; strong semiconductor and electronics concentration with export-oriented exposure.\nLimitations: Country-level evidence cannot replace security-specific due diligence; current broker eligibility, custody, costs and tax treatment require confirmation.\nConfidence: Medium.\nReferences: https://www.world-exchanges.org/news/articles/new-wfe-data-public-markets-post-strong-growth-2025-despite-geopolitical-instability\nVerified Date: 2026-12-03.",
+        "c003": "Assessment: Non-resident access should be confirmed with a regulated broker/custodian before funding. Taiwan: TWSE/TPEx; strong semiconductor and electronics concentration with export-oriented exposure. The score reflects general market investability, not confirmation that every Egyptian citizen resident in Saudi Arabia can open a direct local account.\nScore Justification: 3/5 reflects the relative screening position for this criterion, not a forecast or a security-level rating.\nStrengths: TWSE/TPEx; strong semiconductor and electronics concentration with export-oriented exposure.\nLimitations: Country-level evidence cannot replace security-specific due diligence; current broker eligibility, custody, costs and tax treatment require confirmation.\nConfidence: Low.\nReferences: https://www.msci.com/indexes/index-resources/market-classification; https://www.twse-regulation.twse.com.tw/ENG/EN/law/DOC01.aspx?FLCODE=FL007304&FLNO=77-4\nVerified Date: 2026-12-03.",
+        "c004": "Assessment: Income universe: TWSE/TPEx; strong semiconductor and electronics concentration with export-oriented exposure. Country-level availability does not establish the sustainability or suitability of any individual security.\nScore Justification: 3/5 reflects the relative screening position for this criterion, not a forecast or a security-level rating.\nStrengths: TWSE/TPEx; strong semiconductor and electronics concentration with export-oriented exposure.\nLimitations: Country-level evidence cannot replace security-specific due diligence; current broker eligibility, custody, costs and tax treatment require confirmation.\nConfidence: Medium.\nReferences: https://www.world-exchanges.org/news/articles/new-wfe-data-public-markets-post-strong-growth-2025-despite-geopolitical-instability\nVerified Date: 2026-12-03.",
+        "c005": "Assessment: Dividend tax note: Foreign shareholder dividend tax treatment depends on non-resident status, withholding rules and any applicable treaty; confirm current rate with broker/tax adviser. The exact net rate depends on beneficial ownership, investor tax residence, treaty entitlement, security type and documentation; verify before investing.\nScore Justification: 3/5 reflects the relative screening position for this criterion, not a forecast or a security-level rating.\nStrengths: TWSE/TPEx; strong semiconductor and electronics concentration with export-oriented exposure.\nLimitations: Foreign shareholder dividend tax treatment depends on non-resident status, withholding rules and any applicable treaty; confirm current rate with broker/tax adviser.\nConfidence: Medium.\nReferences: https://www.twse.com.tw/en/\nVerified Date: 2026-12-03.",
+        "c008": "Assessment: Governance/accessibility is a broad country-level screen. MSCI evaluates accessibility alongside size/liquidity; its 2026 review specifically noted ongoing monitoring of Korean market reforms and concerns relating to Indonesia. Individual issuer governance can differ materially.\nScore Justification: 4/5 reflects the relative screening position for this criterion, not a forecast or a security-level rating.\nStrengths: TWSE/TPEx; strong semiconductor and electronics concentration with export-oriented exposure.\nLimitations: Country-level evidence cannot replace security-specific due diligence; current broker eligibility, custody, costs and tax treatment require confirmation.\nConfidence: Medium.\nReferences: https://www.msci.com/downloads/web/msci-com/indexes/index-resources/market-classification/MSCI%202026%20GLOBAL%20MARKET%20ACCESSIBILITY%20REVIEW%20REPORT.pdf; https://app2.msci.com/webapp/index_ann/DocGet?format=html&lang=en&pub_key=ZPma4fa7hJo%3D\nVerified Date: 2026-12-03.",
+        "c009": "Assessment: Sector breadth is inferred from the market's major listed industries and income-oriented instruments; concentration remains a key portfolio construction risk. TWSE/TPEx; strong semiconductor and electronics concentration with export-oriented exposure.\nScore Justification: 2/5 reflects the relative screening position for this criterion, not a forecast or a security-level rating.\nStrengths: TWSE/TPEx; strong semiconductor and electronics concentration with export-oriented exposure.\nLimitations: Country-level evidence cannot replace security-specific due diligence; current broker eligibility, custody, costs and tax treatment require confirmation.\nConfidence: Medium.\nReferences: https://www.world-exchanges.org/news/articles/new-wfe-data-public-markets-post-strong-growth-2025-despite-geopolitical-instability\nVerified Date: 2026-12-03."
+      },
+      "questionAnswers": {
+        "q001": "Emerging",
+        "q002": "Deep",
+        "q003": "Accessible with registration or investor-category requirements",
+        "q004": [
+          "Dividend-paying common shares"
+        ],
+        "q005": "Treaty/instrument dependent or not sufficiently verified",
+        "q006": "Not sufficiently verified",
+        "q007": "Not sufficiently verified",
+        "q008": "Generally strong",
+        "q009": "Highly concentrated",
+        "q010": "Not sufficiently verified"
+      }
+    },
+    {
+      "id": "s011",
+      "name": "South Korea",
+      "comment": "Classification: Emerging (MSCI). Trading currency: KRW. Description: Korea Exchange; globally important technology, industrial, automotive and financial issuers.\nDividend tax and access considerations: Non-resident dividend withholding and treaty relief require confirmation; market accessibility reforms and investor registration procedures should be checked.\nScope note: Country-market screening for a foreign individual investor seeking long-term dividend income while expecting to retire in Egypt. Not a recommendation to buy securities. Country scores are qualitative comparative judgments; they do not substitute for issuer-level analysis, broker eligibility checks, Egyptian tax advice, Saudi tax-residency analysis, or custody/estate-tax review.\nReferences: https://global.krx.co.kr/main/main.jsp; https://www.msci.com/indexes/index-resources/market-classification; https://www.world-exchanges.org/news/articles/new-wfe-data-public-markets-post-strong-growth-2025-despite-geopolitical-instability",
+      "scores": {
+        "c001": 4,
+        "c002": 5,
+        "c003": 4,
+        "c004": 3,
+        "c005": 3,
+        "c008": 3,
+        "c009": 3
+      },
+      "cellComments": {
+        "c001": "Assessment: South Korea is treated as Emerging (MSCI) for this screening. MSCI's 2026 benchmark materials classify major developed and emerging markets; FTSE may differ for some markets. Classification is a market-structure proxy, not a safety rating.\nScore Justification: 4/5 reflects the relative screening position for this criterion, not a forecast or a security-level rating.\nStrengths: Korea Exchange; globally important technology, industrial, automotive and financial issuers.\nLimitations: Country-level evidence cannot replace security-specific due diligence; current broker eligibility, custody, costs and tax treatment require confirmation.\nConfidence: Medium.\nReferences: https://www.msci.com/indexes/index-resources/market-classification; https://www.lseg.com/content/dam/ftse-russell/en_us/documents/country-classification/matrix-of-markets.pdf\nVerified Date: 2026-12-03.",
+        "c002": "Assessment: Country-level liquidity assessment: Very deep. The assessment is a relative qualitative screen; exchange market cap and trading value vary with market prices and reporting dates.\nScore Justification: 5/5 reflects the relative screening position for this criterion, not a forecast or a security-level rating.\nStrengths: Korea Exchange; globally important technology, industrial, automotive and financial issuers.\nLimitations: Country-level evidence cannot replace security-specific due diligence; current broker eligibility, custody, costs and tax treatment require confirmation.\nConfidence: Medium.\nReferences: https://www.world-exchanges.org/news/articles/new-wfe-data-public-markets-post-strong-growth-2025-despite-geopolitical-instability\nVerified Date: 2026-12-03.",
+        "c003": "Assessment: Non-resident access should be confirmed with a regulated broker/custodian before funding. South Korea: Korea Exchange; globally important technology, industrial, automotive and financial issuers. The score reflects general market investability, not confirmation that every Egyptian citizen resident in Saudi Arabia can open a direct local account.\nScore Justification: 4/5 reflects the relative screening position for this criterion, not a forecast or a security-level rating.\nStrengths: Korea Exchange; globally important technology, industrial, automotive and financial issuers.\nLimitations: Country-level evidence cannot replace security-specific due diligence; current broker eligibility, custody, costs and tax treatment require confirmation.\nConfidence: Low.\nReferences: https://www.msci.com/indexes/index-resources/market-classification\nVerified Date: 2026-12-03.",
+        "c004": "Assessment: Income universe: Korea Exchange; globally important technology, industrial, automotive and financial issuers. Country-level availability does not establish the sustainability or suitability of any individual security.\nScore Justification: 3/5 reflects the relative screening position for this criterion, not a forecast or a security-level rating.\nStrengths: Korea Exchange; globally important technology, industrial, automotive and financial issuers.\nLimitations: Country-level evidence cannot replace security-specific due diligence; current broker eligibility, custody, costs and tax treatment require confirmation.\nConfidence: Medium.\nReferences: https://www.world-exchanges.org/news/articles/new-wfe-data-public-markets-post-strong-growth-2025-despite-geopolitical-instability\nVerified Date: 2026-12-03.",
+        "c005": "Assessment: Dividend tax note: Non-resident dividend withholding and treaty relief require confirmation; market accessibility reforms and investor registration procedures should be checked. The exact net rate depends on beneficial ownership, investor tax residence, treaty entitlement, security type and documentation; verify before investing.\nScore Justification: 3/5 reflects the relative screening position for this criterion, not a forecast or a security-level rating.\nStrengths: Korea Exchange; globally important technology, industrial, automotive and financial issuers.\nLimitations: Non-resident dividend withholding and treaty relief require confirmation; market accessibility reforms and investor registration procedures should be checked.\nConfidence: Medium.\nReferences: https://global.krx.co.kr/main/main.jsp\nVerified Date: 2026-12-03.",
+        "c008": "Assessment: Governance/accessibility is a broad country-level screen. MSCI evaluates accessibility alongside size/liquidity; its 2026 review specifically noted ongoing monitoring of Korean market reforms and concerns relating to Indonesia. Individual issuer governance can differ materially.\nScore Justification: 3/5 reflects the relative screening position for this criterion, not a forecast or a security-level rating.\nStrengths: Korea Exchange; globally important technology, industrial, automotive and financial issuers.\nLimitations: Country-level evidence cannot replace security-specific due diligence; current broker eligibility, custody, costs and tax treatment require confirmation.\nConfidence: Medium.\nReferences: https://www.msci.com/downloads/web/msci-com/indexes/index-resources/market-classification/MSCI%202026%20GLOBAL%20MARKET%20ACCESSIBILITY%20REVIEW%20REPORT.pdf; https://app2.msci.com/webapp/index_ann/DocGet?format=html&lang=en&pub_key=ZPma4fa7hJo%3D\nVerified Date: 2026-12-03.",
+        "c009": "Assessment: Sector breadth is inferred from the market's major listed industries and income-oriented instruments; concentration remains a key portfolio construction risk. Korea Exchange; globally important technology, industrial, automotive and financial issuers.\nScore Justification: 3/5 reflects the relative screening position for this criterion, not a forecast or a security-level rating.\nStrengths: Korea Exchange; globally important technology, industrial, automotive and financial issuers.\nLimitations: Country-level evidence cannot replace security-specific due diligence; current broker eligibility, custody, costs and tax treatment require confirmation.\nConfidence: Medium.\nReferences: https://www.world-exchanges.org/news/articles/new-wfe-data-public-markets-post-strong-growth-2025-despite-geopolitical-instability\nVerified Date: 2026-12-03."
+      },
+      "questionAnswers": {
+        "q001": "Emerging",
+        "q002": "Very deep",
+        "q003": "Generally accessible subject to KYC/broker onboarding",
+        "q004": [
+          "Dividend-paying common shares"
+        ],
+        "q005": "Treaty/instrument dependent or not sufficiently verified",
+        "q006": "Not sufficiently verified",
+        "q007": "Not sufficiently verified",
+        "q008": "Mixed / reform-dependent",
+        "q009": "Moderate concentration",
+        "q010": "Not sufficiently verified"
+      }
+    },
+    {
+      "id": "s012",
+      "name": "Thailand",
+      "comment": "Classification: Emerging. Trading currency: THB. Description: Stock Exchange of Thailand; banks, energy, telecoms, consumer businesses, infrastructure funds and REITs.\nDividend tax and access considerations: Dividend withholding for non-residents is commonly 10% domestically; treaty and fund-level treatment may differ. Verify the current rules for each security.\nScope note: Country-market screening for a foreign individual investor seeking long-term dividend income while expecting to retire in Egypt. Not a recommendation to buy securities. Country scores are qualitative comparative judgments; they do not substitute for issuer-level analysis, broker eligibility checks, Egyptian tax advice, Saudi tax-residency analysis, or custody/estate-tax review.\nReferences: https://www.set.or.th/en; https://www.msci.com/indexes/index-resources/market-classification; https://www.world-exchanges.org/news/articles/new-wfe-data-public-markets-post-strong-growth-2025-despite-geopolitical-instability",
+      "scores": {
+        "c001": 4,
+        "c002": 3,
+        "c003": 4,
+        "c004": 4,
+        "c005": 4,
+        "c008": 3,
+        "c009": 3
+      },
+      "cellComments": {
+        "c001": "Assessment: Thailand is treated as Emerging for this screening. MSCI's 2026 benchmark materials classify major developed and emerging markets; FTSE may differ for some markets. Classification is a market-structure proxy, not a safety rating.\nScore Justification: 4/5 reflects the relative screening position for this criterion, not a forecast or a security-level rating.\nStrengths: Stock Exchange of Thailand; banks, energy, telecoms, consumer businesses, infrastructure funds and REITs.\nLimitations: Country-level evidence cannot replace security-specific due diligence; current broker eligibility, custody, costs and tax treatment require confirmation.\nConfidence: Medium.\nReferences: https://www.msci.com/indexes/index-resources/market-classification; https://www.lseg.com/content/dam/ftse-russell/en_us/documents/country-classification/matrix-of-markets.pdf\nVerified Date: 2026-12-03.",
+        "c002": "Assessment: Country-level liquidity assessment: Moderate. The assessment is a relative qualitative screen; exchange market cap and trading value vary with market prices and reporting dates.\nScore Justification: 3/5 reflects the relative screening position for this criterion, not a forecast or a security-level rating.\nStrengths: Stock Exchange of Thailand; banks, energy, telecoms, consumer businesses, infrastructure funds and REITs.\nLimitations: Country-level evidence cannot replace security-specific due diligence; current broker eligibility, custody, costs and tax treatment require confirmation.\nConfidence: Medium.\nReferences: https://www.world-exchanges.org/news/articles/new-wfe-data-public-markets-post-strong-growth-2025-despite-geopolitical-instability\nVerified Date: 2026-12-03.",
+        "c003": "Assessment: Non-resident access should be confirmed with a regulated broker/custodian before funding. Thailand: Stock Exchange of Thailand; banks, energy, telecoms, consumer businesses, infrastructure funds and REITs. The score reflects general market investability, not confirmation that every Egyptian citizen resident in Saudi Arabia can open a direct local account.\nScore Justification: 4/5 reflects the relative screening position for this criterion, not a forecast or a security-level rating.\nStrengths: Stock Exchange of Thailand; banks, energy, telecoms, consumer businesses, infrastructure funds and REITs.\nLimitations: Country-level evidence cannot replace security-specific due diligence; current broker eligibility, custody, costs and tax treatment require confirmation.\nConfidence: Low.\nReferences: https://www.msci.com/indexes/index-resources/market-classification\nVerified Date: 2026-12-03.",
+        "c004": "Assessment: Income universe: Stock Exchange of Thailand; banks, energy, telecoms, consumer businesses, infrastructure funds and REITs. Country-level availability does not establish the sustainability or suitability of any individual security.\nScore Justification: 4/5 reflects the relative screening position for this criterion, not a forecast or a security-level rating.\nStrengths: Stock Exchange of Thailand; banks, energy, telecoms, consumer businesses, infrastructure funds and REITs.\nLimitations: Country-level evidence cannot replace security-specific due diligence; current broker eligibility, custody, costs and tax treatment require confirmation.\nConfidence: Medium.\nReferences: https://www.world-exchanges.org/news/articles/new-wfe-data-public-markets-post-strong-growth-2025-despite-geopolitical-instability\nVerified Date: 2026-12-03.",
+        "c005": "Assessment: Dividend tax note: Dividend withholding for non-residents is commonly 10% domestically; treaty and fund-level treatment may differ. Verify the current rules for each security. The exact net rate depends on beneficial ownership, investor tax residence, treaty entitlement, security type and documentation; verify before investing.\nScore Justification: 4/5 reflects the relative screening position for this criterion, not a forecast or a security-level rating.\nStrengths: Stock Exchange of Thailand; banks, energy, telecoms, consumer businesses, infrastructure funds and REITs.\nLimitations: Dividend withholding for non-residents is commonly 10% domestically; treaty and fund-level treatment may differ. Verify the current rules for each security.\nConfidence: Medium.\nReferences: https://www.set.or.th/en\nVerified Date: 2026-12-03.",
+        "c008": "Assessment: Governance/accessibility is a broad country-level screen. MSCI evaluates accessibility alongside size/liquidity; its 2026 review specifically noted ongoing monitoring of Korean market reforms and concerns relating to Indonesia. Individual issuer governance can differ materially.\nScore Justification: 3/5 reflects the relative screening position for this criterion, not a forecast or a security-level rating.\nStrengths: Stock Exchange of Thailand; banks, energy, telecoms, consumer businesses, infrastructure funds and REITs.\nLimitations: Country-level evidence cannot replace security-specific due diligence; current broker eligibility, custody, costs and tax treatment require confirmation.\nConfidence: Medium.\nReferences: https://www.msci.com/downloads/web/msci-com/indexes/index-resources/market-classification/MSCI%202026%20GLOBAL%20MARKET%20ACCESSIBILITY%20REVIEW%20REPORT.pdf; https://app2.msci.com/webapp/index_ann/DocGet?format=html&lang=en&pub_key=ZPma4fa7hJo%3D\nVerified Date: 2026-12-03.",
+        "c009": "Assessment: Sector breadth is inferred from the market's major listed industries and income-oriented instruments; concentration remains a key portfolio construction risk. Stock Exchange of Thailand; banks, energy, telecoms, consumer businesses, infrastructure funds and REITs.\nScore Justification: 3/5 reflects the relative screening position for this criterion, not a forecast or a security-level rating.\nStrengths: Stock Exchange of Thailand; banks, energy, telecoms, consumer businesses, infrastructure funds and REITs.\nLimitations: Country-level evidence cannot replace security-specific due diligence; current broker eligibility, custody, costs and tax treatment require confirmation.\nConfidence: Medium.\nReferences: https://www.world-exchanges.org/news/articles/new-wfe-data-public-markets-post-strong-growth-2025-despite-geopolitical-instability\nVerified Date: 2026-12-03."
+      },
+      "questionAnswers": {
+        "q001": "Emerging",
+        "q002": "Moderate",
+        "q003": "Generally accessible subject to KYC/broker onboarding",
+        "q004": [
+          "Dividend-paying common shares",
+          "REITs / property trusts"
+        ],
+        "q005": "Generally 1–10%",
+        "q006": "Not sufficiently verified",
+        "q007": "Not sufficiently verified",
+        "q008": "Mixed / reform-dependent",
+        "q009": "Moderate concentration",
+        "q010": "Not sufficiently verified"
+      }
+    },
+    {
+      "id": "s013",
+      "name": "Indonesia",
+      "comment": "Classification: Emerging / accessibility under review. Trading currency: IDR. Description: IDX; banks, telecoms, consumer and commodity-linked businesses; substantial domestic growth exposure.\nDividend tax and access considerations: Non-resident dividend withholding can be material and treaty relief is conditional. MSCI has raised market accessibility/transparency concerns; monitor classification consultations.\nScope note: Country-market screening for a foreign individual investor seeking long-term dividend income while expecting to retire in Egypt. Not a recommendation to buy securities. Country scores are qualitative comparative judgments; they do not substitute for issuer-level analysis, broker eligibility checks, Egyptian tax advice, Saudi tax-residency analysis, or custody/estate-tax review.\nReferences: https://www.idx.co.id/en/; https://www.msci.com/indexes/index-resources/market-classification; https://www.world-exchanges.org/news/articles/new-wfe-data-public-markets-post-strong-growth-2025-despite-geopolitical-instability",
+      "scores": {
+        "c001": 3,
+        "c002": 3,
+        "c003": 3,
+        "c004": 3,
+        "c005": 3,
+        "c008": 2,
+        "c009": 3
+      },
+      "cellComments": {
+        "c001": "Assessment: Indonesia is treated as Emerging / accessibility under review for this screening. MSCI's 2026 benchmark materials classify major developed and emerging markets; FTSE may differ for some markets. Classification is a market-structure proxy, not a safety rating.\nScore Justification: 3/5 reflects the relative screening position for this criterion, not a forecast or a security-level rating.\nStrengths: IDX; banks, telecoms, consumer and commodity-linked businesses; substantial domestic growth exposure.\nLimitations: Country-level evidence cannot replace security-specific due diligence; current broker eligibility, custody, costs and tax treatment require confirmation.\nConfidence: Medium.\nReferences: https://www.msci.com/indexes/index-resources/market-classification; https://www.lseg.com/content/dam/ftse-russell/en_us/documents/country-classification/matrix-of-markets.pdf\nVerified Date: 2026-12-03.",
+        "c002": "Assessment: Country-level liquidity assessment: Moderate. The assessment is a relative qualitative screen; exchange market cap and trading value vary with market prices and reporting dates.\nScore Justification: 3/5 reflects the relative screening position for this criterion, not a forecast or a security-level rating.\nStrengths: IDX; banks, telecoms, consumer and commodity-linked businesses; substantial domestic growth exposure.\nLimitations: Country-level evidence cannot replace security-specific due diligence; current broker eligibility, custody, costs and tax treatment require confirmation.\nConfidence: Medium.\nReferences: https://www.world-exchanges.org/news/articles/new-wfe-data-public-markets-post-strong-growth-2025-despite-geopolitical-instability\nVerified Date: 2026-12-03.",
+        "c003": "Assessment: Non-resident access should be confirmed with a regulated broker/custodian before funding. Indonesia: IDX; banks, telecoms, consumer and commodity-linked businesses; substantial domestic growth exposure. The score reflects general market investability, not confirmation that every Egyptian citizen resident in Saudi Arabia can open a direct local account.\nScore Justification: 3/5 reflects the relative screening position for this criterion, not a forecast or a security-level rating.\nStrengths: IDX; banks, telecoms, consumer and commodity-linked businesses; substantial domestic growth exposure.\nLimitations: Country-level evidence cannot replace security-specific due diligence; current broker eligibility, custody, costs and tax treatment require confirmation.\nConfidence: Low.\nReferences: https://www.msci.com/indexes/index-resources/market-classification\nVerified Date: 2026-12-03.",
+        "c004": "Assessment: Income universe: IDX; banks, telecoms, consumer and commodity-linked businesses; substantial domestic growth exposure. Country-level availability does not establish the sustainability or suitability of any individual security.\nScore Justification: 3/5 reflects the relative screening position for this criterion, not a forecast or a security-level rating.\nStrengths: IDX; banks, telecoms, consumer and commodity-linked businesses; substantial domestic growth exposure.\nLimitations: Country-level evidence cannot replace security-specific due diligence; current broker eligibility, custody, costs and tax treatment require confirmation.\nConfidence: Medium.\nReferences: https://www.world-exchanges.org/news/articles/new-wfe-data-public-markets-post-strong-growth-2025-despite-geopolitical-instability\nVerified Date: 2026-12-03.",
+        "c005": "Assessment: Dividend tax note: Non-resident dividend withholding can be material and treaty relief is conditional. MSCI has raised market accessibility/transparency concerns; monitor classification consultations. The exact net rate depends on beneficial ownership, investor tax residence, treaty entitlement, security type and documentation; verify before investing.\nScore Justification: 3/5 reflects the relative screening position for this criterion, not a forecast or a security-level rating.\nStrengths: IDX; banks, telecoms, consumer and commodity-linked businesses; substantial domestic growth exposure.\nLimitations: Non-resident dividend withholding can be material and treaty relief is conditional. MSCI has raised market accessibility/transparency concerns; monitor classification consultations.\nConfidence: Medium.\nReferences: https://www.idx.co.id/en/\nVerified Date: 2026-12-03.",
+        "c008": "Assessment: Governance/accessibility is a broad country-level screen. MSCI evaluates accessibility alongside size/liquidity; its 2026 review specifically noted ongoing monitoring of Korean market reforms and concerns relating to Indonesia. Individual issuer governance can differ materially.\nScore Justification: 2/5 reflects the relative screening position for this criterion, not a forecast or a security-level rating.\nStrengths: IDX; banks, telecoms, consumer and commodity-linked businesses; substantial domestic growth exposure.\nLimitations: Country-level evidence cannot replace security-specific due diligence; current broker eligibility, custody, costs and tax treatment require confirmation.\nConfidence: Medium.\nReferences: https://www.msci.com/downloads/web/msci-com/indexes/index-resources/market-classification/MSCI%202026%20GLOBAL%20MARKET%20ACCESSIBILITY%20REVIEW%20REPORT.pdf; https://app2.msci.com/webapp/index_ann/DocGet?format=html&lang=en&pub_key=ZPma4fa7hJo%3D\nVerified Date: 2026-12-03.",
+        "c009": "Assessment: Sector breadth is inferred from the market's major listed industries and income-oriented instruments; concentration remains a key portfolio construction risk. IDX; banks, telecoms, consumer and commodity-linked businesses; substantial domestic growth exposure.\nScore Justification: 3/5 reflects the relative screening position for this criterion, not a forecast or a security-level rating.\nStrengths: IDX; banks, telecoms, consumer and commodity-linked businesses; substantial domestic growth exposure.\nLimitations: Country-level evidence cannot replace security-specific due diligence; current broker eligibility, custody, costs and tax treatment require confirmation.\nConfidence: Medium.\nReferences: https://www.world-exchanges.org/news/articles/new-wfe-data-public-markets-post-strong-growth-2025-despite-geopolitical-instability\nVerified Date: 2026-12-03."
+      },
+      "questionAnswers": {
+        "q001": "Provider classifications differ",
+        "q002": "Moderate",
+        "q003": "Accessible with registration or investor-category requirements",
+        "q004": [
+          "Dividend-paying common shares"
+        ],
+        "q005": "Treaty/instrument dependent or not sufficiently verified",
+        "q006": "Not sufficiently verified",
+        "q007": "Not sufficiently verified",
+        "q008": "Material concerns",
+        "q009": "Moderate concentration",
+        "q010": "Not sufficiently verified"
+      }
+    },
+    {
+      "id": "s014",
+      "name": "Saudi Arabia",
+      "comment": "Classification: Emerging. Trading currency: SAR. Description: Tadawul; large regional market with banks, energy, materials, telecoms, utilities and REITs.\nDividend tax and access considerations: Foreign investor access has expanded, but account eligibility, Qualified Foreign Investor rules, investor category and product restrictions must be checked. Non-resident dividend withholding commonly applies.\nScope note: Country-market screening for a foreign individual investor seeking long-term dividend income while expecting to retire in Egypt. Not a recommendation to buy securities. Country scores are qualitative comparative judgments; they do not substitute for issuer-level analysis, broker eligibility checks, Egyptian tax advice, Saudi tax-residency analysis, or custody/estate-tax review.\nReferences: https://www.saudiexchange.sa/wps/portal/saudiexchange/ourmarkets/main-market-watch; https://www.msci.com/indexes/index-resources/market-classification; https://www.world-exchanges.org/news/articles/new-wfe-data-public-markets-post-strong-growth-2025-despite-geopolitical-instability",
+      "scores": {
+        "c001": 4,
+        "c002": 4,
+        "c003": 3,
+        "c004": 4,
+        "c005": 3,
+        "c008": 3,
+        "c009": 3
+      },
+      "cellComments": {
+        "c001": "Assessment: Saudi Arabia is treated as Emerging for this screening. MSCI's 2026 benchmark materials classify major developed and emerging markets; FTSE may differ for some markets. Classification is a market-structure proxy, not a safety rating.\nScore Justification: 4/5 reflects the relative screening position for this criterion, not a forecast or a security-level rating.\nStrengths: Tadawul; large regional market with banks, energy, materials, telecoms, utilities and REITs.\nLimitations: Country-level evidence cannot replace security-specific due diligence; current broker eligibility, custody, costs and tax treatment require confirmation.\nConfidence: Medium.\nReferences: https://www.msci.com/indexes/index-resources/market-classification; https://www.lseg.com/content/dam/ftse-russell/en_us/documents/country-classification/matrix-of-markets.pdf\nVerified Date: 2026-12-03.",
+        "c002": "Assessment: Country-level liquidity assessment: Deep. The assessment is a relative qualitative screen; exchange market cap and trading value vary with market prices and reporting dates.\nScore Justification: 4/5 reflects the relative screening position for this criterion, not a forecast or a security-level rating.\nStrengths: Tadawul; large regional market with banks, energy, materials, telecoms, utilities and REITs.\nLimitations: Country-level evidence cannot replace security-specific due diligence; current broker eligibility, custody, costs and tax treatment require confirmation.\nConfidence: Medium.\nReferences: https://www.world-exchanges.org/news/articles/new-wfe-data-public-markets-post-strong-growth-2025-despite-geopolitical-instability\nVerified Date: 2026-12-03.",
+        "c003": "Assessment: Non-resident access should be confirmed with a regulated broker/custodian before funding. Saudi Arabia: Tadawul; large regional market with banks, energy, materials, telecoms, utilities and REITs. The score reflects general market investability, not confirmation that every Egyptian citizen resident in Saudi Arabia can open a direct local account.\nScore Justification: 3/5 reflects the relative screening position for this criterion, not a forecast or a security-level rating.\nStrengths: Tadawul; large regional market with banks, energy, materials, telecoms, utilities and REITs.\nLimitations: Country-level evidence cannot replace security-specific due diligence; current broker eligibility, custody, costs and tax treatment require confirmation.\nConfidence: Low.\nReferences: https://www.msci.com/indexes/index-resources/market-classification\nVerified Date: 2026-12-03.",
+        "c004": "Assessment: Income universe: Tadawul; large regional market with banks, energy, materials, telecoms, utilities and REITs. Country-level availability does not establish the sustainability or suitability of any individual security.\nScore Justification: 4/5 reflects the relative screening position for this criterion, not a forecast or a security-level rating.\nStrengths: Tadawul; large regional market with banks, energy, materials, telecoms, utilities and REITs.\nLimitations: Country-level evidence cannot replace security-specific due diligence; current broker eligibility, custody, costs and tax treatment require confirmation.\nConfidence: Medium.\nReferences: https://www.world-exchanges.org/news/articles/new-wfe-data-public-markets-post-strong-growth-2025-despite-geopolitical-instability\nVerified Date: 2026-12-03.",
+        "c005": "Assessment: Dividend tax note: Foreign investor access has expanded, but account eligibility, Qualified Foreign Investor rules, investor category and product restrictions must be checked. Non-resident dividend withholding commonly applies. The exact net rate depends on beneficial ownership, investor tax residence, treaty entitlement, security type and documentation; verify before investing.\nScore Justification: 3/5 reflects the relative screening position for this criterion, not a forecast or a security-level rating.\nStrengths: Tadawul; large regional market with banks, energy, materials, telecoms, utilities and REITs.\nLimitations: Foreign investor access has expanded, but account eligibility, Qualified Foreign Investor rules, investor category and product restrictions must be checked. Non-resident dividend withholding commonly applies.\nConfidence: Medium.\nReferences: https://www.saudiexchange.sa/wps/portal/saudiexchange/ourmarkets/main-market-watch\nVerified Date: 2026-12-03.",
+        "c008": "Assessment: Governance/accessibility is a broad country-level screen. MSCI evaluates accessibility alongside size/liquidity; its 2026 review specifically noted ongoing monitoring of Korean market reforms and concerns relating to Indonesia. Individual issuer governance can differ materially.\nScore Justification: 3/5 reflects the relative screening position for this criterion, not a forecast or a security-level rating.\nStrengths: Tadawul; large regional market with banks, energy, materials, telecoms, utilities and REITs.\nLimitations: Country-level evidence cannot replace security-specific due diligence; current broker eligibility, custody, costs and tax treatment require confirmation.\nConfidence: Medium.\nReferences: https://www.msci.com/downloads/web/msci-com/indexes/index-resources/market-classification/MSCI%202026%20GLOBAL%20MARKET%20ACCESSIBILITY%20REVIEW%20REPORT.pdf; https://app2.msci.com/webapp/index_ann/DocGet?format=html&lang=en&pub_key=ZPma4fa7hJo%3D\nVerified Date: 2026-12-03.",
+        "c009": "Assessment: Sector breadth is inferred from the market's major listed industries and income-oriented instruments; concentration remains a key portfolio construction risk. Tadawul; large regional market with banks, energy, materials, telecoms, utilities and REITs.\nScore Justification: 3/5 reflects the relative screening position for this criterion, not a forecast or a security-level rating.\nStrengths: Tadawul; large regional market with banks, energy, materials, telecoms, utilities and REITs.\nLimitations: Country-level evidence cannot replace security-specific due diligence; current broker eligibility, custody, costs and tax treatment require confirmation.\nConfidence: Medium.\nReferences: https://www.world-exchanges.org/news/articles/new-wfe-data-public-markets-post-strong-growth-2025-despite-geopolitical-instability\nVerified Date: 2026-12-03."
+      },
+      "questionAnswers": {
+        "q001": "Emerging",
+        "q002": "Deep",
+        "q003": "Accessible with registration or investor-category requirements",
+        "q004": [
+          "Dividend-paying common shares",
+          "REITs / property trusts"
+        ],
+        "q005": "Treaty/instrument dependent or not sufficiently verified",
+        "q006": "Not sufficiently verified",
+        "q007": "Not sufficiently verified",
+        "q008": "Mixed / reform-dependent",
+        "q009": "Moderate concentration",
+        "q010": "Not sufficiently verified"
+      }
+    },
+    {
+      "id": "s015",
+      "name": "United Arab Emirates",
+      "comment": "Classification: Emerging. Trading currency: AED. Description: ADX/DFM; banks, telecoms, utilities, property and regional conglomerates; AED is pegged to USD.\nDividend tax and access considerations: UAE-source withholding tax is currently 0% under the reviewed rules. Foreign ownership limits and eligibility remain issuer- and market-specific.\nScope note: Country-market screening for a foreign individual investor seeking long-term dividend income while expecting to retire in Egypt. Not a recommendation to buy securities. Country scores are qualitative comparative judgments; they do not substitute for issuer-level analysis, broker eligibility checks, Egyptian tax advice, Saudi tax-residency analysis, or custody/estate-tax review.\nReferences: https://taxsummaries.pwc.com/united-arab-emirates/corporate/withholding-taxes; https://www.msci.com/indexes/index-resources/market-classification; https://www.world-exchanges.org/news/articles/new-wfe-data-public-markets-post-strong-growth-2025-despite-geopolitical-instability",
+      "scores": {
+        "c001": 4,
+        "c002": 3,
+        "c003": 4,
+        "c004": 4,
+        "c005": 5,
+        "c008": 4,
+        "c009": 3
+      },
+      "cellComments": {
+        "c001": "Assessment: United Arab Emirates is treated as Emerging for this screening. MSCI's 2026 benchmark materials classify major developed and emerging markets; FTSE may differ for some markets. Classification is a market-structure proxy, not a safety rating.\nScore Justification: 4/5 reflects the relative screening position for this criterion, not a forecast or a security-level rating.\nStrengths: ADX/DFM; banks, telecoms, utilities, property and regional conglomerates; AED is pegged to USD.\nLimitations: Country-level evidence cannot replace security-specific due diligence; current broker eligibility, custody, costs and tax treatment require confirmation.\nConfidence: High.\nReferences: https://www.msci.com/indexes/index-resources/market-classification; https://www.lseg.com/content/dam/ftse-russell/en_us/documents/country-classification/matrix-of-markets.pdf\nVerified Date: 2026-12-03.",
+        "c002": "Assessment: Country-level liquidity assessment: Moderate. The assessment is a relative qualitative screen; exchange market cap and trading value vary with market prices and reporting dates.\nScore Justification: 3/5 reflects the relative screening position for this criterion, not a forecast or a security-level rating.\nStrengths: ADX/DFM; banks, telecoms, utilities, property and regional conglomerates; AED is pegged to USD.\nLimitations: Country-level evidence cannot replace security-specific due diligence; current broker eligibility, custody, costs and tax treatment require confirmation.\nConfidence: Medium.\nReferences: https://www.world-exchanges.org/news/articles/new-wfe-data-public-markets-post-strong-growth-2025-despite-geopolitical-instability\nVerified Date: 2026-12-03.",
+        "c003": "Assessment: Non-resident access should be confirmed with a regulated broker/custodian before funding. United Arab Emirates: ADX/DFM; banks, telecoms, utilities, property and regional conglomerates; AED is pegged to USD. The score reflects general market investability, not confirmation that every Egyptian citizen resident in Saudi Arabia can open a direct local account.\nScore Justification: 4/5 reflects the relative screening position for this criterion, not a forecast or a security-level rating.\nStrengths: ADX/DFM; banks, telecoms, utilities, property and regional conglomerates; AED is pegged to USD.\nLimitations: Country-level evidence cannot replace security-specific due diligence; current broker eligibility, custody, costs and tax treatment require confirmation.\nConfidence: Low.\nReferences: https://www.msci.com/indexes/index-resources/market-classification\nVerified Date: 2026-12-03.",
+        "c004": "Assessment: Income universe: ADX/DFM; banks, telecoms, utilities, property and regional conglomerates; AED is pegged to USD. Country-level availability does not establish the sustainability or suitability of any individual security.\nScore Justification: 4/5 reflects the relative screening position for this criterion, not a forecast or a security-level rating.\nStrengths: ADX/DFM; banks, telecoms, utilities, property and regional conglomerates; AED is pegged to USD.\nLimitations: Country-level evidence cannot replace security-specific due diligence; current broker eligibility, custody, costs and tax treatment require confirmation.\nConfidence: Medium.\nReferences: https://www.world-exchanges.org/news/articles/new-wfe-data-public-markets-post-strong-growth-2025-despite-geopolitical-instability\nVerified Date: 2026-12-03.",
+        "c005": "Assessment: Dividend tax note: UAE-source withholding tax is currently 0% under the reviewed rules. Foreign ownership limits and eligibility remain issuer- and market-specific. The exact net rate depends on beneficial ownership, investor tax residence, treaty entitlement, security type and documentation; verify before investing.\nScore Justification: 5/5 reflects the relative screening position for this criterion, not a forecast or a security-level rating.\nStrengths: ADX/DFM; banks, telecoms, utilities, property and regional conglomerates; AED is pegged to USD.\nLimitations: UAE-source withholding tax is currently 0% under the reviewed rules. Foreign ownership limits and eligibility remain issuer- and market-specific.\nConfidence: High.\nReferences: https://taxsummaries.pwc.com/united-arab-emirates/corporate/withholding-taxes\nVerified Date: 2026-12-03.",
+        "c008": "Assessment: Governance/accessibility is a broad country-level screen. MSCI evaluates accessibility alongside size/liquidity; its 2026 review specifically noted ongoing monitoring of Korean market reforms and concerns relating to Indonesia. Individual issuer governance can differ materially.\nScore Justification: 4/5 reflects the relative screening position for this criterion, not a forecast or a security-level rating.\nStrengths: ADX/DFM; banks, telecoms, utilities, property and regional conglomerates; AED is pegged to USD.\nLimitations: Country-level evidence cannot replace security-specific due diligence; current broker eligibility, custody, costs and tax treatment require confirmation.\nConfidence: Medium.\nReferences: https://www.msci.com/downloads/web/msci-com/indexes/index-resources/market-classification/MSCI%202026%20GLOBAL%20MARKET%20ACCESSIBILITY%20REVIEW%20REPORT.pdf; https://app2.msci.com/webapp/index_ann/DocGet?format=html&lang=en&pub_key=ZPma4fa7hJo%3D\nVerified Date: 2026-12-03.",
+        "c009": "Assessment: Sector breadth is inferred from the market's major listed industries and income-oriented instruments; concentration remains a key portfolio construction risk. ADX/DFM; banks, telecoms, utilities, property and regional conglomerates; AED is pegged to USD.\nScore Justification: 3/5 reflects the relative screening position for this criterion, not a forecast or a security-level rating.\nStrengths: ADX/DFM; banks, telecoms, utilities, property and regional conglomerates; AED is pegged to USD.\nLimitations: Country-level evidence cannot replace security-specific due diligence; current broker eligibility, custody, costs and tax treatment require confirmation.\nConfidence: Medium.\nReferences: https://www.world-exchanges.org/news/articles/new-wfe-data-public-markets-post-strong-growth-2025-despite-geopolitical-instability\nVerified Date: 2026-12-03."
+      },
+      "questionAnswers": {
+        "q001": "Emerging",
+        "q002": "Moderate",
+        "q003": "Generally accessible subject to KYC/broker onboarding",
+        "q004": [
+          "Dividend-paying common shares",
+          "REITs / property trusts"
+        ],
+        "q005": "Generally 0% domestic withholding",
+        "q006": "Not sufficiently verified",
+        "q007": "Not sufficiently verified",
+        "q008": "Generally strong",
+        "q009": "Moderate concentration",
+        "q010": "Not sufficiently verified"
+      }
+    },
+    {
+      "id": "s016",
+      "name": "Egypt",
+      "comment": "Classification: Emerging (MSCI); Secondary Emerging (FTSE). Trading currency: EGP. Description: EGX; banks, telecoms, industrials, real estate and consumer issuers; potential home-market familiarity for an Egypt-based retiree.\nDividend tax and access considerations: PwC describes 5% withholding for non-resident corporate shareholders on listed-share dividends; treatment for an individual investor must be confirmed separately. Currency/inflation risk is significant.\nScope note: Country-market screening for a foreign individual investor seeking long-term dividend income while expecting to retire in Egypt. Not a recommendation to buy securities. Country scores are qualitative comparative judgments; they do not substitute for issuer-level analysis, broker eligibility checks, Egyptian tax advice, Saudi tax-residency analysis, or custody/estate-tax review.\nReferences: https://taxsummaries.pwc.com/egypt/corporate/withholding-taxes; https://www.msci.com/indexes/index-resources/market-classification; https://www.world-exchanges.org/news/articles/new-wfe-data-public-markets-post-strong-growth-2025-despite-geopolitical-instability",
+      "scores": {
+        "c001": 3,
+        "c002": 2,
+        "c003": 3,
+        "c004": 3,
+        "c005": 3,
+        "c008": 2,
+        "c009": 3
+      },
+      "cellComments": {
+        "c001": "Assessment: Egypt is treated as Emerging (MSCI); Secondary Emerging (FTSE) for this screening. MSCI's 2026 benchmark materials classify major developed and emerging markets; FTSE may differ for some markets. Classification is a market-structure proxy, not a safety rating.\nScore Justification: 3/5 reflects the relative screening position for this criterion, not a forecast or a security-level rating.\nStrengths: EGX; banks, telecoms, industrials, real estate and consumer issuers; potential home-market familiarity for an Egypt-based retiree.\nLimitations: Country-level evidence cannot replace security-specific due diligence; current broker eligibility, custody, costs and tax treatment require confirmation.\nConfidence: High.\nReferences: https://www.msci.com/indexes/index-resources/market-classification; https://www.lseg.com/content/dam/ftse-russell/en_us/documents/country-classification/matrix-of-markets.pdf\nVerified Date: 2026-12-03.",
+        "c002": "Assessment: Country-level liquidity assessment: Moderate. The assessment is a relative qualitative screen; exchange market cap and trading value vary with market prices and reporting dates.\nScore Justification: 2/5 reflects the relative screening position for this criterion, not a forecast or a security-level rating.\nStrengths: EGX; banks, telecoms, industrials, real estate and consumer issuers; potential home-market familiarity for an Egypt-based retiree.\nLimitations: Country-level evidence cannot replace security-specific due diligence; current broker eligibility, custody, costs and tax treatment require confirmation.\nConfidence: Medium.\nReferences: https://www.world-exchanges.org/news/articles/new-wfe-data-public-markets-post-strong-growth-2025-despite-geopolitical-instability\nVerified Date: 2026-12-03.",
+        "c003": "Assessment: Non-resident access should be confirmed with a regulated broker/custodian before funding. Egypt: EGX; banks, telecoms, industrials, real estate and consumer issuers; potential home-market familiarity for an Egypt-based retiree. The score reflects general market investability, not confirmation that every Egyptian citizen resident in Saudi Arabia can open a direct local account.\nScore Justification: 3/5 reflects the relative screening position for this criterion, not a forecast or a security-level rating.\nStrengths: EGX; banks, telecoms, industrials, real estate and consumer issuers; potential home-market familiarity for an Egypt-based retiree.\nLimitations: Country-level evidence cannot replace security-specific due diligence; current broker eligibility, custody, costs and tax treatment require confirmation.\nConfidence: Low.\nReferences: https://www.msci.com/indexes/index-resources/market-classification\nVerified Date: 2026-12-03.",
+        "c004": "Assessment: Income universe: EGX; banks, telecoms, industrials, real estate and consumer issuers; potential home-market familiarity for an Egypt-based retiree. Country-level availability does not establish the sustainability or suitability of any individual security.\nScore Justification: 3/5 reflects the relative screening position for this criterion, not a forecast or a security-level rating.\nStrengths: EGX; banks, telecoms, industrials, real estate and consumer issuers; potential home-market familiarity for an Egypt-based retiree.\nLimitations: Country-level evidence cannot replace security-specific due diligence; current broker eligibility, custody, costs and tax treatment require confirmation.\nConfidence: Medium.\nReferences: https://www.world-exchanges.org/news/articles/new-wfe-data-public-markets-post-strong-growth-2025-despite-geopolitical-instability\nVerified Date: 2026-12-03.",
+        "c005": "Assessment: Dividend tax note: PwC describes 5% withholding for non-resident corporate shareholders on listed-share dividends; treatment for an individual investor must be confirmed separately. Currency/inflation risk is significant. The exact net rate depends on beneficial ownership, investor tax residence, treaty entitlement, security type and documentation; verify before investing.\nScore Justification: 3/5 reflects the relative screening position for this criterion, not a forecast or a security-level rating.\nStrengths: EGX; banks, telecoms, industrials, real estate and consumer issuers; potential home-market familiarity for an Egypt-based retiree.\nLimitations: PwC describes 5% withholding for non-resident corporate shareholders on listed-share dividends; treatment for an individual investor must be confirmed separately. Currency/inflation risk is significant.\nConfidence: High.\nReferences: https://taxsummaries.pwc.com/egypt/corporate/withholding-taxes\nVerified Date: 2026-12-03.",
+        "c008": "Assessment: Governance/accessibility is a broad country-level screen. MSCI evaluates accessibility alongside size/liquidity; its 2026 review specifically noted ongoing monitoring of Korean market reforms and concerns relating to Indonesia. Individual issuer governance can differ materially.\nScore Justification: 2/5 reflects the relative screening position for this criterion, not a forecast or a security-level rating.\nStrengths: EGX; banks, telecoms, industrials, real estate and consumer issuers; potential home-market familiarity for an Egypt-based retiree.\nLimitations: Country-level evidence cannot replace security-specific due diligence; current broker eligibility, custody, costs and tax treatment require confirmation.\nConfidence: Medium.\nReferences: https://www.msci.com/downloads/web/msci-com/indexes/index-resources/market-classification/MSCI%202026%20GLOBAL%20MARKET%20ACCESSIBILITY%20REVIEW%20REPORT.pdf; https://app2.msci.com/webapp/index_ann/DocGet?format=html&lang=en&pub_key=ZPma4fa7hJo%3D\nVerified Date: 2026-12-03.",
+        "c009": "Assessment: Sector breadth is inferred from the market's major listed industries and income-oriented instruments; concentration remains a key portfolio construction risk. EGX; banks, telecoms, industrials, real estate and consumer issuers; potential home-market familiarity for an Egypt-based retiree.\nScore Justification: 3/5 reflects the relative screening position for this criterion, not a forecast or a security-level rating.\nStrengths: EGX; banks, telecoms, industrials, real estate and consumer issuers; potential home-market familiarity for an Egypt-based retiree.\nLimitations: Country-level evidence cannot replace security-specific due diligence; current broker eligibility, custody, costs and tax treatment require confirmation.\nConfidence: Medium.\nReferences: https://www.world-exchanges.org/news/articles/new-wfe-data-public-markets-post-strong-growth-2025-despite-geopolitical-instability\nVerified Date: 2026-12-03."
+      },
+      "questionAnswers": {
+        "q001": "Provider classifications differ",
+        "q002": "Limited",
+        "q003": "Accessible with registration or investor-category requirements",
+        "q004": [
+          "Dividend-paying common shares"
+        ],
+        "q005": "Treaty/instrument dependent or not sufficiently verified",
+        "q006": "Not sufficiently verified",
+        "q007": "Not sufficiently verified",
+        "q008": "Material concerns",
+        "q009": "Moderate concentration",
+        "q010": "Not sufficiently verified"
+      }
+    }
+  ],
+  "journalEntries": [
+    {
+      "id": "j001",
+      "datetime": "2026-12-03T00:45",
+      "type": "Evaluation Planning and Methodology",
+      "notes": "Scope interpreted as international equity-market country selection for a diversified dividend-retirement portfolio, based on the subject 'Countries' and the user's stated retirement/income context. This is not a general country quality-of-life ranking.",
+      "relatedTo": [],
+      "relatedCriteria": [
+        "c001",
+        "c002",
+        "c003",
+        "c004",
+        "c005",
+        "c006",
+        "c007",
+        "c008",
+        "c009",
+        "c010"
+      ]
+    },
+    {
+      "id": "j002",
+      "datetime": "2026-12-03T00:45",
+      "type": "Research Findings and Evidence",
+      "notes": "MSCI and FTSE classifications are not identical for every market. MSCI evaluates economic development, size/liquidity and accessibility; classification is used as a structural proxy, not a direct investment-risk score. MSCI's 2026 review highlighted monitoring of Korean accessibility reforms and concerns involving Indonesia.",
+      "relatedTo": [],
+      "relatedCriteria": [
+        "c001",
+        "c002",
+        "c003",
+        "c008",
+        "c010"
+      ]
+    },
+    {
+      "id": "j003",
+      "datetime": "2026-12-03T00:45",
+      "type": "Research Findings and Evidence",
+      "notes": "WFE reported global equity market capitalization of USD 151.94 trillion at end-2025, up 18.5% year over year, and trading value up 36.8%. This supports the use of market depth/liquidity as a comparative criterion but does not establish country-level dividend sustainability.",
+      "relatedTo": [],
+      "relatedCriteria": [
+        "c002",
+        "c004",
+        "c006"
+      ]
+    },
+    {
+      "id": "j004",
+      "datetime": "2026-12-03T00:45",
+      "type": "Unverified Capabilities and Research Gaps",
+      "notes": "Direct local account opening for an Egyptian citizen with Saudi work residency has not been individually confirmed for each market. Local broker onboarding, foreigner eligibility, investor identification, minimum funding, tax forms, repatriation, custody model and beneficial ownership must be checked before treating a market as directly accessible.",
+      "relatedTo": [
+        "s001",
+        "s002",
+        "s003",
+        "s004",
+        "s005",
+        "s006",
+        "s007",
+        "s008",
+        "s009",
+        "s010",
+        "s011",
+        "s012",
+        "s013",
+        "s014",
+        "s015",
+        "s016"
+      ],
+      "relatedCriteria": [
+        "c003",
+        "c010"
+      ]
+    },
+    {
+      "id": "j005",
+      "datetime": "2026-12-03T00:45",
+      "type": "Unverified Capabilities and Research Gaps",
+      "notes": "Country dividend withholding summaries are not a complete calculation of the user's net tax. Treaty entitlement depends on actual tax residence, beneficial ownership, documentation and security type. The Egyptian tax treatment of foreign dividends and any Saudi tax-residency implications require professional confirmation.",
+      "relatedTo": [
+        "s001",
+        "s002",
+        "s003",
+        "s004",
+        "s005",
+        "s006",
+        "s007",
+        "s008",
+        "s009",
+        "s010",
+        "s011",
+        "s012",
+        "s013",
+        "s014",
+        "s015",
+        "s016"
+      ],
+      "relatedCriteria": [
+        "c005",
+        "c007"
+      ]
+    },
+    {
+      "id": "j006",
+      "datetime": "2026-12-03T00:45",
+      "type": "Risks, Dependencies, and Mitigation",
+      "notes": "Country-level dividend opportunity scores cannot confirm that distributions are sustainable. Each security requires analysis of payout ratio, free cash flow, leverage, refinancing, earnings cyclicality, dividend policy, history of cuts/suspensions and currency of distributions.",
+      "relatedTo": [
+        "s001",
+        "s002",
+        "s003",
+        "s004",
+        "s005",
+        "s006",
+        "s007",
+        "s008",
+        "s009",
+        "s010",
+        "s011",
+        "s012",
+        "s013",
+        "s014",
+        "s015",
+        "s016"
+      ],
+      "relatedCriteria": [
+        "c004",
+        "c006",
+        "c009"
+      ]
+    },
+    {
+      "id": "j007",
+      "datetime": "2026-12-03T00:45",
+      "type": "Comparison Findings and Recommendations",
+      "notes": "Initial screen suggests Singapore, Hong Kong, Malaysia and the UK merit deeper income-market research for withholding efficiency and accessible income instruments, while the US offers exceptional depth but has material withholding/estate-tax considerations. These are research priorities, not final portfolio recommendations.",
+      "relatedTo": [
+        "s002",
+        "s006",
+        "s007",
+        "s008",
+        "s001"
+      ],
+      "relatedCriteria": [
+        "c002",
+        "c003",
+        "c004",
+        "c005",
+        "c010"
+      ]
+    },
+    {
+      "id": "j008",
+      "datetime": "2026-12-03T00:45",
+      "type": "General Notes",
+      "notes": "Currency resilience, governance, sector breadth and geopolitical risk scores are qualitative and lower-confidence than market classification and cited statutory tax summaries. Scores should be revisited when updated official market, tax and macro data are available.",
+      "relatedTo": [
+        "s001",
+        "s002",
+        "s003",
+        "s004",
+        "s005",
+        "s006",
+        "s007",
+        "s008",
+        "s009",
+        "s010",
+        "s011",
+        "s012",
+        "s013",
+        "s014",
+        "s015",
+        "s016"
+      ],
+      "relatedCriteria": [
+        "c007",
+        "c008",
+        "c009",
+        "c010"
+      ]
+    },
+    {
+      "id": "j009",
+      "datetime": "2026-12-03T00:45",
+      "type": "Unverified Capabilities and Research Gaps",
+      "notes": "Country-by-country evidence was insufficient to assign defensible scores for dividend distribution sustainability, currency/inflation resilience and geopolitical/repatriation/restriction risk. These 48 cells (3 criteria × 16 markets) are intentionally unscored, not zero. Corresponding question answers are marked Not sufficiently verified.",
+      "relatedTo": [
+        "s001",
+        "s002",
+        "s003",
+        "s004",
+        "s005",
+        "s006",
+        "s007",
+        "s008",
+        "s009",
+        "s010",
+        "s011",
+        "s012",
+        "s013",
+        "s014",
+        "s015",
+        "s016"
+      ],
+      "relatedCriteria": [
+        "c006",
+        "c007",
+        "c010"
+      ]
+    }
+  ],
+  "nextId": 1
+}
