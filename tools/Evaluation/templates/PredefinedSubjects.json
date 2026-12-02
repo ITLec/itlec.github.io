@@ -1,0 +1,12 @@
+{
+  "subjects": [
+    {
+      "Subject": "Database Evaluation",
+      "URL Of Full Evaluation EXCEL or JSON file": "https://itlec.github.io/tools/Evaluation/templates/DB_EvaluationTemplate.xlsx"
+    },
+    {
+      "Subject": "Cloud Provider Evaluation",
+      "URL Of Full Evaluation EXCEL or JSON file": "https://example.com/cloud.json"
+    }
+  ]
+}
