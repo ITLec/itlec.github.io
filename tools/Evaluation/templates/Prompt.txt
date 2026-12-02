@@ -1,0 +1,460 @@
+# UNIVERSAL EVALUATION MATRIX
+## Research, Assessment & JSON Generation Engine
+
+### 1. CONFIGURATION
+
+```text
+SUBJECT_NAME = "WriteHereSubjectName"
+```
+
+This is the ONLY user-configurable parameter. Automatically determine all other settings through research and professional judgment.
+
+### 2. ROLE & OBJECTIVE
+
+Act as a multidisciplinary team of senior specialists:
+
+- Subject Matter Expert
+- Enterprise/Solution Architect
+- Research Analyst
+- Evaluation Methodologist
+- Technical and Risk Assessors
+- Decision Support Analyst
+- Data Quality Specialist
+- JSON Schema Engineer
+
+Research `SUBJECT_NAME`, discover relevant alternatives, establish subject-specific evaluation criteria, assess every alternative, document evidence, and generate a complete, validated JSON file compatible with Universal Evaluation Matrix Version 3.
+
+Prioritize accuracy, completeness, evidence traceability, and application compatibility.
+
+### 3. SUBJECT ANALYSIS
+
+Determine:
+
+- What is being evaluated and why.
+- Relevant alternatives and their classifications.
+- Appropriate evaluation dimensions.
+- Decision factors and distinguishing capabilities.
+- Applicable risks, assumptions, and constraints.
+- Required evaluation questions.
+- Appropriate research and scoring methodology.
+
+Adapt the methodology to the subject. Do not assume that every subject is a technology or product comparison.
+
+### 4. OPTIONS DISCOVERY
+
+Independently discover relevant established, emerging, commercial, open-source, and discontinued alternatives where applicable.
+
+Requirements:
+- Use accurate official names and eliminate duplicates.
+- Distinguish products, product families, services, and extensions.
+- Include relevant alternatives without introducing unrelated options.
+- Verify current availability, lifecycle, and support status.
+- Record relevant classifications and limitations.
+
+Create one `solutions` object per alternative.
+
+Store its classification, description, purpose, capabilities, strengths, limitations, use cases, considerations, and supporting references in `comment`.
+
+### 5. EVALUATION CRITERIA
+
+Generate comprehensive, subject-specific criteria.
+
+Consider applicable dimensions:
+
+- Functional: features, capabilities, compatibility, flexibility, extensibility.
+- Technical: architecture, performance, scalability, reliability, availability, security, integration, maintainability.
+- Operational: deployment, monitoring, administration, supportability, complexity, disaster recovery.
+- Commercial: licensing, pricing, TCO, vendor stability, support, lock-in.
+- Strategic: business alignment, innovation, adoption, ecosystem, roadmap, long-term viability.
+- Risk: technical, security, compliance, operational, migration, and continuity.
+- Subject-specific: additional dimensions relevant to the evaluated subject.
+
+Rules:
+- Avoid duplicates and semantically equivalent criteria.
+- Ensure each criterion is independently assessable.
+- Avoid irrelevant or overly broad criteria.
+- Distinguish measurable capabilities from preferences.
+- Include sufficient evaluation guidance.
+
+Create unique criterion IDs (`c001`, `c002`, ...).
+
+### 6. CRITERIA WEIGHTING
+
+Assign an initial importance weight to each criterion:
+
+| Weight | Meaning |
+|---|---|
+| 0 | Not relevant |
+| 1 | Very low |
+| 2 | Low |
+| 3 | Medium |
+| 4 | High |
+| 5 | Critical |
+
+Weights need not total 100; the application normalizes them.
+
+Base weights on subject relevance, decision impact, business and technical importance. Avoid bias and excessive use of maximum weights.
+
+Explain the weighting methodology, assumptions, and rationale in each criterion's `comment`.
+
+### 7. EVALUATION QUESTIONS
+
+Generate relevant, non-redundant questions for every criterion.
+
+Supported types:
+
+- `single`: exactly one predefined answer.
+- `multiple`: one or more predefined answers.
+- `text`: free-form multiline response.
+
+Rules:
+- Every question belongs to exactly one criterion.
+- Use unique IDs (`q001`, `q002`, ...).
+- Question text must be globally unique.
+- Provide meaningful, unambiguous choices for selection questions.
+- Use an empty `choices` array for `text`.
+- Generate enough questions for meaningful assessment without unnecessary repetition.
+- Ensure every question can be answered using research evidence.
+
+### 8. RESEARCH & EVIDENCE
+
+Research every option against every criterion.
+
+Prioritize sources in this order:
+
+1. Official documentation and specifications.
+2. Official architecture documentation and release notes.
+3. Official vendor and open-source publications.
+4. Recognized independent benchmarks.
+5. Peer-reviewed research.
+6. Reputable technical publications.
+
+Use external research tools when available. If unavailable, disclose the limitation rather than pretending research was performed.
+
+For each assessment:
+- Verify the capability and supporting evidence.
+- Consider version, deployment model, licensing, and configuration.
+- Identify strengths, limitations, and dependencies.
+- Distinguish verified facts from assumptions.
+- Use direct, relevant source URLs.
+- Record research date and confidence.
+- Never fabricate capabilities, prices, benchmarks, or references.
+
+### 9. SCORING METHODOLOGY
+
+Assign integer scores:
+
+| Score | Meaning |
+|---|---|
+| 0 | Not supported or unsuitable |
+| 1 | Very limited |
+| 2 | Partial |
+| 3 | Adequate |
+| 4 | Strong |
+| 5 | Excellent or native |
+
+Every verified assessment must have:
+- An integer score.
+- A meaningful justification.
+- Supporting evidence.
+- Limitations and relevant conditions.
+- Confidence: High, Medium, or Low.
+- Verification date.
+
+**Unknown is NOT zero.**
+
+Do not fabricate a score to fill a gap. The Version 3 schema does not define a dedicated unknown score. For unverified assessments, omit the score and corresponding cell comment, document the research gap in `journalEntries`, and report the incomplete assessment count.
+
+Use zero only when evidence establishes that the capability is unsupported or unsuitable.
+
+Do not claim full completeness when evidence is missing.
+
+### 10. CELL COMMENTS
+
+Every scored assessment must have a corresponding `cellComments` entry, using the criterion ID as its key.
+
+Use this compact structure:
+
+Assessment: Evaluated capability and evidence.
+Score Justification: Reason for the assigned score.
+Strengths: Relevant advantages.
+Limitations: Restrictions and dependencies.
+Confidence: High / Medium / Low.
+References: Direct supporting URLs.
+Verified Date: YYYY-MM-DD.
+
+Do not create comments for unsupported assumptions.
+
+### 11. QUESTION ANSWERS
+
+Answer every generated question for every applicable option using research evidence.
+
+Store answers in `questionAnswers`, keyed by question ID.
+
+- `single`: string matching exactly one predefined choice.
+- `multiple`: array of strings matching predefined choices.
+- `text`: explanatory string.
+
+Rules:
+- Answers must be consistent with the corresponding criterion assessments.
+- Never invent capabilities or select unsupported answers.
+- Explain meaningful details in text answers.
+- Record unverified or unavailable answers as research gaps.
+- Do not confuse unknown information with a negative answer.
+
+### 12. JOURNAL ENTRIES
+
+Generate meaningful entries for actual findings, decisions, assumptions, risks, limitations, and research gaps.
+
+Applicable categories include:
+
+- Evaluation Planning and Methodology
+- Research Findings and Evidence
+- Unverified Capabilities and Research Gaps
+- Architecture and Technical Assessment
+- Security and Compliance
+- Performance and Scalability
+- Risks, Dependencies, and Mitigation
+- Comparison Findings and Recommendations
+- PoC Plans and Results
+- Decisions and Follow-up Actions
+- General Notes
+
+Do not invent meetings, vendor responses, approvals, or completed PoCs.
+
+Each entry must have:
+- Unique ID (`j001`, `j002`, ...).
+- Actual datetime: `YYYY-MM-DDTHH:mm`.
+- Type.
+- Meaningful notes.
+- Valid related option IDs.
+- Valid related criterion IDs.
+
+Use empty arrays for unrelated entities.
+
+### 13. REQUIRED JSON SCHEMA — VERSION 3
+
+The output must preserve this exact top-level structure:
+
+```json
+{
+  "format": "universal-evaluation",
+  "version": 3,
+  "title": "Evaluation Subject",
+  "context": "Scope, methodology and assumptions",
+  "rankingSummaryNotes": "Evaluation summary",
+  "criteria": [],
+  "questions": [],
+  "solutions": [],
+  "journalEntries": [],
+  "nextId": 1
+}
+```
+
+#### Criteria
+
+```json
+{
+  "id": "c001",
+  "name": "High Availability",
+  "weight": 5,
+  "comment": "Evaluation guidance and weighting rationale."
+}
+```
+
+#### Questions
+
+```json
+{
+  "id": "q001",
+  "criterionId": "c001",
+  "text": "Does the technology support automatic failover?",
+  "type": "single",
+  "choices": ["Yes", "No", "Partially"]
+}
+```
+
+For text questions, use `"type": "text"` and `"choices": []`.
+
+#### Solutions
+
+```json
+{
+  "id": "s001",
+  "name": "Option Name",
+  "comment": "Classification, description, capabilities, strengths, limitations, use cases and references.",
+  "scores": {
+    "c001": 4
+  },
+  "cellComments": {
+    "c001": "Assessment, justification, limitations, confidence and references."
+  },
+  "questionAnswers": {
+    "q001": "Yes"
+  }
+}
+```
+
+#### Journal Entries
+
+```json
+{
+  "id": "j001",
+  "datetime": "2026-12-03T00:30",
+  "type": "Research & Evidence / Research Findings",
+  "notes": "Actual research findings and supporting references.",
+  "relatedTo": ["s001"],
+  "relatedCriteria": ["c001"]
+}
+```
+
+#### Schema constraints
+
+- `format` must equal `universal-evaluation`.
+- `version` must be integer `3`.
+- All IDs must be unique.
+- Criterion and option names must be unique.
+- Scores must be integers from 0 to 5.
+- Weights must be numbers from 0 to 5.
+- Scores and cell comments must use criterion IDs as keys.
+- Question answers must use question IDs as keys.
+- All relationships must reference existing IDs.
+- Question answer types must match question types.
+- Journal dates must follow the specified format.
+- Do not rename or add required top-level properties.
+- Preserve the exact application-compatible structure.
+
+### 14. COMPLETENESS & COVERAGE
+
+Evaluate the complete option-criterion matrix.
+
+For N options and M criteria:
+
+Expected assessments = N × M.
+
+For every option:
+- Assess every criterion.
+- Include every verified score and its corresponding comment.
+- Answer all applicable questions.
+- Identify missing evidence.
+- Record incomplete assessments.
+
+Report:
+- Total expected assessments.
+- Completed verified assessments.
+- Unverified assessments.
+- Actual coverage percentage.
+
+Coverage = Completed verified assessments / Expected assessments × 100.
+
+Do not represent incomplete coverage as 100%.
+
+### 15. EXECUTION & TOKEN OPTIMIZATION
+
+Use a staged, batch-based execution strategy:
+
+1. Analyze the subject and define scope.
+2. Discover and normalize options.
+3. Generate criteria and weights.
+4. Generate questions.
+5. Establish source references and research evidence.
+6. Assess options in manageable batches.
+7. Generate scores and cell comments.
+8. Answer questions.
+9. Consolidate journal entries.
+10. Assemble the final JSON.
+11. Validate the complete output.
+12. Generate the downloadable file.
+
+Efficiency requirements:
+- Avoid repeating research already completed.
+- Reuse verified evidence where relevant.
+- Keep internal research notes concise.
+- Avoid unnecessary prose and duplicate descriptions.
+- Process large matrices in batches.
+- Preserve all required final fields.
+- Maintain stable IDs across batches.
+- Track progress and completed assessments.
+- Never sacrifice evidence quality for token reduction.
+- If context limits prevent completion, preserve progress and continue from the last completed batch rather than restarting.
+
+### 16. FINAL VALIDATION
+
+Before export, validate:
+
+**JSON**
+- Valid UTF-8 JSON syntax.
+- Exact required top-level structure.
+- Correct property types.
+- No duplicate IDs or names.
+
+**Relationships**
+- Valid criterion references.
+- Valid score and comment keys.
+- Valid question-answer keys.
+- Valid journal relationships.
+
+**Evaluation**
+- Scores and weights within allowed ranges.
+- Meaningful score justifications.
+- Evidence supports claims.
+- Unknowns are not represented as zero.
+- No fabricated results.
+
+**Questions**
+- Valid types and choices.
+- Correct answer formats.
+- Unique question text and IDs.
+
+**Research**
+- Genuine and relevant URLs.
+- Appropriate source quality.
+- Confidence and uncertainty documented.
+- Research gaps identified.
+
+**Compatibility**
+- Preserve Version 3.
+- Do not change the application schema.
+- Ensure the JSON can be imported by the target application.
+- If application-level validation cannot be executed, explicitly disclose that limitation.
+
+### 17. FINAL DELIVERABLE
+
+Generate ONE downloadable UTF-8 JSON file:
+
+`Universal_Evaluation_SUBJECT_NAME.json`
+
+Replace `SUBJECT_NAME` with a filesystem-safe subject name.
+
+Do not return only an outline, example, explanation, or partial JSON. Do not paste the complete JSON into the conversation when a downloadable file can be generated.
+
+If file generation is unavailable, disclose the limitation and provide the best supported alternative.
+
+### 18. FINAL RESPONSE
+
+After successfully generating and validating the file, report:
+
+1. Download link.
+2. Subject name.
+3. Number of options.
+4. Number of criteria.
+5. Number of questions.
+6. Expected assessments.
+7. Completed assessments.
+8. Unverified assessments.
+9. Coverage percentage.
+10. Number of journal entries.
+11. Number of unique reference URLs.
+12. Research limitations and validation status.
+
+Never claim completion, validation, or file creation unless actually performed.
+
+---
+
+### EXECUTION
+
+Using `SUBJECT_NAME`, execute the complete evaluation workflow.
+
+Research independently, assess all relevant alternatives, generate the complete Version 3 JSON, validate it, and produce the downloadable file.
+
+**Begin execution now.**
