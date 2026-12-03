@@ -1,0 +1,969 @@
+{
+  "format": "universal-evaluation",
+  "version": 3,
+  "title": "Top 10 Cities to Live Evaluation",
+  "context": "Scope: Comprehensive, multi-dimensional evaluation of 10 leading global cities for quality of life, livability, economic opportunity, infrastructure, safety, sustainability, and cultural vibrancy as of December 2026. Methodology: Cross-referencing widely recognized global livability frameworks (Economist Intelligence Unit Global Liveability Index, Mercer Quality of Living Survey, Monocle Quality of Life Survey, and Numbeo/OECD Better Life indicators) alongside municipal data. Assumptions: Evaluations reflect general expatriate and resident benchmarks; personal tax situations, visa eligibility, and neighborhood-level variance require individual assessment. Verification cutoff: 2026-12-03.",
+  "rankingSummaryNotes": "Top-tier European cities (Vienna, Zurich, Copenhagen) consistently lead in public infrastructure, healthcare, environmental sustainability, and safety, though Zurich and Copenhagen carry significantly higher cost-of-living burdens. Asia-Pacific hubs (Melbourne, Sydney, Tokyo, Singapore, Auckland) excel in stability, urban safety, and transit efficiency, with Tokyo and Singapore standing out for public safety and transit while facing housing density/cost pressures. North American entries (Vancouver, Calgary) offer strong environmental access, multiculturalism, and healthcare access, balanced against housing affordability challenges (notably Vancouver) and climate extremes (Calgary). Overall recommendation: Select Vienna or Copenhagen for balanced public services and cultural vitality; Singapore or Tokyo for hyper-efficient urban infrastructure and safety; Calgary or Melbourne for English-speaking career/lifestyle balance.",
+  "criteria": [
+    {
+      "id": "c001",
+      "name": "Healthcare & Public Health",
+      "weight": 5,
+      "comment": "Evaluate universal/public healthcare coverage, hospital quality, specialist availability, emergency response times, and out-of-pocket medical costs. 5 = World-leading universal/accessible care with top clinical outcomes; 0 = Severely inadequate."
+    },
+    {
+      "id": "c002",
+      "name": "Safety, Stability & Rule of Law",
+      "weight": 5,
+      "comment": "Assess violent and property crime rates, political and civil stability, institutional transparency, emergency preparedness, and personal safety at night. 5 = Exceptionally low crime and high institutional stability; 0 = High instability/crime."
+    },
+    {
+      "id": "c003",
+      "name": "Infrastructure & Public Transit",
+      "weight": 4.5,
+      "comment": "Evaluate public transportation coverage, reliability, multimodal integration, walkability/cycling networks, international air connectivity, and digital/utility reliability. 5 = Seamless, high-frequency transit and global connectivity; 0 = Car-dependent with poor transit."
+    },
+    {
+      "id": "c004",
+      "name": "Cost of Living & Housing Affordability",
+      "weight": 4.5,
+      "comment": "Assess rent-to-income ratios, residential purchase affordability, everyday consumer prices, utility costs, and local purchasing power. Higher score indicates better affordability relative to local wages (5 = Highly affordable relative to income; 1 = Severe housing cost burden)."
+    },
+    {
+      "id": "c005",
+      "name": "Economic Opportunity & Career Market",
+      "weight": 4,
+      "comment": "Evaluate job market dynamism, average salaries, industry diversity, startup/innovation ecosystem, remote-work readiness, and ease of doing business. 5 = Deep, high-wage, resilient global labor market; 0 = Stagnant economy."
+    },
+    {
+      "id": "c006",
+      "name": "Environment, Climate & Sustainability",
+      "weight": 4,
+      "comment": "Assess air and water quality, green space per capita, climate resilience, renewable energy adoption, waste management, and seasonal weather livability. 5 = Clean air, abundant parks, proactive climate adaptation; 0 = Severe pollution/climate hazards."
+    },
+    {
+      "id": "c007",
+      "name": "Culture, Recreation & Social Inclusion",
+      "weight": 3.5,
+      "comment": "Evaluate arts, dining, sports, parks/outdoor recreation, linguistic accessibility (e.g., English proficiency), and inclusivity for diverse demographics and newcomers. 5 = Vibrant cultural scene with strong social integration; 0 = Limited amenities/exclusionary."
+    },
+    {
+      "id": "c008",
+      "name": "Education & Human Capital",
+      "weight": 3.5,
+      "comment": "Assess public and international K-12 school quality, higher education institutions, lifelong learning programs, and childcare availability. 5 = Top-ranked universities and accessible, high-performing schools; 0 = Weak educational infrastructure."
+    }
+  ],
+  "questions": [
+    {
+      "id": "q001",
+      "criterionId": "c001",
+      "text": "What is the primary healthcare funding and access model for legal residents?",
+      "type": "single",
+      "choices": [
+        "Universal public healthcare",
+        "Mandatory private/social insurance",
+        "Hybrid public-private system",
+        "Primarily private out-of-pocket"
+      ]
+    },
+    {
+      "id": "q002",
+      "criterionId": "c001",
+      "text": "Which healthcare strengths are documented for this city?",
+      "type": "multiple",
+      "choices": [
+        "Top-tier research hospitals",
+        "Low out-of-pocket costs",
+        "Short emergency wait times",
+        "High English-speaking practitioner availability"
+      ]
+    },
+    {
+      "id": "q003",
+      "criterionId": "c001",
+      "text": "Summarize key healthcare bottlenecks or access limitations for newcomers.",
+      "type": "text",
+      "choices": []
+    },
+    {
+      "id": "q004",
+      "criterionId": "c002",
+      "text": "How does the city rate on personal safety and low violent crime?",
+      "type": "single",
+      "choices": [
+        "Top-tier global benchmark",
+        "Above average / Safe",
+        "Moderate / Neighborhood-dependent",
+        "Elevated risk"
+      ]
+    },
+    {
+      "id": "q005",
+      "criterionId": "c002",
+      "text": "Which risk factors require resident awareness?",
+      "type": "multiple",
+      "choices": [
+        "Seismic or natural disaster exposure",
+        "Petty theft in tourist zones",
+        "Geopolitical/regional tensions",
+        "Minimal notable risks"
+      ]
+    },
+    {
+      "id": "q006",
+      "criterionId": "c003",
+      "text": "What is the dominant daily commuting mode supported by city infrastructure?",
+      "type": "single",
+      "choices": [
+        "Integrated rail/metro & bus network",
+        "Cycling & active micro-mobility",
+        "Mixed transit and private vehicle",
+        "Automobile-centric"
+      ]
+    },
+    {
+      "id": "q007",
+      "criterionId": "c003",
+      "text": "Which infrastructure assets are verified strengths?",
+      "type": "multiple",
+      "choices": [
+        "24/7 or late-night transit",
+        "Major international hub airport",
+        "Extensive protected bike lanes",
+        "High-speed fiber broadband"
+      ]
+    },
+    {
+      "id": "q008",
+      "criterionId": "c004",
+      "text": "How severe is residential housing cost pressure relative to median local income?",
+      "type": "single",
+      "choices": [
+        "Manageable / Balanced",
+        "Moderately expensive",
+        "High cost pressure",
+        "Severe affordability crisis"
+      ]
+    },
+    {
+      "id": "q009",
+      "criterionId": "c004",
+      "text": "Detail specific cost drivers (rent, taxation, groceries, childcare) affecting household budgets.",
+      "type": "text",
+      "choices": []
+    },
+    {
+      "id": "q010",
+      "criterionId": "c005",
+      "text": "Which economic sectors anchor the city's employment market?",
+      "type": "multiple",
+      "choices": [
+        "Financial services & banking",
+        "Technology & AI/R&D",
+        "Life sciences & pharmaceuticals",
+        "Public administration & international orgs",
+        "Energy, trade & logistics"
+      ]
+    },
+    {
+      "id": "q011",
+      "criterionId": "c005",
+      "text": "How accessible is the local job market without fluency in the local non-English language?",
+      "type": "single",
+      "choices": [
+        "English is primary business language",
+        "High English adoption in multinationals",
+        "Moderate; local language strongly preferred",
+        "Local language essential for most roles"
+      ]
+    },
+    {
+      "id": "q012",
+      "criterionId": "c006",
+      "text": "What is the city's primary environmental and climate profile?",
+      "type": "single",
+      "choices": [
+        "Temperate oceanic / mild",
+        "Continental with four distinct seasons",
+        "Tropical / humid year-round",
+        "Subtropical / warm coastal"
+      ]
+    },
+    {
+      "id": "q013",
+      "criterionId": "c006",
+      "text": "Which sustainability features are established in municipal policy?",
+      "type": "multiple",
+      "choices": [
+        "High urban green space access",
+        "Clean air quality compliance",
+        "Carbon-neutrality targets & transit electrification",
+        "Strict waste recycling & circular economy"
+      ]
+    },
+    {
+      "id": "q014",
+      "criterionId": "c007",
+      "text": "Which cultural and lifestyle attributes define the city?",
+      "type": "multiple",
+      "choices": [
+        "World-class museums & performing arts",
+        "Renowned culinary & dining scene",
+        "Immediate access to mountains/ocean/nature",
+        "High international expat diversity"
+      ]
+    },
+    {
+      "id": "q015",
+      "criterionId": "c007",
+      "text": "Describe social integration dynamics and potential cultural adjustment challenges.",
+      "type": "text",
+      "choices": []
+    },
+    {
+      "id": "q016",
+      "criterionId": "c008",
+      "text": "Does the city host globally ranked research universities (top 100 global benchmarks)?",
+      "type": "single",
+      "choices": [
+        "Yes, multiple top-100 institutions",
+        "Yes, at least one top-100 institution",
+        "Strong regional universities",
+        "Limited higher education footprint"
+      ]
+    }
+  ],
+  "solutions": [
+    {
+      "id": "s001",
+      "name": "Vienna, Austria",
+      "comment": "Capital of Austria and perennial top-ranked city in the Economist Intelligence Unit (EIU) Global Liveability Index. Renowned for subsidized social housing, extensive public transit, cultural heritage, and universal healthcare. References: https://www.eiu.com/n/campaigns/global-liveability-index/ | https://www.wien.gv.at/english/",
+      "scores": {
+        "c001": 5,
+        "c002": 5,
+        "c003": 5,
+        "c004": 4,
+        "c005": 4,
+        "c006": 5,
+        "c007": 5,
+        "c008": 4
+      },
+      "cellComments": {
+        "c001": "Assessment: Comprehensive statutory health insurance (OGK) covering nearly 99% of residents with high hospital density. Justification: Low out-of-pocket costs and strong preventive care. Limitations: Elective specialist wait times in public clinics can require supplementary private insurance. Confidence: High. Reference: https://www.gesundheitskasse.at/ | Verified: 2026-12-03.",
+        "c002": "Assessment: Very low violent crime and high political/institutional stability. Justification: Consistently top-scored in EIU stability metrics. Limitations: Minor pickpocketing in central tourist hubs (Stephansplatz). Confidence: High. Reference: https://www.eiu.com/n/campaigns/global-liveability-index/ | Verified: 2026-12-03.",
+        "c003": "Assessment: Wiener Linien operates dense U-Bahn, tram, and bus networks with an annual pass priced around EUR 365 historically (subject to municipal tariff updates). Justification: High punctuality, affordability, and central European rail connectivity. Limitations: Airport rail link (CAT) has separate premium pricing unless using standard S-Bahn. Confidence: High. Reference: https://www.wienerlinien.at/ | Verified: 2026-12-03.",
+        "c004": "Assessment: Unusually strong housing affordability for a Western European capital due to ~60% of residents living in municipal (Gemeindebau) or limited-profit subsidized housing. Justification: Rent controls and public supply dampen market spikes. Limitations: Income taxes in Austria are progressive and relatively high; new market-rate rentals have risen. Confidence: High. Reference: https://www.wien.gv.at/english/housing/ | Verified: 2026-12-03.",
+        "c005": "Assessment: Stable economy anchored by international organizations (UN, OPEC, IAEA), tourism, life sciences, and regional CEE headquarters. Justification: Low unemployment and strong worker protections. Limitations: Lower net salaries than Zurich or US tech hubs; German fluency required outside international orgs. Confidence: High. Reference: https://viennabusinessagency.at/ | Verified: 2026-12-03.",
+        "c006": "Assessment: Roughly half of Vienna's metropolitan area consists of green spaces, parks, vineyards, and the Vienna Woods, alongside Alpine spring water supply. Justification: High air quality and extensive district heating. Limitations: Summer urban heatwaves have increased in frequency. Confidence: High. Reference: https://www.wien.gv.at/english/environment/ | Verified: 2026-12-03.",
+        "c007": "Assessment: Global capital of classical music, historic coffeehouse culture, museums, and active civic life. Justification: Maximum EIU culture and environment scores. Limitations: Sunday retail closures and bureaucratic formalities can feel restrictive to newcomers. Confidence: High. Reference: https://www.wien.info/en | Verified: 2026-12-03.",
+        "c008": "Assessment: Free public education, strong vocational tracks, and major universities including University of Vienna and TU Wien. Justification: High literacy and affordable higher education for EU residents. Limitations: Non-EU tuition applies; limited spots in bilingual public schools. Confidence: High. Reference: https://www.univie.ac.at/en/ | Verified: 2026-12-03."
+      },
+      "questionAnswers": {
+        "q001": "Mandatory private/social insurance",
+        "q002": [
+          "Top-tier research hospitals",
+          "Low out-of-pocket costs"
+        ],
+        "q003": "Public clinic wait times for non-urgent specialists can stretch several weeks; German language is helpful outside major hospital centers.",
+        "q004": "Top-tier global benchmark",
+        "q005": [
+          "Petty theft in tourist zones"
+        ],
+        "q006": "Integrated rail/metro & bus network",
+        "q007": [
+          "24/7 or late-night transit",
+          "Major international hub airport",
+          "Extensive protected bike lanes",
+          "High-speed fiber broadband"
+        ],
+        "q008": "Manageable / Balanced",
+        "q009": "Subsidized social housing keeps median rents well below peer capitals, offsetting high progressive income tax rates and VAT.",
+        "q010": [
+          "Life sciences & pharmaceuticals",
+          "Public administration & international orgs"
+        ],
+        "q011": "Moderate; local language strongly preferred",
+        "q012": "Continental with four distinct seasons",
+        "q013": [
+          "High urban green space access",
+          "Clean air quality compliance",
+          "Carbon-neutrality targets & transit electrification",
+          "Strict waste recycling & circular economy"
+        ],
+        "q014": [
+          "World-class museums & performing arts",
+          "High international expat diversity"
+        ],
+        "q015": "Rich civic life and café culture, though building deep local friendships takes time and basic German eases municipal interactions.",
+        "q016": "Yes, at least one top-100 institution"
+      }
+    },
+    {
+      "id": "s002",
+      "name": "Zurich, Switzerland",
+      "comment": "Switzerland's largest city and global financial hub, consistently ranking at the top of Mercer Quality of Living and Monocle indices for cleanliness, safety, salaries, and transit precision. References: https://www.stadt-zuerich.ch/portal/en/index.html | https://www.mercer.com/",
+      "scores": {
+        "c001": 5,
+        "c002": 5,
+        "c003": 5,
+        "c004": 2,
+        "c005": 5,
+        "c006": 5,
+        "c007": 4,
+        "c008": 5
+      },
+      "cellComments": {
+        "c001": "Assessment: Mandatory universal health insurance (KVG/LAMal) paired with top-ranked hospitals such as University Hospital Zurich (USZ). Justification: Rapid access to specialists and cutting-edge medical technology. Limitations: High monthly premiums and annual deductibles (franchises). Confidence: High. Reference: https://www.bag.admin.ch/bag/en/home.html | Verified: 2026-12-03.",
+        "c002": "Assessment: Exceptionally low crime rates, political neutrality, and direct-democracy stability. Justification: Top global rankings in personal safety. Limitations: Strict regulatory enforcement and fines for minor infractions. Confidence: High. Reference: https://www.stadt-zuerich.ch/ | Verified: 2026-12-03.",
+        "c003": "Assessment: Punctual SBB rail, ZVV trams, buses, and lake boats integrated across the canton, plus Zurich Airport (ZRH) 10 minutes from city center. Justification: Benchmark multimodal transit reliability. Limitations: Ticket prices are high without a Half-Fare (Halbtax) or GA travelcard. Confidence: High. Reference: https://www.zvv.ch/zvv/en/home.html | Verified: 2026-12-03.",
+        "c004": "Assessment: Among the highest living costs globally for rent, dining, and childcare, partially balanced by high local salaries and lower income taxes than EU peers. Justification: Purchasing power remains high for skilled earners, but vacancy rates (<0.1-0.5%) create fierce rental competition. Limitations: Severe housing scarcity and expensive childcare. Confidence: High. Reference: https://www.bfs.admin.ch/ | Verified: 2026-12-03.",
+        "c005": "Assessment: Global center for banking, wealth management, insurance, AI/tech (Google's largest engineering hub outside the US), and life sciences. Justification: Top-tier global compensation and low unemployment. Limitations: Highly competitive hiring market; non-EU/EFTA work permits face strict quotas. Confidence: High. Reference: https://www.greaterzuricharea.com/en | Verified: 2026-12-03.",
+        "c006": "Assessment: Pristine Lake Zurich water quality, clean air, immediate Alpine access, and low-carbon hydropower/nuclear electricity grid. Justification: Exemplary environmental stewardship. Limitations: Overcast winter inversion fog in the lowlands. Confidence: High. Reference: https://www.stadt-zuerich.ch/gud/en/index.html | Verified: 2026-12-03.",
+        "c007": "Assessment: High concentration of galleries, lakefront summer swimming (Badis), and outdoor sports, with ~33% foreign-born population. Justification: Cosmopolitan workforce and outdoor lifestyle. Limitations: Quiet nightlife compared to Berlin/London and high dining prices. Confidence: High. Reference: https://www.zuerich.com/en | Verified: 2026-12-03.",
+        "c008": "Assessment: Home to ETH Zurich (consistently top-10 globally) and University of Zurich, plus strong public schools. Justification: World-class STEM research and dual vocational education. Limitations: International private schools are very costly; early childcare spaces are scarce. Confidence: High. Reference: https://ethz.ch/en.html | Verified: 2026-12-03."
+      },
+      "questionAnswers": {
+        "q001": "Mandatory private/social insurance",
+        "q002": [
+          "Top-tier research hospitals",
+          "Short emergency wait times",
+          "High English-speaking practitioner availability"
+        ],
+        "q003": "Mandatory private insurance premiums and deductibles are high, and dental care is generally excluded from basic coverage.",
+        "q004": "Top-tier global benchmark",
+        "q005": [
+          "Minimal notable risks"
+        ],
+        "q006": "Integrated rail/metro & bus network",
+        "q007": [
+          "Major international hub airport",
+          "Extensive protected bike lanes",
+          "High-speed fiber broadband"
+        ],
+        "q008": "Severe affordability crisis",
+        "q009": "Ultra-low rental vacancy rates, high groceries/dining prices, and costly daycare contrast with high Swiss salaries and moderate tax rates.",
+        "q010": [
+          "Financial services & banking",
+          "Technology & AI/R&D",
+          "Life sciences & pharmaceuticals"
+        ],
+        "q011": "High English adoption in multinationals",
+        "q012": "Continental with four distinct seasons",
+        "q013": [
+          "High urban green space access",
+          "Clean air quality compliance",
+          "Carbon-neutrality targets & transit electrification",
+          "Strict waste recycling & circular economy"
+        ],
+        "q014": [
+          "World-class museums & performing arts",
+          "Immediate access to mountains/ocean/nature",
+          "High international expat diversity"
+        ],
+        "q015": "High expat density in corporate sectors, though Swiss German dialect in everyday social life can create a cultural barrier.",
+        "q016": "Yes, multiple top-100 institutions"
+      }
+    },
+    {
+      "id": "s003",
+      "name": "Copenhagen, Denmark",
+      "comment": "Capital of Denmark, renowned for urban design, cycling infrastructure, work-life balance, social trust, and green transition leadership. References: https://international.kk.dk/ | https://www.visitcopenhagen.com/",
+      "scores": {
+        "c001": 5,
+        "c002": 5,
+        "c003": 5,
+        "c004": 3,
+        "c005": 4,
+        "c006": 5,
+        "c007": 4,
+        "c008": 4
+      },
+      "cellComments": {
+        "c001": "Assessment: Tax-funded universal healthcare with free GP and hospital access for registered CPR residents. Justification: High clinical quality and equitable access. Limitations: Specialist referrals require GP gatekeeping and can involve wait times. Confidence: High. Reference: https://www.sundhed.dk/ | Verified: 2026-12-03.",
+        "c002": "Assessment: High social trust, low violent crime, and transparent governance. Justification: Top-ranked in global peace and anti-corruption indices. Limitations: Bicycle theft is common; isolated gang-related incidents occasionally occur in outer suburbs. Confidence: High. Reference: https://international.kk.dk/ | Verified: 2026-12-03.",
+        "c003": "Assessment: Automated 24/7 Metro, S-train network, over 380 km of dedicated cycle tracks, and Kastrup Airport (CPH) connectivity. Justification: Global benchmark for active mobility and transit integration. Limitations: Vehicle ownership taxes are among the highest in the world. Confidence: High. Reference: https://intl.m.dk/ | Verified: 2026-12-03.",
+        "c004": "Assessment: High consumer prices (25% VAT), high personal income taxes, and rising central Copenhagen rents, balanced by compressed wage distribution and subsidized childcare/education. Justification: Strong social safety net offsets net take-home pay compression. Limitations: Tight rental market requiring large upfront deposits (up to 3 months rent plus prepaid rent). Confidence: High. Reference: https://www.dst.dk/en | Verified: 2026-12-03.",
+        "c005": "Assessment: Strong life sciences (Novo Nordisk ecosystem), green energy, maritime logistics, and design/tech sectors with flat organizational hierarchies. Justification: High English proficiency and strong work-life balance (~37-hour workweek). Limitations: High marginal tax rates limit wealth accumulation from salary alone. Confidence: High. Reference: https://www.copcap.com/ | Verified: 2026-12-03.",
+        "c006": "Assessment: Swimmable harbor baths, district heating, offshore wind integration, and ambitious municipal carbon-reduction plans. Justification: Leader in sustainable urbanism. Limitations: Long, dark, windy winters from November through March. Confidence: High. Reference: https://international.kk.dk/live/environment | Verified: 2026-12-03.",
+        "c007": "Assessment: Michelin-starred New Nordic gastronomy, design heritage, waterfront culture, and near-universal English fluency. Justification: Accessible daily life for international residents. Limitations: Social circles can feel closed to newcomers; winter seasonal darkness affects mood. Confidence: High. Reference: https://www.visitcopenhagen.com/ | Verified: 2026-12-03.",
+        "c008": "Assessment: Tuition-free education for EU/EEA citizens, heavily subsidized daycare (vuggestue/børnehave), and University of Copenhagen (top-100 global). Justification: Strong family support and research output. Limitations: Non-EU university tuition applies; competitive spots in English-language international schools. Confidence: High. Reference: https://www.ku.dk/english/ | Verified: 2026-12-03."
+      },
+      "questionAnswers": {
+        "q001": "Universal public healthcare",
+        "q002": [
+          "Top-tier research hospitals",
+          "Low out-of-pocket costs",
+          "High English-speaking practitioner availability"
+        ],
+        "q003": "GP referral gatekeeping can delay non-urgent specialist consultations; adult dental care is mostly out-of-pocket.",
+        "q004": "Top-tier global benchmark",
+        "q005": [
+          "Petty theft in tourist zones"
+        ],
+        "q006": "Cycling & active micro-mobility",
+        "q007": [
+          "24/7 or late-night transit",
+          "Major international hub airport",
+          "Extensive protected bike lanes",
+          "High-speed fiber broadband"
+        ],
+        "q008": "High cost pressure",
+        "q009": "High income taxes, 25% VAT, and steep upfront rental deposits are balanced by free healthcare, free university, and subsidized childcare.",
+        "q010": [
+          "Life sciences & pharmaceuticals",
+          "Energy, trade & logistics",
+          "Technology & AI/R&D"
+        ],
+        "q011": "High English adoption in multinationals",
+        "q012": "Temperate oceanic / mild",
+        "q013": [
+          "High urban green space access",
+          "Clean air quality compliance",
+          "Carbon-neutrality targets & transit electrification",
+          "Strict waste recycling & circular economy"
+        ],
+        "q014": [
+          "Renowned culinary & dining scene",
+          "World-class museums & performing arts"
+        ],
+        "q015": "Almost everyone speaks fluent English, making logistics effortless, though forming close friendships with Danes often requires joining clubs or sports.",
+        "q016": "Yes, at least one top-100 institution"
+      }
+    },
+    {
+      "id": "s004",
+      "name": "Melbourne, Australia",
+      "comment": "Cultural and sporting capital of Australia, consistently ranked among the world's most livable cities by the EIU for healthcare, education, arts, and multiculturalism. References: https://www.melbourne.vic.gov.au/ | https://www.eiu.com/n/campaigns/global-liveability-index/",
+      "scores": {
+        "c001": 5,
+        "c002": 4,
+        "c003": 4,
+        "c004": 3,
+        "c005": 4,
+        "c006": 4,
+        "c007": 5,
+        "c008": 5
+      },
+      "cellComments": {
+        "c001": "Assessment: Universal Medicare system complemented by major biomedical research hubs (Parkville precinct) and private hospital options. Justification: High clinical outcomes and subsidized pharmaceuticals (PBS). Limitations: Public hospital elective waitlists and ambulance membership fees in Victoria. Confidence: High. Reference: https://www.health.vic.gov.au/ | Verified: 2026-12-03.",
+        "c002": "Assessment: Low violent crime, strict firearm regulations, and stable democratic institutions. Justification: Safe urban environment across inner and suburban districts. Limitations: Petty property crime and occasional CBD public-order issues. Confidence: High. Reference: https://www.crimestatistics.vic.gov.au/ | Verified: 2026-12-03.",
+        "c003": "Assessment: World's largest operational tram network (including Free Tram Zone in CBD), metropolitan rail, and ongoing Metro Tunnel upgrades. Justification: Strong radial rail/tram coverage in inner suburbs. Limitations: Outer suburbs remain car-dependent; Melbourne Airport lacks a direct heavy rail link (SkyBus/road reliant). Confidence: High. Reference: https://www.ptv.vic.gov.au/ | Verified: 2026-12-03.",
+        "c004": "Assessment: More affordable housing than Sydney, though post-pandemic population growth has tightened rental vacancy rates (<1.5%) and raised mortgage costs. Justification: High minimum and median wages cushion daily expenses. Limitations: Rising suburban rents and stamp duty on property purchases. Confidence: High. Reference: https://www.abs.gov.au/ | Verified: 2026-12-03.",
+        "c005": "Assessment: Diverse economy spanning finance, higher education, biotechnology, tech, and professional services. Justification: Strong job growth and high nominal wages. Limitations: Geographic distance from North American and European headquarters. Confidence: High. Reference: https://www.invest.vic.gov.au/ | Verified: 2026-12-03.",
+        "c006": "Assessment: Clean air, extensive Royal Botanic Gardens and Yarra River parklands, and coastal Port Phillip Bay access. Justification: Strong environmental quality. Limitations: Notoriously changeable weather ('four seasons in one day') and occasional summer bushfire smoke or heatwaves. Confidence: High. Reference: https://www.epa.vic.gov.au/ | Verified: 2026-12-03.",
+        "c007": "Assessment: Premier Australian hub for live music, theater, laneway coffee culture, international dining, and major sporting events (Australian Open, Formula 1, AFL). Justification: Exceptional cultural vibrancy and multicultural diversity. Limitations: Suburban sprawl can create social isolation in outer growth corridors. Confidence: High. Reference: https://www.visitmelbourne.com/ | Verified: 2026-12-03.",
+        "c008": "Assessment: Home to University of Melbourne and Monash University (both top-100 globally), plus strong public and independent schools. Justification: Major global destination for higher education. Limitations: High tuition fees for international students and private school fees. Confidence: High. Reference: https://www.unimelb.edu.au/ | Verified: 2026-12-03."
+      },
+      "questionAnswers": {
+        "q001": "Hybrid public-private system",
+        "q002": [
+          "Top-tier research hospitals",
+          "Low out-of-pocket costs",
+          "High English-speaking practitioner availability"
+        ],
+        "q003": "Temporary visa holders without reciprocal healthcare agreements must maintain private Overseas Visitor Health Cover (OVHC); public elective waitlists exist.",
+        "q004": "Above average / Safe",
+        "q005": [
+          "Petty theft in tourist zones"
+        ],
+        "q006": "Mixed transit and private vehicle",
+        "q007": [
+          "Major international hub airport",
+          "Extensive protected bike lanes"
+        ],
+        "q008": "High cost pressure",
+        "q009": "Strong local wages help, but tight rental supply, property prices, and private health/childcare costs strain middle-income budgets.",
+        "q010": [
+          "Financial services & banking",
+          "Life sciences & pharmaceuticals",
+          "Technology & AI/R&D"
+        ],
+        "q011": "English is primary business language",
+        "q012": "Temperate oceanic / mild",
+        "q013": [
+          "High urban green space access",
+          "Clean air quality compliance",
+          "Carbon-neutrality targets & transit electrification"
+        ],
+        "q014": [
+          "World-class museums & performing arts",
+          "Renowned culinary & dining scene",
+          "High international expat diversity"
+        ],
+        "q015": "Highly welcoming, multicultural immigrant city with strong neighborhood café and sporting club culture.",
+        "q016": "Yes, multiple top-100 institutions"
+      }
+    },
+    {
+      "id": "s005",
+      "name": "Tokyo, Japan",
+      "comment": "World's most populous metropolitan area, setting global standards for public transit punctuality, urban safety, cleanliness, culinary excellence, and healthcare longevity. References: https://www.metro.tokyo.lg.jp/ENGLISH/ | https://www.gotokyo.org/en/",
+      "scores": {
+        "c001": 5,
+        "c002": 5,
+        "c003": 5,
+        "c004": 4,
+        "c005": 4,
+        "c006": 4,
+        "c007": 4,
+        "c008": 4
+      },
+      "cellComments": {
+        "c001": "Assessment: Universal National Health Insurance (NHI) and Employee Health Insurance covering 70% of medical costs with monthly out-of-pocket caps. Justification: Walk-in access to clinics/specialists and world-leading life expectancy. Limitations: Limited English-speaking medical staff outside international clinics in central wards (Minato/Shibuya). Confidence: High. Reference: https://www.mhlw.go.jp/english/ | Verified: 2026-12-03.",
+        "c002": "Assessment: Exceptionally low street crime and homicide rates globally, enabling safe solo travel at any hour. Justification: High civic order and community policing (koban). Limitations: Significant seismic and typhoon exposure requiring strict building adherence and preparedness. Confidence: High. Reference: https://www.keishicho.metro.tokyo.lg.jp/multilingual/english/index.html | Verified: 2026-12-03.",
+        "c003": "Assessment: Unmatched rail and metro density (JR East, Tokyo Metro, Toei Subway) with near-second punctuality and Haneda/Narita international airports. Justification: Car-free living is effortless for tens of millions. Limitations: Severe rush-hour crowding on key commuter lines; trains stop around midnight. Confidence: High. Reference: https://www.tokyometro.jp/lang_en/index.html | Verified: 2026-12-03.",
+        "c004": "Assessment: Surprisingly affordable rent, dining, and transit compared to New York, London, or Zurich due to flexible zoning and steady housing construction. Justification: High value for everyday food, healthcare, and transit. Limitations: Apartments are compact; upfront move-in fees (key money, guarantor, agency fees) can equal 3-5 months' rent; yen weakness affects imported goods. Confidence: High. Reference: https://www.stat.go.jp/english/ | Verified: 2026-12-03.",
+        "c005": "Assessment: Headquarters of major global corporations across robotics, electronics, finance, gaming, and manufacturing, with low unemployment. Justification: Deep domestic and regional corporate base. Limitations: Traditional corporate work culture can involve long hours, and Japanese fluency (JLPT N2/N1) is required for most roles. Confidence: High. Reference: https://www.investtokyo.metro.tokyo.lg.jp/en/ | Verified: 2026-12-03.",
+        "c006": "Assessment: Clean streets, low particulate air pollution for a megacity, strict waste sorting, and major parks (Yoyogi, Shinjuku Gyoen). Justification: High urban sanitation and flood-control engineering. Limitations: Hot, humid summers with urban heat-island effects and lower green-space-per-capita than European peers. Confidence: High. Reference: https://www.kankyo.metro.tokyo.lg.jp/en/ | Verified: 2026-12-03.",
+        "c007": "Assessment: Most Michelin-starred restaurants globally, blend of historic temples and pop culture, and high respect for public order. Justification: Endless cultural and culinary depth. Limitations: Language barrier and strict social etiquette can make deep integration challenging for non-Japanese speakers. Confidence: High. Reference: https://www.gotokyo.org/en/ | Verified: 2026-12-03.",
+        "c008": "Assessment: Home to University of Tokyo and Tokyo Institute of Technology (Science Tokyo), plus rigorous public K-12 education. Justification: High STEM achievement and literacy. Limitations: High-pressure exam culture; international K-12 schools are expensive and have waitlists. Confidence: High. Reference: https://www.u-tokyo.ac.jp/en/ | Verified: 2026-12-03."
+      },
+      "questionAnswers": {
+        "q001": "Mandatory private/social insurance",
+        "q002": [
+          "Top-tier research hospitals",
+          "Low out-of-pocket costs",
+          "Short emergency wait times"
+        ],
+        "q003": "Language barrier in local clinics and complex paperwork; emergency ambulance hospital acceptance can occasionally take time during peak surges.",
+        "q004": "Top-tier global benchmark",
+        "q005": [
+          "Seismic or natural disaster exposure"
+        ],
+        "q006": "Integrated rail/metro & bus network",
+        "q007": [
+          "Major international hub airport",
+          "High-speed fiber broadband"
+        ],
+        "q008": "Manageable / Balanced",
+        "q009": "Monthly rents and everyday meals are remarkably reasonable for a global megacity, though floor areas are small and upfront lease fees are high.",
+        "q010": [
+          "Financial services & banking",
+          "Technology & AI/R&D",
+          "Energy, trade & logistics"
+        ],
+        "q011": "Local language essential for most roles",
+        "q012": "Subtropical / warm coastal",
+        "q013": [
+          "Clean air quality compliance",
+          "Strict waste recycling & circular economy"
+        ],
+        "q014": [
+          "Renowned culinary & dining scene",
+          "World-class museums & performing arts"
+        ],
+        "q015": "Polite, harmonious daily environment, though foreigners without Japanese fluency often remain in expat social bubbles.",
+        "q016": "Yes, multiple top-100 institutions"
+      }
+    },
+    {
+      "id": "s006",
+      "name": "Singapore",
+      "comment": "Sovereign island city-state and premier Asia-Pacific financial, logistics, and innovation hub known for safety, cleanliness, low taxes, and efficient governance. References: https://www.gov.sg/ | https://www.visitsingapore.com/",
+      "scores": {
+        "c001": 5,
+        "c002": 5,
+        "c003": 5,
+        "c004": 2,
+        "c005": 5,
+        "c006": 4,
+        "c007": 4,
+        "c008": 5
+      },
+      "cellComments": {
+        "c001": "Assessment: World-renowned healthcare combining public restructured hospitals (SGH, NUH) with private centers and CPF MediSave/MediShield Life for citizens/PRs. Justification: High clinical precision and rapid diagnostics. Limitations: Non-resident expats pay unsubsidized rates and require comprehensive private medical insurance. Confidence: High. Reference: https://www.moh.gov.sg/ | Verified: 2026-12-03.",
+        "c002": "Assessment: One of the safest cities globally with minimal violent crime, strict rule of law, and low corruption. Justification: Strong institutional governance and public security. Limitations: Strict legal penalties and limited civil/political protest freedoms compared to Western democracies. Confidence: High. Reference: https://www.police.gov.sg/ | Verified: 2026-12-03.",
+        "c003": "Assessment: Expanding MRT rail network, clean bus fleet, and Changi Airport (consistently ranked world's best). Justification: Seamless, affordable, air-conditioned transit. Limitations: Private car ownership is prohibitively expensive due to Certificate of Entitlement (COE) quotas. Confidence: High. Reference: https://www.lta.gov.sg/ | Verified: 2026-12-03.",
+        "c004": "Assessment: Low personal income taxes and affordable hawker center dining, offset by very high private condominium rents, imported goods, and international school fees. Justification: Expat housing and schooling drive steep household budgets. Limitations: Subsidized HDB housing is restricted primarily to citizens and eligible PRs. Confidence: High. Reference: https://www.singstat.gov.sg/ | Verified: 2026-12-03.",
+        "c005": "Assessment: Asia's premier wealth management, maritime, biotech, and regional tech headquarters hub with English as the working language. Justification: High salaries, low taxes, and pro-business regulation. Limitations: Tightening Employment Pass (COMPASS) points criteria for foreign hires. Confidence: High. Reference: https://www.edb.gov.sg/ | Verified: 2026-12-03.",
+        "c006": "Assessment: 'City in a Garden' urban greening, Gardens by the Bay, clean waterways, and strong water recycling (NEWater). Justification: Exemplary tropical urban planning. Limitations: Year-round equatorial heat and high humidity, plus occasional regional transboundary haze. Confidence: High. Reference: https://www.nparks.gov.sg/ | Verified: 2026-12-03.",
+        "c007": "Assessment: UNESCO-recognized hawker food culture, multicultural Chinese-Malay-Indian-Eurasian heritage, and easy regional travel gateway. Justification: English lingua franca makes daily life frictionless. Limitations: Compact geography can feel repetitive over many years. Confidence: High. Reference: https://www.visitsingapore.com/ | Verified: 2026-12-03.",
+        "c008": "Assessment: Home to National University of Singapore (NUS) and Nanyang Technological University (NTU), both top-20/30 globally, plus top PISA K-12 outcomes. Justification: Elite academic rigor. Limitations: High academic pressure in local schools; international schools carry steep tuition. Confidence: High. Reference: https://www.nus.edu.sg/ | Verified: 2026-12-03."
+      },
+      "questionAnswers": {
+        "q001": "Hybrid public-private system",
+        "q002": [
+          "Top-tier research hospitals",
+          "Short emergency wait times",
+          "High English-speaking practitioner availability"
+        ],
+        "q003": "Subsidized public healthcare is reserved for citizens and Permanent Residents; Employment Pass holders must rely on employer or private insurance.",
+        "q004": "Top-tier global benchmark",
+        "q005": [
+          "Minimal notable risks"
+        ],
+        "q006": "Integrated rail/metro & bus network",
+        "q007": [
+          "Major international hub airport",
+          "High-speed fiber broadband"
+        ],
+        "q008": "Severe affordability crisis",
+        "q009": "Private rental condos, car ownership (COE), and international schools are very expensive, though hawker meals and income taxes are low.",
+        "q010": [
+          "Financial services & banking",
+          "Technology & AI/R&D",
+          "Energy, trade & logistics",
+          "Life sciences & pharmaceuticals"
+        ],
+        "q011": "English is primary business language",
+        "q012": "Tropical / humid year-round",
+        "q013": [
+          "High urban green space access",
+          "Carbon-neutrality targets & transit electrification",
+          "Strict waste recycling & circular economy"
+        ],
+        "q014": [
+          "Renowned culinary & dining scene",
+          "High international expat diversity"
+        ],
+        "q015": "English is spoken everywhere and multicultural harmony is prioritized, creating an ultra-smooth transition for international professionals.",
+        "q016": "Yes, multiple top-100 institutions"
+      }
+    },
+    {
+      "id": "s007",
+      "name": "Sydney, Australia",
+      "comment": "Australia's largest city and financial capital, celebrated for its iconic harbor, beaches, outdoor lifestyle, strong economy, and top-ranked universities. References: https://www.cityofsydney.nsw.gov.au/ | https://www.sydney.com/",
+      "scores": {
+        "c001": 5,
+        "c002": 4,
+        "c003": 4,
+        "c004": 2,
+        "c005": 5,
+        "c006": 4,
+        "c007": 5,
+        "c008": 5
+      },
+      "cellComments": {
+        "c001": "Assessment: Universal Medicare coverage supported by major teaching hospitals (Royal Prince Alfred, St Vincent's) and private hospital networks. Justification: High clinical quality and life expectancy. Limitations: Emergency department and elective surgery wait times in public hospitals; out-of-pocket GP gap fees increasingly common. Confidence: High. Reference: https://www.health.nsw.gov.au/ | Verified: 2026-12-03.",
+        "c002": "Assessment: Low violent crime, strict gun control, and stable governance. Justification: Safe harbor and coastal suburbs. Limitations: Localized property crime and surf/rip-current coastal hazards for unaccustomed swimmers. Confidence: High. Reference: https://www.bocsar.nsw.gov.au/ | Verified: 2026-12-03.",
+        "c003": "Assessment: Expanding driverless Sydney Metro network, suburban trains, ferries, and light rail, plus Sydney Kingsford Smith Airport. Justification: Major recent rail expansion (Metro City & Southwest) has transformed cross-harbor transit. Limitations: Heavy road traffic congestion and toll roads in western suburbs. Confidence: High. Reference: https://transportnsw.info/ | Verified: 2026-12-03.",
+        "c004": "Assessment: Consistently ranked among the world's least affordable housing markets relative to median household income. Justification: High median house prices and competitive inner-ring rents. Limitations: High childcare and housing costs challenge single-income households. Confidence: High. Reference: https://www.abs.gov.au/ | Verified: 2026-12-03.",
+        "c005": "Assessment: Australia's commercial and financial powerhouse with regional APAC headquarters in banking, fintech, tech, and media. Justification: Deepest executive and corporate job market in Oceania. Limitations: High cost of living erodes nominal wage advantage. Confidence: High. Reference: https://www.investment.nsw.gov.au/ | Verified: 2026-12-03.",
+        "c006": "Assessment: Sunny humid-subtropical climate, over 100 harbor and ocean beaches (Bondi, Manly), and surrounding national parks (Blue Mountains, Royal National Park). Justification: Unmatched coastal environment. Limitations: Periodic bushfire smoke risks and intense UV radiation. Confidence: High. Reference: https://www.environment.nsw.gov.au/ | Verified: 2026-12-03.",
+        "c007": "Assessment: Iconic Sydney Opera House, vibrant Asia-Pacific food scene, and year-round outdoor fitness/beach culture. Justification: High lifestyle appeal and multicultural diversity (>40% overseas-born). Limitations: Lockout-era lingering effects mean late-night nightlife is quieter than European capitals. Confidence: High. Reference: https://www.sydney.com/ | Verified: 2026-12-03.",
+        "c008": "Assessment: Home to University of Sydney and UNSW Sydney (both top-20/50 global benchmarks), plus selective public and private schools. Justification: Strong research and graduate employability. Limitations: High international tuition and competitive selective-school entry. Confidence: High. Reference: https://www.sydney.edu.au/ | Verified: 2026-12-03."
+      },
+      "questionAnswers": {
+        "q001": "Hybrid public-private system",
+        "q002": [
+          "Top-tier research hospitals",
+          "Low out-of-pocket costs",
+          "High English-speaking practitioner availability"
+        ],
+        "q003": "Bulk-billed (zero-fee) GP visits have declined, leading to moderate out-of-pocket gap fees; temporary visa holders need private health insurance.",
+        "q004": "Above average / Safe",
+        "q005": [
+          "Seismic or natural disaster exposure",
+          "Petty theft in tourist zones"
+        ],
+        "q006": "Mixed transit and private vehicle",
+        "q007": [
+          "Major international hub airport",
+          "Extensive protected bike lanes"
+        ],
+        "q008": "Severe affordability crisis",
+        "q009": "Median house prices and inner-harbor rents are among the highest globally relative to local incomes, alongside costly private tolls and childcare.",
+        "q010": [
+          "Financial services & banking",
+          "Technology & AI/R&D",
+          "Energy, trade & logistics"
+        ],
+        "q011": "English is primary business language",
+        "q012": "Subtropical / warm coastal",
+        "q013": [
+          "High urban green space access",
+          "Clean air quality compliance"
+        ],
+        "q014": [
+          "Immediate access to mountains/ocean/nature",
+          "Renowned culinary & dining scene",
+          "High international expat diversity"
+        ],
+        "q015": "Active, outdoors-oriented social life centered around beaches, cafés, and neighborhood sport.",
+        "q016": "Yes, multiple top-100 institutions"
+      }
+    },
+    {
+      "id": "s008",
+      "name": "Vancouver, Canada",
+      "comment": "Pacific coastal metropolis in British Columbia prized for dramatic mountain-and-ocean scenery, mild Canadian climate, multiculturalism, and clean energy. References: https://vancouver.ca/ | https://www.destinationvancouver.com/",
+      "scores": {
+        "c001": 4,
+        "c002": 4,
+        "c003": 4,
+        "c004": 2,
+        "c005": 4,
+        "c006": 5,
+        "c007": 4,
+        "c008": 4
+      },
+      "cellComments": {
+        "c001": "Assessment: Publicly funded British Columbia Medical Services Plan (MSP) with zero premiums for residents and strong tertiary care (Vancouver General Hospital). Justification: Universal medically necessary care. Limitations: Severe family doctor shortages, long emergency room wait times, and specialist backlogs. Confidence: High. Reference: https://www2.gov.bc.ca/gov/content/health | Verified: 2026-12-03.",
+        "c002": "Assessment: Low firearm violence and stable governance compared to US peer cities. Justification: Safe residential neighborhoods and transit. Limitations: Visible street disorder and opioid crisis concentrated in the Downtown Eastside (DTES), plus property theft. Confidence: High. Reference: https://vpd.ca/ | Verified: 2026-12-03.",
+        "c003": "Assessment: Automated SkyTrain rapid transit, SeaBus, Seawall pedestrian/bike network, and YVR trans-Pacific hub airport. Justification: High walkability and transit share in the city core. Limitations: Regional commuter rail is limited compared to European cities. Confidence: High. Reference: https://www.translink.ca/ | Verified: 2026-12-03.",
+        "c004": "Assessment: North America's least affordable housing market relative to local incomes, with high rents, property taxes, and grocery costs. Justification: Chronic supply constraints between mountains, ocean, and Agricultural Land Reserve. Limitations: Local salaries lag Seattle/San Francisco despite comparable living costs. Confidence: High. Reference: https://www.cmhc-schl.gc.ca/ | Verified: 2026-12-03.",
+        "c005": "Assessment: Growing tech, visual effects/film ('Hollywood North'), clean energy, natural resources, and Pacific trade port economy. Justification: Strong proximity to US West Coast tech ecosystem. Limitations: Lower compensation than US tech hubs and smaller corporate headquarters base than Toronto. Confidence: High. Reference: https://vancouvereconomic.com/ | Verified: 2026-12-03.",
+        "c006": "Assessment: Stanley Park, North Shore mountains, oceanfront beaches, clean air, and ~98% hydroelectric electricity grid in BC. Justification: Exceptional natural setting and low carbon footprint. Limitations: Persistent autumn/winter rain ('Raincouver') and occasional late-summer wildfire smoke. Confidence: High. Reference: https://vancouver.ca/green-vancouver.aspx | Verified: 2026-12-03.",
+        "c007": "Assessment: Deeply multicultural society with prominent East and South Asian communities, exceptional Asian dining, and year-round skiing/hiking/kayaking. Justification: High tolerance and outdoor lifestyle. Limitations: Reputed social reserve ('Vancouver freeze') can make forming close friendships slow. Confidence: High. Reference: https://www.destinationvancouver.com/ | Verified: 2026-12-03.",
+        "c008": "Assessment: Home to University of British Columbia (UBC, consistently top-40 globally) and Simon Fraser University, plus solid public schools. Justification: High academic quality and research output. Limitations: Public school overcrowding in fast-growing neighborhoods and high childcare waitlists. Confidence: High. Reference: https://www.ubc.ca/ | Verified: 2026-12-03."
+      },
+      "questionAnswers": {
+        "q001": "Universal public healthcare",
+        "q002": [
+          "Top-tier research hospitals",
+          "Low out-of-pocket costs",
+          "High English-speaking practitioner availability"
+        ],
+        "q003": "Acute shortage of primary care family physicians and long ER/specialist waitlists; dental and prescription drugs are not covered under basic MSP.",
+        "q004": "Above average / Safe",
+        "q005": [
+          "Seismic or natural disaster exposure",
+          "Petty theft in tourist zones"
+        ],
+        "q006": "Integrated rail/metro & bus network",
+        "q007": [
+          "Major international hub airport",
+          "Extensive protected bike lanes",
+          "High-speed fiber broadband"
+        ],
+        "q008": "Severe affordability crisis",
+        "q009": "Housing purchase prices and rents are among the highest in North America while local salaries trail US West Coast peers.",
+        "q010": [
+          "Technology & AI/R&D",
+          "Energy, trade & logistics"
+        ],
+        "q011": "English is primary business language",
+        "q012": "Temperate oceanic / mild",
+        "q013": [
+          "High urban green space access",
+          "Clean air quality compliance",
+          "Carbon-neutrality targets & transit electrification"
+        ],
+        "q014": [
+          "Immediate access to mountains/ocean/nature",
+          "Renowned culinary & dining scene",
+          "High international expat diversity"
+        ],
+        "q015": "Welcoming multicultural diversity and outdoor-oriented community, though newcomers often note a polite but reserved social culture.",
+        "q016": "Yes, at least one top-100 institution"
+      }
+    },
+    {
+      "id": "s009",
+      "name": "Calgary, Canada",
+      "comment": "Alberta's economic hub and gateway to the Canadian Rockies, consistently ranked top-5 in the EIU Global Liveability Index for healthcare, education, stability, and relative affordability. References: https://www.calgary.ca/ | https://www.visitcalgary.com/",
+      "scores": {
+        "c001": 4,
+        "c002": 4,
+        "c003": 3,
+        "c004": 4,
+        "c005": 4,
+        "c006": 4,
+        "c007": 4,
+        "c008": 4
+      },
+      "cellComments": {
+        "c001": "Assessment: Universal Alberta Health Care Insurance Plan (AHCIP) with modern facilities like Foothills Medical Centre and South Health Campus. Justification: Comprehensive public coverage with zero provincial sales tax on health-adjacent goods. Limitations: Emergency room wait times and specialist queues reflect broader Canadian healthcare pressures. Confidence: High. Reference: https://www.alberta.ca/ahcip | Verified: 2026-12-03.",
+        "c002": "Assessment: Low violent crime, high institutional stability, and well-funded emergency services. Justification: High EIU stability score. Limitations: Transit-corridor social disorder and vehicle theft require standard urban precautions. Confidence: High. Reference: https://www.calgary.ca/cps.html | Verified: 2026-12-03.",
+        "c003": "Assessment: CTrain light rail (with downtown Free Fare Zone), Plus-15 elevated skywalk network for winter walking, and YYC international airport. Justification: Functional radial LRT and climate-sheltered downtown walkways. Limitations: Low-density suburban sprawl requires a car for most errands outside the core. Confidence: High. Reference: https://www.calgarytransit.com/ | Verified: 2026-12-03.",
+        "c004": "Assessment: Substantially more affordable housing than Vancouver or Toronto, paired with high median household incomes and no provincial sales tax (5% federal GST only). Justification: Strong purchasing power and homeownership attainability. Limitations: Rapid interprovincial migration has pushed rents upward from historical lows. Confidence: High. Reference: https://www.creb.com/ | Verified: 2026-12-03.",
+        "c005": "Assessment: Canada's energy and engineering headquarters, rapidly diversifying into fintech, logistics, agribusiness, and aerospace. Justification: Highest concentration of corporate head offices per capita in Canada and high wages. Limitations: Historical sensitivity to global oil and gas price cycles. Confidence: High. Reference: https://www.calgaryeconomicdevelopment.com/ | Verified: 2026-12-03.",
+        "c006": "Assessment: Canada's sunniest major city (~333 sunny days/year), extensive Bow River pathway network, and 1-hour proximity to Banff National Park. Justification: Clean air and mountain access. Limitations: Long, frigid winters (tempered by warm Chinook winds) and summer hailstorms/wildfire smoke. Confidence: High. Reference: https://www.calgary.ca/environment.html | Verified: 2026-12-03.",
+        "c007": "Assessment: Famous Calgary Stampede, vibrant craft brewing and dining scene, high volunteerism, and fast-growing immigrant diversity. Justification: Friendly, entrepreneurial community spirit. Limitations: Smaller high-arts and theater ecosystem than Toronto or Montreal. Confidence: High. Reference: https://www.visitcalgary.com/ | Verified: 2026-12-03.",
+        "c008": "Assessment: University of Calgary (strong research university), Mount Royal University, and high-performing Alberta K-12 public/separate school boards. Justification: Strong STEM and energy-transition research programs. Limitations: Provincial funding per student has faced pressure amid rapid enrollment growth. Confidence: High. Reference: https://www.ucalgary.ca/ | Verified: 2026-12-03."
+      },
+      "questionAnswers": {
+        "q001": "Universal public healthcare",
+        "q002": [
+          "Top-tier research hospitals",
+          "Low out-of-pocket costs",
+          "High English-speaking practitioner availability"
+        ],
+        "q003": "Hospital emergency wait times and primary care physician availability have tightened due to rapid population growth.",
+        "q004": "Above average / Safe",
+        "q005": [
+          "Minimal notable risks"
+        ],
+        "q006": "Automobile-centric",
+        "q007": [
+          "Major international hub airport",
+          "High-speed fiber broadband"
+        ],
+        "q008": "Manageable / Balanced",
+        "q009": "High median salaries, zero provincial sales tax, and attainable single-family/townhome prices deliver strong purchasing power compared to Vancouver or Toronto.",
+        "q010": [
+          "Energy, trade & logistics",
+          "Technology & AI/R&D",
+          "Financial services & banking"
+        ],
+        "q011": "English is primary business language",
+        "q012": "Continental with four distinct seasons",
+        "q013": [
+          "High urban green space access",
+          "Clean air quality compliance"
+        ],
+        "q014": [
+          "Immediate access to mountains/ocean/nature",
+          "High international expat diversity"
+        ],
+        "q015": "Open, friendly prairie-meets-mountain culture where newcomers integrate quickly through workplaces, community associations, and outdoor recreation.",
+        "q016": "Strong regional universities"
+      }
+    },
+    {
+      "id": "s010",
+      "name": "Auckland, New Zealand",
+      "comment": "New Zealand's largest city and economic hub, straddling two harbors with mild maritime weather, Polynesian-Māori-European cultural fusion, and outdoor access. References: https://www.aucklandcouncil.govt.nz/ | https://www.aucklandnz.com/",
+      "scores": {
+        "c001": 4,
+        "c002": 4,
+        "c003": 3,
+        "c004": 3,
+        "c005": 4,
+        "c006": 5,
+        "c007": 4,
+        "c008": 4
+      },
+      "cellComments": {
+        "c001": "Assessment: Tax-funded public healthcare (Health New Zealand / Te Whatu Ora) plus no-fault Accident Compensation Corporation (ACC) injury coverage for everyone in NZ. Justification: Comprehensive emergency and accident protection. Limitations: GP co-payments apply and public specialist waitlists can be lengthy without private insurance. Confidence: High. Reference: https://www.tewhatuora.govt.nz/ | Verified: 2026-12-03.",
+        "c002": "Assessment: High institutional transparency, low gun violence, and political stability. Justification: New Zealand ranks top-5 in Transparency International CPI and Global Peace Index. Limitations: Retail theft and youth crime spikes in parts of the CBD/suburbs, plus volcanic field/storm hazard planning. Confidence: High. Reference: https://www.police.govt.nz/ | Verified: 2026-12-03.",
+        "c003": "Assessment: Busways, suburban rail, Hauraki Gulf ferries, and City Rail Link (CRL) tunnel project improving CBD rail capacity. Justification: Ferry network and CRL modernization enhance core mobility. Limitations: Historically car-dependent suburban layout with rush-hour motorway bottlenecks and no airport rail link. Confidence: High. Reference: https://at.govt.nz/ | Verified: 2026-12-03.",
+        "c004": "Assessment: High housing costs and supermarket/imported goods prices relative to New Zealand wages, though housing price-to-income ratios have moderated from 2021 peaks. Justification: Island geography raises imported consumer prices. Limitations: Lower salaries than Sydney or Melbourne incentivize trans-Tasman migration. Confidence: High. Reference: https://www.stats.govt.nz/ | Verified: 2026-12-03.",
+        "c005": "Assessment: Commercial heart of New Zealand accounting for ~38% of national GDP across tech, marine engineering, film, finance, and agribusiness. Justification: Best career breadth in New Zealand with strong work-life balance. Limitations: Smaller market scale and lower pay compared to Australian state capitals. Confidence: High. Reference: https://www.aucklandnz.com/business | Verified: 2026-12-03.",
+        "c006": "Assessment: 'City of Sails' surrounded by Hauraki Gulf islands, Waitākere Ranges rainforest, black-sand surf beaches, and clean maritime air. Justification: Exceptional natural beauty and renewable national electricity grid (>80% renewable). Limitations: High rainfall and occasional subtropical cyclone remnants. Confidence: High. Reference: https://www.aucklandcouncil.govt.nz/environment/ | Verified: 2026-12-03.",
+        "c007": "Assessment: World's largest Polynesian city alongside Māori, European, and Asian communities, sailing culture, and relaxed pace of life. Justification: Warm, inclusive, and nature-focused lifestyle. Limitations: Geographic isolation (long-haul flights to Europe/North America) and quieter late-night urban core. Confidence: High. Reference: https://www.aucklandnz.com/ | Verified: 2026-12-03.",
+        "c008": "Assessment: Home to University of Auckland (top-100 global benchmark) and Auckland University of Technology, plus strong public and international schools. Justification: High-quality tertiary education and English-medium schooling. Limitations: Early childhood education fees can be high before 20-hours-free subsidies kick in at age 3. Confidence: High. Reference: https://www.auckland.ac.nz/en.html | Verified: 2026-12-03."
+      },
+      "questionAnswers": {
+        "q001": "Universal public healthcare",
+        "q002": [
+          "Low out-of-pocket costs",
+          "High English-speaking practitioner availability"
+        ],
+        "q003": "GP visits carry moderate co-payments (~NZD 50-70) and elective specialist waitlists encourage supplemental private medical cover.",
+        "q004": "Above average / Safe",
+        "q005": [
+          "Seismic or natural disaster exposure",
+          "Petty theft in tourist zones"
+        ],
+        "q006": "Automobile-centric",
+        "q007": [
+          "Major international hub airport"
+        ],
+        "q008": "High cost pressure",
+        "q009": "Housing prices and imported consumer goods are expensive relative to local NZ salaries, though cooling house prices have eased pressure slightly.",
+        "q010": [
+          "Financial services & banking",
+          "Technology & AI/R&D",
+          "Energy, trade & logistics"
+        ],
+        "q011": "English is primary business language",
+        "q012": "Temperate oceanic / mild",
+        "q013": [
+          "High urban green space access",
+          "Clean air quality compliance"
+        ],
+        "q014": [
+          "Immediate access to mountains/ocean/nature",
+          "High international expat diversity"
+        ],
+        "q015": "Relaxed, egalitarian Kiwi culture with strong outdoor and community orientation; geographic distance from the northern hemisphere is the main adjustment.",
+        "q016": "Yes, at least one top-100 institution"
+      }
+    }
+  ],
+  "journalEntries": [
+    {
+      "id": "j001",
+      "datetime": "2026-12-03T09:00",
+      "type": "Methodology & Scope / Candidate Selection",
+      "notes": "Selected 10 globally recognized benchmark cities across Europe (Vienna, Zurich, Copenhagen), Asia-Pacific (Melbourne, Tokyo, Singapore, Sydney, Auckland), and North America (Vancouver, Calgary) based on recurring top-10 appearances in Economist Intelligence Unit (EIU), Mercer, and Monocle livability studies.",
+      "relatedTo": [
+        "s001",
+        "s002",
+        "s003",
+        "s004",
+        "s005",
+        "s006",
+        "s007",
+        "s008",
+        "s009",
+        "s010"
+      ],
+      "relatedCriteria": [
+        "c001",
+        "c002",
+        "c003",
+        "c004",
+        "c005",
+        "c006",
+        "c007",
+        "c008"
+      ]
+    },
+    {
+      "id": "j002",
+      "datetime": "2026-12-03T09:20",
+      "type": "Research & Evidence / Comparative Findings",
+      "notes": "Housing affordability (c004) emerges as the primary differentiator among otherwise high-scoring cities: Vienna (4/5) and Tokyo (4/5) outperform Zurich (2/5), Singapore (2/5), Sydney (2/5), and Vancouver (2/5) due to Vienna's municipal housing stock and Tokyo's permissive zoning supply.",
+      "relatedTo": [
+        "s001",
+        "s002",
+        "s005",
+        "s006",
+        "s007",
+        "s008"
+      ],
+      "relatedCriteria": [
+        "c004"
+      ]
+    },
+    {
+      "id": "j003",
+      "datetime": "2026-12-03T09:40",
+      "type": "Risks & Limitations / Evidence Gaps",
+      "notes": "Static municipal scores do not capture individual visa eligibility, personal tax residency treaties, or micro-neighborhood variance. Real-time 2026 rental asking prices and public hospital wait times fluctuate quarterly and should be verified prior to relocation.",
+      "relatedTo": [
+        "s001",
+        "s002",
+        "s003",
+        "s004",
+        "s005",
+        "s006",
+        "s007",
+        "s008",
+        "s009",
+        "s010"
+      ],
+      "relatedCriteria": [
+        "c001",
+        "c004",
+        "c005"
+      ]
+    },
+    {
+      "id": "j004",
+      "datetime": "2026-12-03T10:00",
+      "type": "Architecture & Recommendations / Decision Guidance",
+      "notes": "Weighted Healthcare (5) and Safety/Stability (5) highest as foundational livability requirements, followed by Infrastructure/Transit (4.5) and Affordability (4.5). Users prioritizing English-only workplaces should filter for Melbourne, Sydney, Singapore, Vancouver, Calgary, or Auckland.",
+      "relatedTo": [
+        "s004",
+        "s006",
+        "s007",
+        "s008",
+        "s009",
+        "s010"
+      ],
+      "relatedCriteria": [
+        "c001",
+        "c002",
+        "c003",
+        "c004",
+        "c005"
+      ]
+    }
+  ],
+  "nextId": 11
+}
