@@ -1,0 +1,1299 @@
+{
+  "format": "universal-evaluation",
+  "version": 3,
+  "title": "اشهر عشر اكلات مصرية Evaluation",
+  "context": "نطاق المقارنة: عشرة أطباق مصرية شائعة الذكر في أدلة الطعام، وليست قائمة ترتيب إحصائي. المنهج: اختيار تحريري متنوع بين الشارع والإفطار والمنزل والمناسبات والحلوى، ثم تطبيق ثمانية معايير مرجحة ودرجات تقديرية 0–5 على أوصاف منشورة. التوثيق وصفّي وليس إثباتاً لأسعار أو انتشار أو تفوق غذائي. تاريخ البحث: 2026-12-03. بعض الأطباق مشتركة إقليمياً، وأشكال الوصفات تختلف.",
+  "rankingSummaryNotes": "التقييم لا يساوي ترتيباً موضوعياً للأكثر شعبية؛ يرجح الأطباق اليومية الموثقة ومتعددة السياقات عند هذه الأوزان. يجب استخدام الترتيب الناتج كنقطة انطلاق قابلة للتعديل، مع استطلاع شعبي وبيانات محلية قبل أي ادعاء ترتيب نهائي. المصادر: https://www.lonelyplanet.com/articles/what-to-eat-and-drink-in-egypt ؛ https://www.tasteatlas.com/best-dishes-in-cairo ؛ https://www.tasteatlas.com/best-rated-dishes-in-egypt ؛ https://www.tasteatlas.com/best-rated-street-food-in-egypt ؛ https://egyvacations.com/experience-traditional-egyptian-food/ ؛ https://www.egyptlover.com/en/culture/cuisine/egyptian-food/",
+  "criteria": [
+    {
+      "id": "c001",
+      "name": "الارتباط بالهوية المصرية",
+      "weight": 5,
+      "comment": "قيّم وضوح ارتباط الطبق بالمطبخ المصري وتوثيقه في مراجع الطعام؛ لا تفترض انفراد مصر بالأصل التاريخي. 0 بلا دليل، 3 ارتباط موثق، 5 حضور راسخ في عدة مراجع."
+    },
+    {
+      "id": "c002",
+      "name": "الحضور في أدلة الأكلات الشهيرة",
+      "weight": 5,
+      "comment": "قيّم تكرار ذكر الطبق في أدلة الطعام المصري المستقلة، لا عدد المبيعات أو ترتيب شعبية سكاني. 0 غياب، 3 ذكر في دليل، 5 ذكر متكرر في عدة أدلة. الدرجة تقدير تحريري وليست إحصاء."
+    },
+    {
+      "id": "c003",
+      "name": "الانتشار وسهولة العثور عليه",
+      "weight": 4,
+      "comment": "قيّم نمط التوفر المتوقع في البيوت أو المطاعم أو الشارع كما تصفه المصادر. لا تضع أرقام فروع أو أسعار غير موثقة؛ 5 واسع يومياً، 3 متاح لكن حسب السياق، 1 متخصص."
+    },
+    {
+      "id": "c004",
+      "name": "سهولة التحضير والعملية",
+      "weight": 3,
+      "comment": "قيّم عدد المكونات والخطوات والوقت النسبي والخبرة المطلوبة بشكل نوعي فقط؛ 5 بسيط ومرن، 3 متوسط، 1 معقد. لا تستنتج مدة دقيقة دون وصفة محددة."
+    },
+    {
+      "id": "c005",
+      "name": "ملاءمة الميزانية والمكونات",
+      "weight": 3,
+      "comment": "قيّم الاعتماد النسبي على البقول والحبوب مقابل اللحوم والمكونات المتخصصة، دون أسعار سوقية. 5 مكونات اعتيادية قليلة الكلفة نسبياً، 3 متوسطة، 1 متخصصة أو مكلفة غالباً."
+    },
+    {
+      "id": "c006",
+      "name": "المرونة الغذائية وإدارة مسببات الحساسية",
+      "weight": 4,
+      "comment": "قيّم قابلية تعديل الوصفة للنباتيين ووضوح مخاطر القمح والسمسم والألبان والمكسرات والفول واللحوم. ليست شهادة أمان غذائي؛ تحقق من المكونات والتلوث المتبادل لكل مطبخ."
+    },
+    {
+      "id": "c007",
+      "name": "ملاءمة المناسبات والتقديم",
+      "weight": 2,
+      "comment": "قيّم تنوع مناسبات تقديم الطبق بين إفطار ووجبة يومية وضيافة واحتفال؛ 5 مناسب للضيافة/الاحتفال بوضوح، 3 غالباً يومي، 1 محدود."
+    },
+    {
+      "id": "c008",
+      "name": "توثيق الوصفة وإمكانية التحقق",
+      "weight": 4,
+      "comment": "قيّم توفر وصف ومرجع واضحين للطبق ومكوناته. 5 عدة مصادر تصف الطبق، 3 مصدر واضح، 1 وصف غير كافٍ. لا تعني الدرجة صحة كل ادعاء تاريخي."
+    }
+  ],
+  "questions": [
+    {
+      "id": "q001",
+      "criterionId": "c001",
+      "text": "ما مستوى وضوح الهوية المصرية لهذا الطبق؟",
+      "type": "single",
+      "choices": [
+        "راسخ في المطبخ المصري",
+        "مشترك إقليمياً مع حضور مصري",
+        "ارتباط مصري محدود",
+        "غير متحقق"
+      ],
+      "modelAnswer": "الأقوى ارتباط موثق ومتكرر بالمطبخ المصري؛ المشاركة الإقليمية لا تلغي الهوية المحلية. ابحث عن وصف الطبق لا عن حكايات منشأ غير مثبتة. مراجع منهجية: https://www.lonelyplanet.com/articles/what-to-eat-and-drink-in-egypt ؛ https://www.tasteatlas.com/best-rated-dishes-in-egypt"
+    },
+    {
+      "id": "q002",
+      "criterionId": "c001",
+      "text": "ما أدلة الهوية الثقافية التي يمكن الاستناد إليها؟",
+      "type": "multiple",
+      "choices": [
+        "أدلة طعام مستقلة",
+        "وصف وصفة مصرية",
+        "ذكر سياق اجتماعي أو محلي",
+        "لا يوجد دليل كافٍ"
+      ],
+      "modelAnswer": "الأفضل تعدد أنواع الأدلة المستقلة، ولا يكفي ادعاء المنشأ. تحقق من سياق كل رابط. مراجع منهجية: https://www.lonelyplanet.com/articles/what-to-eat-and-drink-in-egypt ؛ https://www.tasteatlas.com/best-rated-dishes-in-egypt"
+    },
+    {
+      "id": "q003",
+      "criterionId": "c001",
+      "text": "اشرح كيف يمثل الطبق الثقافة الغذائية المصرية.",
+      "type": "text",
+      "choices": [],
+      "modelAnswer": "مثال قوي: يرد الطبق في دليلين للطعام المصري مع وصف مكوناته وسياق تناوله؛ لا يمكن الجزم بحصرية منشئه. أرفق الروابط وحدد ما ثبت وما بقي مجهولاً. مراجع منهجية: https://www.lonelyplanet.com/articles/what-to-eat-and-drink-in-egypt ؛ https://www.tasteatlas.com/best-rated-dishes-in-egypt"
+    },
+    {
+      "id": "q004",
+      "criterionId": "c002",
+      "text": "ما قوة ظهور الطبق في الأدلة المرجعية المستخدمة؟",
+      "type": "single",
+      "choices": [
+        "متكرر في عدة أدلة",
+        "مذكور في دليل واحد",
+        "لم يظهر في الأدلة المختارة",
+        "غير متحقق"
+      ],
+      "modelAnswer": "تكرار الذكر في مصادر مستقلة أقوى من مصدر واحد؛ لا تحول ذلك إلى ترتيب إحصائي للشعبية. مراجع منهجية: https://www.lonelyplanet.com/articles/what-to-eat-and-drink-in-egypt ؛ https://www.tasteatlas.com/best-rated-dishes-in-egypt"
+    },
+    {
+      "id": "q005",
+      "criterionId": "c002",
+      "text": "أي أنواع المصادر تؤيد حضور الطبق؟",
+      "type": "multiple",
+      "choices": [
+        "دليل سفر تحريري",
+        "موسوعة أطعمة",
+        "دليل طعام سياحي",
+        "لا توجد مصادر مباشرة"
+      ],
+      "modelAnswer": "الأقوى تعدد أنواع المصادر مع صفحات تصف الطبق بالاسم؛ اختلاف الجمهور والمنهجية يحد من المقارنة. مراجع منهجية: https://www.lonelyplanet.com/articles/what-to-eat-and-drink-in-egypt ؛ https://www.tasteatlas.com/best-rated-dishes-in-egypt"
+    },
+    {
+      "id": "q006",
+      "criterionId": "c002",
+      "text": "ما حدود الاستدلال على الشهرة من المصادر المتاحة؟",
+      "type": "text",
+      "choices": [],
+      "modelAnswer": "مثال قوي: ورد الطبق في ثلاثة أدلة وصفية، لكن لا توجد عينة ممثلة من المستهلكين أو بيانات مبيعات، لذا لا يمكن الجزم بترتيبه السكاني. مراجع منهجية: https://www.lonelyplanet.com/articles/what-to-eat-and-drink-in-egypt ؛ https://www.tasteatlas.com/best-rated-dishes-in-egypt"
+    },
+    {
+      "id": "q007",
+      "criterionId": "c003",
+      "text": "ما نمط توفر الطبق الأكثر ترجيحاً؟",
+      "type": "single",
+      "choices": [
+        "شائع يومياً",
+        "متاح في سياقات متعددة",
+        "مرتبط بمناسبات أو مطاعم متخصصة",
+        "غير متحقق"
+      ],
+      "modelAnswer": "الشائع يومياً أقوى لسهولة الوصول؛ تحقق من اختلاف المناطق والمواسم ولا تستنتج توفره في كل مدينة. مراجع منهجية: https://www.lonelyplanet.com/articles/what-to-eat-and-drink-in-egypt ؛ https://www.tasteatlas.com/best-rated-dishes-in-egypt"
+    },
+    {
+      "id": "q008",
+      "criterionId": "c003",
+      "text": "أين يُقدَّم الطبق عادة بحسب الأدلة؟",
+      "type": "multiple",
+      "choices": [
+        "المنزل",
+        "مطاعم أو محلات",
+        "أكشاك أو طعام شارع",
+        "مناسبات",
+        "غير متحقق"
+      ],
+      "modelAnswer": "تعدد قنوات التقديم يشير إلى سهولة وصول أعلى؛ تأكد من النص المرجعي لا من الافتراض. مراجع منهجية: https://www.lonelyplanet.com/articles/what-to-eat-and-drink-in-egypt ؛ https://www.tasteatlas.com/best-rated-dishes-in-egypt"
+    },
+    {
+      "id": "q009",
+      "criterionId": "c003",
+      "text": "صف حدود التوفر الجغرافي أو الموسمي.",
+      "type": "text",
+      "choices": [],
+      "modelAnswer": "مثال قوي: يقدم في المنازل ومحلات الطعام في مدن عديدة وفق الأدلة، لكن لا تتوفر بيانات انتشار حسب المحافظة أو الموسم. مراجع منهجية: https://www.lonelyplanet.com/articles/what-to-eat-and-drink-in-egypt ؛ https://www.tasteatlas.com/best-rated-dishes-in-egypt"
+    },
+    {
+      "id": "q010",
+      "criterionId": "c004",
+      "text": "كيف تصنف تعقيد التحضير بصورة نوعية؟",
+      "type": "single",
+      "choices": [
+        "بسيط",
+        "متوسط",
+        "مرتفع",
+        "غير متحقق"
+      ],
+      "modelAnswer": "الأفضل عملياً البسيط مع خطوات ومكونات قليلة؛ تختلف النتيجة حسب الوصفة وحجم التحضير. مراجع منهجية: https://www.lonelyplanet.com/articles/what-to-eat-and-drink-in-egypt ؛ https://www.tasteatlas.com/best-rated-dishes-in-egypt"
+    },
+    {
+      "id": "q011",
+      "criterionId": "c004",
+      "text": "ما العوامل التي تؤثر على سهولة التحضير؟",
+      "type": "multiple",
+      "choices": [
+        "عدد مراحل الطهي",
+        "وقت التسوية أو النقع",
+        "الحشو أو الفرد اليدوي",
+        "الحاجة إلى مهارة أو معدات",
+        "غير متحقق"
+      ],
+      "modelAnswer": "كلما قلّت الخطوات المتخصصة كان التحضير أسهل؛ لا تختر أزمنة محددة دون وصفة قابلة للتحقق. مراجع منهجية: https://www.lonelyplanet.com/articles/what-to-eat-and-drink-in-egypt ؛ https://www.tasteatlas.com/best-rated-dishes-in-egypt"
+    },
+    {
+      "id": "q012",
+      "criterionId": "c004",
+      "text": "اشرح خطوات التحضير المؤثرة على التقييم.",
+      "type": "text",
+      "choices": [],
+      "modelAnswer": "مثال قوي: يتطلب نقع البقول ثم طهيها وإعداد صلصة منفصلة؛ التعقيد متوسط ويتأثر بالتجهيز المسبق، ولا يوجد زمن موحد. مراجع منهجية: https://www.lonelyplanet.com/articles/what-to-eat-and-drink-in-egypt ؛ https://www.tasteatlas.com/best-rated-dishes-in-egypt"
+    },
+    {
+      "id": "q013",
+      "criterionId": "c005",
+      "text": "ما طبيعة تكلفة المكونات نسبياً؟",
+      "type": "single",
+      "choices": [
+        "مكونات أساسية اقتصادية نسبياً",
+        "مزيج من أساسية ومتخصصة",
+        "مكونات حيوانية أو متخصصة غالباً",
+        "غير متحقق"
+      ],
+      "modelAnswer": "الأقوى اقتصادياً الاعتماد على حبوب وبقول ومكونات اعتيادية؛ السعر يتغير حسب البلد والموسم ولا يجوز اختلاق قيمة نقدية. مراجع منهجية: https://www.lonelyplanet.com/articles/what-to-eat-and-drink-in-egypt ؛ https://www.tasteatlas.com/best-rated-dishes-in-egypt"
+    },
+    {
+      "id": "q014",
+      "criterionId": "c005",
+      "text": "ما المحركات الرئيسية لتكلفة المكونات؟",
+      "type": "multiple",
+      "choices": [
+        "حبوب وبقول",
+        "خضروات وأعشاب",
+        "لحوم أو طيور",
+        "سمن أو ألبان أو مكسرات",
+        "غير متحقق"
+      ],
+      "modelAnswer": "الحبوب والبقول تميل إلى دعم الاقتصاد النسبي، واللحوم والمكسرات قد ترفع التكلفة؛ لا تحسب أسعاراً بلا مصدر. مراجع منهجية: https://www.lonelyplanet.com/articles/what-to-eat-and-drink-in-egypt ؛ https://www.tasteatlas.com/best-rated-dishes-in-egypt"
+    },
+    {
+      "id": "q015",
+      "criterionId": "c005",
+      "text": "وضح افتراضات مقارنة تكلفة المكونات.",
+      "type": "text",
+      "choices": [],
+      "modelAnswer": "مثال قوي: وصفة تعتمد على العدس والأرز وتوابل شائعة، لذا تبدو أقل كلفة نسبياً من طبق قائم على طيور محشوة، لكن الأسعار والحصص لم تُقاس. مراجع منهجية: https://www.lonelyplanet.com/articles/what-to-eat-and-drink-in-egypt ؛ https://www.tasteatlas.com/best-rated-dishes-in-egypt"
+    },
+    {
+      "id": "q016",
+      "criterionId": "c006",
+      "text": "ما درجة ملاءمة الطبق للنظام النباتي في وصفته المعتادة؟",
+      "type": "single",
+      "choices": [
+        "نباتي غالباً",
+        "يمكن جعله نباتياً بتعديل",
+        "غير نباتي عادة",
+        "غير متحقق"
+      ],
+      "modelAnswer": "الأقوى نباتي في الوصفة الأساسية؛ تحقق من المرق والسمن والحشو والتلوث المتبادل قبل إعطاء حكم غذائي. مراجع منهجية: https://www.lonelyplanet.com/articles/what-to-eat-and-drink-in-egypt ؛ https://www.tasteatlas.com/best-rated-dishes-in-egypt"
+    },
+    {
+      "id": "q017",
+      "criterionId": "c006",
+      "text": "ما مسببات الحساسية أو المحاذير التي يجب فحصها؟",
+      "type": "multiple",
+      "choices": [
+        "قمح أو جلوتين",
+        "ألبان",
+        "سمسم أو مكسرات",
+        "فول ونقص G6PD",
+        "مكونات حيوانية",
+        "غير متحقق"
+      ],
+      "modelAnswer": "الإجابة الجيدة تسرد المخاطر المحتملة بحسب الوصفة الفعلية. وجود فول يهم مرضى نقص G6PD؛ لا يعني غياب عنصر في الوصف ضمان عدم التلوث المتبادل. مراجع منهجية: https://www.lonelyplanet.com/articles/what-to-eat-and-drink-in-egypt ؛ https://www.tasteatlas.com/best-rated-dishes-in-egypt"
+    },
+    {
+      "id": "q018",
+      "criterionId": "c006",
+      "text": "اقترح تعديلاً غذائياً وحدود سلامته.",
+      "type": "text",
+      "choices": [],
+      "modelAnswer": "مثال قوي: استبدل مرق الدجاج بمرق خضار لوصفة نباتية، ثم راجع السمن والخلطات الجاهزة وملصقات الحساسية؛ لا تضمن ملاءمة طبق مجهول المكونات. مراجع منهجية: https://www.lonelyplanet.com/articles/what-to-eat-and-drink-in-egypt ؛ https://www.tasteatlas.com/best-rated-dishes-in-egypt"
+    },
+    {
+      "id": "q019",
+      "criterionId": "c007",
+      "text": "ما سياق التقديم الأبرز؟",
+      "type": "single",
+      "choices": [
+        "يومي",
+        "ضيافة ومناسبات",
+        "يومي ومناسبات",
+        "غير متحقق"
+      ],
+      "modelAnswer": "تنوع السياقات أقوى للمرونة، بينما الارتباط بمناسبة محددة يمنح قيمة ثقافية دون أن يعني تكرار الاستهلاك. مراجع منهجية: https://www.lonelyplanet.com/articles/what-to-eat-and-drink-in-egypt ؛ https://www.tasteatlas.com/best-rated-dishes-in-egypt"
+    },
+    {
+      "id": "q020",
+      "criterionId": "c007",
+      "text": "ما مناسبات التقديم الملائمة؟",
+      "type": "multiple",
+      "choices": [
+        "إفطار",
+        "غداء أو عشاء",
+        "طعام شارع",
+        "ضيافة أو احتفال",
+        "تحلية",
+        "غير متحقق"
+      ],
+      "modelAnswer": "الأقوى تعدد المناسبات المدعوم بالوصف؛ لا تفترض تقاليد موحدة لكل الأسر. مراجع منهجية: https://www.lonelyplanet.com/articles/what-to-eat-and-drink-in-egypt ؛ https://www.tasteatlas.com/best-rated-dishes-in-egypt"
+    },
+    {
+      "id": "q021",
+      "criterionId": "c007",
+      "text": "اشرح علاقة الطبق بعادات التقديم المصرية.",
+      "type": "text",
+      "choices": [],
+      "modelAnswer": "مثال قوي: يوصف الطبق كوجبة إفطار شعبية تؤكل مع الخبز، بينما قد يقدم في مطاعم أيضاً؛ تختلف العادات بين الأسر والمناطق. مراجع منهجية: https://www.lonelyplanet.com/articles/what-to-eat-and-drink-in-egypt ؛ https://www.tasteatlas.com/best-rated-dishes-in-egypt"
+    },
+    {
+      "id": "q022",
+      "criterionId": "c008",
+      "text": "ما مستوى توثيق وصف الطبق في المراجع المختارة؟",
+      "type": "single",
+      "choices": [
+        "عدة مصادر تصف المكونات",
+        "مصدر واحد يصف المكونات",
+        "ذكر الاسم دون وصف كافٍ",
+        "غير متحقق"
+      ],
+      "modelAnswer": "الأقوى عدة أوصاف متوافقة؛ لا تعادل كثرة الروابط تحقق الادعاءات الطبية أو التاريخية. مراجع منهجية: https://www.lonelyplanet.com/articles/what-to-eat-and-drink-in-egypt ؛ https://www.tasteatlas.com/best-rated-dishes-in-egypt"
+    },
+    {
+      "id": "q023",
+      "criterionId": "c008",
+      "text": "ما عناصر التوثيق المتاحة؟",
+      "type": "multiple",
+      "choices": [
+        "اسم الطبق",
+        "مكوناته الأساسية",
+        "طريقة أو سياق التقديم",
+        "مصدر مستقل إضافي",
+        "لا يوجد توثيق كافٍ"
+      ],
+      "modelAnswer": "التوثيق الأقوى يغطي الاسم والمكونات والسياق ومصدراً إضافياً؛ تحقق من اختلاف الوصفات. مراجع منهجية: https://www.lonelyplanet.com/articles/what-to-eat-and-drink-in-egypt ؛ https://www.tasteatlas.com/best-rated-dishes-in-egypt"
+    },
+    {
+      "id": "q024",
+      "criterionId": "c008",
+      "text": "حدد فجوات البحث المطلوبة قبل اعتماد النتيجة نهائياً.",
+      "type": "text",
+      "choices": [],
+      "modelAnswer": "مثال قوي: الوصف والمكونات مثبتان بمصدرين، لكن لا تتوفر إحصاءات انتشار أو أسعار أو تحليل تغذوي معياري؛ يلزم بحث ميداني لهذه الجوانب. مراجع منهجية: https://www.lonelyplanet.com/articles/what-to-eat-and-drink-in-egypt ؛ https://www.tasteatlas.com/best-rated-dishes-in-egypt"
+    }
+  ],
+  "solutions": [
+    {
+      "id": "s001",
+      "name": "الكشري",
+      "comment": "أرز وعدس ومكرونة وحمص وبصل مقرمش وصلصة طماطم ودقة. نقاط القوة: طبق شارع رئيسي واسع الحضور؛ غني بالنشويات والبقول. القيود: القمح؛ احتمالية تلامس مسببات حساسية أخرى. النظام الغذائي: نباتي غالباً. السياق: شارع/غداء. مصادر وصفية: https://www.lonelyplanet.com/articles/what-to-eat-and-drink-in-egypt ؛ https://www.tasteatlas.com/best-dishes-in-cairo ؛ https://www.tasteatlas.com/best-rated-dishes-in-egypt ؛ https://egyvacations.com/experience-traditional-egyptian-food/. ليست هناك بيانات مسحية تثبت ترتيب الشعبية.",
+      "scores": {
+        "c001": 5,
+        "c002": 5,
+        "c003": 5,
+        "c004": 5,
+        "c005": 4,
+        "c006": 3,
+        "c007": 4,
+        "c008": 5
+      },
+      "cellComments": {
+        "c001": "التقييم: 5/5 في «الارتباط بالهوية المصرية». الدليل: أرز وعدس ومكرونة وحمص وبصل مقرمش وصلصة طماطم ودقة؛ طبق شارع رئيسي واسع الحضور؛ غني بالنشويات والبقول. الاعتبارات: القمح؛ احتمالية تلامس مسببات حساسية أخرى. التبرير: تطبيق مقياس المعيار على وصف الطبق وسياق تقديمه؛ استدلال من ظهور الاسم ووصف الطبق في أدلة تحريرية؛ لا يثبت ترتيباً سكانياً للشهرة. مستوى الثقة: متوسطة. حالة التحقق: موثق وصفياً، التقدير غير مثبت إحصائياً. تاريخ المراجعة: 2026-12-03. المصادر: https://www.lonelyplanet.com/articles/what-to-eat-and-drink-in-egypt ؛ https://www.tasteatlas.com/best-dishes-in-cairo ؛ https://www.tasteatlas.com/best-rated-dishes-in-egypt ؛ https://egyvacations.com/experience-traditional-egyptian-food/",
+        "c002": "التقييم: 5/5 في «الحضور في أدلة الأكلات الشهيرة». الدليل: أرز وعدس ومكرونة وحمص وبصل مقرمش وصلصة طماطم ودقة؛ طبق شارع رئيسي واسع الحضور؛ غني بالنشويات والبقول. الاعتبارات: القمح؛ احتمالية تلامس مسببات حساسية أخرى. التبرير: تطبيق مقياس المعيار على وصف الطبق وسياق تقديمه؛ استدلال من ظهور الاسم ووصف الطبق في أدلة تحريرية؛ لا يثبت ترتيباً سكانياً للشهرة. مستوى الثقة: متوسطة. حالة التحقق: موثق وصفياً، التقدير غير مثبت إحصائياً. تاريخ المراجعة: 2026-12-03. المصادر: https://www.lonelyplanet.com/articles/what-to-eat-and-drink-in-egypt ؛ https://www.tasteatlas.com/best-dishes-in-cairo ؛ https://www.tasteatlas.com/best-rated-dishes-in-egypt ؛ https://egyvacations.com/experience-traditional-egyptian-food/",
+        "c003": "التقييم: 5/5 في «الانتشار وسهولة العثور عليه». الدليل: أرز وعدس ومكرونة وحمص وبصل مقرمش وصلصة طماطم ودقة؛ طبق شارع رئيسي واسع الحضور؛ غني بالنشويات والبقول. الاعتبارات: القمح؛ احتمالية تلامس مسببات حساسية أخرى. التبرير: تطبيق مقياس المعيار على وصف الطبق وسياق تقديمه؛ تقدير نوعي استدلالي وليس قياساً منشوراً؛ يحتاج تحققاً محلياً من الوصفة والمكان والأسعار. مستوى الثقة: منخفضة إلى متوسطة. حالة التحقق: غير متحقق ميدانياً. تاريخ المراجعة: 2026-12-03. المصادر: https://www.lonelyplanet.com/articles/what-to-eat-and-drink-in-egypt ؛ https://www.tasteatlas.com/best-dishes-in-cairo ؛ https://www.tasteatlas.com/best-rated-dishes-in-egypt ؛ https://egyvacations.com/experience-traditional-egyptian-food/",
+        "c004": "التقييم: 5/5 في «سهولة التحضير والعملية». الدليل: أرز وعدس ومكرونة وحمص وبصل مقرمش وصلصة طماطم ودقة؛ طبق شارع رئيسي واسع الحضور؛ غني بالنشويات والبقول. الاعتبارات: القمح؛ احتمالية تلامس مسببات حساسية أخرى. التبرير: تطبيق مقياس المعيار على وصف الطبق وسياق تقديمه؛ تقدير نوعي استدلالي وليس قياساً منشوراً؛ يحتاج تحققاً محلياً من الوصفة والمكان والأسعار. مستوى الثقة: منخفضة إلى متوسطة. حالة التحقق: غير متحقق ميدانياً. تاريخ المراجعة: 2026-12-03. المصادر: https://www.lonelyplanet.com/articles/what-to-eat-and-drink-in-egypt ؛ https://www.tasteatlas.com/best-dishes-in-cairo ؛ https://www.tasteatlas.com/best-rated-dishes-in-egypt ؛ https://egyvacations.com/experience-traditional-egyptian-food/",
+        "c005": "التقييم: 4/5 في «ملاءمة الميزانية والمكونات». الدليل: أرز وعدس ومكرونة وحمص وبصل مقرمش وصلصة طماطم ودقة؛ طبق شارع رئيسي واسع الحضور؛ غني بالنشويات والبقول. الاعتبارات: القمح؛ احتمالية تلامس مسببات حساسية أخرى. التبرير: تطبيق مقياس المعيار على وصف الطبق وسياق تقديمه؛ تقدير نوعي استدلالي وليس قياساً منشوراً؛ يحتاج تحققاً محلياً من الوصفة والمكان والأسعار. مستوى الثقة: منخفضة إلى متوسطة. حالة التحقق: غير متحقق ميدانياً. تاريخ المراجعة: 2026-12-03. المصادر: https://www.lonelyplanet.com/articles/what-to-eat-and-drink-in-egypt ؛ https://www.tasteatlas.com/best-dishes-in-cairo ؛ https://www.tasteatlas.com/best-rated-dishes-in-egypt ؛ https://egyvacations.com/experience-traditional-egyptian-food/",
+        "c006": "التقييم: 3/5 في «المرونة الغذائية وإدارة مسببات الحساسية». الدليل: أرز وعدس ومكرونة وحمص وبصل مقرمش وصلصة طماطم ودقة؛ طبق شارع رئيسي واسع الحضور؛ غني بالنشويات والبقول. الاعتبارات: القمح؛ احتمالية تلامس مسببات حساسية أخرى. التبرير: تطبيق مقياس المعيار على وصف الطبق وسياق تقديمه؛ تقدير نوعي استدلالي وليس قياساً منشوراً؛ يحتاج تحققاً محلياً من الوصفة والمكان والأسعار. مستوى الثقة: منخفضة إلى متوسطة. حالة التحقق: غير متحقق ميدانياً. تاريخ المراجعة: 2026-12-03. المصادر: https://www.lonelyplanet.com/articles/what-to-eat-and-drink-in-egypt ؛ https://www.tasteatlas.com/best-dishes-in-cairo ؛ https://www.tasteatlas.com/best-rated-dishes-in-egypt ؛ https://egyvacations.com/experience-traditional-egyptian-food/",
+        "c007": "التقييم: 4/5 في «ملاءمة المناسبات والتقديم». الدليل: أرز وعدس ومكرونة وحمص وبصل مقرمش وصلصة طماطم ودقة؛ طبق شارع رئيسي واسع الحضور؛ غني بالنشويات والبقول. الاعتبارات: القمح؛ احتمالية تلامس مسببات حساسية أخرى. التبرير: تطبيق مقياس المعيار على وصف الطبق وسياق تقديمه؛ تقدير نوعي استدلالي وليس قياساً منشوراً؛ يحتاج تحققاً محلياً من الوصفة والمكان والأسعار. مستوى الثقة: منخفضة إلى متوسطة. حالة التحقق: غير متحقق ميدانياً. تاريخ المراجعة: 2026-12-03. المصادر: https://www.lonelyplanet.com/articles/what-to-eat-and-drink-in-egypt ؛ https://www.tasteatlas.com/best-dishes-in-cairo ؛ https://www.tasteatlas.com/best-rated-dishes-in-egypt ؛ https://egyvacations.com/experience-traditional-egyptian-food/",
+        "c008": "التقييم: 5/5 في «توثيق الوصفة وإمكانية التحقق». الدليل: أرز وعدس ومكرونة وحمص وبصل مقرمش وصلصة طماطم ودقة؛ طبق شارع رئيسي واسع الحضور؛ غني بالنشويات والبقول. الاعتبارات: القمح؛ احتمالية تلامس مسببات حساسية أخرى. التبرير: تطبيق مقياس المعيار على وصف الطبق وسياق تقديمه؛ استدلال من ظهور الاسم ووصف الطبق في أدلة تحريرية؛ لا يثبت ترتيباً سكانياً للشهرة. مستوى الثقة: متوسطة. حالة التحقق: موثق وصفياً، التقدير غير مثبت إحصائياً. تاريخ المراجعة: 2026-12-03. المصادر: https://www.lonelyplanet.com/articles/what-to-eat-and-drink-in-egypt ؛ https://www.tasteatlas.com/best-dishes-in-cairo ؛ https://www.tasteatlas.com/best-rated-dishes-in-egypt ؛ https://egyvacations.com/experience-traditional-egyptian-food/"
+      },
+      "questionAnswers": {
+        "q001": "راسخ في المطبخ المصري",
+        "q002": [
+          "أدلة طعام مستقلة",
+          "وصف وصفة مصرية",
+          "ذكر سياق اجتماعي أو محلي"
+        ],
+        "q003": "الكشري: أرز وعدس ومكرونة وحمص وبصل مقرمش وصلصة طماطم ودقة. طبق شارع رئيسي واسع الحضور؛ غني بالنشويات والبقول؛ توثيقه وصفياً لا يثبت انفراده تاريخياً. المراجع: https://www.lonelyplanet.com/articles/what-to-eat-and-drink-in-egypt ؛ https://www.tasteatlas.com/best-dishes-in-cairo ؛ https://www.tasteatlas.com/best-rated-dishes-in-egypt ؛ https://egyvacations.com/experience-traditional-egyptian-food/",
+        "q004": "متكرر في عدة أدلة",
+        "q005": [
+          "دليل سفر تحريري",
+          "موسوعة أطعمة",
+          "دليل طعام سياحي"
+        ],
+        "q006": "ورد الكشري في 4 مصادر وصفية مختارة؛ هذا ليس استطلاعاً ممثلاً للشعبية أو قياس مبيعات. المراجع: https://www.lonelyplanet.com/articles/what-to-eat-and-drink-in-egypt ؛ https://www.tasteatlas.com/best-dishes-in-cairo ؛ https://www.tasteatlas.com/best-rated-dishes-in-egypt ؛ https://egyvacations.com/experience-traditional-egyptian-food/",
+        "q007": "شائع يومياً",
+        "q008": [
+          "المنزل",
+          "مطاعم أو محلات",
+          "أكشاك أو طعام شارع"
+        ],
+        "q009": "سياق التقديم: شارع/غداء. لا توجد بيانات كمية موثقة عن عدد منافذ البيع أو التوزيع الجغرافي. المراجع: https://www.lonelyplanet.com/articles/what-to-eat-and-drink-in-egypt ؛ https://www.tasteatlas.com/best-dishes-in-cairo ؛ https://www.tasteatlas.com/best-rated-dishes-in-egypt ؛ https://egyvacations.com/experience-traditional-egyptian-food/",
+        "q010": "بسيط",
+        "q011": [
+          "عدد مراحل الطهي",
+          "وقت التسوية أو النقع"
+        ],
+        "q012": "تؤثر المكونات والخطوات في سهولة الإعداد: أرز وعدس ومكرونة وحمص وبصل مقرمش وصلصة طماطم ودقة. مستوى عملي تقديري 5/5؛ يتغير باختلاف الوصفة. المراجع: https://www.lonelyplanet.com/articles/what-to-eat-and-drink-in-egypt ؛ https://www.tasteatlas.com/best-dishes-in-cairo ؛ https://www.tasteatlas.com/best-rated-dishes-in-egypt ؛ https://egyvacations.com/experience-traditional-egyptian-food/",
+        "q013": "مكونات أساسية اقتصادية نسبياً",
+        "q014": [
+          "حبوب وبقول",
+          "خضروات وأعشاب"
+        ],
+        "q015": "المكونات: أرز وعدس ومكرونة وحمص وبصل مقرمش وصلصة طماطم ودقة. تقدير الملاءمة الاقتصادية 4/5 دون أسعار فعلية أو أحجام حصص. المراجع: https://www.lonelyplanet.com/articles/what-to-eat-and-drink-in-egypt ؛ https://www.tasteatlas.com/best-dishes-in-cairo ؛ https://www.tasteatlas.com/best-rated-dishes-in-egypt ؛ https://egyvacations.com/experience-traditional-egyptian-food/",
+        "q016": "نباتي غالباً",
+        "q017": [
+          "قمح أو جلوتين"
+        ],
+        "q018": "الملاءمة: نباتي غالباً. محاذير محتملة: القمح؛ احتمالية تلامس مسببات حساسية أخرى. يجب مراجعة وصفة المطعم والحساسية والتلوث المتبادل؛ لا يصح الجزم بالسلامة. المراجع: https://www.lonelyplanet.com/articles/what-to-eat-and-drink-in-egypt ؛ https://www.tasteatlas.com/best-dishes-in-cairo ؛ https://www.tasteatlas.com/best-rated-dishes-in-egypt ؛ https://egyvacations.com/experience-traditional-egyptian-food/",
+        "q019": "يومي",
+        "q020": [
+          "غداء أو عشاء",
+          "طعام شارع"
+        ],
+        "q021": "يقدم الكشري في سياق شارع/غداء. قد تختلف العادات بحسب المنطقة والأسرة. المراجع: https://www.lonelyplanet.com/articles/what-to-eat-and-drink-in-egypt ؛ https://www.tasteatlas.com/best-dishes-in-cairo ؛ https://www.tasteatlas.com/best-rated-dishes-in-egypt ؛ https://egyvacations.com/experience-traditional-egyptian-food/",
+        "q022": "عدة مصادر تصف المكونات",
+        "q023": [
+          "اسم الطبق",
+          "مكوناته الأساسية",
+          "طريقة أو سياق التقديم",
+          "مصدر مستقل إضافي"
+        ],
+        "q024": "المصادر: https://www.lonelyplanet.com/articles/what-to-eat-and-drink-in-egypt ؛ https://www.tasteatlas.com/best-dishes-in-cairo ؛ https://www.tasteatlas.com/best-rated-dishes-in-egypt ؛ https://egyvacations.com/experience-traditional-egyptian-food/. فجوات التحقق: بيانات شعبية ممثلة، أسعار حديثة، تحليل تغذوي قياسي، وتباين الوصفات المحلية. المراجع: https://www.lonelyplanet.com/articles/what-to-eat-and-drink-in-egypt ؛ https://www.tasteatlas.com/best-dishes-in-cairo ؛ https://www.tasteatlas.com/best-rated-dishes-in-egypt ؛ https://egyvacations.com/experience-traditional-egyptian-food/"
+      }
+    },
+    {
+      "id": "s002",
+      "name": "الفول المدمس",
+      "comment": "فول مطهو ببطء يقدم مع الزيت والليمون والكمون والعيش. نقاط القوة: إفطار شعبي معروف؛ مرن في الإضافات. القيود: الفول غير ملائم لمرضى نقص إنزيم G6PD؛ الخبز المصاحب يحتوي قمحاً. النظام الغذائي: نباتي بحسب الإضافات. السياق: إفطار. مصادر وصفية: https://www.lonelyplanet.com/articles/what-to-eat-and-drink-in-egypt ؛ https://egyvacations.com/experience-traditional-egyptian-food/ ؛ https://www.egyptlover.com/en/culture/cuisine/egyptian-food/. ليست هناك بيانات مسحية تثبت ترتيب الشعبية.",
+      "scores": {
+        "c001": 5,
+        "c002": 5,
+        "c003": 5,
+        "c004": 5,
+        "c005": 5,
+        "c006": 4,
+        "c007": 4,
+        "c008": 5
+      },
+      "cellComments": {
+        "c001": "التقييم: 5/5 في «الارتباط بالهوية المصرية». الدليل: فول مطهو ببطء يقدم مع الزيت والليمون والكمون والعيش؛ إفطار شعبي معروف؛ مرن في الإضافات. الاعتبارات: الفول غير ملائم لمرضى نقص إنزيم G6PD؛ الخبز المصاحب يحتوي قمحاً. التبرير: تطبيق مقياس المعيار على وصف الطبق وسياق تقديمه؛ استدلال من ظهور الاسم ووصف الطبق في أدلة تحريرية؛ لا يثبت ترتيباً سكانياً للشهرة. مستوى الثقة: متوسطة. حالة التحقق: موثق وصفياً، التقدير غير مثبت إحصائياً. تاريخ المراجعة: 2026-12-03. المصادر: https://www.lonelyplanet.com/articles/what-to-eat-and-drink-in-egypt ؛ https://egyvacations.com/experience-traditional-egyptian-food/ ؛ https://www.egyptlover.com/en/culture/cuisine/egyptian-food/",
+        "c002": "التقييم: 5/5 في «الحضور في أدلة الأكلات الشهيرة». الدليل: فول مطهو ببطء يقدم مع الزيت والليمون والكمون والعيش؛ إفطار شعبي معروف؛ مرن في الإضافات. الاعتبارات: الفول غير ملائم لمرضى نقص إنزيم G6PD؛ الخبز المصاحب يحتوي قمحاً. التبرير: تطبيق مقياس المعيار على وصف الطبق وسياق تقديمه؛ استدلال من ظهور الاسم ووصف الطبق في أدلة تحريرية؛ لا يثبت ترتيباً سكانياً للشهرة. مستوى الثقة: متوسطة. حالة التحقق: موثق وصفياً، التقدير غير مثبت إحصائياً. تاريخ المراجعة: 2026-12-03. المصادر: https://www.lonelyplanet.com/articles/what-to-eat-and-drink-in-egypt ؛ https://egyvacations.com/experience-traditional-egyptian-food/ ؛ https://www.egyptlover.com/en/culture/cuisine/egyptian-food/",
+        "c003": "التقييم: 5/5 في «الانتشار وسهولة العثور عليه». الدليل: فول مطهو ببطء يقدم مع الزيت والليمون والكمون والعيش؛ إفطار شعبي معروف؛ مرن في الإضافات. الاعتبارات: الفول غير ملائم لمرضى نقص إنزيم G6PD؛ الخبز المصاحب يحتوي قمحاً. التبرير: تطبيق مقياس المعيار على وصف الطبق وسياق تقديمه؛ تقدير نوعي استدلالي وليس قياساً منشوراً؛ يحتاج تحققاً محلياً من الوصفة والمكان والأسعار. مستوى الثقة: منخفضة إلى متوسطة. حالة التحقق: غير متحقق ميدانياً. تاريخ المراجعة: 2026-12-03. المصادر: https://www.lonelyplanet.com/articles/what-to-eat-and-drink-in-egypt ؛ https://egyvacations.com/experience-traditional-egyptian-food/ ؛ https://www.egyptlover.com/en/culture/cuisine/egyptian-food/",
+        "c004": "التقييم: 5/5 في «سهولة التحضير والعملية». الدليل: فول مطهو ببطء يقدم مع الزيت والليمون والكمون والعيش؛ إفطار شعبي معروف؛ مرن في الإضافات. الاعتبارات: الفول غير ملائم لمرضى نقص إنزيم G6PD؛ الخبز المصاحب يحتوي قمحاً. التبرير: تطبيق مقياس المعيار على وصف الطبق وسياق تقديمه؛ تقدير نوعي استدلالي وليس قياساً منشوراً؛ يحتاج تحققاً محلياً من الوصفة والمكان والأسعار. مستوى الثقة: منخفضة إلى متوسطة. حالة التحقق: غير متحقق ميدانياً. تاريخ المراجعة: 2026-12-03. المصادر: https://www.lonelyplanet.com/articles/what-to-eat-and-drink-in-egypt ؛ https://egyvacations.com/experience-traditional-egyptian-food/ ؛ https://www.egyptlover.com/en/culture/cuisine/egyptian-food/",
+        "c005": "التقييم: 5/5 في «ملاءمة الميزانية والمكونات». الدليل: فول مطهو ببطء يقدم مع الزيت والليمون والكمون والعيش؛ إفطار شعبي معروف؛ مرن في الإضافات. الاعتبارات: الفول غير ملائم لمرضى نقص إنزيم G6PD؛ الخبز المصاحب يحتوي قمحاً. التبرير: تطبيق مقياس المعيار على وصف الطبق وسياق تقديمه؛ تقدير نوعي استدلالي وليس قياساً منشوراً؛ يحتاج تحققاً محلياً من الوصفة والمكان والأسعار. مستوى الثقة: منخفضة إلى متوسطة. حالة التحقق: غير متحقق ميدانياً. تاريخ المراجعة: 2026-12-03. المصادر: https://www.lonelyplanet.com/articles/what-to-eat-and-drink-in-egypt ؛ https://egyvacations.com/experience-traditional-egyptian-food/ ؛ https://www.egyptlover.com/en/culture/cuisine/egyptian-food/",
+        "c006": "التقييم: 4/5 في «المرونة الغذائية وإدارة مسببات الحساسية». الدليل: فول مطهو ببطء يقدم مع الزيت والليمون والكمون والعيش؛ إفطار شعبي معروف؛ مرن في الإضافات. الاعتبارات: الفول غير ملائم لمرضى نقص إنزيم G6PD؛ الخبز المصاحب يحتوي قمحاً. التبرير: تطبيق مقياس المعيار على وصف الطبق وسياق تقديمه؛ تقدير نوعي استدلالي وليس قياساً منشوراً؛ يحتاج تحققاً محلياً من الوصفة والمكان والأسعار. مستوى الثقة: منخفضة إلى متوسطة. حالة التحقق: غير متحقق ميدانياً. تاريخ المراجعة: 2026-12-03. المصادر: https://www.lonelyplanet.com/articles/what-to-eat-and-drink-in-egypt ؛ https://egyvacations.com/experience-traditional-egyptian-food/ ؛ https://www.egyptlover.com/en/culture/cuisine/egyptian-food/",
+        "c007": "التقييم: 4/5 في «ملاءمة المناسبات والتقديم». الدليل: فول مطهو ببطء يقدم مع الزيت والليمون والكمون والعيش؛ إفطار شعبي معروف؛ مرن في الإضافات. الاعتبارات: الفول غير ملائم لمرضى نقص إنزيم G6PD؛ الخبز المصاحب يحتوي قمحاً. التبرير: تطبيق مقياس المعيار على وصف الطبق وسياق تقديمه؛ تقدير نوعي استدلالي وليس قياساً منشوراً؛ يحتاج تحققاً محلياً من الوصفة والمكان والأسعار. مستوى الثقة: منخفضة إلى متوسطة. حالة التحقق: غير متحقق ميدانياً. تاريخ المراجعة: 2026-12-03. المصادر: https://www.lonelyplanet.com/articles/what-to-eat-and-drink-in-egypt ؛ https://egyvacations.com/experience-traditional-egyptian-food/ ؛ https://www.egyptlover.com/en/culture/cuisine/egyptian-food/",
+        "c008": "التقييم: 5/5 في «توثيق الوصفة وإمكانية التحقق». الدليل: فول مطهو ببطء يقدم مع الزيت والليمون والكمون والعيش؛ إفطار شعبي معروف؛ مرن في الإضافات. الاعتبارات: الفول غير ملائم لمرضى نقص إنزيم G6PD؛ الخبز المصاحب يحتوي قمحاً. التبرير: تطبيق مقياس المعيار على وصف الطبق وسياق تقديمه؛ استدلال من ظهور الاسم ووصف الطبق في أدلة تحريرية؛ لا يثبت ترتيباً سكانياً للشهرة. مستوى الثقة: متوسطة. حالة التحقق: موثق وصفياً، التقدير غير مثبت إحصائياً. تاريخ المراجعة: 2026-12-03. المصادر: https://www.lonelyplanet.com/articles/what-to-eat-and-drink-in-egypt ؛ https://egyvacations.com/experience-traditional-egyptian-food/ ؛ https://www.egyptlover.com/en/culture/cuisine/egyptian-food/"
+      },
+      "questionAnswers": {
+        "q001": "راسخ في المطبخ المصري",
+        "q002": [
+          "أدلة طعام مستقلة",
+          "وصف وصفة مصرية"
+        ],
+        "q003": "الفول المدمس: فول مطهو ببطء يقدم مع الزيت والليمون والكمون والعيش. إفطار شعبي معروف؛ مرن في الإضافات؛ توثيقه وصفياً لا يثبت انفراده تاريخياً. المراجع: https://www.lonelyplanet.com/articles/what-to-eat-and-drink-in-egypt ؛ https://egyvacations.com/experience-traditional-egyptian-food/ ؛ https://www.egyptlover.com/en/culture/cuisine/egyptian-food/",
+        "q004": "متكرر في عدة أدلة",
+        "q005": [
+          "دليل سفر تحريري",
+          "دليل طعام سياحي"
+        ],
+        "q006": "ورد الفول المدمس في 3 مصادر وصفية مختارة؛ هذا ليس استطلاعاً ممثلاً للشعبية أو قياس مبيعات. المراجع: https://www.lonelyplanet.com/articles/what-to-eat-and-drink-in-egypt ؛ https://egyvacations.com/experience-traditional-egyptian-food/ ؛ https://www.egyptlover.com/en/culture/cuisine/egyptian-food/",
+        "q007": "شائع يومياً",
+        "q008": [
+          "المنزل",
+          "مطاعم أو محلات"
+        ],
+        "q009": "سياق التقديم: إفطار. لا توجد بيانات كمية موثقة عن عدد منافذ البيع أو التوزيع الجغرافي. المراجع: https://www.lonelyplanet.com/articles/what-to-eat-and-drink-in-egypt ؛ https://egyvacations.com/experience-traditional-egyptian-food/ ؛ https://www.egyptlover.com/en/culture/cuisine/egyptian-food/",
+        "q010": "بسيط",
+        "q011": [
+          "عدد مراحل الطهي",
+          "وقت التسوية أو النقع"
+        ],
+        "q012": "تؤثر المكونات والخطوات في سهولة الإعداد: فول مطهو ببطء يقدم مع الزيت والليمون والكمون والعيش. مستوى عملي تقديري 5/5؛ يتغير باختلاف الوصفة. المراجع: https://www.lonelyplanet.com/articles/what-to-eat-and-drink-in-egypt ؛ https://egyvacations.com/experience-traditional-egyptian-food/ ؛ https://www.egyptlover.com/en/culture/cuisine/egyptian-food/",
+        "q013": "مكونات أساسية اقتصادية نسبياً",
+        "q014": [
+          "حبوب وبقول"
+        ],
+        "q015": "المكونات: فول مطهو ببطء يقدم مع الزيت والليمون والكمون والعيش. تقدير الملاءمة الاقتصادية 5/5 دون أسعار فعلية أو أحجام حصص. المراجع: https://www.lonelyplanet.com/articles/what-to-eat-and-drink-in-egypt ؛ https://egyvacations.com/experience-traditional-egyptian-food/ ؛ https://www.egyptlover.com/en/culture/cuisine/egyptian-food/",
+        "q016": "يمكن جعله نباتياً بتعديل",
+        "q017": [
+          "قمح أو جلوتين",
+          "فول ونقص G6PD"
+        ],
+        "q018": "الملاءمة: نباتي بحسب الإضافات. محاذير محتملة: الفول غير ملائم لمرضى نقص إنزيم G6PD؛ الخبز المصاحب يحتوي قمحاً. يجب مراجعة وصفة المطعم والحساسية والتلوث المتبادل؛ لا يصح الجزم بالسلامة. المراجع: https://www.lonelyplanet.com/articles/what-to-eat-and-drink-in-egypt ؛ https://egyvacations.com/experience-traditional-egyptian-food/ ؛ https://www.egyptlover.com/en/culture/cuisine/egyptian-food/",
+        "q019": "يومي",
+        "q020": [
+          "إفطار"
+        ],
+        "q021": "يقدم الفول المدمس في سياق إفطار. قد تختلف العادات بحسب المنطقة والأسرة. المراجع: https://www.lonelyplanet.com/articles/what-to-eat-and-drink-in-egypt ؛ https://egyvacations.com/experience-traditional-egyptian-food/ ؛ https://www.egyptlover.com/en/culture/cuisine/egyptian-food/",
+        "q022": "عدة مصادر تصف المكونات",
+        "q023": [
+          "اسم الطبق",
+          "مكوناته الأساسية",
+          "طريقة أو سياق التقديم",
+          "مصدر مستقل إضافي"
+        ],
+        "q024": "المصادر: https://www.lonelyplanet.com/articles/what-to-eat-and-drink-in-egypt ؛ https://egyvacations.com/experience-traditional-egyptian-food/ ؛ https://www.egyptlover.com/en/culture/cuisine/egyptian-food/. فجوات التحقق: بيانات شعبية ممثلة، أسعار حديثة، تحليل تغذوي قياسي، وتباين الوصفات المحلية. المراجع: https://www.lonelyplanet.com/articles/what-to-eat-and-drink-in-egypt ؛ https://egyvacations.com/experience-traditional-egyptian-food/ ؛ https://www.egyptlover.com/en/culture/cuisine/egyptian-food/"
+      }
+    },
+    {
+      "id": "s003",
+      "name": "الطعمية المصرية",
+      "comment": "أقراص فول مدشوش وأعشاب تقلى في الزيت. نقاط القوة: إفطار ووجبة شارع ذات هوية مصرية واضحة. القيود: الفول ونقص G6PD؛ السمسم المحتمل؛ القلي. النظام الغذائي: نباتي غالباً. السياق: إفطار/شارع. مصادر وصفية: https://www.tasteatlas.com/best-dishes-in-cairo ؛ https://www.tasteatlas.com/best-rated-street-food-in-egypt ؛ https://www.lonelyplanet.com/articles/what-to-eat-and-drink-in-egypt. ليست هناك بيانات مسحية تثبت ترتيب الشعبية.",
+      "scores": {
+        "c001": 5,
+        "c002": 5,
+        "c003": 5,
+        "c004": 5,
+        "c005": 4,
+        "c006": 3,
+        "c007": 4,
+        "c008": 5
+      },
+      "cellComments": {
+        "c001": "التقييم: 5/5 في «الارتباط بالهوية المصرية». الدليل: أقراص فول مدشوش وأعشاب تقلى في الزيت؛ إفطار ووجبة شارع ذات هوية مصرية واضحة. الاعتبارات: الفول ونقص G6PD؛ السمسم المحتمل؛ القلي. التبرير: تطبيق مقياس المعيار على وصف الطبق وسياق تقديمه؛ استدلال من ظهور الاسم ووصف الطبق في أدلة تحريرية؛ لا يثبت ترتيباً سكانياً للشهرة. مستوى الثقة: متوسطة. حالة التحقق: موثق وصفياً، التقدير غير مثبت إحصائياً. تاريخ المراجعة: 2026-12-03. المصادر: https://www.tasteatlas.com/best-dishes-in-cairo ؛ https://www.tasteatlas.com/best-rated-street-food-in-egypt ؛ https://www.lonelyplanet.com/articles/what-to-eat-and-drink-in-egypt",
+        "c002": "التقييم: 5/5 في «الحضور في أدلة الأكلات الشهيرة». الدليل: أقراص فول مدشوش وأعشاب تقلى في الزيت؛ إفطار ووجبة شارع ذات هوية مصرية واضحة. الاعتبارات: الفول ونقص G6PD؛ السمسم المحتمل؛ القلي. التبرير: تطبيق مقياس المعيار على وصف الطبق وسياق تقديمه؛ استدلال من ظهور الاسم ووصف الطبق في أدلة تحريرية؛ لا يثبت ترتيباً سكانياً للشهرة. مستوى الثقة: متوسطة. حالة التحقق: موثق وصفياً، التقدير غير مثبت إحصائياً. تاريخ المراجعة: 2026-12-03. المصادر: https://www.tasteatlas.com/best-dishes-in-cairo ؛ https://www.tasteatlas.com/best-rated-street-food-in-egypt ؛ https://www.lonelyplanet.com/articles/what-to-eat-and-drink-in-egypt",
+        "c003": "التقييم: 5/5 في «الانتشار وسهولة العثور عليه». الدليل: أقراص فول مدشوش وأعشاب تقلى في الزيت؛ إفطار ووجبة شارع ذات هوية مصرية واضحة. الاعتبارات: الفول ونقص G6PD؛ السمسم المحتمل؛ القلي. التبرير: تطبيق مقياس المعيار على وصف الطبق وسياق تقديمه؛ تقدير نوعي استدلالي وليس قياساً منشوراً؛ يحتاج تحققاً محلياً من الوصفة والمكان والأسعار. مستوى الثقة: منخفضة إلى متوسطة. حالة التحقق: غير متحقق ميدانياً. تاريخ المراجعة: 2026-12-03. المصادر: https://www.tasteatlas.com/best-dishes-in-cairo ؛ https://www.tasteatlas.com/best-rated-street-food-in-egypt ؛ https://www.lonelyplanet.com/articles/what-to-eat-and-drink-in-egypt",
+        "c004": "التقييم: 5/5 في «سهولة التحضير والعملية». الدليل: أقراص فول مدشوش وأعشاب تقلى في الزيت؛ إفطار ووجبة شارع ذات هوية مصرية واضحة. الاعتبارات: الفول ونقص G6PD؛ السمسم المحتمل؛ القلي. التبرير: تطبيق مقياس المعيار على وصف الطبق وسياق تقديمه؛ تقدير نوعي استدلالي وليس قياساً منشوراً؛ يحتاج تحققاً محلياً من الوصفة والمكان والأسعار. مستوى الثقة: منخفضة إلى متوسطة. حالة التحقق: غير متحقق ميدانياً. تاريخ المراجعة: 2026-12-03. المصادر: https://www.tasteatlas.com/best-dishes-in-cairo ؛ https://www.tasteatlas.com/best-rated-street-food-in-egypt ؛ https://www.lonelyplanet.com/articles/what-to-eat-and-drink-in-egypt",
+        "c005": "التقييم: 4/5 في «ملاءمة الميزانية والمكونات». الدليل: أقراص فول مدشوش وأعشاب تقلى في الزيت؛ إفطار ووجبة شارع ذات هوية مصرية واضحة. الاعتبارات: الفول ونقص G6PD؛ السمسم المحتمل؛ القلي. التبرير: تطبيق مقياس المعيار على وصف الطبق وسياق تقديمه؛ تقدير نوعي استدلالي وليس قياساً منشوراً؛ يحتاج تحققاً محلياً من الوصفة والمكان والأسعار. مستوى الثقة: منخفضة إلى متوسطة. حالة التحقق: غير متحقق ميدانياً. تاريخ المراجعة: 2026-12-03. المصادر: https://www.tasteatlas.com/best-dishes-in-cairo ؛ https://www.tasteatlas.com/best-rated-street-food-in-egypt ؛ https://www.lonelyplanet.com/articles/what-to-eat-and-drink-in-egypt",
+        "c006": "التقييم: 3/5 في «المرونة الغذائية وإدارة مسببات الحساسية». الدليل: أقراص فول مدشوش وأعشاب تقلى في الزيت؛ إفطار ووجبة شارع ذات هوية مصرية واضحة. الاعتبارات: الفول ونقص G6PD؛ السمسم المحتمل؛ القلي. التبرير: تطبيق مقياس المعيار على وصف الطبق وسياق تقديمه؛ تقدير نوعي استدلالي وليس قياساً منشوراً؛ يحتاج تحققاً محلياً من الوصفة والمكان والأسعار. مستوى الثقة: منخفضة إلى متوسطة. حالة التحقق: غير متحقق ميدانياً. تاريخ المراجعة: 2026-12-03. المصادر: https://www.tasteatlas.com/best-dishes-in-cairo ؛ https://www.tasteatlas.com/best-rated-street-food-in-egypt ؛ https://www.lonelyplanet.com/articles/what-to-eat-and-drink-in-egypt",
+        "c007": "التقييم: 4/5 في «ملاءمة المناسبات والتقديم». الدليل: أقراص فول مدشوش وأعشاب تقلى في الزيت؛ إفطار ووجبة شارع ذات هوية مصرية واضحة. الاعتبارات: الفول ونقص G6PD؛ السمسم المحتمل؛ القلي. التبرير: تطبيق مقياس المعيار على وصف الطبق وسياق تقديمه؛ تقدير نوعي استدلالي وليس قياساً منشوراً؛ يحتاج تحققاً محلياً من الوصفة والمكان والأسعار. مستوى الثقة: منخفضة إلى متوسطة. حالة التحقق: غير متحقق ميدانياً. تاريخ المراجعة: 2026-12-03. المصادر: https://www.tasteatlas.com/best-dishes-in-cairo ؛ https://www.tasteatlas.com/best-rated-street-food-in-egypt ؛ https://www.lonelyplanet.com/articles/what-to-eat-and-drink-in-egypt",
+        "c008": "التقييم: 5/5 في «توثيق الوصفة وإمكانية التحقق». الدليل: أقراص فول مدشوش وأعشاب تقلى في الزيت؛ إفطار ووجبة شارع ذات هوية مصرية واضحة. الاعتبارات: الفول ونقص G6PD؛ السمسم المحتمل؛ القلي. التبرير: تطبيق مقياس المعيار على وصف الطبق وسياق تقديمه؛ استدلال من ظهور الاسم ووصف الطبق في أدلة تحريرية؛ لا يثبت ترتيباً سكانياً للشهرة. مستوى الثقة: متوسطة. حالة التحقق: موثق وصفياً، التقدير غير مثبت إحصائياً. تاريخ المراجعة: 2026-12-03. المصادر: https://www.tasteatlas.com/best-dishes-in-cairo ؛ https://www.tasteatlas.com/best-rated-street-food-in-egypt ؛ https://www.lonelyplanet.com/articles/what-to-eat-and-drink-in-egypt"
+      },
+      "questionAnswers": {
+        "q001": "راسخ في المطبخ المصري",
+        "q002": [
+          "أدلة طعام مستقلة",
+          "وصف وصفة مصرية",
+          "ذكر سياق اجتماعي أو محلي"
+        ],
+        "q003": "الطعمية المصرية: أقراص فول مدشوش وأعشاب تقلى في الزيت. إفطار ووجبة شارع ذات هوية مصرية واضحة؛ توثيقه وصفياً لا يثبت انفراده تاريخياً. المراجع: https://www.tasteatlas.com/best-dishes-in-cairo ؛ https://www.tasteatlas.com/best-rated-street-food-in-egypt ؛ https://www.lonelyplanet.com/articles/what-to-eat-and-drink-in-egypt",
+        "q004": "متكرر في عدة أدلة",
+        "q005": [
+          "دليل سفر تحريري",
+          "موسوعة أطعمة"
+        ],
+        "q006": "ورد الطعمية المصرية في 3 مصادر وصفية مختارة؛ هذا ليس استطلاعاً ممثلاً للشعبية أو قياس مبيعات. المراجع: https://www.tasteatlas.com/best-dishes-in-cairo ؛ https://www.tasteatlas.com/best-rated-street-food-in-egypt ؛ https://www.lonelyplanet.com/articles/what-to-eat-and-drink-in-egypt",
+        "q007": "شائع يومياً",
+        "q008": [
+          "المنزل",
+          "مطاعم أو محلات",
+          "أكشاك أو طعام شارع"
+        ],
+        "q009": "سياق التقديم: إفطار/شارع. لا توجد بيانات كمية موثقة عن عدد منافذ البيع أو التوزيع الجغرافي. المراجع: https://www.tasteatlas.com/best-dishes-in-cairo ؛ https://www.tasteatlas.com/best-rated-street-food-in-egypt ؛ https://www.lonelyplanet.com/articles/what-to-eat-and-drink-in-egypt",
+        "q010": "بسيط",
+        "q011": [
+          "عدد مراحل الطهي",
+          "وقت التسوية أو النقع"
+        ],
+        "q012": "تؤثر المكونات والخطوات في سهولة الإعداد: أقراص فول مدشوش وأعشاب تقلى في الزيت. مستوى عملي تقديري 5/5؛ يتغير باختلاف الوصفة. المراجع: https://www.tasteatlas.com/best-dishes-in-cairo ؛ https://www.tasteatlas.com/best-rated-street-food-in-egypt ؛ https://www.lonelyplanet.com/articles/what-to-eat-and-drink-in-egypt",
+        "q013": "مكونات أساسية اقتصادية نسبياً",
+        "q014": [
+          "حبوب وبقول",
+          "خضروات وأعشاب"
+        ],
+        "q015": "المكونات: أقراص فول مدشوش وأعشاب تقلى في الزيت. تقدير الملاءمة الاقتصادية 4/5 دون أسعار فعلية أو أحجام حصص. المراجع: https://www.tasteatlas.com/best-dishes-in-cairo ؛ https://www.tasteatlas.com/best-rated-street-food-in-egypt ؛ https://www.lonelyplanet.com/articles/what-to-eat-and-drink-in-egypt",
+        "q016": "نباتي غالباً",
+        "q017": [
+          "سمسم أو مكسرات",
+          "فول ونقص G6PD"
+        ],
+        "q018": "الملاءمة: نباتي غالباً. محاذير محتملة: الفول ونقص G6PD؛ السمسم المحتمل؛ القلي. يجب مراجعة وصفة المطعم والحساسية والتلوث المتبادل؛ لا يصح الجزم بالسلامة. المراجع: https://www.tasteatlas.com/best-dishes-in-cairo ؛ https://www.tasteatlas.com/best-rated-street-food-in-egypt ؛ https://www.lonelyplanet.com/articles/what-to-eat-and-drink-in-egypt",
+        "q019": "يومي",
+        "q020": [
+          "إفطار",
+          "طعام شارع"
+        ],
+        "q021": "يقدم الطعمية المصرية في سياق إفطار/شارع. قد تختلف العادات بحسب المنطقة والأسرة. المراجع: https://www.tasteatlas.com/best-dishes-in-cairo ؛ https://www.tasteatlas.com/best-rated-street-food-in-egypt ؛ https://www.lonelyplanet.com/articles/what-to-eat-and-drink-in-egypt",
+        "q022": "عدة مصادر تصف المكونات",
+        "q023": [
+          "اسم الطبق",
+          "مكوناته الأساسية",
+          "طريقة أو سياق التقديم",
+          "مصدر مستقل إضافي"
+        ],
+        "q024": "المصادر: https://www.tasteatlas.com/best-dishes-in-cairo ؛ https://www.tasteatlas.com/best-rated-street-food-in-egypt ؛ https://www.lonelyplanet.com/articles/what-to-eat-and-drink-in-egypt. فجوات التحقق: بيانات شعبية ممثلة، أسعار حديثة، تحليل تغذوي قياسي، وتباين الوصفات المحلية. المراجع: https://www.tasteatlas.com/best-dishes-in-cairo ؛ https://www.tasteatlas.com/best-rated-street-food-in-egypt ؛ https://www.lonelyplanet.com/articles/what-to-eat-and-drink-in-egypt"
+      }
+    },
+    {
+      "id": "s004",
+      "name": "الملوخية",
+      "comment": "أوراق ملوخية مفرومة مطهوة بمرق وتقلية ثوم وكزبرة. نقاط القوة: طبق منزلي تراثي واسع الذكر. القيود: قد يحتوي مرق دجاج أو لحم وسمن؛ ليس نباتياً دائماً. النظام الغذائي: يتوقف على المرق. السياق: غداء منزلي. مصادر وصفية: https://www.tasteatlas.com/best-dishes-in-cairo ؛ https://www.lonelyplanet.com/articles/what-to-eat-and-drink-in-egypt ؛ https://egyvacations.com/experience-traditional-egyptian-food/. ليست هناك بيانات مسحية تثبت ترتيب الشعبية.",
+      "scores": {
+        "c001": 5,
+        "c002": 5,
+        "c003": 4,
+        "c004": 4,
+        "c005": 4,
+        "c006": 4,
+        "c007": 4,
+        "c008": 5
+      },
+      "cellComments": {
+        "c001": "التقييم: 5/5 في «الارتباط بالهوية المصرية». الدليل: أوراق ملوخية مفرومة مطهوة بمرق وتقلية ثوم وكزبرة؛ طبق منزلي تراثي واسع الذكر. الاعتبارات: قد يحتوي مرق دجاج أو لحم وسمن؛ ليس نباتياً دائماً. التبرير: تطبيق مقياس المعيار على وصف الطبق وسياق تقديمه؛ استدلال من ظهور الاسم ووصف الطبق في أدلة تحريرية؛ لا يثبت ترتيباً سكانياً للشهرة. مستوى الثقة: متوسطة. حالة التحقق: موثق وصفياً، التقدير غير مثبت إحصائياً. تاريخ المراجعة: 2026-12-03. المصادر: https://www.tasteatlas.com/best-dishes-in-cairo ؛ https://www.lonelyplanet.com/articles/what-to-eat-and-drink-in-egypt ؛ https://egyvacations.com/experience-traditional-egyptian-food/",
+        "c002": "التقييم: 5/5 في «الحضور في أدلة الأكلات الشهيرة». الدليل: أوراق ملوخية مفرومة مطهوة بمرق وتقلية ثوم وكزبرة؛ طبق منزلي تراثي واسع الذكر. الاعتبارات: قد يحتوي مرق دجاج أو لحم وسمن؛ ليس نباتياً دائماً. التبرير: تطبيق مقياس المعيار على وصف الطبق وسياق تقديمه؛ استدلال من ظهور الاسم ووصف الطبق في أدلة تحريرية؛ لا يثبت ترتيباً سكانياً للشهرة. مستوى الثقة: متوسطة. حالة التحقق: موثق وصفياً، التقدير غير مثبت إحصائياً. تاريخ المراجعة: 2026-12-03. المصادر: https://www.tasteatlas.com/best-dishes-in-cairo ؛ https://www.lonelyplanet.com/articles/what-to-eat-and-drink-in-egypt ؛ https://egyvacations.com/experience-traditional-egyptian-food/",
+        "c003": "التقييم: 4/5 في «الانتشار وسهولة العثور عليه». الدليل: أوراق ملوخية مفرومة مطهوة بمرق وتقلية ثوم وكزبرة؛ طبق منزلي تراثي واسع الذكر. الاعتبارات: قد يحتوي مرق دجاج أو لحم وسمن؛ ليس نباتياً دائماً. التبرير: تطبيق مقياس المعيار على وصف الطبق وسياق تقديمه؛ تقدير نوعي استدلالي وليس قياساً منشوراً؛ يحتاج تحققاً محلياً من الوصفة والمكان والأسعار. مستوى الثقة: منخفضة إلى متوسطة. حالة التحقق: غير متحقق ميدانياً. تاريخ المراجعة: 2026-12-03. المصادر: https://www.tasteatlas.com/best-dishes-in-cairo ؛ https://www.lonelyplanet.com/articles/what-to-eat-and-drink-in-egypt ؛ https://egyvacations.com/experience-traditional-egyptian-food/",
+        "c004": "التقييم: 4/5 في «سهولة التحضير والعملية». الدليل: أوراق ملوخية مفرومة مطهوة بمرق وتقلية ثوم وكزبرة؛ طبق منزلي تراثي واسع الذكر. الاعتبارات: قد يحتوي مرق دجاج أو لحم وسمن؛ ليس نباتياً دائماً. التبرير: تطبيق مقياس المعيار على وصف الطبق وسياق تقديمه؛ تقدير نوعي استدلالي وليس قياساً منشوراً؛ يحتاج تحققاً محلياً من الوصفة والمكان والأسعار. مستوى الثقة: منخفضة إلى متوسطة. حالة التحقق: غير متحقق ميدانياً. تاريخ المراجعة: 2026-12-03. المصادر: https://www.tasteatlas.com/best-dishes-in-cairo ؛ https://www.lonelyplanet.com/articles/what-to-eat-and-drink-in-egypt ؛ https://egyvacations.com/experience-traditional-egyptian-food/",
+        "c005": "التقييم: 4/5 في «ملاءمة الميزانية والمكونات». الدليل: أوراق ملوخية مفرومة مطهوة بمرق وتقلية ثوم وكزبرة؛ طبق منزلي تراثي واسع الذكر. الاعتبارات: قد يحتوي مرق دجاج أو لحم وسمن؛ ليس نباتياً دائماً. التبرير: تطبيق مقياس المعيار على وصف الطبق وسياق تقديمه؛ تقدير نوعي استدلالي وليس قياساً منشوراً؛ يحتاج تحققاً محلياً من الوصفة والمكان والأسعار. مستوى الثقة: منخفضة إلى متوسطة. حالة التحقق: غير متحقق ميدانياً. تاريخ المراجعة: 2026-12-03. المصادر: https://www.tasteatlas.com/best-dishes-in-cairo ؛ https://www.lonelyplanet.com/articles/what-to-eat-and-drink-in-egypt ؛ https://egyvacations.com/experience-traditional-egyptian-food/",
+        "c006": "التقييم: 4/5 في «المرونة الغذائية وإدارة مسببات الحساسية». الدليل: أوراق ملوخية مفرومة مطهوة بمرق وتقلية ثوم وكزبرة؛ طبق منزلي تراثي واسع الذكر. الاعتبارات: قد يحتوي مرق دجاج أو لحم وسمن؛ ليس نباتياً دائماً. التبرير: تطبيق مقياس المعيار على وصف الطبق وسياق تقديمه؛ تقدير نوعي استدلالي وليس قياساً منشوراً؛ يحتاج تحققاً محلياً من الوصفة والمكان والأسعار. مستوى الثقة: منخفضة إلى متوسطة. حالة التحقق: غير متحقق ميدانياً. تاريخ المراجعة: 2026-12-03. المصادر: https://www.tasteatlas.com/best-dishes-in-cairo ؛ https://www.lonelyplanet.com/articles/what-to-eat-and-drink-in-egypt ؛ https://egyvacations.com/experience-traditional-egyptian-food/",
+        "c007": "التقييم: 4/5 في «ملاءمة المناسبات والتقديم». الدليل: أوراق ملوخية مفرومة مطهوة بمرق وتقلية ثوم وكزبرة؛ طبق منزلي تراثي واسع الذكر. الاعتبارات: قد يحتوي مرق دجاج أو لحم وسمن؛ ليس نباتياً دائماً. التبرير: تطبيق مقياس المعيار على وصف الطبق وسياق تقديمه؛ تقدير نوعي استدلالي وليس قياساً منشوراً؛ يحتاج تحققاً محلياً من الوصفة والمكان والأسعار. مستوى الثقة: منخفضة إلى متوسطة. حالة التحقق: غير متحقق ميدانياً. تاريخ المراجعة: 2026-12-03. المصادر: https://www.tasteatlas.com/best-dishes-in-cairo ؛ https://www.lonelyplanet.com/articles/what-to-eat-and-drink-in-egypt ؛ https://egyvacations.com/experience-traditional-egyptian-food/",
+        "c008": "التقييم: 5/5 في «توثيق الوصفة وإمكانية التحقق». الدليل: أوراق ملوخية مفرومة مطهوة بمرق وتقلية ثوم وكزبرة؛ طبق منزلي تراثي واسع الذكر. الاعتبارات: قد يحتوي مرق دجاج أو لحم وسمن؛ ليس نباتياً دائماً. التبرير: تطبيق مقياس المعيار على وصف الطبق وسياق تقديمه؛ استدلال من ظهور الاسم ووصف الطبق في أدلة تحريرية؛ لا يثبت ترتيباً سكانياً للشهرة. مستوى الثقة: متوسطة. حالة التحقق: موثق وصفياً، التقدير غير مثبت إحصائياً. تاريخ المراجعة: 2026-12-03. المصادر: https://www.tasteatlas.com/best-dishes-in-cairo ؛ https://www.lonelyplanet.com/articles/what-to-eat-and-drink-in-egypt ؛ https://egyvacations.com/experience-traditional-egyptian-food/"
+      },
+      "questionAnswers": {
+        "q001": "راسخ في المطبخ المصري",
+        "q002": [
+          "أدلة طعام مستقلة",
+          "وصف وصفة مصرية"
+        ],
+        "q003": "الملوخية: أوراق ملوخية مفرومة مطهوة بمرق وتقلية ثوم وكزبرة. طبق منزلي تراثي واسع الذكر؛ توثيقه وصفياً لا يثبت انفراده تاريخياً. المراجع: https://www.tasteatlas.com/best-dishes-in-cairo ؛ https://www.lonelyplanet.com/articles/what-to-eat-and-drink-in-egypt ؛ https://egyvacations.com/experience-traditional-egyptian-food/",
+        "q004": "متكرر في عدة أدلة",
+        "q005": [
+          "دليل سفر تحريري",
+          "موسوعة أطعمة",
+          "دليل طعام سياحي"
+        ],
+        "q006": "ورد الملوخية في 3 مصادر وصفية مختارة؛ هذا ليس استطلاعاً ممثلاً للشعبية أو قياس مبيعات. المراجع: https://www.tasteatlas.com/best-dishes-in-cairo ؛ https://www.lonelyplanet.com/articles/what-to-eat-and-drink-in-egypt ؛ https://egyvacations.com/experience-traditional-egyptian-food/",
+        "q007": "متاح في سياقات متعددة",
+        "q008": [
+          "المنزل",
+          "مطاعم أو محلات"
+        ],
+        "q009": "سياق التقديم: غداء منزلي. لا توجد بيانات كمية موثقة عن عدد منافذ البيع أو التوزيع الجغرافي. المراجع: https://www.tasteatlas.com/best-dishes-in-cairo ؛ https://www.lonelyplanet.com/articles/what-to-eat-and-drink-in-egypt ؛ https://egyvacations.com/experience-traditional-egyptian-food/",
+        "q010": "متوسط",
+        "q011": [
+          "عدد مراحل الطهي"
+        ],
+        "q012": "تؤثر المكونات والخطوات في سهولة الإعداد: أوراق ملوخية مفرومة مطهوة بمرق وتقلية ثوم وكزبرة. مستوى عملي تقديري 4/5؛ يتغير باختلاف الوصفة. المراجع: https://www.tasteatlas.com/best-dishes-in-cairo ؛ https://www.lonelyplanet.com/articles/what-to-eat-and-drink-in-egypt ؛ https://egyvacations.com/experience-traditional-egyptian-food/",
+        "q013": "مكونات أساسية اقتصادية نسبياً",
+        "q014": [
+          "خضروات وأعشاب"
+        ],
+        "q015": "المكونات: أوراق ملوخية مفرومة مطهوة بمرق وتقلية ثوم وكزبرة. تقدير الملاءمة الاقتصادية 4/5 دون أسعار فعلية أو أحجام حصص. المراجع: https://www.tasteatlas.com/best-dishes-in-cairo ؛ https://www.lonelyplanet.com/articles/what-to-eat-and-drink-in-egypt ؛ https://egyvacations.com/experience-traditional-egyptian-food/",
+        "q016": "يمكن جعله نباتياً بتعديل",
+        "q017": [
+          "ألبان",
+          "مكونات حيوانية"
+        ],
+        "q018": "الملاءمة: يتوقف على المرق. محاذير محتملة: قد يحتوي مرق دجاج أو لحم وسمن؛ ليس نباتياً دائماً. يجب مراجعة وصفة المطعم والحساسية والتلوث المتبادل؛ لا يصح الجزم بالسلامة. المراجع: https://www.tasteatlas.com/best-dishes-in-cairo ؛ https://www.lonelyplanet.com/articles/what-to-eat-and-drink-in-egypt ؛ https://egyvacations.com/experience-traditional-egyptian-food/",
+        "q019": "يومي",
+        "q020": [
+          "غداء أو عشاء"
+        ],
+        "q021": "يقدم الملوخية في سياق غداء منزلي. قد تختلف العادات بحسب المنطقة والأسرة. المراجع: https://www.tasteatlas.com/best-dishes-in-cairo ؛ https://www.lonelyplanet.com/articles/what-to-eat-and-drink-in-egypt ؛ https://egyvacations.com/experience-traditional-egyptian-food/",
+        "q022": "عدة مصادر تصف المكونات",
+        "q023": [
+          "اسم الطبق",
+          "مكوناته الأساسية",
+          "طريقة أو سياق التقديم",
+          "مصدر مستقل إضافي"
+        ],
+        "q024": "المصادر: https://www.tasteatlas.com/best-dishes-in-cairo ؛ https://www.lonelyplanet.com/articles/what-to-eat-and-drink-in-egypt ؛ https://egyvacations.com/experience-traditional-egyptian-food/. فجوات التحقق: بيانات شعبية ممثلة، أسعار حديثة، تحليل تغذوي قياسي، وتباين الوصفات المحلية. المراجع: https://www.tasteatlas.com/best-dishes-in-cairo ؛ https://www.lonelyplanet.com/articles/what-to-eat-and-drink-in-egypt ؛ https://egyvacations.com/experience-traditional-egyptian-food/"
+      }
+    },
+    {
+      "id": "s005",
+      "name": "المحشي",
+      "comment": "خضروات أو ورق عنب محشو بالأرز والخضرة والتوابل. نقاط القوة: طبق منزلي ومناسبات متعدد الأصناف. القيود: قد يضاف لحم أو مرق حيواني؛ يحتاج وقت تحضير. النظام الغذائي: نباتي في بعض الوصفات. السياق: منزلي/مناسبات. مصادر وصفية: https://www.lonelyplanet.com/articles/what-to-eat-and-drink-in-egypt ؛ https://egyvacations.com/experience-traditional-egyptian-food/ ؛ https://www.egyptlover.com/en/culture/cuisine/egyptian-food/. ليست هناك بيانات مسحية تثبت ترتيب الشعبية.",
+      "scores": {
+        "c001": 5,
+        "c002": 5,
+        "c003": 4,
+        "c004": 3,
+        "c005": 3,
+        "c006": 4,
+        "c007": 5,
+        "c008": 5
+      },
+      "cellComments": {
+        "c001": "التقييم: 5/5 في «الارتباط بالهوية المصرية». الدليل: خضروات أو ورق عنب محشو بالأرز والخضرة والتوابل؛ طبق منزلي ومناسبات متعدد الأصناف. الاعتبارات: قد يضاف لحم أو مرق حيواني؛ يحتاج وقت تحضير. التبرير: تطبيق مقياس المعيار على وصف الطبق وسياق تقديمه؛ استدلال من ظهور الاسم ووصف الطبق في أدلة تحريرية؛ لا يثبت ترتيباً سكانياً للشهرة. مستوى الثقة: متوسطة. حالة التحقق: موثق وصفياً، التقدير غير مثبت إحصائياً. تاريخ المراجعة: 2026-12-03. المصادر: https://www.lonelyplanet.com/articles/what-to-eat-and-drink-in-egypt ؛ https://egyvacations.com/experience-traditional-egyptian-food/ ؛ https://www.egyptlover.com/en/culture/cuisine/egyptian-food/",
+        "c002": "التقييم: 5/5 في «الحضور في أدلة الأكلات الشهيرة». الدليل: خضروات أو ورق عنب محشو بالأرز والخضرة والتوابل؛ طبق منزلي ومناسبات متعدد الأصناف. الاعتبارات: قد يضاف لحم أو مرق حيواني؛ يحتاج وقت تحضير. التبرير: تطبيق مقياس المعيار على وصف الطبق وسياق تقديمه؛ استدلال من ظهور الاسم ووصف الطبق في أدلة تحريرية؛ لا يثبت ترتيباً سكانياً للشهرة. مستوى الثقة: متوسطة. حالة التحقق: موثق وصفياً، التقدير غير مثبت إحصائياً. تاريخ المراجعة: 2026-12-03. المصادر: https://www.lonelyplanet.com/articles/what-to-eat-and-drink-in-egypt ؛ https://egyvacations.com/experience-traditional-egyptian-food/ ؛ https://www.egyptlover.com/en/culture/cuisine/egyptian-food/",
+        "c003": "التقييم: 4/5 في «الانتشار وسهولة العثور عليه». الدليل: خضروات أو ورق عنب محشو بالأرز والخضرة والتوابل؛ طبق منزلي ومناسبات متعدد الأصناف. الاعتبارات: قد يضاف لحم أو مرق حيواني؛ يحتاج وقت تحضير. التبرير: تطبيق مقياس المعيار على وصف الطبق وسياق تقديمه؛ تقدير نوعي استدلالي وليس قياساً منشوراً؛ يحتاج تحققاً محلياً من الوصفة والمكان والأسعار. مستوى الثقة: منخفضة إلى متوسطة. حالة التحقق: غير متحقق ميدانياً. تاريخ المراجعة: 2026-12-03. المصادر: https://www.lonelyplanet.com/articles/what-to-eat-and-drink-in-egypt ؛ https://egyvacations.com/experience-traditional-egyptian-food/ ؛ https://www.egyptlover.com/en/culture/cuisine/egyptian-food/",
+        "c004": "التقييم: 3/5 في «سهولة التحضير والعملية». الدليل: خضروات أو ورق عنب محشو بالأرز والخضرة والتوابل؛ طبق منزلي ومناسبات متعدد الأصناف. الاعتبارات: قد يضاف لحم أو مرق حيواني؛ يحتاج وقت تحضير. التبرير: تطبيق مقياس المعيار على وصف الطبق وسياق تقديمه؛ تقدير نوعي استدلالي وليس قياساً منشوراً؛ يحتاج تحققاً محلياً من الوصفة والمكان والأسعار. مستوى الثقة: منخفضة إلى متوسطة. حالة التحقق: غير متحقق ميدانياً. تاريخ المراجعة: 2026-12-03. المصادر: https://www.lonelyplanet.com/articles/what-to-eat-and-drink-in-egypt ؛ https://egyvacations.com/experience-traditional-egyptian-food/ ؛ https://www.egyptlover.com/en/culture/cuisine/egyptian-food/",
+        "c005": "التقييم: 3/5 في «ملاءمة الميزانية والمكونات». الدليل: خضروات أو ورق عنب محشو بالأرز والخضرة والتوابل؛ طبق منزلي ومناسبات متعدد الأصناف. الاعتبارات: قد يضاف لحم أو مرق حيواني؛ يحتاج وقت تحضير. التبرير: تطبيق مقياس المعيار على وصف الطبق وسياق تقديمه؛ تقدير نوعي استدلالي وليس قياساً منشوراً؛ يحتاج تحققاً محلياً من الوصفة والمكان والأسعار. مستوى الثقة: منخفضة إلى متوسطة. حالة التحقق: غير متحقق ميدانياً. تاريخ المراجعة: 2026-12-03. المصادر: https://www.lonelyplanet.com/articles/what-to-eat-and-drink-in-egypt ؛ https://egyvacations.com/experience-traditional-egyptian-food/ ؛ https://www.egyptlover.com/en/culture/cuisine/egyptian-food/",
+        "c006": "التقييم: 4/5 في «المرونة الغذائية وإدارة مسببات الحساسية». الدليل: خضروات أو ورق عنب محشو بالأرز والخضرة والتوابل؛ طبق منزلي ومناسبات متعدد الأصناف. الاعتبارات: قد يضاف لحم أو مرق حيواني؛ يحتاج وقت تحضير. التبرير: تطبيق مقياس المعيار على وصف الطبق وسياق تقديمه؛ تقدير نوعي استدلالي وليس قياساً منشوراً؛ يحتاج تحققاً محلياً من الوصفة والمكان والأسعار. مستوى الثقة: منخفضة إلى متوسطة. حالة التحقق: غير متحقق ميدانياً. تاريخ المراجعة: 2026-12-03. المصادر: https://www.lonelyplanet.com/articles/what-to-eat-and-drink-in-egypt ؛ https://egyvacations.com/experience-traditional-egyptian-food/ ؛ https://www.egyptlover.com/en/culture/cuisine/egyptian-food/",
+        "c007": "التقييم: 5/5 في «ملاءمة المناسبات والتقديم». الدليل: خضروات أو ورق عنب محشو بالأرز والخضرة والتوابل؛ طبق منزلي ومناسبات متعدد الأصناف. الاعتبارات: قد يضاف لحم أو مرق حيواني؛ يحتاج وقت تحضير. التبرير: تطبيق مقياس المعيار على وصف الطبق وسياق تقديمه؛ تقدير نوعي استدلالي وليس قياساً منشوراً؛ يحتاج تحققاً محلياً من الوصفة والمكان والأسعار. مستوى الثقة: منخفضة إلى متوسطة. حالة التحقق: غير متحقق ميدانياً. تاريخ المراجعة: 2026-12-03. المصادر: https://www.lonelyplanet.com/articles/what-to-eat-and-drink-in-egypt ؛ https://egyvacations.com/experience-traditional-egyptian-food/ ؛ https://www.egyptlover.com/en/culture/cuisine/egyptian-food/",
+        "c008": "التقييم: 5/5 في «توثيق الوصفة وإمكانية التحقق». الدليل: خضروات أو ورق عنب محشو بالأرز والخضرة والتوابل؛ طبق منزلي ومناسبات متعدد الأصناف. الاعتبارات: قد يضاف لحم أو مرق حيواني؛ يحتاج وقت تحضير. التبرير: تطبيق مقياس المعيار على وصف الطبق وسياق تقديمه؛ استدلال من ظهور الاسم ووصف الطبق في أدلة تحريرية؛ لا يثبت ترتيباً سكانياً للشهرة. مستوى الثقة: متوسطة. حالة التحقق: موثق وصفياً، التقدير غير مثبت إحصائياً. تاريخ المراجعة: 2026-12-03. المصادر: https://www.lonelyplanet.com/articles/what-to-eat-and-drink-in-egypt ؛ https://egyvacations.com/experience-traditional-egyptian-food/ ؛ https://www.egyptlover.com/en/culture/cuisine/egyptian-food/"
+      },
+      "questionAnswers": {
+        "q001": "راسخ في المطبخ المصري",
+        "q002": [
+          "أدلة طعام مستقلة",
+          "وصف وصفة مصرية",
+          "ذكر سياق اجتماعي أو محلي"
+        ],
+        "q003": "المحشي: خضروات أو ورق عنب محشو بالأرز والخضرة والتوابل. طبق منزلي ومناسبات متعدد الأصناف؛ توثيقه وصفياً لا يثبت انفراده تاريخياً. المراجع: https://www.lonelyplanet.com/articles/what-to-eat-and-drink-in-egypt ؛ https://egyvacations.com/experience-traditional-egyptian-food/ ؛ https://www.egyptlover.com/en/culture/cuisine/egyptian-food/",
+        "q004": "متكرر في عدة أدلة",
+        "q005": [
+          "دليل سفر تحريري",
+          "دليل طعام سياحي"
+        ],
+        "q006": "ورد المحشي في 3 مصادر وصفية مختارة؛ هذا ليس استطلاعاً ممثلاً للشعبية أو قياس مبيعات. المراجع: https://www.lonelyplanet.com/articles/what-to-eat-and-drink-in-egypt ؛ https://egyvacations.com/experience-traditional-egyptian-food/ ؛ https://www.egyptlover.com/en/culture/cuisine/egyptian-food/",
+        "q007": "متاح في سياقات متعددة",
+        "q008": [
+          "المنزل",
+          "مطاعم أو محلات",
+          "مناسبات"
+        ],
+        "q009": "سياق التقديم: منزلي/مناسبات. لا توجد بيانات كمية موثقة عن عدد منافذ البيع أو التوزيع الجغرافي. المراجع: https://www.lonelyplanet.com/articles/what-to-eat-and-drink-in-egypt ؛ https://egyvacations.com/experience-traditional-egyptian-food/ ؛ https://www.egyptlover.com/en/culture/cuisine/egyptian-food/",
+        "q010": "متوسط",
+        "q011": [
+          "عدد مراحل الطهي",
+          "الحشو أو الفرد اليدوي",
+          "الحاجة إلى مهارة أو معدات"
+        ],
+        "q012": "تؤثر المكونات والخطوات في سهولة الإعداد: خضروات أو ورق عنب محشو بالأرز والخضرة والتوابل. مستوى عملي تقديري 3/5؛ يتغير باختلاف الوصفة. المراجع: https://www.lonelyplanet.com/articles/what-to-eat-and-drink-in-egypt ؛ https://egyvacations.com/experience-traditional-egyptian-food/ ؛ https://www.egyptlover.com/en/culture/cuisine/egyptian-food/",
+        "q013": "مزيج من أساسية ومتخصصة",
+        "q014": [
+          "حبوب وبقول",
+          "خضروات وأعشاب"
+        ],
+        "q015": "المكونات: خضروات أو ورق عنب محشو بالأرز والخضرة والتوابل. تقدير الملاءمة الاقتصادية 3/5 دون أسعار فعلية أو أحجام حصص. المراجع: https://www.lonelyplanet.com/articles/what-to-eat-and-drink-in-egypt ؛ https://egyvacations.com/experience-traditional-egyptian-food/ ؛ https://www.egyptlover.com/en/culture/cuisine/egyptian-food/",
+        "q016": "يمكن جعله نباتياً بتعديل",
+        "q017": [
+          "مكونات حيوانية"
+        ],
+        "q018": "الملاءمة: نباتي في بعض الوصفات. محاذير محتملة: قد يضاف لحم أو مرق حيواني؛ يحتاج وقت تحضير. يجب مراجعة وصفة المطعم والحساسية والتلوث المتبادل؛ لا يصح الجزم بالسلامة. المراجع: https://www.lonelyplanet.com/articles/what-to-eat-and-drink-in-egypt ؛ https://egyvacations.com/experience-traditional-egyptian-food/ ؛ https://www.egyptlover.com/en/culture/cuisine/egyptian-food/",
+        "q019": "ضيافة ومناسبات",
+        "q020": [
+          "غداء أو عشاء",
+          "ضيافة أو احتفال"
+        ],
+        "q021": "يقدم المحشي في سياق منزلي/مناسبات. قد تختلف العادات بحسب المنطقة والأسرة. المراجع: https://www.lonelyplanet.com/articles/what-to-eat-and-drink-in-egypt ؛ https://egyvacations.com/experience-traditional-egyptian-food/ ؛ https://www.egyptlover.com/en/culture/cuisine/egyptian-food/",
+        "q022": "عدة مصادر تصف المكونات",
+        "q023": [
+          "اسم الطبق",
+          "مكوناته الأساسية",
+          "طريقة أو سياق التقديم",
+          "مصدر مستقل إضافي"
+        ],
+        "q024": "المصادر: https://www.lonelyplanet.com/articles/what-to-eat-and-drink-in-egypt ؛ https://egyvacations.com/experience-traditional-egyptian-food/ ؛ https://www.egyptlover.com/en/culture/cuisine/egyptian-food/. فجوات التحقق: بيانات شعبية ممثلة، أسعار حديثة، تحليل تغذوي قياسي، وتباين الوصفات المحلية. المراجع: https://www.lonelyplanet.com/articles/what-to-eat-and-drink-in-egypt ؛ https://egyvacations.com/experience-traditional-egyptian-food/ ؛ https://www.egyptlover.com/en/culture/cuisine/egyptian-food/"
+      }
+    },
+    {
+      "id": "s006",
+      "name": "الحواوشي",
+      "comment": "خبز بلدي محشو بلحم مفروم متبل ومخبوز. نقاط القوة: أكلة شارع مصرية مشبعة. القيود: القمح واللحم؛ يلزم طهي اللحم جيداً. النظام الغذائي: غير نباتي عادة. السياق: شارع/غداء. مصادر وصفية: https://www.tasteatlas.com/best-rated-street-food-in-egypt ؛ https://egyvacations.com/experience-traditional-egyptian-food/. ليست هناك بيانات مسحية تثبت ترتيب الشعبية.",
+      "scores": {
+        "c001": 4,
+        "c002": 5,
+        "c003": 5,
+        "c004": 4,
+        "c005": 4,
+        "c006": 3,
+        "c007": 3,
+        "c008": 4
+      },
+      "cellComments": {
+        "c001": "التقييم: 4/5 في «الارتباط بالهوية المصرية». الدليل: خبز بلدي محشو بلحم مفروم متبل ومخبوز؛ أكلة شارع مصرية مشبعة. الاعتبارات: القمح واللحم؛ يلزم طهي اللحم جيداً. التبرير: تطبيق مقياس المعيار على وصف الطبق وسياق تقديمه؛ استدلال من ظهور الاسم ووصف الطبق في أدلة تحريرية؛ لا يثبت ترتيباً سكانياً للشهرة. مستوى الثقة: متوسطة. حالة التحقق: موثق وصفياً، التقدير غير مثبت إحصائياً. تاريخ المراجعة: 2026-12-03. المصادر: https://www.tasteatlas.com/best-rated-street-food-in-egypt ؛ https://egyvacations.com/experience-traditional-egyptian-food/",
+        "c002": "التقييم: 5/5 في «الحضور في أدلة الأكلات الشهيرة». الدليل: خبز بلدي محشو بلحم مفروم متبل ومخبوز؛ أكلة شارع مصرية مشبعة. الاعتبارات: القمح واللحم؛ يلزم طهي اللحم جيداً. التبرير: تطبيق مقياس المعيار على وصف الطبق وسياق تقديمه؛ استدلال من ظهور الاسم ووصف الطبق في أدلة تحريرية؛ لا يثبت ترتيباً سكانياً للشهرة. مستوى الثقة: متوسطة. حالة التحقق: موثق وصفياً، التقدير غير مثبت إحصائياً. تاريخ المراجعة: 2026-12-03. المصادر: https://www.tasteatlas.com/best-rated-street-food-in-egypt ؛ https://egyvacations.com/experience-traditional-egyptian-food/",
+        "c003": "التقييم: 5/5 في «الانتشار وسهولة العثور عليه». الدليل: خبز بلدي محشو بلحم مفروم متبل ومخبوز؛ أكلة شارع مصرية مشبعة. الاعتبارات: القمح واللحم؛ يلزم طهي اللحم جيداً. التبرير: تطبيق مقياس المعيار على وصف الطبق وسياق تقديمه؛ تقدير نوعي استدلالي وليس قياساً منشوراً؛ يحتاج تحققاً محلياً من الوصفة والمكان والأسعار. مستوى الثقة: منخفضة إلى متوسطة. حالة التحقق: غير متحقق ميدانياً. تاريخ المراجعة: 2026-12-03. المصادر: https://www.tasteatlas.com/best-rated-street-food-in-egypt ؛ https://egyvacations.com/experience-traditional-egyptian-food/",
+        "c004": "التقييم: 4/5 في «سهولة التحضير والعملية». الدليل: خبز بلدي محشو بلحم مفروم متبل ومخبوز؛ أكلة شارع مصرية مشبعة. الاعتبارات: القمح واللحم؛ يلزم طهي اللحم جيداً. التبرير: تطبيق مقياس المعيار على وصف الطبق وسياق تقديمه؛ تقدير نوعي استدلالي وليس قياساً منشوراً؛ يحتاج تحققاً محلياً من الوصفة والمكان والأسعار. مستوى الثقة: منخفضة إلى متوسطة. حالة التحقق: غير متحقق ميدانياً. تاريخ المراجعة: 2026-12-03. المصادر: https://www.tasteatlas.com/best-rated-street-food-in-egypt ؛ https://egyvacations.com/experience-traditional-egyptian-food/",
+        "c005": "التقييم: 4/5 في «ملاءمة الميزانية والمكونات». الدليل: خبز بلدي محشو بلحم مفروم متبل ومخبوز؛ أكلة شارع مصرية مشبعة. الاعتبارات: القمح واللحم؛ يلزم طهي اللحم جيداً. التبرير: تطبيق مقياس المعيار على وصف الطبق وسياق تقديمه؛ تقدير نوعي استدلالي وليس قياساً منشوراً؛ يحتاج تحققاً محلياً من الوصفة والمكان والأسعار. مستوى الثقة: منخفضة إلى متوسطة. حالة التحقق: غير متحقق ميدانياً. تاريخ المراجعة: 2026-12-03. المصادر: https://www.tasteatlas.com/best-rated-street-food-in-egypt ؛ https://egyvacations.com/experience-traditional-egyptian-food/",
+        "c006": "التقييم: 3/5 في «المرونة الغذائية وإدارة مسببات الحساسية». الدليل: خبز بلدي محشو بلحم مفروم متبل ومخبوز؛ أكلة شارع مصرية مشبعة. الاعتبارات: القمح واللحم؛ يلزم طهي اللحم جيداً. التبرير: تطبيق مقياس المعيار على وصف الطبق وسياق تقديمه؛ تقدير نوعي استدلالي وليس قياساً منشوراً؛ يحتاج تحققاً محلياً من الوصفة والمكان والأسعار. مستوى الثقة: منخفضة إلى متوسطة. حالة التحقق: غير متحقق ميدانياً. تاريخ المراجعة: 2026-12-03. المصادر: https://www.tasteatlas.com/best-rated-street-food-in-egypt ؛ https://egyvacations.com/experience-traditional-egyptian-food/",
+        "c007": "التقييم: 3/5 في «ملاءمة المناسبات والتقديم». الدليل: خبز بلدي محشو بلحم مفروم متبل ومخبوز؛ أكلة شارع مصرية مشبعة. الاعتبارات: القمح واللحم؛ يلزم طهي اللحم جيداً. التبرير: تطبيق مقياس المعيار على وصف الطبق وسياق تقديمه؛ تقدير نوعي استدلالي وليس قياساً منشوراً؛ يحتاج تحققاً محلياً من الوصفة والمكان والأسعار. مستوى الثقة: منخفضة إلى متوسطة. حالة التحقق: غير متحقق ميدانياً. تاريخ المراجعة: 2026-12-03. المصادر: https://www.tasteatlas.com/best-rated-street-food-in-egypt ؛ https://egyvacations.com/experience-traditional-egyptian-food/",
+        "c008": "التقييم: 4/5 في «توثيق الوصفة وإمكانية التحقق». الدليل: خبز بلدي محشو بلحم مفروم متبل ومخبوز؛ أكلة شارع مصرية مشبعة. الاعتبارات: القمح واللحم؛ يلزم طهي اللحم جيداً. التبرير: تطبيق مقياس المعيار على وصف الطبق وسياق تقديمه؛ استدلال من ظهور الاسم ووصف الطبق في أدلة تحريرية؛ لا يثبت ترتيباً سكانياً للشهرة. مستوى الثقة: متوسطة. حالة التحقق: موثق وصفياً، التقدير غير مثبت إحصائياً. تاريخ المراجعة: 2026-12-03. المصادر: https://www.tasteatlas.com/best-rated-street-food-in-egypt ؛ https://egyvacations.com/experience-traditional-egyptian-food/"
+      },
+      "questionAnswers": {
+        "q001": "مشترك إقليمياً مع حضور مصري",
+        "q002": [
+          "أدلة طعام مستقلة",
+          "وصف وصفة مصرية",
+          "ذكر سياق اجتماعي أو محلي"
+        ],
+        "q003": "الحواوشي: خبز بلدي محشو بلحم مفروم متبل ومخبوز. أكلة شارع مصرية مشبعة؛ توثيقه وصفياً لا يثبت انفراده تاريخياً. المراجع: https://www.tasteatlas.com/best-rated-street-food-in-egypt ؛ https://egyvacations.com/experience-traditional-egyptian-food/",
+        "q004": "مذكور في دليل واحد",
+        "q005": [
+          "موسوعة أطعمة",
+          "دليل طعام سياحي"
+        ],
+        "q006": "ورد الحواوشي في 2 مصادر وصفية مختارة؛ هذا ليس استطلاعاً ممثلاً للشعبية أو قياس مبيعات. المراجع: https://www.tasteatlas.com/best-rated-street-food-in-egypt ؛ https://egyvacations.com/experience-traditional-egyptian-food/",
+        "q007": "شائع يومياً",
+        "q008": [
+          "المنزل",
+          "مطاعم أو محلات",
+          "أكشاك أو طعام شارع"
+        ],
+        "q009": "سياق التقديم: شارع/غداء. لا توجد بيانات كمية موثقة عن عدد منافذ البيع أو التوزيع الجغرافي. المراجع: https://www.tasteatlas.com/best-rated-street-food-in-egypt ؛ https://egyvacations.com/experience-traditional-egyptian-food/",
+        "q010": "متوسط",
+        "q011": [
+          "عدد مراحل الطهي",
+          "الحشو أو الفرد اليدوي"
+        ],
+        "q012": "تؤثر المكونات والخطوات في سهولة الإعداد: خبز بلدي محشو بلحم مفروم متبل ومخبوز. مستوى عملي تقديري 4/5؛ يتغير باختلاف الوصفة. المراجع: https://www.tasteatlas.com/best-rated-street-food-in-egypt ؛ https://egyvacations.com/experience-traditional-egyptian-food/",
+        "q013": "مكونات أساسية اقتصادية نسبياً",
+        "q014": [
+          "حبوب وبقول",
+          "لحوم أو طيور"
+        ],
+        "q015": "المكونات: خبز بلدي محشو بلحم مفروم متبل ومخبوز. تقدير الملاءمة الاقتصادية 4/5 دون أسعار فعلية أو أحجام حصص. المراجع: https://www.tasteatlas.com/best-rated-street-food-in-egypt ؛ https://egyvacations.com/experience-traditional-egyptian-food/",
+        "q016": "يمكن جعله نباتياً بتعديل",
+        "q017": [
+          "قمح أو جلوتين",
+          "مكونات حيوانية"
+        ],
+        "q018": "الملاءمة: غير نباتي عادة. محاذير محتملة: القمح واللحم؛ يلزم طهي اللحم جيداً. يجب مراجعة وصفة المطعم والحساسية والتلوث المتبادل؛ لا يصح الجزم بالسلامة. المراجع: https://www.tasteatlas.com/best-rated-street-food-in-egypt ؛ https://egyvacations.com/experience-traditional-egyptian-food/",
+        "q019": "يومي",
+        "q020": [
+          "غداء أو عشاء",
+          "طعام شارع"
+        ],
+        "q021": "يقدم الحواوشي في سياق شارع/غداء. قد تختلف العادات بحسب المنطقة والأسرة. المراجع: https://www.tasteatlas.com/best-rated-street-food-in-egypt ؛ https://egyvacations.com/experience-traditional-egyptian-food/",
+        "q022": "عدة مصادر تصف المكونات",
+        "q023": [
+          "اسم الطبق",
+          "مكوناته الأساسية",
+          "طريقة أو سياق التقديم",
+          "مصدر مستقل إضافي"
+        ],
+        "q024": "المصادر: https://www.tasteatlas.com/best-rated-street-food-in-egypt ؛ https://egyvacations.com/experience-traditional-egyptian-food/. فجوات التحقق: بيانات شعبية ممثلة، أسعار حديثة، تحليل تغذوي قياسي، وتباين الوصفات المحلية. المراجع: https://www.tasteatlas.com/best-rated-street-food-in-egypt ؛ https://egyvacations.com/experience-traditional-egyptian-food/"
+      }
+    },
+    {
+      "id": "s007",
+      "name": "الفتة المصرية",
+      "comment": "أرز وخبز محمص وصلصة ثوم وخل وغالباً لحم. نقاط القوة: مرتبطة بالتجمعات والأعياد. القيود: القمح واللحوم والسمن؛ اختلاف وصفات التحضير. النظام الغذائي: غير نباتية في الوصفة الشائعة. السياق: مناسبات. مصادر وصفية: https://egyvacations.com/experience-traditional-egyptian-food/ ؛ https://www.egyptlover.com/en/culture/cuisine/egyptian-food/. ليست هناك بيانات مسحية تثبت ترتيب الشعبية.",
+      "scores": {
+        "c001": 5,
+        "c002": 4,
+        "c003": 4,
+        "c004": 3,
+        "c005": 3,
+        "c006": 3,
+        "c007": 5,
+        "c008": 4
+      },
+      "cellComments": {
+        "c001": "التقييم: 5/5 في «الارتباط بالهوية المصرية». الدليل: أرز وخبز محمص وصلصة ثوم وخل وغالباً لحم؛ مرتبطة بالتجمعات والأعياد. الاعتبارات: القمح واللحوم والسمن؛ اختلاف وصفات التحضير. التبرير: تطبيق مقياس المعيار على وصف الطبق وسياق تقديمه؛ استدلال من ظهور الاسم ووصف الطبق في أدلة تحريرية؛ لا يثبت ترتيباً سكانياً للشهرة. مستوى الثقة: متوسطة. حالة التحقق: موثق وصفياً، التقدير غير مثبت إحصائياً. تاريخ المراجعة: 2026-12-03. المصادر: https://egyvacations.com/experience-traditional-egyptian-food/ ؛ https://www.egyptlover.com/en/culture/cuisine/egyptian-food/",
+        "c002": "التقييم: 4/5 في «الحضور في أدلة الأكلات الشهيرة». الدليل: أرز وخبز محمص وصلصة ثوم وخل وغالباً لحم؛ مرتبطة بالتجمعات والأعياد. الاعتبارات: القمح واللحوم والسمن؛ اختلاف وصفات التحضير. التبرير: تطبيق مقياس المعيار على وصف الطبق وسياق تقديمه؛ استدلال من ظهور الاسم ووصف الطبق في أدلة تحريرية؛ لا يثبت ترتيباً سكانياً للشهرة. مستوى الثقة: متوسطة. حالة التحقق: موثق وصفياً، التقدير غير مثبت إحصائياً. تاريخ المراجعة: 2026-12-03. المصادر: https://egyvacations.com/experience-traditional-egyptian-food/ ؛ https://www.egyptlover.com/en/culture/cuisine/egyptian-food/",
+        "c003": "التقييم: 4/5 في «الانتشار وسهولة العثور عليه». الدليل: أرز وخبز محمص وصلصة ثوم وخل وغالباً لحم؛ مرتبطة بالتجمعات والأعياد. الاعتبارات: القمح واللحوم والسمن؛ اختلاف وصفات التحضير. التبرير: تطبيق مقياس المعيار على وصف الطبق وسياق تقديمه؛ تقدير نوعي استدلالي وليس قياساً منشوراً؛ يحتاج تحققاً محلياً من الوصفة والمكان والأسعار. مستوى الثقة: منخفضة إلى متوسطة. حالة التحقق: غير متحقق ميدانياً. تاريخ المراجعة: 2026-12-03. المصادر: https://egyvacations.com/experience-traditional-egyptian-food/ ؛ https://www.egyptlover.com/en/culture/cuisine/egyptian-food/",
+        "c004": "التقييم: 3/5 في «سهولة التحضير والعملية». الدليل: أرز وخبز محمص وصلصة ثوم وخل وغالباً لحم؛ مرتبطة بالتجمعات والأعياد. الاعتبارات: القمح واللحوم والسمن؛ اختلاف وصفات التحضير. التبرير: تطبيق مقياس المعيار على وصف الطبق وسياق تقديمه؛ تقدير نوعي استدلالي وليس قياساً منشوراً؛ يحتاج تحققاً محلياً من الوصفة والمكان والأسعار. مستوى الثقة: منخفضة إلى متوسطة. حالة التحقق: غير متحقق ميدانياً. تاريخ المراجعة: 2026-12-03. المصادر: https://egyvacations.com/experience-traditional-egyptian-food/ ؛ https://www.egyptlover.com/en/culture/cuisine/egyptian-food/",
+        "c005": "التقييم: 3/5 في «ملاءمة الميزانية والمكونات». الدليل: أرز وخبز محمص وصلصة ثوم وخل وغالباً لحم؛ مرتبطة بالتجمعات والأعياد. الاعتبارات: القمح واللحوم والسمن؛ اختلاف وصفات التحضير. التبرير: تطبيق مقياس المعيار على وصف الطبق وسياق تقديمه؛ تقدير نوعي استدلالي وليس قياساً منشوراً؛ يحتاج تحققاً محلياً من الوصفة والمكان والأسعار. مستوى الثقة: منخفضة إلى متوسطة. حالة التحقق: غير متحقق ميدانياً. تاريخ المراجعة: 2026-12-03. المصادر: https://egyvacations.com/experience-traditional-egyptian-food/ ؛ https://www.egyptlover.com/en/culture/cuisine/egyptian-food/",
+        "c006": "التقييم: 3/5 في «المرونة الغذائية وإدارة مسببات الحساسية». الدليل: أرز وخبز محمص وصلصة ثوم وخل وغالباً لحم؛ مرتبطة بالتجمعات والأعياد. الاعتبارات: القمح واللحوم والسمن؛ اختلاف وصفات التحضير. التبرير: تطبيق مقياس المعيار على وصف الطبق وسياق تقديمه؛ تقدير نوعي استدلالي وليس قياساً منشوراً؛ يحتاج تحققاً محلياً من الوصفة والمكان والأسعار. مستوى الثقة: منخفضة إلى متوسطة. حالة التحقق: غير متحقق ميدانياً. تاريخ المراجعة: 2026-12-03. المصادر: https://egyvacations.com/experience-traditional-egyptian-food/ ؛ https://www.egyptlover.com/en/culture/cuisine/egyptian-food/",
+        "c007": "التقييم: 5/5 في «ملاءمة المناسبات والتقديم». الدليل: أرز وخبز محمص وصلصة ثوم وخل وغالباً لحم؛ مرتبطة بالتجمعات والأعياد. الاعتبارات: القمح واللحوم والسمن؛ اختلاف وصفات التحضير. التبرير: تطبيق مقياس المعيار على وصف الطبق وسياق تقديمه؛ تقدير نوعي استدلالي وليس قياساً منشوراً؛ يحتاج تحققاً محلياً من الوصفة والمكان والأسعار. مستوى الثقة: منخفضة إلى متوسطة. حالة التحقق: غير متحقق ميدانياً. تاريخ المراجعة: 2026-12-03. المصادر: https://egyvacations.com/experience-traditional-egyptian-food/ ؛ https://www.egyptlover.com/en/culture/cuisine/egyptian-food/",
+        "c008": "التقييم: 4/5 في «توثيق الوصفة وإمكانية التحقق». الدليل: أرز وخبز محمص وصلصة ثوم وخل وغالباً لحم؛ مرتبطة بالتجمعات والأعياد. الاعتبارات: القمح واللحوم والسمن؛ اختلاف وصفات التحضير. التبرير: تطبيق مقياس المعيار على وصف الطبق وسياق تقديمه؛ استدلال من ظهور الاسم ووصف الطبق في أدلة تحريرية؛ لا يثبت ترتيباً سكانياً للشهرة. مستوى الثقة: متوسطة. حالة التحقق: موثق وصفياً، التقدير غير مثبت إحصائياً. تاريخ المراجعة: 2026-12-03. المصادر: https://egyvacations.com/experience-traditional-egyptian-food/ ؛ https://www.egyptlover.com/en/culture/cuisine/egyptian-food/"
+      },
+      "questionAnswers": {
+        "q001": "راسخ في المطبخ المصري",
+        "q002": [
+          "أدلة طعام مستقلة",
+          "وصف وصفة مصرية",
+          "ذكر سياق اجتماعي أو محلي"
+        ],
+        "q003": "الفتة المصرية: أرز وخبز محمص وصلصة ثوم وخل وغالباً لحم. مرتبطة بالتجمعات والأعياد؛ توثيقه وصفياً لا يثبت انفراده تاريخياً. المراجع: https://egyvacations.com/experience-traditional-egyptian-food/ ؛ https://www.egyptlover.com/en/culture/cuisine/egyptian-food/",
+        "q004": "مذكور في دليل واحد",
+        "q005": [
+          "دليل طعام سياحي"
+        ],
+        "q006": "ورد الفتة المصرية في 2 مصادر وصفية مختارة؛ هذا ليس استطلاعاً ممثلاً للشعبية أو قياس مبيعات. المراجع: https://egyvacations.com/experience-traditional-egyptian-food/ ؛ https://www.egyptlover.com/en/culture/cuisine/egyptian-food/",
+        "q007": "متاح في سياقات متعددة",
+        "q008": [
+          "المنزل",
+          "مطاعم أو محلات",
+          "مناسبات"
+        ],
+        "q009": "سياق التقديم: مناسبات. لا توجد بيانات كمية موثقة عن عدد منافذ البيع أو التوزيع الجغرافي. المراجع: https://egyvacations.com/experience-traditional-egyptian-food/ ؛ https://www.egyptlover.com/en/culture/cuisine/egyptian-food/",
+        "q010": "متوسط",
+        "q011": [
+          "عدد مراحل الطهي",
+          "الحاجة إلى مهارة أو معدات"
+        ],
+        "q012": "تؤثر المكونات والخطوات في سهولة الإعداد: أرز وخبز محمص وصلصة ثوم وخل وغالباً لحم. مستوى عملي تقديري 3/5؛ يتغير باختلاف الوصفة. المراجع: https://egyvacations.com/experience-traditional-egyptian-food/ ؛ https://www.egyptlover.com/en/culture/cuisine/egyptian-food/",
+        "q013": "مزيج من أساسية ومتخصصة",
+        "q014": [
+          "حبوب وبقول",
+          "خضروات وأعشاب",
+          "لحوم أو طيور"
+        ],
+        "q015": "المكونات: أرز وخبز محمص وصلصة ثوم وخل وغالباً لحم. تقدير الملاءمة الاقتصادية 3/5 دون أسعار فعلية أو أحجام حصص. المراجع: https://egyvacations.com/experience-traditional-egyptian-food/ ؛ https://www.egyptlover.com/en/culture/cuisine/egyptian-food/",
+        "q016": "يمكن جعله نباتياً بتعديل",
+        "q017": [
+          "قمح أو جلوتين",
+          "ألبان",
+          "مكونات حيوانية"
+        ],
+        "q018": "الملاءمة: غير نباتية في الوصفة الشائعة. محاذير محتملة: القمح واللحوم والسمن؛ اختلاف وصفات التحضير. يجب مراجعة وصفة المطعم والحساسية والتلوث المتبادل؛ لا يصح الجزم بالسلامة. المراجع: https://egyvacations.com/experience-traditional-egyptian-food/ ؛ https://www.egyptlover.com/en/culture/cuisine/egyptian-food/",
+        "q019": "ضيافة ومناسبات",
+        "q020": [
+          "ضيافة أو احتفال"
+        ],
+        "q021": "يقدم الفتة المصرية في سياق مناسبات. قد تختلف العادات بحسب المنطقة والأسرة. المراجع: https://egyvacations.com/experience-traditional-egyptian-food/ ؛ https://www.egyptlover.com/en/culture/cuisine/egyptian-food/",
+        "q022": "عدة مصادر تصف المكونات",
+        "q023": [
+          "اسم الطبق",
+          "مكوناته الأساسية",
+          "طريقة أو سياق التقديم",
+          "مصدر مستقل إضافي"
+        ],
+        "q024": "المصادر: https://egyvacations.com/experience-traditional-egyptian-food/ ؛ https://www.egyptlover.com/en/culture/cuisine/egyptian-food/. فجوات التحقق: بيانات شعبية ممثلة، أسعار حديثة، تحليل تغذوي قياسي، وتباين الوصفات المحلية. المراجع: https://egyvacations.com/experience-traditional-egyptian-food/ ؛ https://www.egyptlover.com/en/culture/cuisine/egyptian-food/"
+      }
+    },
+    {
+      "id": "s008",
+      "name": "الحمام المحشي",
+      "comment": "حمام محشو بالفريك أو الأرز ومتبل ثم مطهو. نقاط القوة: طبق ضيافة ومناسبات مميز. القيود: الفريك يحتوي جلوتين؛ توفر الحمام يختلف؛ تحضير متخصص. النظام الغذائي: غير نباتي. السياق: مناسبات. مصادر وصفية: https://www.lonelyplanet.com/articles/what-to-eat-and-drink-in-egypt ؛ https://www.egyptlover.com/en/culture/cuisine/egyptian-food/. ليست هناك بيانات مسحية تثبت ترتيب الشعبية.",
+      "scores": {
+        "c001": 5,
+        "c002": 4,
+        "c003": 3,
+        "c004": 2,
+        "c005": 2,
+        "c006": 3,
+        "c007": 5,
+        "c008": 4
+      },
+      "cellComments": {
+        "c001": "التقييم: 5/5 في «الارتباط بالهوية المصرية». الدليل: حمام محشو بالفريك أو الأرز ومتبل ثم مطهو؛ طبق ضيافة ومناسبات مميز. الاعتبارات: الفريك يحتوي جلوتين؛ توفر الحمام يختلف؛ تحضير متخصص. التبرير: تطبيق مقياس المعيار على وصف الطبق وسياق تقديمه؛ استدلال من ظهور الاسم ووصف الطبق في أدلة تحريرية؛ لا يثبت ترتيباً سكانياً للشهرة. مستوى الثقة: متوسطة. حالة التحقق: موثق وصفياً، التقدير غير مثبت إحصائياً. تاريخ المراجعة: 2026-12-03. المصادر: https://www.lonelyplanet.com/articles/what-to-eat-and-drink-in-egypt ؛ https://www.egyptlover.com/en/culture/cuisine/egyptian-food/",
+        "c002": "التقييم: 4/5 في «الحضور في أدلة الأكلات الشهيرة». الدليل: حمام محشو بالفريك أو الأرز ومتبل ثم مطهو؛ طبق ضيافة ومناسبات مميز. الاعتبارات: الفريك يحتوي جلوتين؛ توفر الحمام يختلف؛ تحضير متخصص. التبرير: تطبيق مقياس المعيار على وصف الطبق وسياق تقديمه؛ استدلال من ظهور الاسم ووصف الطبق في أدلة تحريرية؛ لا يثبت ترتيباً سكانياً للشهرة. مستوى الثقة: متوسطة. حالة التحقق: موثق وصفياً، التقدير غير مثبت إحصائياً. تاريخ المراجعة: 2026-12-03. المصادر: https://www.lonelyplanet.com/articles/what-to-eat-and-drink-in-egypt ؛ https://www.egyptlover.com/en/culture/cuisine/egyptian-food/",
+        "c003": "التقييم: 3/5 في «الانتشار وسهولة العثور عليه». الدليل: حمام محشو بالفريك أو الأرز ومتبل ثم مطهو؛ طبق ضيافة ومناسبات مميز. الاعتبارات: الفريك يحتوي جلوتين؛ توفر الحمام يختلف؛ تحضير متخصص. التبرير: تطبيق مقياس المعيار على وصف الطبق وسياق تقديمه؛ تقدير نوعي استدلالي وليس قياساً منشوراً؛ يحتاج تحققاً محلياً من الوصفة والمكان والأسعار. مستوى الثقة: منخفضة إلى متوسطة. حالة التحقق: غير متحقق ميدانياً. تاريخ المراجعة: 2026-12-03. المصادر: https://www.lonelyplanet.com/articles/what-to-eat-and-drink-in-egypt ؛ https://www.egyptlover.com/en/culture/cuisine/egyptian-food/",
+        "c004": "التقييم: 2/5 في «سهولة التحضير والعملية». الدليل: حمام محشو بالفريك أو الأرز ومتبل ثم مطهو؛ طبق ضيافة ومناسبات مميز. الاعتبارات: الفريك يحتوي جلوتين؛ توفر الحمام يختلف؛ تحضير متخصص. التبرير: تطبيق مقياس المعيار على وصف الطبق وسياق تقديمه؛ تقدير نوعي استدلالي وليس قياساً منشوراً؛ يحتاج تحققاً محلياً من الوصفة والمكان والأسعار. مستوى الثقة: منخفضة إلى متوسطة. حالة التحقق: غير متحقق ميدانياً. تاريخ المراجعة: 2026-12-03. المصادر: https://www.lonelyplanet.com/articles/what-to-eat-and-drink-in-egypt ؛ https://www.egyptlover.com/en/culture/cuisine/egyptian-food/",
+        "c005": "التقييم: 2/5 في «ملاءمة الميزانية والمكونات». الدليل: حمام محشو بالفريك أو الأرز ومتبل ثم مطهو؛ طبق ضيافة ومناسبات مميز. الاعتبارات: الفريك يحتوي جلوتين؛ توفر الحمام يختلف؛ تحضير متخصص. التبرير: تطبيق مقياس المعيار على وصف الطبق وسياق تقديمه؛ تقدير نوعي استدلالي وليس قياساً منشوراً؛ يحتاج تحققاً محلياً من الوصفة والمكان والأسعار. مستوى الثقة: منخفضة إلى متوسطة. حالة التحقق: غير متحقق ميدانياً. تاريخ المراجعة: 2026-12-03. المصادر: https://www.lonelyplanet.com/articles/what-to-eat-and-drink-in-egypt ؛ https://www.egyptlover.com/en/culture/cuisine/egyptian-food/",
+        "c006": "التقييم: 3/5 في «المرونة الغذائية وإدارة مسببات الحساسية». الدليل: حمام محشو بالفريك أو الأرز ومتبل ثم مطهو؛ طبق ضيافة ومناسبات مميز. الاعتبارات: الفريك يحتوي جلوتين؛ توفر الحمام يختلف؛ تحضير متخصص. التبرير: تطبيق مقياس المعيار على وصف الطبق وسياق تقديمه؛ تقدير نوعي استدلالي وليس قياساً منشوراً؛ يحتاج تحققاً محلياً من الوصفة والمكان والأسعار. مستوى الثقة: منخفضة إلى متوسطة. حالة التحقق: غير متحقق ميدانياً. تاريخ المراجعة: 2026-12-03. المصادر: https://www.lonelyplanet.com/articles/what-to-eat-and-drink-in-egypt ؛ https://www.egyptlover.com/en/culture/cuisine/egyptian-food/",
+        "c007": "التقييم: 5/5 في «ملاءمة المناسبات والتقديم». الدليل: حمام محشو بالفريك أو الأرز ومتبل ثم مطهو؛ طبق ضيافة ومناسبات مميز. الاعتبارات: الفريك يحتوي جلوتين؛ توفر الحمام يختلف؛ تحضير متخصص. التبرير: تطبيق مقياس المعيار على وصف الطبق وسياق تقديمه؛ تقدير نوعي استدلالي وليس قياساً منشوراً؛ يحتاج تحققاً محلياً من الوصفة والمكان والأسعار. مستوى الثقة: منخفضة إلى متوسطة. حالة التحقق: غير متحقق ميدانياً. تاريخ المراجعة: 2026-12-03. المصادر: https://www.lonelyplanet.com/articles/what-to-eat-and-drink-in-egypt ؛ https://www.egyptlover.com/en/culture/cuisine/egyptian-food/",
+        "c008": "التقييم: 4/5 في «توثيق الوصفة وإمكانية التحقق». الدليل: حمام محشو بالفريك أو الأرز ومتبل ثم مطهو؛ طبق ضيافة ومناسبات مميز. الاعتبارات: الفريك يحتوي جلوتين؛ توفر الحمام يختلف؛ تحضير متخصص. التبرير: تطبيق مقياس المعيار على وصف الطبق وسياق تقديمه؛ استدلال من ظهور الاسم ووصف الطبق في أدلة تحريرية؛ لا يثبت ترتيباً سكانياً للشهرة. مستوى الثقة: متوسطة. حالة التحقق: موثق وصفياً، التقدير غير مثبت إحصائياً. تاريخ المراجعة: 2026-12-03. المصادر: https://www.lonelyplanet.com/articles/what-to-eat-and-drink-in-egypt ؛ https://www.egyptlover.com/en/culture/cuisine/egyptian-food/"
+      },
+      "questionAnswers": {
+        "q001": "راسخ في المطبخ المصري",
+        "q002": [
+          "أدلة طعام مستقلة",
+          "وصف وصفة مصرية",
+          "ذكر سياق اجتماعي أو محلي"
+        ],
+        "q003": "الحمام المحشي: حمام محشو بالفريك أو الأرز ومتبل ثم مطهو. طبق ضيافة ومناسبات مميز؛ توثيقه وصفياً لا يثبت انفراده تاريخياً. المراجع: https://www.lonelyplanet.com/articles/what-to-eat-and-drink-in-egypt ؛ https://www.egyptlover.com/en/culture/cuisine/egyptian-food/",
+        "q004": "مذكور في دليل واحد",
+        "q005": [
+          "دليل سفر تحريري",
+          "دليل طعام سياحي"
+        ],
+        "q006": "ورد الحمام المحشي في 2 مصادر وصفية مختارة؛ هذا ليس استطلاعاً ممثلاً للشعبية أو قياس مبيعات. المراجع: https://www.lonelyplanet.com/articles/what-to-eat-and-drink-in-egypt ؛ https://www.egyptlover.com/en/culture/cuisine/egyptian-food/",
+        "q007": "متاح في سياقات متعددة",
+        "q008": [
+          "المنزل",
+          "مطاعم أو محلات",
+          "مناسبات"
+        ],
+        "q009": "سياق التقديم: مناسبات. لا توجد بيانات كمية موثقة عن عدد منافذ البيع أو التوزيع الجغرافي. المراجع: https://www.lonelyplanet.com/articles/what-to-eat-and-drink-in-egypt ؛ https://www.egyptlover.com/en/culture/cuisine/egyptian-food/",
+        "q010": "مرتفع",
+        "q011": [
+          "عدد مراحل الطهي",
+          "الحشو أو الفرد اليدوي",
+          "الحاجة إلى مهارة أو معدات"
+        ],
+        "q012": "تؤثر المكونات والخطوات في سهولة الإعداد: حمام محشو بالفريك أو الأرز ومتبل ثم مطهو. مستوى عملي تقديري 2/5؛ يتغير باختلاف الوصفة. المراجع: https://www.lonelyplanet.com/articles/what-to-eat-and-drink-in-egypt ؛ https://www.egyptlover.com/en/culture/cuisine/egyptian-food/",
+        "q013": "مكونات حيوانية أو متخصصة غالباً",
+        "q014": [
+          "حبوب وبقول",
+          "لحوم أو طيور"
+        ],
+        "q015": "المكونات: حمام محشو بالفريك أو الأرز ومتبل ثم مطهو. تقدير الملاءمة الاقتصادية 2/5 دون أسعار فعلية أو أحجام حصص. المراجع: https://www.lonelyplanet.com/articles/what-to-eat-and-drink-in-egypt ؛ https://www.egyptlover.com/en/culture/cuisine/egyptian-food/",
+        "q016": "يمكن جعله نباتياً بتعديل",
+        "q017": [
+          "قمح أو جلوتين",
+          "مكونات حيوانية"
+        ],
+        "q018": "الملاءمة: غير نباتي. محاذير محتملة: الفريك يحتوي جلوتين؛ توفر الحمام يختلف؛ تحضير متخصص. يجب مراجعة وصفة المطعم والحساسية والتلوث المتبادل؛ لا يصح الجزم بالسلامة. المراجع: https://www.lonelyplanet.com/articles/what-to-eat-and-drink-in-egypt ؛ https://www.egyptlover.com/en/culture/cuisine/egyptian-food/",
+        "q019": "ضيافة ومناسبات",
+        "q020": [
+          "ضيافة أو احتفال"
+        ],
+        "q021": "يقدم الحمام المحشي في سياق مناسبات. قد تختلف العادات بحسب المنطقة والأسرة. المراجع: https://www.lonelyplanet.com/articles/what-to-eat-and-drink-in-egypt ؛ https://www.egyptlover.com/en/culture/cuisine/egyptian-food/",
+        "q022": "عدة مصادر تصف المكونات",
+        "q023": [
+          "اسم الطبق",
+          "مكوناته الأساسية",
+          "طريقة أو سياق التقديم",
+          "مصدر مستقل إضافي"
+        ],
+        "q024": "المصادر: https://www.lonelyplanet.com/articles/what-to-eat-and-drink-in-egypt ؛ https://www.egyptlover.com/en/culture/cuisine/egyptian-food/. فجوات التحقق: بيانات شعبية ممثلة، أسعار حديثة، تحليل تغذوي قياسي، وتباين الوصفات المحلية. المراجع: https://www.lonelyplanet.com/articles/what-to-eat-and-drink-in-egypt ؛ https://www.egyptlover.com/en/culture/cuisine/egyptian-food/"
+      }
+    },
+    {
+      "id": "s009",
+      "name": "الفطير المشلتت",
+      "comment": "عجين رقائقي متعدد الطبقات مع السمن يقدم حلوًا أو حادقًا. نقاط القوة: مخبوز تراثي يقدم مع العسل أو الجبن. القيود: القمح والسمن/الألبان؛ كثافة الدهون تختلف حسب الوصفة. النظام الغذائي: نباتي لبني غالباً. السياق: إفطار/ضيافة. مصادر وصفية: https://www.lonelyplanet.com/articles/what-to-eat-and-drink-in-egypt ؛ https://www.tasteatlas.com/best-rated-dishes-in-egypt ؛ https://www.egyptlover.com/en/culture/cuisine/egyptian-food/. ليست هناك بيانات مسحية تثبت ترتيب الشعبية.",
+      "scores": {
+        "c001": 5,
+        "c002": 5,
+        "c003": 4,
+        "c004": 3,
+        "c005": 3,
+        "c006": 3,
+        "c007": 5,
+        "c008": 5
+      },
+      "cellComments": {
+        "c001": "التقييم: 5/5 في «الارتباط بالهوية المصرية». الدليل: عجين رقائقي متعدد الطبقات مع السمن يقدم حلوًا أو حادقًا؛ مخبوز تراثي يقدم مع العسل أو الجبن. الاعتبارات: القمح والسمن/الألبان؛ كثافة الدهون تختلف حسب الوصفة. التبرير: تطبيق مقياس المعيار على وصف الطبق وسياق تقديمه؛ استدلال من ظهور الاسم ووصف الطبق في أدلة تحريرية؛ لا يثبت ترتيباً سكانياً للشهرة. مستوى الثقة: متوسطة. حالة التحقق: موثق وصفياً، التقدير غير مثبت إحصائياً. تاريخ المراجعة: 2026-12-03. المصادر: https://www.lonelyplanet.com/articles/what-to-eat-and-drink-in-egypt ؛ https://www.tasteatlas.com/best-rated-dishes-in-egypt ؛ https://www.egyptlover.com/en/culture/cuisine/egyptian-food/",
+        "c002": "التقييم: 5/5 في «الحضور في أدلة الأكلات الشهيرة». الدليل: عجين رقائقي متعدد الطبقات مع السمن يقدم حلوًا أو حادقًا؛ مخبوز تراثي يقدم مع العسل أو الجبن. الاعتبارات: القمح والسمن/الألبان؛ كثافة الدهون تختلف حسب الوصفة. التبرير: تطبيق مقياس المعيار على وصف الطبق وسياق تقديمه؛ استدلال من ظهور الاسم ووصف الطبق في أدلة تحريرية؛ لا يثبت ترتيباً سكانياً للشهرة. مستوى الثقة: متوسطة. حالة التحقق: موثق وصفياً، التقدير غير مثبت إحصائياً. تاريخ المراجعة: 2026-12-03. المصادر: https://www.lonelyplanet.com/articles/what-to-eat-and-drink-in-egypt ؛ https://www.tasteatlas.com/best-rated-dishes-in-egypt ؛ https://www.egyptlover.com/en/culture/cuisine/egyptian-food/",
+        "c003": "التقييم: 4/5 في «الانتشار وسهولة العثور عليه». الدليل: عجين رقائقي متعدد الطبقات مع السمن يقدم حلوًا أو حادقًا؛ مخبوز تراثي يقدم مع العسل أو الجبن. الاعتبارات: القمح والسمن/الألبان؛ كثافة الدهون تختلف حسب الوصفة. التبرير: تطبيق مقياس المعيار على وصف الطبق وسياق تقديمه؛ تقدير نوعي استدلالي وليس قياساً منشوراً؛ يحتاج تحققاً محلياً من الوصفة والمكان والأسعار. مستوى الثقة: منخفضة إلى متوسطة. حالة التحقق: غير متحقق ميدانياً. تاريخ المراجعة: 2026-12-03. المصادر: https://www.lonelyplanet.com/articles/what-to-eat-and-drink-in-egypt ؛ https://www.tasteatlas.com/best-rated-dishes-in-egypt ؛ https://www.egyptlover.com/en/culture/cuisine/egyptian-food/",
+        "c004": "التقييم: 3/5 في «سهولة التحضير والعملية». الدليل: عجين رقائقي متعدد الطبقات مع السمن يقدم حلوًا أو حادقًا؛ مخبوز تراثي يقدم مع العسل أو الجبن. الاعتبارات: القمح والسمن/الألبان؛ كثافة الدهون تختلف حسب الوصفة. التبرير: تطبيق مقياس المعيار على وصف الطبق وسياق تقديمه؛ تقدير نوعي استدلالي وليس قياساً منشوراً؛ يحتاج تحققاً محلياً من الوصفة والمكان والأسعار. مستوى الثقة: منخفضة إلى متوسطة. حالة التحقق: غير متحقق ميدانياً. تاريخ المراجعة: 2026-12-03. المصادر: https://www.lonelyplanet.com/articles/what-to-eat-and-drink-in-egypt ؛ https://www.tasteatlas.com/best-rated-dishes-in-egypt ؛ https://www.egyptlover.com/en/culture/cuisine/egyptian-food/",
+        "c005": "التقييم: 3/5 في «ملاءمة الميزانية والمكونات». الدليل: عجين رقائقي متعدد الطبقات مع السمن يقدم حلوًا أو حادقًا؛ مخبوز تراثي يقدم مع العسل أو الجبن. الاعتبارات: القمح والسمن/الألبان؛ كثافة الدهون تختلف حسب الوصفة. التبرير: تطبيق مقياس المعيار على وصف الطبق وسياق تقديمه؛ تقدير نوعي استدلالي وليس قياساً منشوراً؛ يحتاج تحققاً محلياً من الوصفة والمكان والأسعار. مستوى الثقة: منخفضة إلى متوسطة. حالة التحقق: غير متحقق ميدانياً. تاريخ المراجعة: 2026-12-03. المصادر: https://www.lonelyplanet.com/articles/what-to-eat-and-drink-in-egypt ؛ https://www.tasteatlas.com/best-rated-dishes-in-egypt ؛ https://www.egyptlover.com/en/culture/cuisine/egyptian-food/",
+        "c006": "التقييم: 3/5 في «المرونة الغذائية وإدارة مسببات الحساسية». الدليل: عجين رقائقي متعدد الطبقات مع السمن يقدم حلوًا أو حادقًا؛ مخبوز تراثي يقدم مع العسل أو الجبن. الاعتبارات: القمح والسمن/الألبان؛ كثافة الدهون تختلف حسب الوصفة. التبرير: تطبيق مقياس المعيار على وصف الطبق وسياق تقديمه؛ تقدير نوعي استدلالي وليس قياساً منشوراً؛ يحتاج تحققاً محلياً من الوصفة والمكان والأسعار. مستوى الثقة: منخفضة إلى متوسطة. حالة التحقق: غير متحقق ميدانياً. تاريخ المراجعة: 2026-12-03. المصادر: https://www.lonelyplanet.com/articles/what-to-eat-and-drink-in-egypt ؛ https://www.tasteatlas.com/best-rated-dishes-in-egypt ؛ https://www.egyptlover.com/en/culture/cuisine/egyptian-food/",
+        "c007": "التقييم: 5/5 في «ملاءمة المناسبات والتقديم». الدليل: عجين رقائقي متعدد الطبقات مع السمن يقدم حلوًا أو حادقًا؛ مخبوز تراثي يقدم مع العسل أو الجبن. الاعتبارات: القمح والسمن/الألبان؛ كثافة الدهون تختلف حسب الوصفة. التبرير: تطبيق مقياس المعيار على وصف الطبق وسياق تقديمه؛ تقدير نوعي استدلالي وليس قياساً منشوراً؛ يحتاج تحققاً محلياً من الوصفة والمكان والأسعار. مستوى الثقة: منخفضة إلى متوسطة. حالة التحقق: غير متحقق ميدانياً. تاريخ المراجعة: 2026-12-03. المصادر: https://www.lonelyplanet.com/articles/what-to-eat-and-drink-in-egypt ؛ https://www.tasteatlas.com/best-rated-dishes-in-egypt ؛ https://www.egyptlover.com/en/culture/cuisine/egyptian-food/",
+        "c008": "التقييم: 5/5 في «توثيق الوصفة وإمكانية التحقق». الدليل: عجين رقائقي متعدد الطبقات مع السمن يقدم حلوًا أو حادقًا؛ مخبوز تراثي يقدم مع العسل أو الجبن. الاعتبارات: القمح والسمن/الألبان؛ كثافة الدهون تختلف حسب الوصفة. التبرير: تطبيق مقياس المعيار على وصف الطبق وسياق تقديمه؛ استدلال من ظهور الاسم ووصف الطبق في أدلة تحريرية؛ لا يثبت ترتيباً سكانياً للشهرة. مستوى الثقة: متوسطة. حالة التحقق: موثق وصفياً، التقدير غير مثبت إحصائياً. تاريخ المراجعة: 2026-12-03. المصادر: https://www.lonelyplanet.com/articles/what-to-eat-and-drink-in-egypt ؛ https://www.tasteatlas.com/best-rated-dishes-in-egypt ؛ https://www.egyptlover.com/en/culture/cuisine/egyptian-food/"
+      },
+      "questionAnswers": {
+        "q001": "راسخ في المطبخ المصري",
+        "q002": [
+          "أدلة طعام مستقلة",
+          "وصف وصفة مصرية"
+        ],
+        "q003": "الفطير المشلتت: عجين رقائقي متعدد الطبقات مع السمن يقدم حلوًا أو حادقًا. مخبوز تراثي يقدم مع العسل أو الجبن؛ توثيقه وصفياً لا يثبت انفراده تاريخياً. المراجع: https://www.lonelyplanet.com/articles/what-to-eat-and-drink-in-egypt ؛ https://www.tasteatlas.com/best-rated-dishes-in-egypt ؛ https://www.egyptlover.com/en/culture/cuisine/egyptian-food/",
+        "q004": "متكرر في عدة أدلة",
+        "q005": [
+          "دليل سفر تحريري",
+          "موسوعة أطعمة",
+          "دليل طعام سياحي"
+        ],
+        "q006": "ورد الفطير المشلتت في 3 مصادر وصفية مختارة؛ هذا ليس استطلاعاً ممثلاً للشعبية أو قياس مبيعات. المراجع: https://www.lonelyplanet.com/articles/what-to-eat-and-drink-in-egypt ؛ https://www.tasteatlas.com/best-rated-dishes-in-egypt ؛ https://www.egyptlover.com/en/culture/cuisine/egyptian-food/",
+        "q007": "متاح في سياقات متعددة",
+        "q008": [
+          "المنزل",
+          "مطاعم أو محلات",
+          "مناسبات"
+        ],
+        "q009": "سياق التقديم: إفطار/ضيافة. لا توجد بيانات كمية موثقة عن عدد منافذ البيع أو التوزيع الجغرافي. المراجع: https://www.lonelyplanet.com/articles/what-to-eat-and-drink-in-egypt ؛ https://www.tasteatlas.com/best-rated-dishes-in-egypt ؛ https://www.egyptlover.com/en/culture/cuisine/egyptian-food/",
+        "q010": "متوسط",
+        "q011": [
+          "عدد مراحل الطهي",
+          "الحشو أو الفرد اليدوي",
+          "الحاجة إلى مهارة أو معدات"
+        ],
+        "q012": "تؤثر المكونات والخطوات في سهولة الإعداد: عجين رقائقي متعدد الطبقات مع السمن يقدم حلوًا أو حادقًا. مستوى عملي تقديري 3/5؛ يتغير باختلاف الوصفة. المراجع: https://www.lonelyplanet.com/articles/what-to-eat-and-drink-in-egypt ؛ https://www.tasteatlas.com/best-rated-dishes-in-egypt ؛ https://www.egyptlover.com/en/culture/cuisine/egyptian-food/",
+        "q013": "مزيج من أساسية ومتخصصة",
+        "q014": [
+          "حبوب وبقول",
+          "سمن أو ألبان أو مكسرات"
+        ],
+        "q015": "المكونات: عجين رقائقي متعدد الطبقات مع السمن يقدم حلوًا أو حادقًا. تقدير الملاءمة الاقتصادية 3/5 دون أسعار فعلية أو أحجام حصص. المراجع: https://www.lonelyplanet.com/articles/what-to-eat-and-drink-in-egypt ؛ https://www.tasteatlas.com/best-rated-dishes-in-egypt ؛ https://www.egyptlover.com/en/culture/cuisine/egyptian-food/",
+        "q016": "يمكن جعله نباتياً بتعديل",
+        "q017": [
+          "قمح أو جلوتين",
+          "ألبان"
+        ],
+        "q018": "الملاءمة: نباتي لبني غالباً. محاذير محتملة: القمح والسمن/الألبان؛ كثافة الدهون تختلف حسب الوصفة. يجب مراجعة وصفة المطعم والحساسية والتلوث المتبادل؛ لا يصح الجزم بالسلامة. المراجع: https://www.lonelyplanet.com/articles/what-to-eat-and-drink-in-egypt ؛ https://www.tasteatlas.com/best-rated-dishes-in-egypt ؛ https://www.egyptlover.com/en/culture/cuisine/egyptian-food/",
+        "q019": "ضيافة ومناسبات",
+        "q020": [
+          "إفطار",
+          "ضيافة أو احتفال"
+        ],
+        "q021": "يقدم الفطير المشلتت في سياق إفطار/ضيافة. قد تختلف العادات بحسب المنطقة والأسرة. المراجع: https://www.lonelyplanet.com/articles/what-to-eat-and-drink-in-egypt ؛ https://www.tasteatlas.com/best-rated-dishes-in-egypt ؛ https://www.egyptlover.com/en/culture/cuisine/egyptian-food/",
+        "q022": "عدة مصادر تصف المكونات",
+        "q023": [
+          "اسم الطبق",
+          "مكوناته الأساسية",
+          "طريقة أو سياق التقديم",
+          "مصدر مستقل إضافي"
+        ],
+        "q024": "المصادر: https://www.lonelyplanet.com/articles/what-to-eat-and-drink-in-egypt ؛ https://www.tasteatlas.com/best-rated-dishes-in-egypt ؛ https://www.egyptlover.com/en/culture/cuisine/egyptian-food/. فجوات التحقق: بيانات شعبية ممثلة، أسعار حديثة، تحليل تغذوي قياسي، وتباين الوصفات المحلية. المراجع: https://www.lonelyplanet.com/articles/what-to-eat-and-drink-in-egypt ؛ https://www.tasteatlas.com/best-rated-dishes-in-egypt ؛ https://www.egyptlover.com/en/culture/cuisine/egyptian-food/"
+      }
+    },
+    {
+      "id": "s010",
+      "name": "أم علي",
+      "comment": "حلوى مخبوزة من رقائق العجين والحليب والمكسرات أو الزبيب. نقاط القوة: حلوى مصرية شهيرة مناسبة للضيافة. القيود: الألبان والقمح والمكسرات المحتملة؛ السكر. النظام الغذائي: نباتي لبني عادة. السياق: حلوى. مصادر وصفية: https://www.lonelyplanet.com/articles/what-to-eat-and-drink-in-egypt ؛ https://egyvacations.com/experience-traditional-egyptian-food/ ؛ https://www.egyptlover.com/en/culture/cuisine/egyptian-food/. ليست هناك بيانات مسحية تثبت ترتيب الشعبية.",
+      "scores": {
+        "c001": 5,
+        "c002": 5,
+        "c003": 4,
+        "c004": 3,
+        "c005": 4,
+        "c006": 2,
+        "c007": 5,
+        "c008": 5
+      },
+      "cellComments": {
+        "c001": "التقييم: 5/5 في «الارتباط بالهوية المصرية». الدليل: حلوى مخبوزة من رقائق العجين والحليب والمكسرات أو الزبيب؛ حلوى مصرية شهيرة مناسبة للضيافة. الاعتبارات: الألبان والقمح والمكسرات المحتملة؛ السكر. التبرير: تطبيق مقياس المعيار على وصف الطبق وسياق تقديمه؛ استدلال من ظهور الاسم ووصف الطبق في أدلة تحريرية؛ لا يثبت ترتيباً سكانياً للشهرة. مستوى الثقة: متوسطة. حالة التحقق: موثق وصفياً، التقدير غير مثبت إحصائياً. تاريخ المراجعة: 2026-12-03. المصادر: https://www.lonelyplanet.com/articles/what-to-eat-and-drink-in-egypt ؛ https://egyvacations.com/experience-traditional-egyptian-food/ ؛ https://www.egyptlover.com/en/culture/cuisine/egyptian-food/",
+        "c002": "التقييم: 5/5 في «الحضور في أدلة الأكلات الشهيرة». الدليل: حلوى مخبوزة من رقائق العجين والحليب والمكسرات أو الزبيب؛ حلوى مصرية شهيرة مناسبة للضيافة. الاعتبارات: الألبان والقمح والمكسرات المحتملة؛ السكر. التبرير: تطبيق مقياس المعيار على وصف الطبق وسياق تقديمه؛ استدلال من ظهور الاسم ووصف الطبق في أدلة تحريرية؛ لا يثبت ترتيباً سكانياً للشهرة. مستوى الثقة: متوسطة. حالة التحقق: موثق وصفياً، التقدير غير مثبت إحصائياً. تاريخ المراجعة: 2026-12-03. المصادر: https://www.lonelyplanet.com/articles/what-to-eat-and-drink-in-egypt ؛ https://egyvacations.com/experience-traditional-egyptian-food/ ؛ https://www.egyptlover.com/en/culture/cuisine/egyptian-food/",
+        "c003": "التقييم: 4/5 في «الانتشار وسهولة العثور عليه». الدليل: حلوى مخبوزة من رقائق العجين والحليب والمكسرات أو الزبيب؛ حلوى مصرية شهيرة مناسبة للضيافة. الاعتبارات: الألبان والقمح والمكسرات المحتملة؛ السكر. التبرير: تطبيق مقياس المعيار على وصف الطبق وسياق تقديمه؛ تقدير نوعي استدلالي وليس قياساً منشوراً؛ يحتاج تحققاً محلياً من الوصفة والمكان والأسعار. مستوى الثقة: منخفضة إلى متوسطة. حالة التحقق: غير متحقق ميدانياً. تاريخ المراجعة: 2026-12-03. المصادر: https://www.lonelyplanet.com/articles/what-to-eat-and-drink-in-egypt ؛ https://egyvacations.com/experience-traditional-egyptian-food/ ؛ https://www.egyptlover.com/en/culture/cuisine/egyptian-food/",
+        "c004": "التقييم: 3/5 في «سهولة التحضير والعملية». الدليل: حلوى مخبوزة من رقائق العجين والحليب والمكسرات أو الزبيب؛ حلوى مصرية شهيرة مناسبة للضيافة. الاعتبارات: الألبان والقمح والمكسرات المحتملة؛ السكر. التبرير: تطبيق مقياس المعيار على وصف الطبق وسياق تقديمه؛ تقدير نوعي استدلالي وليس قياساً منشوراً؛ يحتاج تحققاً محلياً من الوصفة والمكان والأسعار. مستوى الثقة: منخفضة إلى متوسطة. حالة التحقق: غير متحقق ميدانياً. تاريخ المراجعة: 2026-12-03. المصادر: https://www.lonelyplanet.com/articles/what-to-eat-and-drink-in-egypt ؛ https://egyvacations.com/experience-traditional-egyptian-food/ ؛ https://www.egyptlover.com/en/culture/cuisine/egyptian-food/",
+        "c005": "التقييم: 4/5 في «ملاءمة الميزانية والمكونات». الدليل: حلوى مخبوزة من رقائق العجين والحليب والمكسرات أو الزبيب؛ حلوى مصرية شهيرة مناسبة للضيافة. الاعتبارات: الألبان والقمح والمكسرات المحتملة؛ السكر. التبرير: تطبيق مقياس المعيار على وصف الطبق وسياق تقديمه؛ تقدير نوعي استدلالي وليس قياساً منشوراً؛ يحتاج تحققاً محلياً من الوصفة والمكان والأسعار. مستوى الثقة: منخفضة إلى متوسطة. حالة التحقق: غير متحقق ميدانياً. تاريخ المراجعة: 2026-12-03. المصادر: https://www.lonelyplanet.com/articles/what-to-eat-and-drink-in-egypt ؛ https://egyvacations.com/experience-traditional-egyptian-food/ ؛ https://www.egyptlover.com/en/culture/cuisine/egyptian-food/",
+        "c006": "التقييم: 2/5 في «المرونة الغذائية وإدارة مسببات الحساسية». الدليل: حلوى مخبوزة من رقائق العجين والحليب والمكسرات أو الزبيب؛ حلوى مصرية شهيرة مناسبة للضيافة. الاعتبارات: الألبان والقمح والمكسرات المحتملة؛ السكر. التبرير: تطبيق مقياس المعيار على وصف الطبق وسياق تقديمه؛ تقدير نوعي استدلالي وليس قياساً منشوراً؛ يحتاج تحققاً محلياً من الوصفة والمكان والأسعار. مستوى الثقة: منخفضة إلى متوسطة. حالة التحقق: غير متحقق ميدانياً. تاريخ المراجعة: 2026-12-03. المصادر: https://www.lonelyplanet.com/articles/what-to-eat-and-drink-in-egypt ؛ https://egyvacations.com/experience-traditional-egyptian-food/ ؛ https://www.egyptlover.com/en/culture/cuisine/egyptian-food/",
+        "c007": "التقييم: 5/5 في «ملاءمة المناسبات والتقديم». الدليل: حلوى مخبوزة من رقائق العجين والحليب والمكسرات أو الزبيب؛ حلوى مصرية شهيرة مناسبة للضيافة. الاعتبارات: الألبان والقمح والمكسرات المحتملة؛ السكر. التبرير: تطبيق مقياس المعيار على وصف الطبق وسياق تقديمه؛ تقدير نوعي استدلالي وليس قياساً منشوراً؛ يحتاج تحققاً محلياً من الوصفة والمكان والأسعار. مستوى الثقة: منخفضة إلى متوسطة. حالة التحقق: غير متحقق ميدانياً. تاريخ المراجعة: 2026-12-03. المصادر: https://www.lonelyplanet.com/articles/what-to-eat-and-drink-in-egypt ؛ https://egyvacations.com/experience-traditional-egyptian-food/ ؛ https://www.egyptlover.com/en/culture/cuisine/egyptian-food/",
+        "c008": "التقييم: 5/5 في «توثيق الوصفة وإمكانية التحقق». الدليل: حلوى مخبوزة من رقائق العجين والحليب والمكسرات أو الزبيب؛ حلوى مصرية شهيرة مناسبة للضيافة. الاعتبارات: الألبان والقمح والمكسرات المحتملة؛ السكر. التبرير: تطبيق مقياس المعيار على وصف الطبق وسياق تقديمه؛ استدلال من ظهور الاسم ووصف الطبق في أدلة تحريرية؛ لا يثبت ترتيباً سكانياً للشهرة. مستوى الثقة: متوسطة. حالة التحقق: موثق وصفياً، التقدير غير مثبت إحصائياً. تاريخ المراجعة: 2026-12-03. المصادر: https://www.lonelyplanet.com/articles/what-to-eat-and-drink-in-egypt ؛ https://egyvacations.com/experience-traditional-egyptian-food/ ؛ https://www.egyptlover.com/en/culture/cuisine/egyptian-food/"
+      },
+      "questionAnswers": {
+        "q001": "راسخ في المطبخ المصري",
+        "q002": [
+          "أدلة طعام مستقلة",
+          "وصف وصفة مصرية"
+        ],
+        "q003": "أم علي: حلوى مخبوزة من رقائق العجين والحليب والمكسرات أو الزبيب. حلوى مصرية شهيرة مناسبة للضيافة؛ توثيقه وصفياً لا يثبت انفراده تاريخياً. المراجع: https://www.lonelyplanet.com/articles/what-to-eat-and-drink-in-egypt ؛ https://egyvacations.com/experience-traditional-egyptian-food/ ؛ https://www.egyptlover.com/en/culture/cuisine/egyptian-food/",
+        "q004": "متكرر في عدة أدلة",
+        "q005": [
+          "دليل سفر تحريري",
+          "دليل طعام سياحي"
+        ],
+        "q006": "ورد أم علي في 3 مصادر وصفية مختارة؛ هذا ليس استطلاعاً ممثلاً للشعبية أو قياس مبيعات. المراجع: https://www.lonelyplanet.com/articles/what-to-eat-and-drink-in-egypt ؛ https://egyvacations.com/experience-traditional-egyptian-food/ ؛ https://www.egyptlover.com/en/culture/cuisine/egyptian-food/",
+        "q007": "متاح في سياقات متعددة",
+        "q008": [
+          "المنزل",
+          "مطاعم أو محلات"
+        ],
+        "q009": "سياق التقديم: حلوى. لا توجد بيانات كمية موثقة عن عدد منافذ البيع أو التوزيع الجغرافي. المراجع: https://www.lonelyplanet.com/articles/what-to-eat-and-drink-in-egypt ؛ https://egyvacations.com/experience-traditional-egyptian-food/ ؛ https://www.egyptlover.com/en/culture/cuisine/egyptian-food/",
+        "q010": "متوسط",
+        "q011": [
+          "عدد مراحل الطهي",
+          "الحاجة إلى مهارة أو معدات"
+        ],
+        "q012": "تؤثر المكونات والخطوات في سهولة الإعداد: حلوى مخبوزة من رقائق العجين والحليب والمكسرات أو الزبيب. مستوى عملي تقديري 3/5؛ يتغير باختلاف الوصفة. المراجع: https://www.lonelyplanet.com/articles/what-to-eat-and-drink-in-egypt ؛ https://egyvacations.com/experience-traditional-egyptian-food/ ؛ https://www.egyptlover.com/en/culture/cuisine/egyptian-food/",
+        "q013": "مكونات أساسية اقتصادية نسبياً",
+        "q014": [
+          "حبوب وبقول",
+          "سمن أو ألبان أو مكسرات"
+        ],
+        "q015": "المكونات: حلوى مخبوزة من رقائق العجين والحليب والمكسرات أو الزبيب. تقدير الملاءمة الاقتصادية 4/5 دون أسعار فعلية أو أحجام حصص. المراجع: https://www.lonelyplanet.com/articles/what-to-eat-and-drink-in-egypt ؛ https://egyvacations.com/experience-traditional-egyptian-food/ ؛ https://www.egyptlover.com/en/culture/cuisine/egyptian-food/",
+        "q016": "يمكن جعله نباتياً بتعديل",
+        "q017": [
+          "قمح أو جلوتين",
+          "ألبان",
+          "سمسم أو مكسرات"
+        ],
+        "q018": "الملاءمة: نباتي لبني عادة. محاذير محتملة: الألبان والقمح والمكسرات المحتملة؛ السكر. يجب مراجعة وصفة المطعم والحساسية والتلوث المتبادل؛ لا يصح الجزم بالسلامة. المراجع: https://www.lonelyplanet.com/articles/what-to-eat-and-drink-in-egypt ؛ https://egyvacations.com/experience-traditional-egyptian-food/ ؛ https://www.egyptlover.com/en/culture/cuisine/egyptian-food/",
+        "q019": "ضيافة ومناسبات",
+        "q020": [
+          "تحلية"
+        ],
+        "q021": "يقدم أم علي في سياق حلوى. قد تختلف العادات بحسب المنطقة والأسرة. المراجع: https://www.lonelyplanet.com/articles/what-to-eat-and-drink-in-egypt ؛ https://egyvacations.com/experience-traditional-egyptian-food/ ؛ https://www.egyptlover.com/en/culture/cuisine/egyptian-food/",
+        "q022": "عدة مصادر تصف المكونات",
+        "q023": [
+          "اسم الطبق",
+          "مكوناته الأساسية",
+          "طريقة أو سياق التقديم",
+          "مصدر مستقل إضافي"
+        ],
+        "q024": "المصادر: https://www.lonelyplanet.com/articles/what-to-eat-and-drink-in-egypt ؛ https://egyvacations.com/experience-traditional-egyptian-food/ ؛ https://www.egyptlover.com/en/culture/cuisine/egyptian-food/. فجوات التحقق: بيانات شعبية ممثلة، أسعار حديثة، تحليل تغذوي قياسي، وتباين الوصفات المحلية. المراجع: https://www.lonelyplanet.com/articles/what-to-eat-and-drink-in-egypt ؛ https://egyvacations.com/experience-traditional-egyptian-food/ ؛ https://www.egyptlover.com/en/culture/cuisine/egyptian-food/"
+      }
+    }
+  ],
+  "journalEntries": [
+    {
+      "id": "j001",
+      "datetime": "2026-12-03T21:11",
+      "type": "Research & Evidence / Research Findings",
+      "notes": "ملاحظة بحثية مولدة: اختيار «الكشري» ضمن عينة تحريرية من عشرة أطباق استناداً إلى الأدلة الوصفية. قيد أساسي: القمح؛ احتمالية تلامس مسببات حساسية أخرى. لا يوجد مسح سكاني لإثبات ترتيب الشعبية. المصادر: https://www.lonelyplanet.com/articles/what-to-eat-and-drink-in-egypt ؛ https://www.tasteatlas.com/best-dishes-in-cairo ؛ https://www.tasteatlas.com/best-rated-dishes-in-egypt ؛ https://egyvacations.com/experience-traditional-egyptian-food/",
+      "relatedTo": [
+        "s001"
+      ],
+      "relatedCriteria": [
+        "c001",
+        "c002",
+        "c006"
+      ]
+    },
+    {
+      "id": "j002",
+      "datetime": "2026-12-03T21:11",
+      "type": "Research & Evidence / Research Findings",
+      "notes": "ملاحظة بحثية مولدة: اختيار «الفول المدمس» ضمن عينة تحريرية من عشرة أطباق استناداً إلى الأدلة الوصفية. قيد أساسي: الفول غير ملائم لمرضى نقص إنزيم G6PD؛ الخبز المصاحب يحتوي قمحاً. لا يوجد مسح سكاني لإثبات ترتيب الشعبية. المصادر: https://www.lonelyplanet.com/articles/what-to-eat-and-drink-in-egypt ؛ https://egyvacations.com/experience-traditional-egyptian-food/ ؛ https://www.egyptlover.com/en/culture/cuisine/egyptian-food/",
+      "relatedTo": [
+        "s002"
+      ],
+      "relatedCriteria": [
+        "c001",
+        "c002",
+        "c006"
+      ]
+    },
+    {
+      "id": "j003",
+      "datetime": "2026-12-03T21:11",
+      "type": "Research & Evidence / Research Findings",
+      "notes": "ملاحظة بحثية مولدة: اختيار «الطعمية المصرية» ضمن عينة تحريرية من عشرة أطباق استناداً إلى الأدلة الوصفية. قيد أساسي: الفول ونقص G6PD؛ السمسم المحتمل؛ القلي. لا يوجد مسح سكاني لإثبات ترتيب الشعبية. المصادر: https://www.tasteatlas.com/best-dishes-in-cairo ؛ https://www.tasteatlas.com/best-rated-street-food-in-egypt ؛ https://www.lonelyplanet.com/articles/what-to-eat-and-drink-in-egypt",
+      "relatedTo": [
+        "s003"
+      ],
+      "relatedCriteria": [
+        "c001",
+        "c002",
+        "c006"
+      ]
+    },
+    {
+      "id": "j004",
+      "datetime": "2026-12-03T21:11",
+      "type": "Research & Evidence / Research Findings",
+      "notes": "ملاحظة بحثية مولدة: اختيار «الملوخية» ضمن عينة تحريرية من عشرة أطباق استناداً إلى الأدلة الوصفية. قيد أساسي: قد يحتوي مرق دجاج أو لحم وسمن؛ ليس نباتياً دائماً. لا يوجد مسح سكاني لإثبات ترتيب الشعبية. المصادر: https://www.tasteatlas.com/best-dishes-in-cairo ؛ https://www.lonelyplanet.com/articles/what-to-eat-and-drink-in-egypt ؛ https://egyvacations.com/experience-traditional-egyptian-food/",
+      "relatedTo": [
+        "s004"
+      ],
+      "relatedCriteria": [
+        "c001",
+        "c002",
+        "c006"
+      ]
+    },
+    {
+      "id": "j005",
+      "datetime": "2026-12-03T21:11",
+      "type": "Research & Evidence / Research Findings",
+      "notes": "ملاحظة بحثية مولدة: اختيار «المحشي» ضمن عينة تحريرية من عشرة أطباق استناداً إلى الأدلة الوصفية. قيد أساسي: قد يضاف لحم أو مرق حيواني؛ يحتاج وقت تحضير. لا يوجد مسح سكاني لإثبات ترتيب الشعبية. المصادر: https://www.lonelyplanet.com/articles/what-to-eat-and-drink-in-egypt ؛ https://egyvacations.com/experience-traditional-egyptian-food/ ؛ https://www.egyptlover.com/en/culture/cuisine/egyptian-food/",
+      "relatedTo": [
+        "s005"
+      ],
+      "relatedCriteria": [
+        "c001",
+        "c002",
+        "c006"
+      ]
+    },
+    {
+      "id": "j006",
+      "datetime": "2026-12-03T21:11",
+      "type": "Research & Evidence / Research Findings",
+      "notes": "ملاحظة بحثية مولدة: اختيار «الحواوشي» ضمن عينة تحريرية من عشرة أطباق استناداً إلى الأدلة الوصفية. قيد أساسي: القمح واللحم؛ يلزم طهي اللحم جيداً. لا يوجد مسح سكاني لإثبات ترتيب الشعبية. المصادر: https://www.tasteatlas.com/best-rated-street-food-in-egypt ؛ https://egyvacations.com/experience-traditional-egyptian-food/",
+      "relatedTo": [
+        "s006"
+      ],
+      "relatedCriteria": [
+        "c001",
+        "c002",
+        "c006"
+      ]
+    },
+    {
+      "id": "j007",
+      "datetime": "2026-12-03T21:11",
+      "type": "Research & Evidence / Research Findings",
+      "notes": "ملاحظة بحثية مولدة: اختيار «الفتة المصرية» ضمن عينة تحريرية من عشرة أطباق استناداً إلى الأدلة الوصفية. قيد أساسي: القمح واللحوم والسمن؛ اختلاف وصفات التحضير. لا يوجد مسح سكاني لإثبات ترتيب الشعبية. المصادر: https://egyvacations.com/experience-traditional-egyptian-food/ ؛ https://www.egyptlover.com/en/culture/cuisine/egyptian-food/",
+      "relatedTo": [
+        "s007"
+      ],
+      "relatedCriteria": [
+        "c001",
+        "c002",
+        "c006"
+      ]
+    },
+    {
+      "id": "j008",
+      "datetime": "2026-12-03T21:11",
+      "type": "Research & Evidence / Research Findings",
+      "notes": "ملاحظة بحثية مولدة: اختيار «الحمام المحشي» ضمن عينة تحريرية من عشرة أطباق استناداً إلى الأدلة الوصفية. قيد أساسي: الفريك يحتوي جلوتين؛ توفر الحمام يختلف؛ تحضير متخصص. لا يوجد مسح سكاني لإثبات ترتيب الشعبية. المصادر: https://www.lonelyplanet.com/articles/what-to-eat-and-drink-in-egypt ؛ https://www.egyptlover.com/en/culture/cuisine/egyptian-food/",
+      "relatedTo": [
+        "s008"
+      ],
+      "relatedCriteria": [
+        "c001",
+        "c002",
+        "c006"
+      ]
+    },
+    {
+      "id": "j009",
+      "datetime": "2026-12-03T21:11",
+      "type": "Research & Evidence / Research Findings",
+      "notes": "ملاحظة بحثية مولدة: اختيار «الفطير المشلتت» ضمن عينة تحريرية من عشرة أطباق استناداً إلى الأدلة الوصفية. قيد أساسي: القمح والسمن/الألبان؛ كثافة الدهون تختلف حسب الوصفة. لا يوجد مسح سكاني لإثبات ترتيب الشعبية. المصادر: https://www.lonelyplanet.com/articles/what-to-eat-and-drink-in-egypt ؛ https://www.tasteatlas.com/best-rated-dishes-in-egypt ؛ https://www.egyptlover.com/en/culture/cuisine/egyptian-food/",
+      "relatedTo": [
+        "s009"
+      ],
+      "relatedCriteria": [
+        "c001",
+        "c002",
+        "c006"
+      ]
+    },
+    {
+      "id": "j010",
+      "datetime": "2026-12-03T21:11",
+      "type": "Research & Evidence / Research Findings",
+      "notes": "ملاحظة بحثية مولدة: اختيار «أم علي» ضمن عينة تحريرية من عشرة أطباق استناداً إلى الأدلة الوصفية. قيد أساسي: الألبان والقمح والمكسرات المحتملة؛ السكر. لا يوجد مسح سكاني لإثبات ترتيب الشعبية. المصادر: https://www.lonelyplanet.com/articles/what-to-eat-and-drink-in-egypt ؛ https://egyvacations.com/experience-traditional-egyptian-food/ ؛ https://www.egyptlover.com/en/culture/cuisine/egyptian-food/",
+      "relatedTo": [
+        "s010"
+      ],
+      "relatedCriteria": [
+        "c001",
+        "c002",
+        "c006"
+      ]
+    },
+    {
+      "id": "j011",
+      "datetime": "2026-12-03T21:11",
+      "type": "Assumptions & Risks / Assumption",
+      "notes": "المقصود بالأشهر: عشرة أطباق مصرية معروفة في الأدلة المنشورة، لا ترتيب رسمي أو نتائج تصويت. أوزان ومعايير ودرجات المقارنة اجتهاد تحريري قابل للتعديل.",
+      "relatedTo": [],
+      "relatedCriteria": [
+        "c001",
+        "c002"
+      ]
+    },
+    {
+      "id": "j012",
+      "datetime": "2026-12-03T21:11",
+      "type": "Risks & Limitations / Research Gap",
+      "notes": "لا توجد ضمن المصادر المختارة بيانات موحدة عن أسعار ديسمبر 2026 أو انتشار كل طبق في المحافظات أو القيم الغذائية لكل وصفة؛ لا تستخدم التقييم كقياس اقتصادي أو طبي.",
+      "relatedTo": [],
+      "relatedCriteria": [
+        "c003",
+        "c005",
+        "c006"
+      ]
+    },
+    {
+      "id": "j013",
+      "datetime": "2026-12-03T21:11",
+      "type": "Recommendations / Follow-up Action",
+      "notes": "إجراء استطلاع ممثل للمستهلكين المصريين وتوثيق منهجية العينة قبل وصف القائمة بأنها ترتيب نهائي للأشهر. مراجعة وصفات فعلية للتحقق من مسببات الحساسية.",
+      "relatedTo": [],
+      "relatedCriteria": [
+        "c002",
+        "c006"
+      ]
+    }
+  ],
+  "nextId": 14
+}

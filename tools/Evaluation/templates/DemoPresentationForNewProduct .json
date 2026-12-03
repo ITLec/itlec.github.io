@@ -1,0 +1,1041 @@
+{
+  "format": "universal-evaluation",
+  "version": 3,
+  "title": "Demo Presentation for new product Evaluation",
+  "context": "Framework for evaluating a presentation that introduces and demonstrates a new product, not for selecting or comparing products. Intended audience, product category, market, venue and duration remain unspecified. Criteria and model answers are normative evaluation guidance, not findings. Use primary product artifacts and observed rehearsal evidence; general references provide principles only. No options, scores, rankings, completed activities or approvals are represented.",
+  "rankingSummaryNotes": "",
+  "criteria": [
+    {
+      "id": "c001",
+      "name": "Audience and Persona Fit",
+      "weight": 5,
+      "comment": "Assess whether the demo is tailored to named buyer, user, technical and executive personas; verify pain points, decision authority and industry vocabulary. Evaluate only documented, observed or clearly labeled proposed presentation material. Evidence may include approved slides, script, demo recording, test logs and stakeholder review."
+    },
+    {
+      "id": "c002",
+      "name": "Problem and Value Proposition",
+      "weight": 5,
+      "comment": "Evaluate clarity and evidence for the problem, consequences of inaction, differentiating value and measurable business outcomes; separate claims from hypotheses. Evaluate only documented, observed or clearly labeled proposed presentation material. Evidence may include approved slides, script, demo recording, test logs and stakeholder review."
+    },
+    {
+      "id": "c003",
+      "name": "Product Positioning and Differentiation",
+      "weight": 4,
+      "comment": "Check category positioning, target use cases, honest differentiators, alternatives and evidence; avoid unsubstantiated superiority claims. Evaluate only documented, observed or clearly labeled proposed presentation material. Evidence may include approved slides, script, demo recording, test logs and stakeholder review."
+    },
+    {
+      "id": "c004",
+      "name": "Narrative Structure and Timing",
+      "weight": 4,
+      "comment": "Review opening hook, problem, solution, proof, commercial relevance, next step and realistic timing with audience interaction. Evaluate only documented, observed or clearly labeled proposed presentation material. Evidence may include approved slides, script, demo recording, test logs and stakeholder review."
+    },
+    {
+      "id": "c005",
+      "name": "Demo Scenario and Functional Coverage",
+      "weight": 5,
+      "comment": "Assess realistic end-to-end user journey, critical features, happy and exception paths, representative data and explicit product-version scope. Evaluate only documented, observed or clearly labeled proposed presentation material. Evidence may include approved slides, script, demo recording, test logs and stakeholder review."
+    },
+    {
+      "id": "c006",
+      "name": "Demo Reliability and Recovery",
+      "weight": 5,
+      "comment": "Check rehearsals, environment readiness, network dependency, fallback recordings, rollback and incident recovery without presenting backup material as live. Evaluate only documented, observed or clearly labeled proposed presentation material. Evidence may include approved slides, script, demo recording, test logs and stakeholder review."
+    },
+    {
+      "id": "c007",
+      "name": "Technical Architecture and Integration",
+      "weight": 4,
+      "comment": "Evaluate architecture fidelity, deployment boundaries, integration patterns, APIs, dependencies, supported configurations and distinctions between production and prototype. Evaluate only documented, observed or clearly labeled proposed presentation material. Evidence may include approved slides, script, demo recording, test logs and stakeholder review."
+    },
+    {
+      "id": "c008",
+      "name": "Performance and Scalability Evidence",
+      "weight": 3,
+      "comment": "Require reproducible workload, environment, measurements and limits for speed, throughput or scalability claims; distinguish estimates from tests. Evaluate only documented, observed or clearly labeled proposed presentation material. Evidence may include approved slides, script, demo recording, test logs and stakeholder review."
+    },
+    {
+      "id": "c009",
+      "name": "Security, Privacy and Data Handling",
+      "weight": 5,
+      "comment": "Inspect demonstration data classification, consent, masking, access controls, secret management, retention, screen sharing and evidence for security assertions; apply risk-proportionate controls. Evaluate only documented, observed or clearly labeled proposed presentation material. Evidence may include approved slides, script, demo recording, test logs and stakeholder review. Relevant guidance: https://doi.org/10.6028/NIST.SP.800-53r5."
+    },
+    {
+      "id": "c010",
+      "name": "Accessibility and Inclusive Delivery",
+      "weight": 4,
+      "comment": "Assess legibility, contrast, captions, keyboard operation, accessible media and accommodations; for web interfaces use applicable WCAG 2.2 success criteria. Evaluate only documented, observed or clearly labeled proposed presentation material. Evidence may include approved slides, script, demo recording, test logs and stakeholder review. Relevant guidance: https://www.w3.org/TR/WCAG22/."
+    },
+    {
+      "id": "c011",
+      "name": "Visual Design and Content Clarity",
+      "weight": 4,
+      "comment": "Judge consistent design, readable visuals, limited jargon, meaningful charts, screenshots, annotation and avoidance of deceptive visual scaling. Evaluate only documented, observed or clearly labeled proposed presentation material. Evidence may include approved slides, script, demo recording, test logs and stakeholder review."
+    },
+    {
+      "id": "c012",
+      "name": "Claim Substantiation and Credibility",
+      "weight": 5,
+      "comment": "Audit quantitative, comparative, testimonial, customer and roadmap claims against traceable primary evidence, dates, scope and approvals; no unsupported promises. Evaluate only documented, observed or clearly labeled proposed presentation material. Evidence may include approved slides, script, demo recording, test logs and stakeholder review. Relevant guidance: https://www.ftc.gov/legal-library/browse/ftc-policy-statement-regarding-advertising-substantiation."
+    },
+    {
+      "id": "c013",
+      "name": "Business Case and ROI",
+      "weight": 4,
+      "comment": "Evaluate credible baseline, value drivers, total costs, adoption assumptions, sensitivity and payback, without presenting illustrative calculations as actual customer results. Evaluate only documented, observed or clearly labeled proposed presentation material. Evidence may include approved slides, script, demo recording, test logs and stakeholder review."
+    },
+    {
+      "id": "c014",
+      "name": "Pricing and Commercial Transparency",
+      "weight": 4,
+      "comment": "Check licensing units, subscription or one-time fees, implementation, support, usage limits, taxes, contract assumptions and whether figures are approved and current. Evaluate only documented, observed or clearly labeled proposed presentation material. Evidence may include approved slides, script, demo recording, test logs and stakeholder review."
+    },
+    {
+      "id": "c015",
+      "name": "Implementation and Adoption Path",
+      "weight": 4,
+      "comment": "Assess onboarding steps, responsibilities, prerequisites, migration, training, realistic timeline and measurable adoption milestones. Evaluate only documented, observed or clearly labeled proposed presentation material. Evidence may include approved slides, script, demo recording, test logs and stakeholder review."
+    },
+    {
+      "id": "c016",
+      "name": "Operational Support and Lifecycle",
+      "weight": 3,
+      "comment": "Review service ownership, monitoring, support model, release cadence, incident escalation, maintenance and lifecycle limits without implying uncontracted SLAs. Evaluate only documented, observed or clearly labeled proposed presentation material. Evidence may include approved slides, script, demo recording, test logs and stakeholder review."
+    },
+    {
+      "id": "c017",
+      "name": "Objection Handling and Q&A",
+      "weight": 4,
+      "comment": "Evaluate prepared responses to security, cost, integration, usability, implementation and competitive objections; encourage candid unknowns and follow-up ownership. Evaluate only documented, observed or clearly labeled proposed presentation material. Evidence may include approved slides, script, demo recording, test logs and stakeholder review."
+    },
+    {
+      "id": "c018",
+      "name": "Call to Action and Conversion",
+      "weight": 5,
+      "comment": "Determine whether the session ends with a clear, audience-appropriate next action, owner, timeframe, required inputs and a way to measure engagement. Evaluate only documented, observed or clearly labeled proposed presentation material. Evidence may include approved slides, script, demo recording, test logs and stakeholder review."
+    },
+    {
+      "id": "c019",
+      "name": "Delivery Skills and Engagement",
+      "weight": 4,
+      "comment": "Review speaker clarity, pacing, confidence, interaction, question management, handoffs and adaptation to audience signals; avoid style bias. Evaluate only documented, observed or clearly labeled proposed presentation material. Evidence may include approved slides, script, demo recording, test logs and stakeholder review."
+    },
+    {
+      "id": "c020",
+      "name": "Localization and Cultural Relevance",
+      "weight": 3,
+      "comment": "Check language quality, localized examples, date/currency formats, right-to-left layout when needed, regional norms and applicable local requirements. Evaluate only documented, observed or clearly labeled proposed presentation material. Evidence may include approved slides, script, demo recording, test logs and stakeholder review."
+    },
+    {
+      "id": "c021",
+      "name": "Compliance and Intellectual Property",
+      "weight": 5,
+      "comment": "Assess permission to use logos, screenshots, customer stories, third-party assets and regulated claims; identify jurisdiction-specific review without assuming universal legal requirements. Evaluate only documented, observed or clearly labeled proposed presentation material. Evidence may include approved slides, script, demo recording, test logs and stakeholder review. Relevant guidance: https://www.ftc.gov/business-guidance/resources/advertising-faqs-guide-small-business."
+    },
+    {
+      "id": "c022",
+      "name": "Measurement and Feedback",
+      "weight": 3,
+      "comment": "Evaluate predefined success indicators, feedback collection, lead qualification, follow-up analytics, privacy controls and a post-session improvement loop. Evaluate only documented, observed or clearly labeled proposed presentation material. Evidence may include approved slides, script, demo recording, test logs and stakeholder review."
+    },
+    {
+      "id": "c023",
+      "name": "Roadmap Transparency and Limitations",
+      "weight": 4,
+      "comment": "Separate generally available functionality from beta, prototype and future roadmap; communicate known gaps, dependencies and delivery uncertainty without commitments. Evaluate only documented, observed or clearly labeled proposed presentation material. Evidence may include approved slides, script, demo recording, test logs and stakeholder review."
+    },
+    {
+      "id": "c024",
+      "name": "Presentation Logistics and Production",
+      "weight": 3,
+      "comment": "Review venue/remote platform, display resolution, audio, recording permissions, device switching, network checks, backup roles and accessible distribution of materials. Evaluate only documented, observed or clearly labeled proposed presentation material. Evidence may include approved slides, script, demo recording, test logs and stakeholder review."
+    }
+  ],
+  "questions": [
+    {
+      "id": "q001",
+      "criterionId": "c001",
+      "text": "Which audience groups are explicitly addressed?",
+      "type": "multiple",
+      "choices": [
+        "Business decision makers",
+        "End users",
+        "Technical evaluators",
+        "Procurement or finance",
+        "No defined audience"
+      ],
+      "modelAnswer": "Stronger responses select all applicable substantive practices and substantiate each with artifacts; breadth alone is not proof of quality. The final \"None\" choice is mutually exclusive with positive selections and signals a material gap. Evaluate relevance and actual implementation, not checkbox quantity. For audience and persona fit, examine: Assess whether the demo is tailored to named buyer, user, technical and executive personas; verify pain points, decision authority and industry vocabulary. Request a slide, script excerpt, live observation, approval record or other dated evidence; distinguish planned versus implemented practices. Exceptions may be justified by audience, product maturity or event format, but should be stated explicitly."
+    },
+    {
+      "id": "q002",
+      "criterionId": "c001",
+      "text": "Describe the target audience, their top three pains, and the decision the presentation should enable.",
+      "type": "text",
+      "choices": [],
+      "modelAnswer": "Example of a high-quality response: \"Our presentation will explicitly define the audience and intended decision, demonstrate the relevant workflow using approved non-sensitive material, identify supporting artifacts and owners, disclose unsupported or future capabilities, and record follow-up questions with due dates.\" Adapt this example specifically to the prompt: Describe the target audience, their top three pains, and the decision the presentation should enable. A strong answer includes concrete steps, ownership, measurable checks, scope and evidence links. Evaluate completeness, feasibility and traceability rather than persuasive wording alone. Consider constraints: Assess whether the demo is tailored to named buyer, user, technical and executive personas; verify pain points, decision authority and industry vocabulary. Any unverified detail must be marked as an assumption, not a finding."
+    },
+    {
+      "id": "q003",
+      "criterionId": "c001",
+      "text": "What concrete evidence would verify the presentation quality for audience and persona fit, and what remains unverified?",
+      "type": "text",
+      "choices": [],
+      "modelAnswer": "Example strong answer: \"Evidence requested: approved deck version, timed rehearsal observation, relevant product documentation, owner sign-off and a dated issue log; evidence not yet received is explicitly marked pending. Verification method: compare the presentation claim or behavior against the artifact, note version and scope, and record exceptions.\" For audience and persona fit, prioritize: Assess whether the demo is tailored to named buyer, user, technical and executive personas; verify pain points, decision authority and industry vocabulary. An assertion without a source is not verified; general standards describe good practice but do not establish product-specific compliance."
+    },
+    {
+      "id": "q004",
+      "criterionId": "c002",
+      "text": "How explicitly is the customer problem connected to value?",
+      "type": "single",
+      "choices": [
+        "Problem, impact and value quantified with evidence",
+        "Clear qualitative linkage",
+        "Generic problem statement",
+        "No clear linkage"
+      ],
+      "modelAnswer": "Expected strongest response: \"Problem, impact and value quantified with evidence\" when backed by observable artifacts. \"Clear qualitative linkage\" is weaker because evidence or coverage is incomplete; \"Generic problem statement\" indicates material uncertainty; \"No clear linkage\" indicates absent or unaddressed capability. Do not assume the first choice is true without proof. For problem and value proposition, examine: Evaluate clarity and evidence for the problem, consequences of inaction, differentiating value and measurable business outcomes; separate claims from hypotheses. Request a slide, script excerpt, live observation, approval record or other dated evidence; distinguish planned versus implemented practices. Exceptions may be justified by audience, product maturity or event format, but should be stated explicitly."
+    },
+    {
+      "id": "q005",
+      "criterionId": "c002",
+      "text": "Provide a concise problem-to-value narrative with measurable success indicators.",
+      "type": "text",
+      "choices": [],
+      "modelAnswer": "Example of a high-quality response: \"Our presentation will explicitly define the audience and intended decision, demonstrate the relevant workflow using approved non-sensitive material, identify supporting artifacts and owners, disclose unsupported or future capabilities, and record follow-up questions with due dates.\" Adapt this example specifically to the prompt: Provide a concise problem-to-value narrative with measurable success indicators. A strong answer includes concrete steps, ownership, measurable checks, scope and evidence links. Evaluate completeness, feasibility and traceability rather than persuasive wording alone. Consider constraints: Evaluate clarity and evidence for the problem, consequences of inaction, differentiating value and measurable business outcomes; separate claims from hypotheses. Any unverified detail must be marked as an assumption, not a finding."
+    },
+    {
+      "id": "q006",
+      "criterionId": "c002",
+      "text": "What concrete evidence would verify the presentation quality for problem and value proposition, and what remains unverified?",
+      "type": "text",
+      "choices": [],
+      "modelAnswer": "Example strong answer: \"Evidence requested: approved deck version, timed rehearsal observation, relevant product documentation, owner sign-off and a dated issue log; evidence not yet received is explicitly marked pending. Verification method: compare the presentation claim or behavior against the artifact, note version and scope, and record exceptions.\" For problem and value proposition, prioritize: Evaluate clarity and evidence for the problem, consequences of inaction, differentiating value and measurable business outcomes; separate claims from hypotheses. An assertion without a source is not verified; general standards describe good practice but do not establish product-specific compliance."
+    },
+    {
+      "id": "q007",
+      "criterionId": "c003",
+      "text": "How are differentiators supported?",
+      "type": "single",
+      "choices": [
+        "Verified evidence and clear scope",
+        "Documented but not demonstrated",
+        "Assertion only",
+        "Not addressed"
+      ],
+      "modelAnswer": "Expected strongest response: \"Verified evidence and clear scope\" when backed by observable artifacts. \"Documented but not demonstrated\" is weaker because evidence or coverage is incomplete; \"Assertion only\" indicates material uncertainty; \"Not addressed\" indicates absent or unaddressed capability. Do not assume the first choice is true without proof. For product positioning and differentiation, examine: Check category positioning, target use cases, honest differentiators, alternatives and evidence; avoid unsubstantiated superiority claims. Request a slide, script excerpt, live observation, approval record or other dated evidence; distinguish planned versus implemented practices. Exceptions may be justified by audience, product maturity or event format, but should be stated explicitly."
+    },
+    {
+      "id": "q008",
+      "criterionId": "c003",
+      "text": "Explain the product positioning and boundaries of its differentiators.",
+      "type": "text",
+      "choices": [],
+      "modelAnswer": "Example of a high-quality response: \"Our presentation will explicitly define the audience and intended decision, demonstrate the relevant workflow using approved non-sensitive material, identify supporting artifacts and owners, disclose unsupported or future capabilities, and record follow-up questions with due dates.\" Adapt this example specifically to the prompt: Explain the product positioning and boundaries of its differentiators. A strong answer includes concrete steps, ownership, measurable checks, scope and evidence links. Evaluate completeness, feasibility and traceability rather than persuasive wording alone. Consider constraints: Check category positioning, target use cases, honest differentiators, alternatives and evidence; avoid unsubstantiated superiority claims. Any unverified detail must be marked as an assumption, not a finding."
+    },
+    {
+      "id": "q009",
+      "criterionId": "c003",
+      "text": "What concrete evidence would verify the presentation quality for product positioning and differentiation, and what remains unverified?",
+      "type": "text",
+      "choices": [],
+      "modelAnswer": "Example strong answer: \"Evidence requested: approved deck version, timed rehearsal observation, relevant product documentation, owner sign-off and a dated issue log; evidence not yet received is explicitly marked pending. Verification method: compare the presentation claim or behavior against the artifact, note version and scope, and record exceptions.\" For product positioning and differentiation, prioritize: Check category positioning, target use cases, honest differentiators, alternatives and evidence; avoid unsubstantiated superiority claims. An assertion without a source is not verified; general standards describe good practice but do not establish product-specific compliance."
+    },
+    {
+      "id": "q010",
+      "criterionId": "c004",
+      "text": "Which narrative components are present?",
+      "type": "multiple",
+      "choices": [
+        "Audience hook",
+        "Problem and impact",
+        "Product value",
+        "Live proof",
+        "Next steps",
+        "None"
+      ],
+      "modelAnswer": "Stronger responses select all applicable substantive practices and substantiate each with artifacts; breadth alone is not proof of quality. The final \"None\" choice is mutually exclusive with positive selections and signals a material gap. Evaluate relevance and actual implementation, not checkbox quantity. For narrative structure and timing, examine: Review opening hook, problem, solution, proof, commercial relevance, next step and realistic timing with audience interaction. Request a slide, script excerpt, live observation, approval record or other dated evidence; distinguish planned versus implemented practices. Exceptions may be justified by audience, product maturity or event format, but should be stated explicitly."
+    },
+    {
+      "id": "q011",
+      "criterionId": "c004",
+      "text": "Outline a timed presentation flow including transitions and Q&A.",
+      "type": "text",
+      "choices": [],
+      "modelAnswer": "Example of a high-quality response: \"Our presentation will explicitly define the audience and intended decision, demonstrate the relevant workflow using approved non-sensitive material, identify supporting artifacts and owners, disclose unsupported or future capabilities, and record follow-up questions with due dates.\" Adapt this example specifically to the prompt: Outline a timed presentation flow including transitions and Q&A. A strong answer includes concrete steps, ownership, measurable checks, scope and evidence links. Evaluate completeness, feasibility and traceability rather than persuasive wording alone. Consider constraints: Review opening hook, problem, solution, proof, commercial relevance, next step and realistic timing with audience interaction. Any unverified detail must be marked as an assumption, not a finding."
+    },
+    {
+      "id": "q012",
+      "criterionId": "c004",
+      "text": "What concrete evidence would verify the presentation quality for narrative structure and timing, and what remains unverified?",
+      "type": "text",
+      "choices": [],
+      "modelAnswer": "Example strong answer: \"Evidence requested: approved deck version, timed rehearsal observation, relevant product documentation, owner sign-off and a dated issue log; evidence not yet received is explicitly marked pending. Verification method: compare the presentation claim or behavior against the artifact, note version and scope, and record exceptions.\" For narrative structure and timing, prioritize: Review opening hook, problem, solution, proof, commercial relevance, next step and realistic timing with audience interaction. An assertion without a source is not verified; general standards describe good practice but do not establish product-specific compliance."
+    },
+    {
+      "id": "q013",
+      "criterionId": "c005",
+      "text": "What functional coverage does the demonstration show?",
+      "type": "multiple",
+      "choices": [
+        "Core end-to-end workflow",
+        "High-priority features",
+        "Exception handling",
+        "Realistic data",
+        "Role-based journey",
+        "Only static claims"
+      ],
+      "modelAnswer": "Stronger responses select all applicable substantive practices and substantiate each with artifacts; breadth alone is not proof of quality. The final \"None\" choice is mutually exclusive with positive selections and signals a material gap. Evaluate relevance and actual implementation, not checkbox quantity. For demo scenario and functional coverage, examine: Assess realistic end-to-end user journey, critical features, happy and exception paths, representative data and explicit product-version scope. Request a slide, script excerpt, live observation, approval record or other dated evidence; distinguish planned versus implemented practices. Exceptions may be justified by audience, product maturity or event format, but should be stated explicitly."
+    },
+    {
+      "id": "q014",
+      "criterionId": "c005",
+      "text": "Describe a realistic demo script with user actions and expected outcomes.",
+      "type": "text",
+      "choices": [],
+      "modelAnswer": "Example of a high-quality response: \"Our presentation will explicitly define the audience and intended decision, demonstrate the relevant workflow using approved non-sensitive material, identify supporting artifacts and owners, disclose unsupported or future capabilities, and record follow-up questions with due dates.\" Adapt this example specifically to the prompt: Describe a realistic demo script with user actions and expected outcomes. A strong answer includes concrete steps, ownership, measurable checks, scope and evidence links. Evaluate completeness, feasibility and traceability rather than persuasive wording alone. Consider constraints: Assess realistic end-to-end user journey, critical features, happy and exception paths, representative data and explicit product-version scope. Any unverified detail must be marked as an assumption, not a finding."
+    },
+    {
+      "id": "q015",
+      "criterionId": "c005",
+      "text": "What concrete evidence would verify the presentation quality for demo scenario and functional coverage, and what remains unverified?",
+      "type": "text",
+      "choices": [],
+      "modelAnswer": "Example strong answer: \"Evidence requested: approved deck version, timed rehearsal observation, relevant product documentation, owner sign-off and a dated issue log; evidence not yet received is explicitly marked pending. Verification method: compare the presentation claim or behavior against the artifact, note version and scope, and record exceptions.\" For demo scenario and functional coverage, prioritize: Assess realistic end-to-end user journey, critical features, happy and exception paths, representative data and explicit product-version scope. An assertion without a source is not verified; general standards describe good practice but do not establish product-specific compliance."
+    },
+    {
+      "id": "q016",
+      "criterionId": "c006",
+      "text": "What contingency preparations are documented?",
+      "type": "multiple",
+      "choices": [
+        "Rehearsed environment",
+        "Offline fallback",
+        "Recorded backup labeled clearly",
+        "Recovery playbook",
+        "Dedicated operator",
+        "None"
+      ],
+      "modelAnswer": "Stronger responses select all applicable substantive practices and substantiate each with artifacts; breadth alone is not proof of quality. The final \"None\" choice is mutually exclusive with positive selections and signals a material gap. Evaluate relevance and actual implementation, not checkbox quantity. For demo reliability and recovery, examine: Check rehearsals, environment readiness, network dependency, fallback recordings, rollback and incident recovery without presenting backup material as live. Request a slide, script excerpt, live observation, approval record or other dated evidence; distinguish planned versus implemented practices. Exceptions may be justified by audience, product maturity or event format, but should be stated explicitly."
+    },
+    {
+      "id": "q017",
+      "criterionId": "c006",
+      "text": "Document a preflight checklist and recovery path for a failed live demo.",
+      "type": "text",
+      "choices": [],
+      "modelAnswer": "Example of a high-quality response: \"Our presentation will explicitly define the audience and intended decision, demonstrate the relevant workflow using approved non-sensitive material, identify supporting artifacts and owners, disclose unsupported or future capabilities, and record follow-up questions with due dates.\" Adapt this example specifically to the prompt: Document a preflight checklist and recovery path for a failed live demo. A strong answer includes concrete steps, ownership, measurable checks, scope and evidence links. Evaluate completeness, feasibility and traceability rather than persuasive wording alone. Consider constraints: Check rehearsals, environment readiness, network dependency, fallback recordings, rollback and incident recovery without presenting backup material as live. Any unverified detail must be marked as an assumption, not a finding."
+    },
+    {
+      "id": "q018",
+      "criterionId": "c006",
+      "text": "What concrete evidence would verify the presentation quality for demo reliability and recovery, and what remains unverified?",
+      "type": "text",
+      "choices": [],
+      "modelAnswer": "Example strong answer: \"Evidence requested: approved deck version, timed rehearsal observation, relevant product documentation, owner sign-off and a dated issue log; evidence not yet received is explicitly marked pending. Verification method: compare the presentation claim or behavior against the artifact, note version and scope, and record exceptions.\" For demo reliability and recovery, prioritize: Check rehearsals, environment readiness, network dependency, fallback recordings, rollback and incident recovery without presenting backup material as live. An assertion without a source is not verified; general standards describe good practice but do not establish product-specific compliance."
+    },
+    {
+      "id": "q019",
+      "criterionId": "c007",
+      "text": "What technical evidence is shown?",
+      "type": "multiple",
+      "choices": [
+        "Architecture diagram",
+        "Integration interfaces",
+        "Deployment model",
+        "Dependencies and limitations",
+        "Validated interoperability",
+        "None"
+      ],
+      "modelAnswer": "Stronger responses select all applicable substantive practices and substantiate each with artifacts; breadth alone is not proof of quality. The final \"None\" choice is mutually exclusive with positive selections and signals a material gap. Evaluate relevance and actual implementation, not checkbox quantity. For technical architecture and integration, examine: Evaluate architecture fidelity, deployment boundaries, integration patterns, APIs, dependencies, supported configurations and distinctions between production and prototype. Request a slide, script excerpt, live observation, approval record or other dated evidence; distinguish planned versus implemented practices. Exceptions may be justified by audience, product maturity or event format, but should be stated explicitly."
+    },
+    {
+      "id": "q020",
+      "criterionId": "c007",
+      "text": "Explain the architecture, integration assumptions and any non-production elements.",
+      "type": "text",
+      "choices": [],
+      "modelAnswer": "Example of a high-quality response: \"Our presentation will explicitly define the audience and intended decision, demonstrate the relevant workflow using approved non-sensitive material, identify supporting artifacts and owners, disclose unsupported or future capabilities, and record follow-up questions with due dates.\" Adapt this example specifically to the prompt: Explain the architecture, integration assumptions and any non-production elements. A strong answer includes concrete steps, ownership, measurable checks, scope and evidence links. Evaluate completeness, feasibility and traceability rather than persuasive wording alone. Consider constraints: Evaluate architecture fidelity, deployment boundaries, integration patterns, APIs, dependencies, supported configurations and distinctions between production and prototype. Any unverified detail must be marked as an assumption, not a finding."
+    },
+    {
+      "id": "q021",
+      "criterionId": "c007",
+      "text": "What concrete evidence would verify the presentation quality for technical architecture and integration, and what remains unverified?",
+      "type": "text",
+      "choices": [],
+      "modelAnswer": "Example strong answer: \"Evidence requested: approved deck version, timed rehearsal observation, relevant product documentation, owner sign-off and a dated issue log; evidence not yet received is explicitly marked pending. Verification method: compare the presentation claim or behavior against the artifact, note version and scope, and record exceptions.\" For technical architecture and integration, prioritize: Evaluate architecture fidelity, deployment boundaries, integration patterns, APIs, dependencies, supported configurations and distinctions between production and prototype. An assertion without a source is not verified; general standards describe good practice but do not establish product-specific compliance."
+    },
+    {
+      "id": "q022",
+      "criterionId": "c008",
+      "text": "How are performance claims established?",
+      "type": "single",
+      "choices": [
+        "Reproducible benchmark with conditions",
+        "Measured internal test with caveats",
+        "Estimate or anecdote",
+        "No claim or evidence"
+      ],
+      "modelAnswer": "Expected strongest response: \"Reproducible benchmark with conditions\" when backed by observable artifacts. \"Measured internal test with caveats\" is weaker because evidence or coverage is incomplete; \"Estimate or anecdote\" indicates material uncertainty; \"No claim or evidence\" indicates absent or unaddressed capability. Do not assume the first choice is true without proof. For performance and scalability evidence, examine: Require reproducible workload, environment, measurements and limits for speed, throughput or scalability claims; distinguish estimates from tests. Request a slide, script excerpt, live observation, approval record or other dated evidence; distinguish planned versus implemented practices. Exceptions may be justified by audience, product maturity or event format, but should be stated explicitly."
+    },
+    {
+      "id": "q023",
+      "criterionId": "c008",
+      "text": "Describe a performance test relevant to the demonstration and its limitations.",
+      "type": "text",
+      "choices": [],
+      "modelAnswer": "Example of a high-quality response: \"Our presentation will explicitly define the audience and intended decision, demonstrate the relevant workflow using approved non-sensitive material, identify supporting artifacts and owners, disclose unsupported or future capabilities, and record follow-up questions with due dates.\" Adapt this example specifically to the prompt: Describe a performance test relevant to the demonstration and its limitations. A strong answer includes concrete steps, ownership, measurable checks, scope and evidence links. Evaluate completeness, feasibility and traceability rather than persuasive wording alone. Consider constraints: Require reproducible workload, environment, measurements and limits for speed, throughput or scalability claims; distinguish estimates from tests. Any unverified detail must be marked as an assumption, not a finding."
+    },
+    {
+      "id": "q024",
+      "criterionId": "c008",
+      "text": "What concrete evidence would verify the presentation quality for performance and scalability evidence, and what remains unverified?",
+      "type": "text",
+      "choices": [],
+      "modelAnswer": "Example strong answer: \"Evidence requested: approved deck version, timed rehearsal observation, relevant product documentation, owner sign-off and a dated issue log; evidence not yet received is explicitly marked pending. Verification method: compare the presentation claim or behavior against the artifact, note version and scope, and record exceptions.\" For performance and scalability evidence, prioritize: Require reproducible workload, environment, measurements and limits for speed, throughput or scalability claims; distinguish estimates from tests. An assertion without a source is not verified; general standards describe good practice but do not establish product-specific compliance."
+    },
+    {
+      "id": "q025",
+      "criterionId": "c009",
+      "text": "Which safeguards are demonstrated or documented?",
+      "type": "multiple",
+      "choices": [
+        "Synthetic or approved demo data",
+        "Role-based access",
+        "No exposed secrets",
+        "Retention and deletion controls",
+        "Security evidence",
+        "None"
+      ],
+      "modelAnswer": "Stronger responses select all applicable substantive practices and substantiate each with artifacts; breadth alone is not proof of quality. The final \"None\" choice is mutually exclusive with positive selections and signals a material gap. Evaluate relevance and actual implementation, not checkbox quantity. For security, privacy and data handling, examine: Inspect demonstration data classification, consent, masking, access controls, secret management, retention, screen sharing and evidence for security assertions; apply risk-proportionate controls. Request a slide, script excerpt, live observation, approval record or other dated evidence; distinguish planned versus implemented practices. Exceptions may be justified by audience, product maturity or event format, but should be stated explicitly. Reference for applicable principles: https://doi.org/10.6028/NIST.SP.800-53r5. This is general guidance, not proof of this product or presentation."
+    },
+    {
+      "id": "q026",
+      "criterionId": "c009",
+      "text": "Describe the demo data flow, permissions and controls for sensitive information.",
+      "type": "text",
+      "choices": [],
+      "modelAnswer": "Example of a high-quality response: \"Our presentation will explicitly define the audience and intended decision, demonstrate the relevant workflow using approved non-sensitive material, identify supporting artifacts and owners, disclose unsupported or future capabilities, and record follow-up questions with due dates.\" Adapt this example specifically to the prompt: Describe the demo data flow, permissions and controls for sensitive information. A strong answer includes concrete steps, ownership, measurable checks, scope and evidence links. Evaluate completeness, feasibility and traceability rather than persuasive wording alone. Consider constraints: Inspect demonstration data classification, consent, masking, access controls, secret management, retention, screen sharing and evidence for security assertions; apply risk-proportionate controls. Any unverified detail must be marked as an assumption, not a finding. Reference for applicable principles: https://doi.org/10.6028/NIST.SP.800-53r5. This is general guidance, not proof of this product or presentation."
+    },
+    {
+      "id": "q027",
+      "criterionId": "c009",
+      "text": "What concrete evidence would verify the presentation quality for security, privacy and data handling, and what remains unverified?",
+      "type": "text",
+      "choices": [],
+      "modelAnswer": "Example strong answer: \"Evidence requested: approved deck version, timed rehearsal observation, relevant product documentation, owner sign-off and a dated issue log; evidence not yet received is explicitly marked pending. Verification method: compare the presentation claim or behavior against the artifact, note version and scope, and record exceptions.\" For security, privacy and data handling, prioritize: Inspect demonstration data classification, consent, masking, access controls, secret management, retention, screen sharing and evidence for security assertions; apply risk-proportionate controls. An assertion without a source is not verified; general standards describe good practice but do not establish product-specific compliance. Relevant reference: https://doi.org/10.6028/NIST.SP.800-53r5."
+    },
+    {
+      "id": "q028",
+      "criterionId": "c010",
+      "text": "Which accessibility provisions are included?",
+      "type": "multiple",
+      "choices": [
+        "Readable contrast and type",
+        "Captions or transcripts",
+        "Keyboard accessibility",
+        "Screen reader support where relevant",
+        "Accessible handouts",
+        "None"
+      ],
+      "modelAnswer": "Stronger responses select all applicable substantive practices and substantiate each with artifacts; breadth alone is not proof of quality. The final \"None\" choice is mutually exclusive with positive selections and signals a material gap. Evaluate relevance and actual implementation, not checkbox quantity. For accessibility and inclusive delivery, examine: Assess legibility, contrast, captions, keyboard operation, accessible media and accommodations; for web interfaces use applicable WCAG 2.2 success criteria. Request a slide, script excerpt, live observation, approval record or other dated evidence; distinguish planned versus implemented practices. Exceptions may be justified by audience, product maturity or event format, but should be stated explicitly. Reference for applicable principles: https://www.w3.org/TR/WCAG22/. This is general guidance, not proof of this product or presentation."
+    },
+    {
+      "id": "q029",
+      "criterionId": "c010",
+      "text": "Describe how the session and demo accommodate participants with disabilities.",
+      "type": "text",
+      "choices": [],
+      "modelAnswer": "Example of a high-quality response: \"Our presentation will explicitly define the audience and intended decision, demonstrate the relevant workflow using approved non-sensitive material, identify supporting artifacts and owners, disclose unsupported or future capabilities, and record follow-up questions with due dates.\" Adapt this example specifically to the prompt: Describe how the session and demo accommodate participants with disabilities. A strong answer includes concrete steps, ownership, measurable checks, scope and evidence links. Evaluate completeness, feasibility and traceability rather than persuasive wording alone. Consider constraints: Assess legibility, contrast, captions, keyboard operation, accessible media and accommodations; for web interfaces use applicable WCAG 2.2 success criteria. Any unverified detail must be marked as an assumption, not a finding. Reference for applicable principles: https://www.w3.org/TR/WCAG22/. This is general guidance, not proof of this product or presentation."
+    },
+    {
+      "id": "q030",
+      "criterionId": "c010",
+      "text": "What concrete evidence would verify the presentation quality for accessibility and inclusive delivery, and what remains unverified?",
+      "type": "text",
+      "choices": [],
+      "modelAnswer": "Example strong answer: \"Evidence requested: approved deck version, timed rehearsal observation, relevant product documentation, owner sign-off and a dated issue log; evidence not yet received is explicitly marked pending. Verification method: compare the presentation claim or behavior against the artifact, note version and scope, and record exceptions.\" For accessibility and inclusive delivery, prioritize: Assess legibility, contrast, captions, keyboard operation, accessible media and accommodations; for web interfaces use applicable WCAG 2.2 success criteria. An assertion without a source is not verified; general standards describe good practice but do not establish product-specific compliance. Relevant reference: https://www.w3.org/TR/WCAG22/."
+    },
+    {
+      "id": "q031",
+      "criterionId": "c011",
+      "text": "How well are visuals optimized for comprehension?",
+      "type": "single",
+      "choices": [
+        "Clear, consistent and evidence-labeled",
+        "Mostly clear with minor clutter",
+        "Dense or inconsistent",
+        "Unreadable or misleading"
+      ],
+      "modelAnswer": "Expected strongest response: \"Clear, consistent and evidence-labeled\" when backed by observable artifacts. \"Mostly clear with minor clutter\" is weaker because evidence or coverage is incomplete; \"Dense or inconsistent\" indicates material uncertainty; \"Unreadable or misleading\" indicates absent or unaddressed capability. Do not assume the first choice is true without proof. For visual design and content clarity, examine: Judge consistent design, readable visuals, limited jargon, meaningful charts, screenshots, annotation and avoidance of deceptive visual scaling. Request a slide, script excerpt, live observation, approval record or other dated evidence; distinguish planned versus implemented practices. Exceptions may be justified by audience, product maturity or event format, but should be stated explicitly."
+    },
+    {
+      "id": "q032",
+      "criterionId": "c011",
+      "text": "Describe visual hierarchy and how complex information is simplified accurately.",
+      "type": "text",
+      "choices": [],
+      "modelAnswer": "Example of a high-quality response: \"Our presentation will explicitly define the audience and intended decision, demonstrate the relevant workflow using approved non-sensitive material, identify supporting artifacts and owners, disclose unsupported or future capabilities, and record follow-up questions with due dates.\" Adapt this example specifically to the prompt: Describe visual hierarchy and how complex information is simplified accurately. A strong answer includes concrete steps, ownership, measurable checks, scope and evidence links. Evaluate completeness, feasibility and traceability rather than persuasive wording alone. Consider constraints: Judge consistent design, readable visuals, limited jargon, meaningful charts, screenshots, annotation and avoidance of deceptive visual scaling. Any unverified detail must be marked as an assumption, not a finding."
+    },
+    {
+      "id": "q033",
+      "criterionId": "c011",
+      "text": "What concrete evidence would verify the presentation quality for visual design and content clarity, and what remains unverified?",
+      "type": "text",
+      "choices": [],
+      "modelAnswer": "Example strong answer: \"Evidence requested: approved deck version, timed rehearsal observation, relevant product documentation, owner sign-off and a dated issue log; evidence not yet received is explicitly marked pending. Verification method: compare the presentation claim or behavior against the artifact, note version and scope, and record exceptions.\" For visual design and content clarity, prioritize: Judge consistent design, readable visuals, limited jargon, meaningful charts, screenshots, annotation and avoidance of deceptive visual scaling. An assertion without a source is not verified; general standards describe good practice but do not establish product-specific compliance."
+    },
+    {
+      "id": "q034",
+      "criterionId": "c012",
+      "text": "What is the status of objective product claims?",
+      "type": "single",
+      "choices": [
+        "Each material claim traceable to approved evidence",
+        "Most supported with explicit caveats",
+        "Several unsupported claims",
+        "No evidence control"
+      ],
+      "modelAnswer": "Expected strongest response: \"Each material claim traceable to approved evidence\" when backed by observable artifacts. \"Most supported with explicit caveats\" is weaker because evidence or coverage is incomplete; \"Several unsupported claims\" indicates material uncertainty; \"No evidence control\" indicates absent or unaddressed capability. Do not assume the first choice is true without proof. For claim substantiation and credibility, examine: Audit quantitative, comparative, testimonial, customer and roadmap claims against traceable primary evidence, dates, scope and approvals; no unsupported promises. Request a slide, script excerpt, live observation, approval record or other dated evidence; distinguish planned versus implemented practices. Exceptions may be justified by audience, product maturity or event format, but should be stated explicitly. Reference for applicable principles: https://www.ftc.gov/legal-library/browse/ftc-policy-statement-regarding-advertising-substantiation. This is general guidance, not proof of this product or presentation."
+    },
+    {
+      "id": "q035",
+      "criterionId": "c012",
+      "text": "Provide a claim register with source, owner, date, limitations and approval status.",
+      "type": "text",
+      "choices": [],
+      "modelAnswer": "Example of a high-quality response: \"Our presentation will explicitly define the audience and intended decision, demonstrate the relevant workflow using approved non-sensitive material, identify supporting artifacts and owners, disclose unsupported or future capabilities, and record follow-up questions with due dates.\" Adapt this example specifically to the prompt: Provide a claim register with source, owner, date, limitations and approval status. A strong answer includes concrete steps, ownership, measurable checks, scope and evidence links. Evaluate completeness, feasibility and traceability rather than persuasive wording alone. Consider constraints: Audit quantitative, comparative, testimonial, customer and roadmap claims against traceable primary evidence, dates, scope and approvals; no unsupported promises. Any unverified detail must be marked as an assumption, not a finding. Reference for applicable principles: https://www.ftc.gov/legal-library/browse/ftc-policy-statement-regarding-advertising-substantiation. This is general guidance, not proof of this product or presentation."
+    },
+    {
+      "id": "q036",
+      "criterionId": "c012",
+      "text": "What concrete evidence would verify the presentation quality for claim substantiation and credibility, and what remains unverified?",
+      "type": "text",
+      "choices": [],
+      "modelAnswer": "Example strong answer: \"Evidence requested: approved deck version, timed rehearsal observation, relevant product documentation, owner sign-off and a dated issue log; evidence not yet received is explicitly marked pending. Verification method: compare the presentation claim or behavior against the artifact, note version and scope, and record exceptions.\" For claim substantiation and credibility, prioritize: Audit quantitative, comparative, testimonial, customer and roadmap claims against traceable primary evidence, dates, scope and approvals; no unsupported promises. An assertion without a source is not verified; general standards describe good practice but do not establish product-specific compliance. Relevant reference: https://www.ftc.gov/legal-library/browse/ftc-policy-statement-regarding-advertising-substantiation."
+    },
+    {
+      "id": "q037",
+      "criterionId": "c013",
+      "text": "How is business impact presented?",
+      "type": "single",
+      "choices": [
+        "Transparent model with assumptions and sensitivity",
+        "Illustrative model labeled clearly",
+        "Unsupported ROI figure",
+        "No business case"
+      ],
+      "modelAnswer": "Expected strongest response: \"Transparent model with assumptions and sensitivity\" when backed by observable artifacts. \"Illustrative model labeled clearly\" is weaker because evidence or coverage is incomplete; \"Unsupported ROI figure\" indicates material uncertainty; \"No business case\" indicates absent or unaddressed capability. Do not assume the first choice is true without proof. For business case and roi, examine: Evaluate credible baseline, value drivers, total costs, adoption assumptions, sensitivity and payback, without presenting illustrative calculations as actual customer results. Request a slide, script excerpt, live observation, approval record or other dated evidence; distinguish planned versus implemented practices. Exceptions may be justified by audience, product maturity or event format, but should be stated explicitly."
+    },
+    {
+      "id": "q038",
+      "criterionId": "c013",
+      "text": "Explain a transparent ROI model and distinguish measured from assumed benefits.",
+      "type": "text",
+      "choices": [],
+      "modelAnswer": "Example of a high-quality response: \"Our presentation will explicitly define the audience and intended decision, demonstrate the relevant workflow using approved non-sensitive material, identify supporting artifacts and owners, disclose unsupported or future capabilities, and record follow-up questions with due dates.\" Adapt this example specifically to the prompt: Explain a transparent ROI model and distinguish measured from assumed benefits. A strong answer includes concrete steps, ownership, measurable checks, scope and evidence links. Evaluate completeness, feasibility and traceability rather than persuasive wording alone. Consider constraints: Evaluate credible baseline, value drivers, total costs, adoption assumptions, sensitivity and payback, without presenting illustrative calculations as actual customer results. Any unverified detail must be marked as an assumption, not a finding."
+    },
+    {
+      "id": "q039",
+      "criterionId": "c013",
+      "text": "What concrete evidence would verify the presentation quality for business case and roi, and what remains unverified?",
+      "type": "text",
+      "choices": [],
+      "modelAnswer": "Example strong answer: \"Evidence requested: approved deck version, timed rehearsal observation, relevant product documentation, owner sign-off and a dated issue log; evidence not yet received is explicitly marked pending. Verification method: compare the presentation claim or behavior against the artifact, note version and scope, and record exceptions.\" For business case and roi, prioritize: Evaluate credible baseline, value drivers, total costs, adoption assumptions, sensitivity and payback, without presenting illustrative calculations as actual customer results. An assertion without a source is not verified; general standards describe good practice but do not establish product-specific compliance."
+    },
+    {
+      "id": "q040",
+      "criterionId": "c014",
+      "text": "Which commercial elements are disclosed?",
+      "type": "multiple",
+      "choices": [
+        "Pricing basis",
+        "Implementation cost",
+        "Recurring charges",
+        "Usage limits",
+        "Support terms",
+        "No commercial details"
+      ],
+      "modelAnswer": "Stronger responses select all applicable substantive practices and substantiate each with artifacts; breadth alone is not proof of quality. The final \"None\" choice is mutually exclusive with positive selections and signals a material gap. Evaluate relevance and actual implementation, not checkbox quantity. For pricing and commercial transparency, examine: Check licensing units, subscription or one-time fees, implementation, support, usage limits, taxes, contract assumptions and whether figures are approved and current. Request a slide, script excerpt, live observation, approval record or other dated evidence; distinguish planned versus implemented practices. Exceptions may be justified by audience, product maturity or event format, but should be stated explicitly."
+    },
+    {
+      "id": "q041",
+      "criterionId": "c014",
+      "text": "Describe the pricing narrative, exclusions and items requiring a formal quote.",
+      "type": "text",
+      "choices": [],
+      "modelAnswer": "Example of a high-quality response: \"Our presentation will explicitly define the audience and intended decision, demonstrate the relevant workflow using approved non-sensitive material, identify supporting artifacts and owners, disclose unsupported or future capabilities, and record follow-up questions with due dates.\" Adapt this example specifically to the prompt: Describe the pricing narrative, exclusions and items requiring a formal quote. A strong answer includes concrete steps, ownership, measurable checks, scope and evidence links. Evaluate completeness, feasibility and traceability rather than persuasive wording alone. Consider constraints: Check licensing units, subscription or one-time fees, implementation, support, usage limits, taxes, contract assumptions and whether figures are approved and current. Any unverified detail must be marked as an assumption, not a finding."
+    },
+    {
+      "id": "q042",
+      "criterionId": "c014",
+      "text": "What concrete evidence would verify the presentation quality for pricing and commercial transparency, and what remains unverified?",
+      "type": "text",
+      "choices": [],
+      "modelAnswer": "Example strong answer: \"Evidence requested: approved deck version, timed rehearsal observation, relevant product documentation, owner sign-off and a dated issue log; evidence not yet received is explicitly marked pending. Verification method: compare the presentation claim or behavior against the artifact, note version and scope, and record exceptions.\" For pricing and commercial transparency, prioritize: Check licensing units, subscription or one-time fees, implementation, support, usage limits, taxes, contract assumptions and whether figures are approved and current. An assertion without a source is not verified; general standards describe good practice but do not establish product-specific compliance."
+    },
+    {
+      "id": "q043",
+      "criterionId": "c015",
+      "text": "What delivery elements are explained?",
+      "type": "multiple",
+      "choices": [
+        "Prerequisites",
+        "Implementation phases",
+        "Customer responsibilities",
+        "Training",
+        "Adoption milestones",
+        "None"
+      ],
+      "modelAnswer": "Stronger responses select all applicable substantive practices and substantiate each with artifacts; breadth alone is not proof of quality. The final \"None\" choice is mutually exclusive with positive selections and signals a material gap. Evaluate relevance and actual implementation, not checkbox quantity. For implementation and adoption path, examine: Assess onboarding steps, responsibilities, prerequisites, migration, training, realistic timeline and measurable adoption milestones. Request a slide, script excerpt, live observation, approval record or other dated evidence; distinguish planned versus implemented practices. Exceptions may be justified by audience, product maturity or event format, but should be stated explicitly."
+    },
+    {
+      "id": "q044",
+      "criterionId": "c015",
+      "text": "Outline a phased adoption plan with dependencies and acceptance gates.",
+      "type": "text",
+      "choices": [],
+      "modelAnswer": "Example of a high-quality response: \"Our presentation will explicitly define the audience and intended decision, demonstrate the relevant workflow using approved non-sensitive material, identify supporting artifacts and owners, disclose unsupported or future capabilities, and record follow-up questions with due dates.\" Adapt this example specifically to the prompt: Outline a phased adoption plan with dependencies and acceptance gates. A strong answer includes concrete steps, ownership, measurable checks, scope and evidence links. Evaluate completeness, feasibility and traceability rather than persuasive wording alone. Consider constraints: Assess onboarding steps, responsibilities, prerequisites, migration, training, realistic timeline and measurable adoption milestones. Any unverified detail must be marked as an assumption, not a finding."
+    },
+    {
+      "id": "q045",
+      "criterionId": "c015",
+      "text": "What concrete evidence would verify the presentation quality for implementation and adoption path, and what remains unverified?",
+      "type": "text",
+      "choices": [],
+      "modelAnswer": "Example strong answer: \"Evidence requested: approved deck version, timed rehearsal observation, relevant product documentation, owner sign-off and a dated issue log; evidence not yet received is explicitly marked pending. Verification method: compare the presentation claim or behavior against the artifact, note version and scope, and record exceptions.\" For implementation and adoption path, prioritize: Assess onboarding steps, responsibilities, prerequisites, migration, training, realistic timeline and measurable adoption milestones. An assertion without a source is not verified; general standards describe good practice but do not establish product-specific compliance."
+    },
+    {
+      "id": "q046",
+      "criterionId": "c016",
+      "text": "What operating model is communicated?",
+      "type": "multiple",
+      "choices": [
+        "Support channels",
+        "Incident escalation",
+        "Monitoring",
+        "Maintenance and upgrades",
+        "Service commitments with evidence",
+        "None"
+      ],
+      "modelAnswer": "Stronger responses select all applicable substantive practices and substantiate each with artifacts; breadth alone is not proof of quality. The final \"None\" choice is mutually exclusive with positive selections and signals a material gap. Evaluate relevance and actual implementation, not checkbox quantity. For operational support and lifecycle, examine: Review service ownership, monitoring, support model, release cadence, incident escalation, maintenance and lifecycle limits without implying uncontracted SLAs. Request a slide, script excerpt, live observation, approval record or other dated evidence; distinguish planned versus implemented practices. Exceptions may be justified by audience, product maturity or event format, but should be stated explicitly."
+    },
+    {
+      "id": "q047",
+      "criterionId": "c016",
+      "text": "Explain operational ownership and post-launch support boundaries.",
+      "type": "text",
+      "choices": [],
+      "modelAnswer": "Example of a high-quality response: \"Our presentation will explicitly define the audience and intended decision, demonstrate the relevant workflow using approved non-sensitive material, identify supporting artifacts and owners, disclose unsupported or future capabilities, and record follow-up questions with due dates.\" Adapt this example specifically to the prompt: Explain operational ownership and post-launch support boundaries. A strong answer includes concrete steps, ownership, measurable checks, scope and evidence links. Evaluate completeness, feasibility and traceability rather than persuasive wording alone. Consider constraints: Review service ownership, monitoring, support model, release cadence, incident escalation, maintenance and lifecycle limits without implying uncontracted SLAs. Any unverified detail must be marked as an assumption, not a finding."
+    },
+    {
+      "id": "q048",
+      "criterionId": "c016",
+      "text": "What concrete evidence would verify the presentation quality for operational support and lifecycle, and what remains unverified?",
+      "type": "text",
+      "choices": [],
+      "modelAnswer": "Example strong answer: \"Evidence requested: approved deck version, timed rehearsal observation, relevant product documentation, owner sign-off and a dated issue log; evidence not yet received is explicitly marked pending. Verification method: compare the presentation claim or behavior against the artifact, note version and scope, and record exceptions.\" For operational support and lifecycle, prioritize: Review service ownership, monitoring, support model, release cadence, incident escalation, maintenance and lifecycle limits without implying uncontracted SLAs. An assertion without a source is not verified; general standards describe good practice but do not establish product-specific compliance."
+    },
+    {
+      "id": "q049",
+      "criterionId": "c017",
+      "text": "How are difficult questions handled?",
+      "type": "single",
+      "choices": [
+        "Evidence-based responses and tracked follow-up",
+        "Prepared responses without tracking",
+        "Improvised answers",
+        "Avoided"
+      ],
+      "modelAnswer": "Expected strongest response: \"Evidence-based responses and tracked follow-up\" when backed by observable artifacts. \"Prepared responses without tracking\" is weaker because evidence or coverage is incomplete; \"Improvised answers\" indicates material uncertainty; \"Avoided\" indicates absent or unaddressed capability. Do not assume the first choice is true without proof. For objection handling and q&a, examine: Evaluate prepared responses to security, cost, integration, usability, implementation and competitive objections; encourage candid unknowns and follow-up ownership. Request a slide, script excerpt, live observation, approval record or other dated evidence; distinguish planned versus implemented practices. Exceptions may be justified by audience, product maturity or event format, but should be stated explicitly."
+    },
+    {
+      "id": "q050",
+      "criterionId": "c017",
+      "text": "Give examples of challenging questions and responsible evidence-based responses.",
+      "type": "text",
+      "choices": [],
+      "modelAnswer": "Example of a high-quality response: \"Our presentation will explicitly define the audience and intended decision, demonstrate the relevant workflow using approved non-sensitive material, identify supporting artifacts and owners, disclose unsupported or future capabilities, and record follow-up questions with due dates.\" Adapt this example specifically to the prompt: Give examples of challenging questions and responsible evidence-based responses. A strong answer includes concrete steps, ownership, measurable checks, scope and evidence links. Evaluate completeness, feasibility and traceability rather than persuasive wording alone. Consider constraints: Evaluate prepared responses to security, cost, integration, usability, implementation and competitive objections; encourage candid unknowns and follow-up ownership. Any unverified detail must be marked as an assumption, not a finding."
+    },
+    {
+      "id": "q051",
+      "criterionId": "c017",
+      "text": "What concrete evidence would verify the presentation quality for objection handling and q&a, and what remains unverified?",
+      "type": "text",
+      "choices": [],
+      "modelAnswer": "Example strong answer: \"Evidence requested: approved deck version, timed rehearsal observation, relevant product documentation, owner sign-off and a dated issue log; evidence not yet received is explicitly marked pending. Verification method: compare the presentation claim or behavior against the artifact, note version and scope, and record exceptions.\" For objection handling and q&a, prioritize: Evaluate prepared responses to security, cost, integration, usability, implementation and competitive objections; encourage candid unknowns and follow-up ownership. An assertion without a source is not verified; general standards describe good practice but do not establish product-specific compliance."
+    },
+    {
+      "id": "q052",
+      "criterionId": "c018",
+      "text": "How actionable is the closing request?",
+      "type": "single",
+      "choices": [
+        "Specific action, owner and timeframe",
+        "Clear action without owner or date",
+        "Vague invitation",
+        "No next step"
+      ],
+      "modelAnswer": "Expected strongest response: \"Specific action, owner and timeframe\" when backed by observable artifacts. \"Clear action without owner or date\" is weaker because evidence or coverage is incomplete; \"Vague invitation\" indicates material uncertainty; \"No next step\" indicates absent or unaddressed capability. Do not assume the first choice is true without proof. For call to action and conversion, examine: Determine whether the session ends with a clear, audience-appropriate next action, owner, timeframe, required inputs and a way to measure engagement. Request a slide, script excerpt, live observation, approval record or other dated evidence; distinguish planned versus implemented practices. Exceptions may be justified by audience, product maturity or event format, but should be stated explicitly."
+    },
+    {
+      "id": "q053",
+      "criterionId": "c018",
+      "text": "Write a specific closing call to action and describe follow-up tracking.",
+      "type": "text",
+      "choices": [],
+      "modelAnswer": "Example of a high-quality response: \"Our presentation will explicitly define the audience and intended decision, demonstrate the relevant workflow using approved non-sensitive material, identify supporting artifacts and owners, disclose unsupported or future capabilities, and record follow-up questions with due dates.\" Adapt this example specifically to the prompt: Write a specific closing call to action and describe follow-up tracking. A strong answer includes concrete steps, ownership, measurable checks, scope and evidence links. Evaluate completeness, feasibility and traceability rather than persuasive wording alone. Consider constraints: Determine whether the session ends with a clear, audience-appropriate next action, owner, timeframe, required inputs and a way to measure engagement. Any unverified detail must be marked as an assumption, not a finding."
+    },
+    {
+      "id": "q054",
+      "criterionId": "c018",
+      "text": "What concrete evidence would verify the presentation quality for call to action and conversion, and what remains unverified?",
+      "type": "text",
+      "choices": [],
+      "modelAnswer": "Example strong answer: \"Evidence requested: approved deck version, timed rehearsal observation, relevant product documentation, owner sign-off and a dated issue log; evidence not yet received is explicitly marked pending. Verification method: compare the presentation claim or behavior against the artifact, note version and scope, and record exceptions.\" For call to action and conversion, prioritize: Determine whether the session ends with a clear, audience-appropriate next action, owner, timeframe, required inputs and a way to measure engagement. An assertion without a source is not verified; general standards describe good practice but do not establish product-specific compliance."
+    },
+    {
+      "id": "q055",
+      "criterionId": "c019",
+      "text": "Which engagement mechanisms are planned?",
+      "type": "multiple",
+      "choices": [
+        "Audience questions",
+        "Interactive walkthrough",
+        "Pacing checkpoints",
+        "Role handoffs",
+        "Feedback capture",
+        "None"
+      ],
+      "modelAnswer": "Stronger responses select all applicable substantive practices and substantiate each with artifacts; breadth alone is not proof of quality. The final \"None\" choice is mutually exclusive with positive selections and signals a material gap. Evaluate relevance and actual implementation, not checkbox quantity. For delivery skills and engagement, examine: Review speaker clarity, pacing, confidence, interaction, question management, handoffs and adaptation to audience signals; avoid style bias. Request a slide, script excerpt, live observation, approval record or other dated evidence; distinguish planned versus implemented practices. Exceptions may be justified by audience, product maturity or event format, but should be stated explicitly."
+    },
+    {
+      "id": "q056",
+      "criterionId": "c019",
+      "text": "Describe how presenters will engage the audience and adjust during delivery.",
+      "type": "text",
+      "choices": [],
+      "modelAnswer": "Example of a high-quality response: \"Our presentation will explicitly define the audience and intended decision, demonstrate the relevant workflow using approved non-sensitive material, identify supporting artifacts and owners, disclose unsupported or future capabilities, and record follow-up questions with due dates.\" Adapt this example specifically to the prompt: Describe how presenters will engage the audience and adjust during delivery. A strong answer includes concrete steps, ownership, measurable checks, scope and evidence links. Evaluate completeness, feasibility and traceability rather than persuasive wording alone. Consider constraints: Review speaker clarity, pacing, confidence, interaction, question management, handoffs and adaptation to audience signals; avoid style bias. Any unverified detail must be marked as an assumption, not a finding."
+    },
+    {
+      "id": "q057",
+      "criterionId": "c019",
+      "text": "What concrete evidence would verify the presentation quality for delivery skills and engagement, and what remains unverified?",
+      "type": "text",
+      "choices": [],
+      "modelAnswer": "Example strong answer: \"Evidence requested: approved deck version, timed rehearsal observation, relevant product documentation, owner sign-off and a dated issue log; evidence not yet received is explicitly marked pending. Verification method: compare the presentation claim or behavior against the artifact, note version and scope, and record exceptions.\" For delivery skills and engagement, prioritize: Review speaker clarity, pacing, confidence, interaction, question management, handoffs and adaptation to audience signals; avoid style bias. An assertion without a source is not verified; general standards describe good practice but do not establish product-specific compliance."
+    },
+    {
+      "id": "q058",
+      "criterionId": "c020",
+      "text": "What localization adaptations are planned?",
+      "type": "multiple",
+      "choices": [
+        "Audience language",
+        "Regional examples",
+        "Local units and currency",
+        "RTL support where applicable",
+        "Local legal review where needed",
+        "None"
+      ],
+      "modelAnswer": "Stronger responses select all applicable substantive practices and substantiate each with artifacts; breadth alone is not proof of quality. The final \"None\" choice is mutually exclusive with positive selections and signals a material gap. Evaluate relevance and actual implementation, not checkbox quantity. For localization and cultural relevance, examine: Check language quality, localized examples, date/currency formats, right-to-left layout when needed, regional norms and applicable local requirements. Request a slide, script excerpt, live observation, approval record or other dated evidence; distinguish planned versus implemented practices. Exceptions may be justified by audience, product maturity or event format, but should be stated explicitly."
+    },
+    {
+      "id": "q059",
+      "criterionId": "c020",
+      "text": "Describe localization choices and how translations will be verified.",
+      "type": "text",
+      "choices": [],
+      "modelAnswer": "Example of a high-quality response: \"Our presentation will explicitly define the audience and intended decision, demonstrate the relevant workflow using approved non-sensitive material, identify supporting artifacts and owners, disclose unsupported or future capabilities, and record follow-up questions with due dates.\" Adapt this example specifically to the prompt: Describe localization choices and how translations will be verified. A strong answer includes concrete steps, ownership, measurable checks, scope and evidence links. Evaluate completeness, feasibility and traceability rather than persuasive wording alone. Consider constraints: Check language quality, localized examples, date/currency formats, right-to-left layout when needed, regional norms and applicable local requirements. Any unverified detail must be marked as an assumption, not a finding."
+    },
+    {
+      "id": "q060",
+      "criterionId": "c020",
+      "text": "What concrete evidence would verify the presentation quality for localization and cultural relevance, and what remains unverified?",
+      "type": "text",
+      "choices": [],
+      "modelAnswer": "Example strong answer: \"Evidence requested: approved deck version, timed rehearsal observation, relevant product documentation, owner sign-off and a dated issue log; evidence not yet received is explicitly marked pending. Verification method: compare the presentation claim or behavior against the artifact, note version and scope, and record exceptions.\" For localization and cultural relevance, prioritize: Check language quality, localized examples, date/currency formats, right-to-left layout when needed, regional norms and applicable local requirements. An assertion without a source is not verified; general standards describe good practice but do not establish product-specific compliance."
+    },
+    {
+      "id": "q061",
+      "criterionId": "c021",
+      "text": "What approvals are evidenced?",
+      "type": "multiple",
+      "choices": [
+        "Brand and asset rights",
+        "Customer consent",
+        "Legal review of claims",
+        "Regulatory review if applicable",
+        "Version-controlled approvals",
+        "None"
+      ],
+      "modelAnswer": "Stronger responses select all applicable substantive practices and substantiate each with artifacts; breadth alone is not proof of quality. The final \"None\" choice is mutually exclusive with positive selections and signals a material gap. Evaluate relevance and actual implementation, not checkbox quantity. For compliance and intellectual property, examine: Assess permission to use logos, screenshots, customer stories, third-party assets and regulated claims; identify jurisdiction-specific review without assuming universal legal requirements. Request a slide, script excerpt, live observation, approval record or other dated evidence; distinguish planned versus implemented practices. Exceptions may be justified by audience, product maturity or event format, but should be stated explicitly. Reference for applicable principles: https://www.ftc.gov/business-guidance/resources/advertising-faqs-guide-small-business. This is general guidance, not proof of this product or presentation."
+    },
+    {
+      "id": "q062",
+      "criterionId": "c021",
+      "text": "Document required content approvals and any unresolved compliance dependencies.",
+      "type": "text",
+      "choices": [],
+      "modelAnswer": "Example of a high-quality response: \"Our presentation will explicitly define the audience and intended decision, demonstrate the relevant workflow using approved non-sensitive material, identify supporting artifacts and owners, disclose unsupported or future capabilities, and record follow-up questions with due dates.\" Adapt this example specifically to the prompt: Document required content approvals and any unresolved compliance dependencies. A strong answer includes concrete steps, ownership, measurable checks, scope and evidence links. Evaluate completeness, feasibility and traceability rather than persuasive wording alone. Consider constraints: Assess permission to use logos, screenshots, customer stories, third-party assets and regulated claims; identify jurisdiction-specific review without assuming universal legal requirements. Any unverified detail must be marked as an assumption, not a finding. Reference for applicable principles: https://www.ftc.gov/business-guidance/resources/advertising-faqs-guide-small-business. This is general guidance, not proof of this product or presentation."
+    },
+    {
+      "id": "q063",
+      "criterionId": "c021",
+      "text": "What concrete evidence would verify the presentation quality for compliance and intellectual property, and what remains unverified?",
+      "type": "text",
+      "choices": [],
+      "modelAnswer": "Example strong answer: \"Evidence requested: approved deck version, timed rehearsal observation, relevant product documentation, owner sign-off and a dated issue log; evidence not yet received is explicitly marked pending. Verification method: compare the presentation claim or behavior against the artifact, note version and scope, and record exceptions.\" For compliance and intellectual property, prioritize: Assess permission to use logos, screenshots, customer stories, third-party assets and regulated claims; identify jurisdiction-specific review without assuming universal legal requirements. An assertion without a source is not verified; general standards describe good practice but do not establish product-specific compliance. Relevant reference: https://www.ftc.gov/business-guidance/resources/advertising-faqs-guide-small-business."
+    },
+    {
+      "id": "q064",
+      "criterionId": "c022",
+      "text": "Which measurement practices are defined?",
+      "type": "multiple",
+      "choices": [
+        "Attendance or engagement",
+        "Audience feedback",
+        "Qualified next steps",
+        "Post-demo follow-up",
+        "Lessons learned",
+        "None"
+      ],
+      "modelAnswer": "Stronger responses select all applicable substantive practices and substantiate each with artifacts; breadth alone is not proof of quality. The final \"None\" choice is mutually exclusive with positive selections and signals a material gap. Evaluate relevance and actual implementation, not checkbox quantity. For measurement and feedback, examine: Evaluate predefined success indicators, feedback collection, lead qualification, follow-up analytics, privacy controls and a post-session improvement loop. Request a slide, script excerpt, live observation, approval record or other dated evidence; distinguish planned versus implemented practices. Exceptions may be justified by audience, product maturity or event format, but should be stated explicitly."
+    },
+    {
+      "id": "q065",
+      "criterionId": "c022",
+      "text": "Define how success and improvement opportunities will be measured.",
+      "type": "text",
+      "choices": [],
+      "modelAnswer": "Example of a high-quality response: \"Our presentation will explicitly define the audience and intended decision, demonstrate the relevant workflow using approved non-sensitive material, identify supporting artifacts and owners, disclose unsupported or future capabilities, and record follow-up questions with due dates.\" Adapt this example specifically to the prompt: Define how success and improvement opportunities will be measured. A strong answer includes concrete steps, ownership, measurable checks, scope and evidence links. Evaluate completeness, feasibility and traceability rather than persuasive wording alone. Consider constraints: Evaluate predefined success indicators, feedback collection, lead qualification, follow-up analytics, privacy controls and a post-session improvement loop. Any unverified detail must be marked as an assumption, not a finding."
+    },
+    {
+      "id": "q066",
+      "criterionId": "c022",
+      "text": "What concrete evidence would verify the presentation quality for measurement and feedback, and what remains unverified?",
+      "type": "text",
+      "choices": [],
+      "modelAnswer": "Example strong answer: \"Evidence requested: approved deck version, timed rehearsal observation, relevant product documentation, owner sign-off and a dated issue log; evidence not yet received is explicitly marked pending. Verification method: compare the presentation claim or behavior against the artifact, note version and scope, and record exceptions.\" For measurement and feedback, prioritize: Evaluate predefined success indicators, feedback collection, lead qualification, follow-up analytics, privacy controls and a post-session improvement loop. An assertion without a source is not verified; general standards describe good practice but do not establish product-specific compliance."
+    },
+    {
+      "id": "q067",
+      "criterionId": "c023",
+      "text": "How is feature availability represented?",
+      "type": "single",
+      "choices": [
+        "Clearly labeled current, preview and planned states",
+        "Some status labels",
+        "Ambiguous availability",
+        "Future capability shown as current"
+      ],
+      "modelAnswer": "Expected strongest response: \"Clearly labeled current, preview and planned states\" when backed by observable artifacts. \"Some status labels\" is weaker because evidence or coverage is incomplete; \"Ambiguous availability\" indicates material uncertainty; \"Future capability shown as current\" indicates absent or unaddressed capability. Do not assume the first choice is true without proof. For roadmap transparency and limitations, examine: Separate generally available functionality from beta, prototype and future roadmap; communicate known gaps, dependencies and delivery uncertainty without commitments. Request a slide, script excerpt, live observation, approval record or other dated evidence; distinguish planned versus implemented practices. Exceptions may be justified by audience, product maturity or event format, but should be stated explicitly."
+    },
+    {
+      "id": "q068",
+      "criterionId": "c023",
+      "text": "Explain how roadmap items and known limitations will be disclosed.",
+      "type": "text",
+      "choices": [],
+      "modelAnswer": "Example of a high-quality response: \"Our presentation will explicitly define the audience and intended decision, demonstrate the relevant workflow using approved non-sensitive material, identify supporting artifacts and owners, disclose unsupported or future capabilities, and record follow-up questions with due dates.\" Adapt this example specifically to the prompt: Explain how roadmap items and known limitations will be disclosed. A strong answer includes concrete steps, ownership, measurable checks, scope and evidence links. Evaluate completeness, feasibility and traceability rather than persuasive wording alone. Consider constraints: Separate generally available functionality from beta, prototype and future roadmap; communicate known gaps, dependencies and delivery uncertainty without commitments. Any unverified detail must be marked as an assumption, not a finding."
+    },
+    {
+      "id": "q069",
+      "criterionId": "c023",
+      "text": "What concrete evidence would verify the presentation quality for roadmap transparency and limitations, and what remains unverified?",
+      "type": "text",
+      "choices": [],
+      "modelAnswer": "Example strong answer: \"Evidence requested: approved deck version, timed rehearsal observation, relevant product documentation, owner sign-off and a dated issue log; evidence not yet received is explicitly marked pending. Verification method: compare the presentation claim or behavior against the artifact, note version and scope, and record exceptions.\" For roadmap transparency and limitations, prioritize: Separate generally available functionality from beta, prototype and future roadmap; communicate known gaps, dependencies and delivery uncertainty without commitments. An assertion without a source is not verified; general standards describe good practice but do not establish product-specific compliance."
+    },
+    {
+      "id": "q070",
+      "criterionId": "c024",
+      "text": "Which production checks are planned?",
+      "type": "multiple",
+      "choices": [
+        "Audio and display test",
+        "Connectivity test",
+        "Presenter backup",
+        "Recording permissions",
+        "Material distribution",
+        "None"
+      ],
+      "modelAnswer": "Stronger responses select all applicable substantive practices and substantiate each with artifacts; breadth alone is not proof of quality. The final \"None\" choice is mutually exclusive with positive selections and signals a material gap. Evaluate relevance and actual implementation, not checkbox quantity. For presentation logistics and production, examine: Review venue/remote platform, display resolution, audio, recording permissions, device switching, network checks, backup roles and accessible distribution of materials. Request a slide, script excerpt, live observation, approval record or other dated evidence; distinguish planned versus implemented practices. Exceptions may be justified by audience, product maturity or event format, but should be stated explicitly."
+    },
+    {
+      "id": "q071",
+      "criterionId": "c024",
+      "text": "Provide a run-of-show and production readiness checklist.",
+      "type": "text",
+      "choices": [],
+      "modelAnswer": "Example of a high-quality response: \"Our presentation will explicitly define the audience and intended decision, demonstrate the relevant workflow using approved non-sensitive material, identify supporting artifacts and owners, disclose unsupported or future capabilities, and record follow-up questions with due dates.\" Adapt this example specifically to the prompt: Provide a run-of-show and production readiness checklist. A strong answer includes concrete steps, ownership, measurable checks, scope and evidence links. Evaluate completeness, feasibility and traceability rather than persuasive wording alone. Consider constraints: Review venue/remote platform, display resolution, audio, recording permissions, device switching, network checks, backup roles and accessible distribution of materials. Any unverified detail must be marked as an assumption, not a finding."
+    },
+    {
+      "id": "q072",
+      "criterionId": "c024",
+      "text": "What concrete evidence would verify the presentation quality for presentation logistics and production, and what remains unverified?",
+      "type": "text",
+      "choices": [],
+      "modelAnswer": "Example strong answer: \"Evidence requested: approved deck version, timed rehearsal observation, relevant product documentation, owner sign-off and a dated issue log; evidence not yet received is explicitly marked pending. Verification method: compare the presentation claim or behavior against the artifact, note version and scope, and record exceptions.\" For presentation logistics and production, prioritize: Review venue/remote platform, display resolution, audio, recording permissions, device switching, network checks, backup roles and accessible distribution of materials. An assertion without a source is not verified; general standards describe good practice but do not establish product-specific compliance."
+    }
+  ],
+  "solutions": [],
+  "journalEntries": [
+    {
+      "id": "j001",
+      "datetime": "2026-12-03T20:53",
+      "type": "Evaluation Planning / Evaluation Objectives",
+      "notes": "Proposed objective: assess the quality, accuracy, relevance and readiness of a new-product demo presentation for its intended audience; define audience, event format, duration and desired next action before assessment.",
+      "relatedTo": [],
+      "relatedCriteria": [
+        "c001",
+        "c002",
+        "c018"
+      ]
+    },
+    {
+      "id": "j002",
+      "datetime": "2026-12-03T20:53",
+      "type": "Evaluation Planning / Scope",
+      "notes": "Proposed scope: presentation narrative, demonstrated functionality, supporting claims, production readiness, commercial communication and follow-up. Product selection, vendor comparison and product scoring are out of scope.",
+      "relatedTo": [],
+      "relatedCriteria": [
+        "c004",
+        "c005",
+        "c012",
+        "c024"
+      ]
+    },
+    {
+      "id": "j003",
+      "datetime": "2026-12-03T20:53",
+      "type": "Research / Methodology",
+      "notes": "Planned method: review approved deck and speaker notes; map every claim to a primary artifact; observe a timed rehearsal; test demo fallback; collect reviewer observations; log gaps and retest. No review is claimed to have occurred.",
+      "relatedTo": [],
+      "relatedCriteria": [
+        "c006",
+        "c012",
+        "c022"
+      ]
+    },
+    {
+      "id": "j004",
+      "datetime": "2026-12-03T20:53",
+      "type": "Assumptions / Constraints",
+      "notes": "Working assumptions requiring confirmation: product category, target personas, demo environment, presenter team, language, venue, jurisdiction and duration are not yet specified. Avoid interpreting these as facts.",
+      "relatedTo": [],
+      "relatedCriteria": [
+        "c001",
+        "c007",
+        "c020",
+        "c024"
+      ]
+    },
+    {
+      "id": "j005",
+      "datetime": "2026-12-03T20:53",
+      "type": "Criteria / Weighting Rationale",
+      "notes": "Proposed weights emphasize audience relevance, value, functional proof, demo resilience, security, credibility, legal review and a clear next step (weight 5). Supporting execution dimensions use weights 3-4. Revisit with stakeholders before use.",
+      "relatedTo": [],
+      "relatedCriteria": [
+        "c001",
+        "c002",
+        "c005",
+        "c006",
+        "c009",
+        "c012",
+        "c018",
+        "c021"
+      ]
+    },
+    {
+      "id": "j006",
+      "datetime": "2026-12-03T20:53",
+      "type": "Risk / Unsupported Claims",
+      "notes": "Risk to assess: unverified performance, savings, competitor, customer or future-feature claims may mislead. Proposed control: dated claim register with evidence, scope and approval; remove or qualify claims lacking support.",
+      "relatedTo": [],
+      "relatedCriteria": [
+        "c003",
+        "c008",
+        "c012",
+        "c013",
+        "c023"
+      ]
+    },
+    {
+      "id": "j007",
+      "datetime": "2026-12-03T20:53",
+      "type": "Risk / Live Demo Failure",
+      "notes": "Risk to assess: environment, network, credential or integration failure during the live demonstration. Proposed controls: preflight, sanitized fallback, named operator and clearly labeled recording.",
+      "relatedTo": [],
+      "relatedCriteria": [
+        "c005",
+        "c006",
+        "c007",
+        "c024"
+      ]
+    },
+    {
+      "id": "j008",
+      "datetime": "2026-12-03T20:53",
+      "type": "Risk / Privacy and Rights",
+      "notes": "Risk to assess: disclosure of customer data, secrets, confidential screenshots, third-party assets or unapproved testimonials. Proposed controls: synthetic data, permissions review and content approval.",
+      "relatedTo": [],
+      "relatedCriteria": [
+        "c009",
+        "c021"
+      ]
+    },
+    {
+      "id": "j009",
+      "datetime": "2026-12-03T20:53",
+      "type": "Research Gap / Product Evidence",
+      "notes": "Open information request: approved product facts, supported versions, feature availability, architecture, validated benchmarks and commercial terms. Do not treat absent documents as evidence of non-support.",
+      "relatedTo": [],
+      "relatedCriteria": [
+        "c005",
+        "c007",
+        "c008",
+        "c014",
+        "c023"
+      ]
+    },
+    {
+      "id": "j010",
+      "datetime": "2026-12-03T20:53",
+      "type": "Research Gap / Audience and Localization",
+      "notes": "Open information request: personas, regional market, language, accessibility needs, buyer concerns and decision stage. Adapt narrative only after these are confirmed.",
+      "relatedTo": [],
+      "relatedCriteria": [
+        "c001",
+        "c010",
+        "c020"
+      ]
+    },
+    {
+      "id": "j011",
+      "datetime": "2026-12-03T20:53",
+      "type": "Follow-up / Rehearsal",
+      "notes": "Proposed action: schedule and document a timed rehearsal, test the live demo and fallback, capture defects, assign owners and verify corrections before delivery. Not yet performed.",
+      "relatedTo": [],
+      "relatedCriteria": [
+        "c004",
+        "c006",
+        "c019",
+        "c024"
+      ]
+    },
+    {
+      "id": "j012",
+      "datetime": "2026-12-03T20:53",
+      "type": "Follow-up / Approval and Measurement",
+      "notes": "Proposed action: obtain claim/legal/brand approvals where applicable; agree a CTA, feedback method and post-demo follow-up ownership. No approval or decision is asserted.",
+      "relatedTo": [],
+      "relatedCriteria": [
+        "c012",
+        "c018",
+        "c021",
+        "c022"
+      ]
+    }
+  ],
+  "nextId": 73
+}
