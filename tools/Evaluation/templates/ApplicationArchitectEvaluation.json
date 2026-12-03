@@ -1,0 +1,1658 @@
+{
+  "format": "universal-evaluation",
+  "version": 3,
+  "title": "Application Architect Job Description - Comprehensive Competency Evaluation",
+  "context": "Framework for assessing evidence against the supplied Application Architect role description, including EA governance, digital and guest-facing application architecture, design reviews, implementation oversight, change management, portfolio inventory, emerging technologies and stated education/experience requirements. Criteria are proposed assessment dimensions, not scores. External standards are guidance only; internal policies and jurisdiction must be confirmed. No candidates, vendors, products or other options are included.",
+  "rankingSummaryNotes": "",
+  "criteria": [
+    {
+      "id": "c001",
+      "name": "Enterprise Architecture Governance",
+      "weight": 5,
+      "comment": "Assess ability to apply architecture principles, decision rights, review gates, waivers and traceable governance records. Seek actual policy mapping, governance artifacts and escalation routes; distinguish advisory from approval authority. Evaluation evidence: approved standards, accountable reviewers, deviation register, time-bound waivers and remediation owners. Reference: TOGAF architecture compliance (https://www.opengroup.org/architecture/doc-review/protected-d3/htmlclean/chap46.html). Weight is an initial proposed importance (0-5), not an assessed score."
+    },
+    {
+      "id": "c002",
+      "name": "Application Architecture Strategy and Roadmaps",
+      "weight": 5,
+      "comment": "Examine current/target application landscapes, capability alignment, transition architectures, dependencies and modernization sequencing. Prefer measurable business outcomes over technology-first roadmaps. Evaluation evidence: business capability mapping, baseline inventory, target architecture, transition states and measurable milestones. Reference: TOGAF ADM (https://www.opengroup.org/architecture/doc-review/protected-d3/htmlclean/chap02.html). Weight is an initial proposed importance (0-5), not an assessed score."
+    },
+    {
+      "id": "c003",
+      "name": "High-Level and Low-Level Design Reviews",
+      "weight": 5,
+      "comment": "Verify review of HLD/LLD completeness, traceability, deployment topology, integration, trust boundaries, operational readiness and nonfunctional acceptance. Assess ability to document actionable findings. Evaluation evidence: design checklist, requirements traceability, interface contracts, threat model and signed review findings. Reference: TOGAF compliance reviews (https://www.opengroup.org/architecture/doc-review/protected-d3/htmlclean/chap46.html). Weight is an initial proposed importance (0-5), not an assessed score."
+    },
+    {
+      "id": "c004",
+      "name": "Architecture Decision Records and Trade-offs",
+      "weight": 4,
+      "comment": "Look for decision context, alternatives, constraints, evidence, consequences, reversibility and approval trail; decisions should be revisited when assumptions change. Evaluation evidence: dated ADRs, evaluated trade-offs, assumptions, decision owner and consequences. Reference: TOGAF architecture repository (https://www.opengroup.org/architecture/doc-review/protected-d3/htmlclean/chap40.html). Weight is an initial proposed importance (0-5), not an assessed score."
+    },
+    {
+      "id": "c005",
+      "name": "Implementation Architecture Oversight",
+      "weight": 5,
+      "comment": "Evaluate design-to-build conformance, technical checkpoints, implementation risk tracking, drift detection and release readiness; avoid conflating architectural oversight with daily coding ownership. Evaluation evidence: architecture contract or equivalent, milestone reviews, drift register and deployment evidence. Reference: TOGAF implementation governance (https://www.opengroup.org/architecture/doc-review/protected-d3/htmlclean/chap15.html). Weight is an initial proposed importance (0-5), not an assessed score."
+    },
+    {
+      "id": "c006",
+      "name": "Nonfunctional Requirements Engineering",
+      "weight": 5,
+      "comment": "Evaluate elicitation and measurable acceptance criteria for availability, latency, throughput, capacity, maintainability, accessibility, security and recoverability. Differentiate targets from demonstrated test results. Evaluation evidence: stakeholder scenarios, quantified SLOs, acceptance tests, constraints and evidence. Reference: ISO/IEC 25010:2023 (https://www.iso.org/standard/78176.html). Weight is an initial proposed importance (0-5), not an assessed score."
+    },
+    {
+      "id": "c007",
+      "name": "Application Integration and API Architecture",
+      "weight": 5,
+      "comment": "Review API contracts, versioning, authentication, authorization, idempotency, asynchronous events, schema evolution, retries, rate limiting and lifecycle governance. Evaluation evidence: documented contracts, identity controls, versioning, error semantics, observability and consumer management. Reference: OWASP ASVS 5.0 (https://asvs.owasp.org/). Weight is an initial proposed importance (0-5), not an assessed score."
+    },
+    {
+      "id": "c008",
+      "name": "Digital and Guest Experience Architecture",
+      "weight": 5,
+      "comment": "Assess end-to-end guest journeys, channels, mobile/web architecture, identity, localization, consent, accessibility, performance and graceful degradation. Avoid assuming a specific hospitality or tourism platform. Evaluation evidence: journey maps, channel architecture, accessibility testing, multilingual flows and measurable experience targets. Reference: WCAG 2.2 (https://www.w3.org/TR/WCAG22/). Weight is an initial proposed importance (0-5), not an assessed score."
+    },
+    {
+      "id": "c009",
+      "name": "Application Security Architecture",
+      "weight": 5,
+      "comment": "Assess threat modeling, secure-by-design, defense in depth, OWASP verification, security testing, secrets management and vulnerability remediation. Ask for risk-based evidence rather than checklist claims. Evaluation evidence: threat model, secure defaults, testable controls, penetration findings and risk ownership. Reference: OWASP ASVS 5.0 (https://asvs.owasp.org/). Weight is an initial proposed importance (0-5), not an assessed score."
+    },
+    {
+      "id": "c010",
+      "name": "Identity Access and Customer Identity",
+      "weight": 5,
+      "comment": "Evaluate workforce/guest identity separation, authentication, MFA where appropriate, federation, authorization, session lifecycle, account recovery and least privilege. Avoid assuming all guests must use MFA. Evaluation evidence: identity flows, authentication assurance, RBAC/ABAC, session protection and privileged access controls. Reference: NIST SP 800-53 Rev 5 (https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-53r5.pdf). Weight is an initial proposed importance (0-5), not an assessed score."
+    },
+    {
+      "id": "c011",
+      "name": "Data Architecture and Information Governance",
+      "weight": 4,
+      "comment": "Assess data ownership, authoritative sources, data contracts, lifecycle, quality, classification, retention and cross-system consistency; check collaboration with data architects. Evaluation evidence: data-flow maps, authoritative sources, stewardship, classification and lifecycle rules. Reference: TOGAF architecture repository (https://www.opengroup.org/architecture/doc-review/protected-d3/htmlclean/chap40.html). Weight is an initial proposed importance (0-5), not an assessed score."
+    },
+    {
+      "id": "c012",
+      "name": "Privacy and Regulatory Alignment",
+      "weight": 5,
+      "comment": "Assess privacy-by-design, purpose limitation, data minimization, consent or other lawful basis, retention, data-subject rights, transfers and jurisdiction-specific obligations. Saudi PDPL is a conditional local reference, not a claim that the employer is in scope. Evaluation evidence: processing inventory, lawful basis review, minimization, retention, transfer assessment and privacy consultation. Reference: Saudi PDPL implementing regulation (https://sdaia.gov.sa/en/SDAIA/about/Documents/ImplementingRegulation.pdf). Weight is an initial proposed importance (0-5), not an assessed score."
+    },
+    {
+      "id": "c013",
+      "name": "Cloud and Infrastructure Architecture Collaboration",
+      "weight": 4,
+      "comment": "Evaluate ability to coordinate with infrastructure/cloud teams on landing zones, network segmentation, connectivity, deployment models, shared responsibility, resilience and capacity. Evaluation evidence: deployment diagrams, network zones, responsibility matrix, capacity plan and security controls. Reference: NIST SP 800-53 Rev 5 (https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-53r5.pdf). Weight is an initial proposed importance (0-5), not an assessed score."
+    },
+    {
+      "id": "c014",
+      "name": "Reliability Availability and Disaster Recovery",
+      "weight": 5,
+      "comment": "Assess failure modes, redundancy, dependency mapping, recovery objectives, backups, failover exercises and incident learning. RTO/RPO must be business-agreed, not assumed. Evaluation evidence: failure-mode analysis, RTO/RPO, recovery runbooks, test results and dependency mapping. Reference: ISO/IEC 25010:2023 (https://www.iso.org/standard/78176.html). Weight is an initial proposed importance (0-5), not an assessed score."
+    },
+    {
+      "id": "c015",
+      "name": "Performance Scalability and Capacity",
+      "weight": 4,
+      "comment": "Assess load models, peak guest traffic, caching, queuing, capacity headroom, latency budgets and test plans. Require workload evidence and explicit bottleneck assumptions. Evaluation evidence: traffic forecast, performance budgets, load tests, bottleneck analysis and scaling limits. Reference: ISO/IEC 25010:2023 (https://www.iso.org/standard/78176.html). Weight is an initial proposed importance (0-5), not an assessed score."
+    },
+    {
+      "id": "c016",
+      "name": "Observability and Operational Readiness",
+      "weight": 4,
+      "comment": "Evaluate logs, metrics, traces, SLI/SLO monitoring, alert ownership, runbooks, service dependencies and handover. Consider privacy and sensitive data in telemetry. Evaluation evidence: service-level indicators, dashboards, actionable alerts, runbooks and ownership. Reference: NIST SP 800-53 Rev 5 (https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-53r5.pdf). Weight is an initial proposed importance (0-5), not an assessed score."
+    },
+    {
+      "id": "c017",
+      "name": "DevSecOps and Delivery Governance",
+      "weight": 4,
+      "comment": "Assess CI/CD quality gates, automated checks, infrastructure-as-code review, software supply-chain controls, separation of duties and rollback. Controls should be proportional to delivery risk. Evaluation evidence: versioned pipelines, code and dependency scans, policy checks, release evidence and rollback. Reference: CISA Secure by Design (https://www.cisa.gov/securebydesign). Weight is an initial proposed importance (0-5), not an assessed score."
+    },
+    {
+      "id": "c018",
+      "name": "Change Management and Impact Assessment",
+      "weight": 5,
+      "comment": "Evaluate application change classification, dependency analysis, risk, approval path, implementation window, rollback, communication and post-change verification. Distinguish architecture governance from change authorization. Evaluation evidence: impact assessment, dependency inventory, approval routing, test evidence and backout plan. Reference: TOGAF ADM change management (https://www.opengroup.org/architecture/doc-review/protected-d3/htmlclean/chap02.html). Weight is an initial proposed importance (0-5), not an assessed score."
+    },
+    {
+      "id": "c019",
+      "name": "Architecture Documentation and Modeling",
+      "weight": 5,
+      "comment": "Review quality and currency of context/container/component/deployment diagrams, interfaces, configuration baselines, version control and audience-appropriate views. Do not require a single notation universally. Evaluation evidence: current diagrams, interface catalog, assumptions, owners, revisions and review dates. Reference: TOGAF architecture repository (https://www.opengroup.org/architecture/doc-review/protected-d3/htmlclean/chap40.html). Weight is an initial proposed importance (0-5), not an assessed score."
+    },
+    {
+      "id": "c020",
+      "name": "Application Portfolio Inventory and Lifecycle",
+      "weight": 5,
+      "comment": "Assess inventory completeness, business ownership, criticality, lifecycle state, dependencies, technical debt, supportability and rationalization inputs. Avoid treating CMDB as the only authoritative source. Evaluation evidence: unique application records, owner, business capability, integrations, lifecycle, criticality and update cadence. Reference: TOGAF architecture repository (https://www.opengroup.org/architecture/doc-review/protected-d3/htmlclean/chap40.html). Weight is an initial proposed importance (0-5), not an assessed score."
+    },
+    {
+      "id": "c021",
+      "name": "Solution and Technology Evaluation",
+      "weight": 5,
+      "comment": "Assess structured requirements, proof-of-concept design, interoperability, security, NFRs, commercial fit, support model, exit strategy and evidence quality without preselecting a technology. Evaluation evidence: evaluation rubric, requirements traceability, POC evidence, risks and independent review. Reference: TOGAF architecture compliance (https://www.opengroup.org/architecture/doc-review/protected-d3/htmlclean/chap46.html). Weight is an initial proposed importance (0-5), not an assessed score."
+    },
+    {
+      "id": "c022",
+      "name": "Emerging Technology Exploration and Innovation",
+      "weight": 4,
+      "comment": "Evaluate technology radar, hypothesis-driven experiments, governance guardrails, measurable pilot exit criteria, integration feasibility and responsible adoption. Do not assume AI is always in scope. Evaluation evidence: use-case hypothesis, risk assessment, pilot metrics, decision gates and learning record. Reference: NIST AI RMF 1.0 (https://nvlpubs.nist.gov/nistpubs/ai/NIST.AI.100-1.pdf). Weight is an initial proposed importance (0-5), not an assessed score."
+    },
+    {
+      "id": "c023",
+      "name": "Stakeholder Collaboration and Governance Awareness",
+      "weight": 5,
+      "comment": "Assess communication with solution architects, security, infrastructure, cloud, product, delivery and operations; evidence should show conflict resolution, workshops and adoption of standards. Evaluation evidence: stakeholder map, clear RACI, review workshops, guidance artifacts and issue resolution. Reference: TOGAF architecture governance (https://www.opengroup.org/architecture/doc-review/protected-d3/htmlclean/chap46.html). Weight is an initial proposed importance (0-5), not an assessed score."
+    },
+    {
+      "id": "c024",
+      "name": "Architecture Risk and Technical Debt Management",
+      "weight": 4,
+      "comment": "Evaluate risk identification, likelihood/impact, controls, debt inventory, remediation sequencing and accepted residual risk; ensure accountable business ownership. Evaluation evidence: risk register, exposure evidence, mitigation milestones, owners and review cadence. Reference: NIST SP 800-53 Rev 5 (https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-53r5.pdf). Weight is an initial proposed importance (0-5), not an assessed score."
+    },
+    {
+      "id": "c025",
+      "name": "Vendor Commercial and Lifecycle Considerations",
+      "weight": 3,
+      "comment": "Review licensing constraints, total cost of ownership, contractual integration, support/SLA, data portability, exit cost and vendor concentration. Commercial evaluation supports but does not replace procurement authority. Evaluation evidence: TCO assumptions, licensing model, support terms, portability and exit plan. Reference: TOGAF architecture compliance (https://www.opengroup.org/architecture/doc-review/protected-d3/htmlclean/chap46.html). Weight is an initial proposed importance (0-5), not an assessed score."
+    },
+    {
+      "id": "c026",
+      "name": "Accessibility Localization and Inclusive Design",
+      "weight": 4,
+      "comment": "Assess accessibility testing, Arabic/English and RTL where required, keyboard navigation, assistive technology, content readability and culturally appropriate guest journeys. Set targets per applicable policy. Evaluation evidence: accessibility acceptance criteria, assistive testing, localization and RTL test cases. Reference: WCAG 2.2 (https://www.w3.org/TR/WCAG22/). Weight is an initial proposed importance (0-5), not an assessed score."
+    },
+    {
+      "id": "c027",
+      "name": "Professional Experience and Architecture Depth",
+      "weight": 4,
+      "comment": "Verify minimum 6+ years in infrastructure architecture or related fields as stated; examine relevance to application/digital architecture, accountability, scope and tangible artifacts. Tenure alone does not prove competence. Evaluation evidence: dated role history, architecture responsibilities, project complexity and verifiable deliverables. Source: job description supplied for this evaluation; no external source is claimed for this eligibility requirement. Weight is an initial proposed importance (0-5), not an assessed score."
+    },
+    {
+      "id": "c028",
+      "name": "Education and Continuous Professional Development",
+      "weight": 2,
+      "comment": "Verify bachelor degree in CS, IT or related field; masters is a plus, not mandatory. Consider equivalent policies only if employer permits; certifications and learning are supporting evidence, not replacements for mandatory credentials. Evaluation evidence: degree verification, relevant study, documented learning and applied skill growth. Source: job description supplied for this evaluation; no external source is claimed for this eligibility requirement. Weight is an initial proposed importance (0-5), not an assessed score."
+    }
+  ],
+  "questions": [
+    {
+      "id": "q001",
+      "criterionId": "c001",
+      "text": "What level of demonstrable practice exists for architecture review and exception governance?",
+      "type": "single",
+      "choices": [
+        "Documented and independently verified",
+        "Documented but not independently verified",
+        "Informal or partially implemented",
+        "No demonstrable practice",
+        "Not applicable with justification"
+      ],
+      "modelAnswer": "Ideal: documented and independently verified practice supported by approved standards, accountable reviewers, deviation register, time-bound waivers and remediation owners. The first choice is strongest because independent review checks actual use; documented but unverified is next; informal practice is weaker; no practice is weakest. Not applicable is not automatically positive and requires a scope rationale. Request dated artifacts and distinguish candidate experience from organization-wide implementation. Reference: TOGAF architecture compliance (https://www.opengroup.org/architecture/doc-review/protected-d3/htmlclean/chap46.html)."
+    },
+    {
+      "id": "q002",
+      "criterionId": "c001",
+      "text": "Which evidence artifacts substantiate capability in architecture review and exception governance?",
+      "type": "multiple",
+      "choices": [
+        "Approved architecture or policy artifacts",
+        "Design or configuration evidence",
+        "Test, review or audit results",
+        "Ownership and operational records",
+        "Only verbal assertions",
+        "Not applicable with justification"
+      ],
+      "modelAnswer": "Ideal: select all genuinely available, relevant artifacts, especially approved architecture/policy, design/configuration, tests/reviews and operational ownership records. These categories complement one another; no single artifact establishes full maturity. Verbal assertions alone are weak and must not be treated as verification. Not applicable requires an explicit reason; never select it merely because evidence is missing. Check recency, authenticity, scope, and whether artifacts actually demonstrate approved standards, accountable reviewers, deviation register, time-bound waivers and remediation owners. Reference: TOGAF architecture compliance (https://www.opengroup.org/architecture/doc-review/protected-d3/htmlclean/chap46.html)."
+    },
+    {
+      "id": "q003",
+      "criterionId": "c001",
+      "text": "Describe a practical approach to architecture review and exception governance, including governance, technical design, and validation.",
+      "type": "text",
+      "choices": [],
+      "modelAnswer": "Example of a high-quality response: \"I would define the scope and accountable stakeholders; baseline existing architecture and requirements; document approved standards, accountable reviewers, deviation register, time-bound waivers and remediation owners; compare the proposed design with approved standards; record trade-offs and risks; assign review and implementation owners; validate outcomes through appropriate tests or independent reviews; and maintain versioned evidence with periodic reassessment.\" Interpret against concrete examples, technical correctness, ownership and measurable validation. A generic process narrative without deliverables is insufficient; adapt controls to risk and context. Reference: TOGAF architecture compliance (https://www.opengroup.org/architecture/doc-review/protected-d3/htmlclean/chap46.html)."
+    },
+    {
+      "id": "q004",
+      "criterionId": "c001",
+      "text": "How should the architect respond when a design conflicts with an approved enterprise standard?",
+      "type": "text",
+      "choices": [],
+      "modelAnswer": "Example of a high-quality response: \"First I would establish business impact and affected systems, then assess compliance mapping, risk analysis, accountable approval and dated remediation; consult solution, security, operations and business owners as applicable; document alternatives and residual risk; route exceptions to the authorized governance body; and verify corrective action before closure.\" Strong answers explicitly address the scenario, decision authority, evidence, stakeholder communication, and follow-through. Do not assume the architect can unilaterally approve exceptions or that every issue warrants the same process. Reference: TOGAF architecture compliance (https://www.opengroup.org/architecture/doc-review/protected-d3/htmlclean/chap46.html)."
+    },
+    {
+      "id": "q005",
+      "criterionId": "c002",
+      "text": "What level of demonstrable practice exists for application target-state and migration planning?",
+      "type": "single",
+      "choices": [
+        "Documented and independently verified",
+        "Documented but not independently verified",
+        "Informal or partially implemented",
+        "No demonstrable practice",
+        "Not applicable with justification"
+      ],
+      "modelAnswer": "Ideal: documented and independently verified practice supported by business capability mapping, baseline inventory, target architecture, transition states and measurable milestones. The first choice is strongest because independent review checks actual use; documented but unverified is next; informal practice is weaker; no practice is weakest. Not applicable is not automatically positive and requires a scope rationale. Request dated artifacts and distinguish candidate experience from organization-wide implementation. Reference: TOGAF ADM (https://www.opengroup.org/architecture/doc-review/protected-d3/htmlclean/chap02.html)."
+    },
+    {
+      "id": "q006",
+      "criterionId": "c002",
+      "text": "Which evidence artifacts substantiate capability in application target-state and migration planning?",
+      "type": "multiple",
+      "choices": [
+        "Approved architecture or policy artifacts",
+        "Design or configuration evidence",
+        "Test, review or audit results",
+        "Ownership and operational records",
+        "Only verbal assertions",
+        "Not applicable with justification"
+      ],
+      "modelAnswer": "Ideal: select all genuinely available, relevant artifacts, especially approved architecture/policy, design/configuration, tests/reviews and operational ownership records. These categories complement one another; no single artifact establishes full maturity. Verbal assertions alone are weak and must not be treated as verification. Not applicable requires an explicit reason; never select it merely because evidence is missing. Check recency, authenticity, scope, and whether artifacts actually demonstrate business capability mapping, baseline inventory, target architecture, transition states and measurable milestones. Reference: TOGAF ADM (https://www.opengroup.org/architecture/doc-review/protected-d3/htmlclean/chap02.html)."
+    },
+    {
+      "id": "q007",
+      "criterionId": "c002",
+      "text": "Describe a practical approach to application target-state and migration planning, including governance, technical design, and validation.",
+      "type": "text",
+      "choices": [],
+      "modelAnswer": "Example of a high-quality response: \"I would define the scope and accountable stakeholders; baseline existing architecture and requirements; document business capability mapping, baseline inventory, target architecture, transition states and measurable milestones; compare the proposed design with approved standards; record trade-offs and risks; assign review and implementation owners; validate outcomes through appropriate tests or independent reviews; and maintain versioned evidence with periodic reassessment.\" Interpret against concrete examples, technical correctness, ownership and measurable validation. A generic process narrative without deliverables is insufficient; adapt controls to risk and context. Reference: TOGAF ADM (https://www.opengroup.org/architecture/doc-review/protected-d3/htmlclean/chap02.html)."
+    },
+    {
+      "id": "q008",
+      "criterionId": "c002",
+      "text": "How should the architect respond when a digital initiative proposes a point solution outside the target landscape?",
+      "type": "text",
+      "choices": [],
+      "modelAnswer": "Example of a high-quality response: \"First I would establish business impact and affected systems, then assess capability fit, target-state impact, transition dependencies and lifecycle cost; consult solution, security, operations and business owners as applicable; document alternatives and residual risk; route exceptions to the authorized governance body; and verify corrective action before closure.\" Strong answers explicitly address the scenario, decision authority, evidence, stakeholder communication, and follow-through. Do not assume the architect can unilaterally approve exceptions or that every issue warrants the same process. Reference: TOGAF ADM (https://www.opengroup.org/architecture/doc-review/protected-d3/htmlclean/chap02.html)."
+    },
+    {
+      "id": "q009",
+      "criterionId": "c003",
+      "text": "What level of demonstrable practice exists for HLD and LLD quality assurance?",
+      "type": "single",
+      "choices": [
+        "Documented and independently verified",
+        "Documented but not independently verified",
+        "Informal or partially implemented",
+        "No demonstrable practice",
+        "Not applicable with justification"
+      ],
+      "modelAnswer": "Ideal: documented and independently verified practice supported by design checklist, requirements traceability, interface contracts, threat model and signed review findings. The first choice is strongest because independent review checks actual use; documented but unverified is next; informal practice is weaker; no practice is weakest. Not applicable is not automatically positive and requires a scope rationale. Request dated artifacts and distinguish candidate experience from organization-wide implementation. Reference: TOGAF compliance reviews (https://www.opengroup.org/architecture/doc-review/protected-d3/htmlclean/chap46.html)."
+    },
+    {
+      "id": "q010",
+      "criterionId": "c003",
+      "text": "Which evidence artifacts substantiate capability in HLD and LLD quality assurance?",
+      "type": "multiple",
+      "choices": [
+        "Approved architecture or policy artifacts",
+        "Design or configuration evidence",
+        "Test, review or audit results",
+        "Ownership and operational records",
+        "Only verbal assertions",
+        "Not applicable with justification"
+      ],
+      "modelAnswer": "Ideal: select all genuinely available, relevant artifacts, especially approved architecture/policy, design/configuration, tests/reviews and operational ownership records. These categories complement one another; no single artifact establishes full maturity. Verbal assertions alone are weak and must not be treated as verification. Not applicable requires an explicit reason; never select it merely because evidence is missing. Check recency, authenticity, scope, and whether artifacts actually demonstrate design checklist, requirements traceability, interface contracts, threat model and signed review findings. Reference: TOGAF compliance reviews (https://www.opengroup.org/architecture/doc-review/protected-d3/htmlclean/chap46.html)."
+    },
+    {
+      "id": "q011",
+      "criterionId": "c003",
+      "text": "Describe a practical approach to HLD and LLD quality assurance, including governance, technical design, and validation.",
+      "type": "text",
+      "choices": [],
+      "modelAnswer": "Example of a high-quality response: \"I would define the scope and accountable stakeholders; baseline existing architecture and requirements; document design checklist, requirements traceability, interface contracts, threat model and signed review findings; compare the proposed design with approved standards; record trade-offs and risks; assign review and implementation owners; validate outcomes through appropriate tests or independent reviews; and maintain versioned evidence with periodic reassessment.\" Interpret against concrete examples, technical correctness, ownership and measurable validation. A generic process narrative without deliverables is insufficient; adapt controls to risk and context. Reference: TOGAF compliance reviews (https://www.opengroup.org/architecture/doc-review/protected-d3/htmlclean/chap46.html)."
+    },
+    {
+      "id": "q012",
+      "criterionId": "c003",
+      "text": "How should the architect respond when an LLD omits failure handling and interface contracts?",
+      "type": "text",
+      "choices": [],
+      "modelAnswer": "Example of a high-quality response: \"First I would establish business impact and affected systems, then assess explicit gaps, corrective design changes, owners and re-review criteria; consult solution, security, operations and business owners as applicable; document alternatives and residual risk; route exceptions to the authorized governance body; and verify corrective action before closure.\" Strong answers explicitly address the scenario, decision authority, evidence, stakeholder communication, and follow-through. Do not assume the architect can unilaterally approve exceptions or that every issue warrants the same process. Reference: TOGAF compliance reviews (https://www.opengroup.org/architecture/doc-review/protected-d3/htmlclean/chap46.html)."
+    },
+    {
+      "id": "q013",
+      "criterionId": "c004",
+      "text": "What level of demonstrable practice exists for architecture decision traceability?",
+      "type": "single",
+      "choices": [
+        "Documented and independently verified",
+        "Documented but not independently verified",
+        "Informal or partially implemented",
+        "No demonstrable practice",
+        "Not applicable with justification"
+      ],
+      "modelAnswer": "Ideal: documented and independently verified practice supported by dated ADRs, evaluated trade-offs, assumptions, decision owner and consequences. The first choice is strongest because independent review checks actual use; documented but unverified is next; informal practice is weaker; no practice is weakest. Not applicable is not automatically positive and requires a scope rationale. Request dated artifacts and distinguish candidate experience from organization-wide implementation. Reference: TOGAF architecture repository (https://www.opengroup.org/architecture/doc-review/protected-d3/htmlclean/chap40.html)."
+    },
+    {
+      "id": "q014",
+      "criterionId": "c004",
+      "text": "Which evidence artifacts substantiate capability in architecture decision traceability?",
+      "type": "multiple",
+      "choices": [
+        "Approved architecture or policy artifacts",
+        "Design or configuration evidence",
+        "Test, review or audit results",
+        "Ownership and operational records",
+        "Only verbal assertions",
+        "Not applicable with justification"
+      ],
+      "modelAnswer": "Ideal: select all genuinely available, relevant artifacts, especially approved architecture/policy, design/configuration, tests/reviews and operational ownership records. These categories complement one another; no single artifact establishes full maturity. Verbal assertions alone are weak and must not be treated as verification. Not applicable requires an explicit reason; never select it merely because evidence is missing. Check recency, authenticity, scope, and whether artifacts actually demonstrate dated ADRs, evaluated trade-offs, assumptions, decision owner and consequences. Reference: TOGAF architecture repository (https://www.opengroup.org/architecture/doc-review/protected-d3/htmlclean/chap40.html)."
+    },
+    {
+      "id": "q015",
+      "criterionId": "c004",
+      "text": "Describe a practical approach to architecture decision traceability, including governance, technical design, and validation.",
+      "type": "text",
+      "choices": [],
+      "modelAnswer": "Example of a high-quality response: \"I would define the scope and accountable stakeholders; baseline existing architecture and requirements; document dated ADRs, evaluated trade-offs, assumptions, decision owner and consequences; compare the proposed design with approved standards; record trade-offs and risks; assign review and implementation owners; validate outcomes through appropriate tests or independent reviews; and maintain versioned evidence with periodic reassessment.\" Interpret against concrete examples, technical correctness, ownership and measurable validation. A generic process narrative without deliverables is insufficient; adapt controls to risk and context. Reference: TOGAF architecture repository (https://www.opengroup.org/architecture/doc-review/protected-d3/htmlclean/chap40.html)."
+    },
+    {
+      "id": "q016",
+      "criterionId": "c004",
+      "text": "How should the architect respond when stakeholders disagree over a critical architectural pattern?",
+      "type": "text",
+      "choices": [],
+      "modelAnswer": "Example of a high-quality response: \"First I would establish business impact and affected systems, then assess decision criteria, documented alternatives, risks and governance escalation; consult solution, security, operations and business owners as applicable; document alternatives and residual risk; route exceptions to the authorized governance body; and verify corrective action before closure.\" Strong answers explicitly address the scenario, decision authority, evidence, stakeholder communication, and follow-through. Do not assume the architect can unilaterally approve exceptions or that every issue warrants the same process. Reference: TOGAF architecture repository (https://www.opengroup.org/architecture/doc-review/protected-d3/htmlclean/chap40.html)."
+    },
+    {
+      "id": "q017",
+      "criterionId": "c005",
+      "text": "What level of demonstrable practice exists for implementation conformance and technical assurance?",
+      "type": "single",
+      "choices": [
+        "Documented and independently verified",
+        "Documented but not independently verified",
+        "Informal or partially implemented",
+        "No demonstrable practice",
+        "Not applicable with justification"
+      ],
+      "modelAnswer": "Ideal: documented and independently verified practice supported by architecture contract or equivalent, milestone reviews, drift register and deployment evidence. The first choice is strongest because independent review checks actual use; documented but unverified is next; informal practice is weaker; no practice is weakest. Not applicable is not automatically positive and requires a scope rationale. Request dated artifacts and distinguish candidate experience from organization-wide implementation. Reference: TOGAF implementation governance (https://www.opengroup.org/architecture/doc-review/protected-d3/htmlclean/chap15.html)."
+    },
+    {
+      "id": "q018",
+      "criterionId": "c005",
+      "text": "Which evidence artifacts substantiate capability in implementation conformance and technical assurance?",
+      "type": "multiple",
+      "choices": [
+        "Approved architecture or policy artifacts",
+        "Design or configuration evidence",
+        "Test, review or audit results",
+        "Ownership and operational records",
+        "Only verbal assertions",
+        "Not applicable with justification"
+      ],
+      "modelAnswer": "Ideal: select all genuinely available, relevant artifacts, especially approved architecture/policy, design/configuration, tests/reviews and operational ownership records. These categories complement one another; no single artifact establishes full maturity. Verbal assertions alone are weak and must not be treated as verification. Not applicable requires an explicit reason; never select it merely because evidence is missing. Check recency, authenticity, scope, and whether artifacts actually demonstrate architecture contract or equivalent, milestone reviews, drift register and deployment evidence. Reference: TOGAF implementation governance (https://www.opengroup.org/architecture/doc-review/protected-d3/htmlclean/chap15.html)."
+    },
+    {
+      "id": "q019",
+      "criterionId": "c005",
+      "text": "Describe a practical approach to implementation conformance and technical assurance, including governance, technical design, and validation.",
+      "type": "text",
+      "choices": [],
+      "modelAnswer": "Example of a high-quality response: \"I would define the scope and accountable stakeholders; baseline existing architecture and requirements; document architecture contract or equivalent, milestone reviews, drift register and deployment evidence; compare the proposed design with approved standards; record trade-offs and risks; assign review and implementation owners; validate outcomes through appropriate tests or independent reviews; and maintain versioned evidence with periodic reassessment.\" Interpret against concrete examples, technical correctness, ownership and measurable validation. A generic process narrative without deliverables is insufficient; adapt controls to risk and context. Reference: TOGAF implementation governance (https://www.opengroup.org/architecture/doc-review/protected-d3/htmlclean/chap15.html)."
+    },
+    {
+      "id": "q020",
+      "criterionId": "c005",
+      "text": "How should the architect respond when delivery teams diverge from an approved design?",
+      "type": "text",
+      "choices": [],
+      "modelAnswer": "Example of a high-quality response: \"First I would establish business impact and affected systems, then assess impact assessment, controlled exception, remediation and verification; consult solution, security, operations and business owners as applicable; document alternatives and residual risk; route exceptions to the authorized governance body; and verify corrective action before closure.\" Strong answers explicitly address the scenario, decision authority, evidence, stakeholder communication, and follow-through. Do not assume the architect can unilaterally approve exceptions or that every issue warrants the same process. Reference: TOGAF implementation governance (https://www.opengroup.org/architecture/doc-review/protected-d3/htmlclean/chap15.html)."
+    },
+    {
+      "id": "q021",
+      "criterionId": "c006",
+      "text": "What level of demonstrable practice exists for measurable application quality attributes?",
+      "type": "single",
+      "choices": [
+        "Documented and independently verified",
+        "Documented but not independently verified",
+        "Informal or partially implemented",
+        "No demonstrable practice",
+        "Not applicable with justification"
+      ],
+      "modelAnswer": "Ideal: documented and independently verified practice supported by stakeholder scenarios, quantified SLOs, acceptance tests, constraints and evidence. The first choice is strongest because independent review checks actual use; documented but unverified is next; informal practice is weaker; no practice is weakest. Not applicable is not automatically positive and requires a scope rationale. Request dated artifacts and distinguish candidate experience from organization-wide implementation. Reference: ISO/IEC 25010:2023 (https://www.iso.org/standard/78176.html)."
+    },
+    {
+      "id": "q022",
+      "criterionId": "c006",
+      "text": "Which evidence artifacts substantiate capability in measurable application quality attributes?",
+      "type": "multiple",
+      "choices": [
+        "Approved architecture or policy artifacts",
+        "Design or configuration evidence",
+        "Test, review or audit results",
+        "Ownership and operational records",
+        "Only verbal assertions",
+        "Not applicable with justification"
+      ],
+      "modelAnswer": "Ideal: select all genuinely available, relevant artifacts, especially approved architecture/policy, design/configuration, tests/reviews and operational ownership records. These categories complement one another; no single artifact establishes full maturity. Verbal assertions alone are weak and must not be treated as verification. Not applicable requires an explicit reason; never select it merely because evidence is missing. Check recency, authenticity, scope, and whether artifacts actually demonstrate stakeholder scenarios, quantified SLOs, acceptance tests, constraints and evidence. Reference: ISO/IEC 25010:2023 (https://www.iso.org/standard/78176.html)."
+    },
+    {
+      "id": "q023",
+      "criterionId": "c006",
+      "text": "Describe a practical approach to measurable application quality attributes, including governance, technical design, and validation.",
+      "type": "text",
+      "choices": [],
+      "modelAnswer": "Example of a high-quality response: \"I would define the scope and accountable stakeholders; baseline existing architecture and requirements; document stakeholder scenarios, quantified SLOs, acceptance tests, constraints and evidence; compare the proposed design with approved standards; record trade-offs and risks; assign review and implementation owners; validate outcomes through appropriate tests or independent reviews; and maintain versioned evidence with periodic reassessment.\" Interpret against concrete examples, technical correctness, ownership and measurable validation. A generic process narrative without deliverables is insufficient; adapt controls to risk and context. Reference: ISO/IEC 25010:2023 (https://www.iso.org/standard/78176.html)."
+    },
+    {
+      "id": "q024",
+      "criterionId": "c006",
+      "text": "How should the architect respond when business owners request a fast and reliable guest app without metrics?",
+      "type": "text",
+      "choices": [],
+      "modelAnswer": "Example of a high-quality response: \"First I would establish business impact and affected systems, then assess user-journey SLIs, load assumptions, service targets and validation plan; consult solution, security, operations and business owners as applicable; document alternatives and residual risk; route exceptions to the authorized governance body; and verify corrective action before closure.\" Strong answers explicitly address the scenario, decision authority, evidence, stakeholder communication, and follow-through. Do not assume the architect can unilaterally approve exceptions or that every issue warrants the same process. Reference: ISO/IEC 25010:2023 (https://www.iso.org/standard/78176.html)."
+    },
+    {
+      "id": "q025",
+      "criterionId": "c007",
+      "text": "What level of demonstrable practice exists for secure and resilient API integration?",
+      "type": "single",
+      "choices": [
+        "Documented and independently verified",
+        "Documented but not independently verified",
+        "Informal or partially implemented",
+        "No demonstrable practice",
+        "Not applicable with justification"
+      ],
+      "modelAnswer": "Ideal: documented and independently verified practice supported by documented contracts, identity controls, versioning, error semantics, observability and consumer management. The first choice is strongest because independent review checks actual use; documented but unverified is next; informal practice is weaker; no practice is weakest. Not applicable is not automatically positive and requires a scope rationale. Request dated artifacts and distinguish candidate experience from organization-wide implementation. Reference: OWASP ASVS 5.0 (https://asvs.owasp.org/)."
+    },
+    {
+      "id": "q026",
+      "criterionId": "c007",
+      "text": "Which evidence artifacts substantiate capability in secure and resilient API integration?",
+      "type": "multiple",
+      "choices": [
+        "Approved architecture or policy artifacts",
+        "Design or configuration evidence",
+        "Test, review or audit results",
+        "Ownership and operational records",
+        "Only verbal assertions",
+        "Not applicable with justification"
+      ],
+      "modelAnswer": "Ideal: select all genuinely available, relevant artifacts, especially approved architecture/policy, design/configuration, tests/reviews and operational ownership records. These categories complement one another; no single artifact establishes full maturity. Verbal assertions alone are weak and must not be treated as verification. Not applicable requires an explicit reason; never select it merely because evidence is missing. Check recency, authenticity, scope, and whether artifacts actually demonstrate documented contracts, identity controls, versioning, error semantics, observability and consumer management. Reference: OWASP ASVS 5.0 (https://asvs.owasp.org/)."
+    },
+    {
+      "id": "q027",
+      "criterionId": "c007",
+      "text": "Describe a practical approach to secure and resilient API integration, including governance, technical design, and validation.",
+      "type": "text",
+      "choices": [],
+      "modelAnswer": "Example of a high-quality response: \"I would define the scope and accountable stakeholders; baseline existing architecture and requirements; document documented contracts, identity controls, versioning, error semantics, observability and consumer management; compare the proposed design with approved standards; record trade-offs and risks; assign review and implementation owners; validate outcomes through appropriate tests or independent reviews; and maintain versioned evidence with periodic reassessment.\" Interpret against concrete examples, technical correctness, ownership and measurable validation. A generic process narrative without deliverables is insufficient; adapt controls to risk and context. Reference: OWASP ASVS 5.0 (https://asvs.owasp.org/)."
+    },
+    {
+      "id": "q028",
+      "criterionId": "c007",
+      "text": "How should the architect respond when a guest app must integrate with multiple legacy systems?",
+      "type": "text",
+      "choices": [],
+      "modelAnswer": "Example of a high-quality response: \"First I would establish business impact and affected systems, then assess integration patterns, consistency model, failure isolation and API governance; consult solution, security, operations and business owners as applicable; document alternatives and residual risk; route exceptions to the authorized governance body; and verify corrective action before closure.\" Strong answers explicitly address the scenario, decision authority, evidence, stakeholder communication, and follow-through. Do not assume the architect can unilaterally approve exceptions or that every issue warrants the same process. Reference: OWASP ASVS 5.0 (https://asvs.owasp.org/)."
+    },
+    {
+      "id": "q029",
+      "criterionId": "c008",
+      "text": "What level of demonstrable practice exists for guest-facing digital experience design?",
+      "type": "single",
+      "choices": [
+        "Documented and independently verified",
+        "Documented but not independently verified",
+        "Informal or partially implemented",
+        "No demonstrable practice",
+        "Not applicable with justification"
+      ],
+      "modelAnswer": "Ideal: documented and independently verified practice supported by journey maps, channel architecture, accessibility testing, multilingual flows and measurable experience targets. The first choice is strongest because independent review checks actual use; documented but unverified is next; informal practice is weaker; no practice is weakest. Not applicable is not automatically positive and requires a scope rationale. Request dated artifacts and distinguish candidate experience from organization-wide implementation. Reference: WCAG 2.2 (https://www.w3.org/TR/WCAG22/)."
+    },
+    {
+      "id": "q030",
+      "criterionId": "c008",
+      "text": "Which evidence artifacts substantiate capability in guest-facing digital experience design?",
+      "type": "multiple",
+      "choices": [
+        "Approved architecture or policy artifacts",
+        "Design or configuration evidence",
+        "Test, review or audit results",
+        "Ownership and operational records",
+        "Only verbal assertions",
+        "Not applicable with justification"
+      ],
+      "modelAnswer": "Ideal: select all genuinely available, relevant artifacts, especially approved architecture/policy, design/configuration, tests/reviews and operational ownership records. These categories complement one another; no single artifact establishes full maturity. Verbal assertions alone are weak and must not be treated as verification. Not applicable requires an explicit reason; never select it merely because evidence is missing. Check recency, authenticity, scope, and whether artifacts actually demonstrate journey maps, channel architecture, accessibility testing, multilingual flows and measurable experience targets. Reference: WCAG 2.2 (https://www.w3.org/TR/WCAG22/)."
+    },
+    {
+      "id": "q031",
+      "criterionId": "c008",
+      "text": "Describe a practical approach to guest-facing digital experience design, including governance, technical design, and validation.",
+      "type": "text",
+      "choices": [],
+      "modelAnswer": "Example of a high-quality response: \"I would define the scope and accountable stakeholders; baseline existing architecture and requirements; document journey maps, channel architecture, accessibility testing, multilingual flows and measurable experience targets; compare the proposed design with approved standards; record trade-offs and risks; assign review and implementation owners; validate outcomes through appropriate tests or independent reviews; and maintain versioned evidence with periodic reassessment.\" Interpret against concrete examples, technical correctness, ownership and measurable validation. A generic process narrative without deliverables is insufficient; adapt controls to risk and context. Reference: WCAG 2.2 (https://www.w3.org/TR/WCAG22/)."
+    },
+    {
+      "id": "q032",
+      "criterionId": "c008",
+      "text": "How should the architect respond when peak demand degrades a guest check-in journey?",
+      "type": "text",
+      "choices": [],
+      "modelAnswer": "Example of a high-quality response: \"First I would establish business impact and affected systems, then assess critical-path mapping, fallback experience, latency budgets and accessibility; consult solution, security, operations and business owners as applicable; document alternatives and residual risk; route exceptions to the authorized governance body; and verify corrective action before closure.\" Strong answers explicitly address the scenario, decision authority, evidence, stakeholder communication, and follow-through. Do not assume the architect can unilaterally approve exceptions or that every issue warrants the same process. Reference: WCAG 2.2 (https://www.w3.org/TR/WCAG22/)."
+    },
+    {
+      "id": "q033",
+      "criterionId": "c009",
+      "text": "What level of demonstrable practice exists for secure application design and verification?",
+      "type": "single",
+      "choices": [
+        "Documented and independently verified",
+        "Documented but not independently verified",
+        "Informal or partially implemented",
+        "No demonstrable practice",
+        "Not applicable with justification"
+      ],
+      "modelAnswer": "Ideal: documented and independently verified practice supported by threat model, secure defaults, testable controls, penetration findings and risk ownership. The first choice is strongest because independent review checks actual use; documented but unverified is next; informal practice is weaker; no practice is weakest. Not applicable is not automatically positive and requires a scope rationale. Request dated artifacts and distinguish candidate experience from organization-wide implementation. Reference: OWASP ASVS 5.0 (https://asvs.owasp.org/)."
+    },
+    {
+      "id": "q034",
+      "criterionId": "c009",
+      "text": "Which evidence artifacts substantiate capability in secure application design and verification?",
+      "type": "multiple",
+      "choices": [
+        "Approved architecture or policy artifacts",
+        "Design or configuration evidence",
+        "Test, review or audit results",
+        "Ownership and operational records",
+        "Only verbal assertions",
+        "Not applicable with justification"
+      ],
+      "modelAnswer": "Ideal: select all genuinely available, relevant artifacts, especially approved architecture/policy, design/configuration, tests/reviews and operational ownership records. These categories complement one another; no single artifact establishes full maturity. Verbal assertions alone are weak and must not be treated as verification. Not applicable requires an explicit reason; never select it merely because evidence is missing. Check recency, authenticity, scope, and whether artifacts actually demonstrate threat model, secure defaults, testable controls, penetration findings and risk ownership. Reference: OWASP ASVS 5.0 (https://asvs.owasp.org/)."
+    },
+    {
+      "id": "q035",
+      "criterionId": "c009",
+      "text": "Describe a practical approach to secure application design and verification, including governance, technical design, and validation.",
+      "type": "text",
+      "choices": [],
+      "modelAnswer": "Example of a high-quality response: \"I would define the scope and accountable stakeholders; baseline existing architecture and requirements; document threat model, secure defaults, testable controls, penetration findings and risk ownership; compare the proposed design with approved standards; record trade-offs and risks; assign review and implementation owners; validate outcomes through appropriate tests or independent reviews; and maintain versioned evidence with periodic reassessment.\" Interpret against concrete examples, technical correctness, ownership and measurable validation. A generic process narrative without deliverables is insufficient; adapt controls to risk and context. Reference: OWASP ASVS 5.0 (https://asvs.owasp.org/)."
+    },
+    {
+      "id": "q036",
+      "criterionId": "c009",
+      "text": "How should the architect respond when a public guest API handles sensitive data?",
+      "type": "text",
+      "choices": [],
+      "modelAnswer": "Example of a high-quality response: \"First I would establish business impact and affected systems, then assess threat scenarios, least privilege, input validation, secure sessions and verification; consult solution, security, operations and business owners as applicable; document alternatives and residual risk; route exceptions to the authorized governance body; and verify corrective action before closure.\" Strong answers explicitly address the scenario, decision authority, evidence, stakeholder communication, and follow-through. Do not assume the architect can unilaterally approve exceptions or that every issue warrants the same process. Reference: OWASP ASVS 5.0 (https://asvs.owasp.org/)."
+    },
+    {
+      "id": "q037",
+      "criterionId": "c010",
+      "text": "What level of demonstrable practice exists for identity and access architecture?",
+      "type": "single",
+      "choices": [
+        "Documented and independently verified",
+        "Documented but not independently verified",
+        "Informal or partially implemented",
+        "No demonstrable practice",
+        "Not applicable with justification"
+      ],
+      "modelAnswer": "Ideal: documented and independently verified practice supported by identity flows, authentication assurance, RBAC/ABAC, session protection and privileged access controls. The first choice is strongest because independent review checks actual use; documented but unverified is next; informal practice is weaker; no practice is weakest. Not applicable is not automatically positive and requires a scope rationale. Request dated artifacts and distinguish candidate experience from organization-wide implementation. Reference: NIST SP 800-53 Rev 5 (https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-53r5.pdf)."
+    },
+    {
+      "id": "q038",
+      "criterionId": "c010",
+      "text": "Which evidence artifacts substantiate capability in identity and access architecture?",
+      "type": "multiple",
+      "choices": [
+        "Approved architecture or policy artifacts",
+        "Design or configuration evidence",
+        "Test, review or audit results",
+        "Ownership and operational records",
+        "Only verbal assertions",
+        "Not applicable with justification"
+      ],
+      "modelAnswer": "Ideal: select all genuinely available, relevant artifacts, especially approved architecture/policy, design/configuration, tests/reviews and operational ownership records. These categories complement one another; no single artifact establishes full maturity. Verbal assertions alone are weak and must not be treated as verification. Not applicable requires an explicit reason; never select it merely because evidence is missing. Check recency, authenticity, scope, and whether artifacts actually demonstrate identity flows, authentication assurance, RBAC/ABAC, session protection and privileged access controls. Reference: NIST SP 800-53 Rev 5 (https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-53r5.pdf)."
+    },
+    {
+      "id": "q039",
+      "criterionId": "c010",
+      "text": "Describe a practical approach to identity and access architecture, including governance, technical design, and validation.",
+      "type": "text",
+      "choices": [],
+      "modelAnswer": "Example of a high-quality response: \"I would define the scope and accountable stakeholders; baseline existing architecture and requirements; document identity flows, authentication assurance, RBAC/ABAC, session protection and privileged access controls; compare the proposed design with approved standards; record trade-offs and risks; assign review and implementation owners; validate outcomes through appropriate tests or independent reviews; and maintain versioned evidence with periodic reassessment.\" Interpret against concrete examples, technical correctness, ownership and measurable validation. A generic process narrative without deliverables is insufficient; adapt controls to risk and context. Reference: NIST SP 800-53 Rev 5 (https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-53r5.pdf)."
+    },
+    {
+      "id": "q040",
+      "criterionId": "c010",
+      "text": "How should the architect respond when a guest account is linked to privileged back-office functions?",
+      "type": "text",
+      "choices": [],
+      "modelAnswer": "Example of a high-quality response: \"First I would establish business impact and affected systems, then assess trust boundary separation, access policy, session handling and audit; consult solution, security, operations and business owners as applicable; document alternatives and residual risk; route exceptions to the authorized governance body; and verify corrective action before closure.\" Strong answers explicitly address the scenario, decision authority, evidence, stakeholder communication, and follow-through. Do not assume the architect can unilaterally approve exceptions or that every issue warrants the same process. Reference: NIST SP 800-53 Rev 5 (https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-53r5.pdf)."
+    },
+    {
+      "id": "q041",
+      "criterionId": "c011",
+      "text": "What level of demonstrable practice exists for application data ownership and information flows?",
+      "type": "single",
+      "choices": [
+        "Documented and independently verified",
+        "Documented but not independently verified",
+        "Informal or partially implemented",
+        "No demonstrable practice",
+        "Not applicable with justification"
+      ],
+      "modelAnswer": "Ideal: documented and independently verified practice supported by data-flow maps, authoritative sources, stewardship, classification and lifecycle rules. The first choice is strongest because independent review checks actual use; documented but unverified is next; informal practice is weaker; no practice is weakest. Not applicable is not automatically positive and requires a scope rationale. Request dated artifacts and distinguish candidate experience from organization-wide implementation. Reference: TOGAF architecture repository (https://www.opengroup.org/architecture/doc-review/protected-d3/htmlclean/chap40.html)."
+    },
+    {
+      "id": "q042",
+      "criterionId": "c011",
+      "text": "Which evidence artifacts substantiate capability in application data ownership and information flows?",
+      "type": "multiple",
+      "choices": [
+        "Approved architecture or policy artifacts",
+        "Design or configuration evidence",
+        "Test, review or audit results",
+        "Ownership and operational records",
+        "Only verbal assertions",
+        "Not applicable with justification"
+      ],
+      "modelAnswer": "Ideal: select all genuinely available, relevant artifacts, especially approved architecture/policy, design/configuration, tests/reviews and operational ownership records. These categories complement one another; no single artifact establishes full maturity. Verbal assertions alone are weak and must not be treated as verification. Not applicable requires an explicit reason; never select it merely because evidence is missing. Check recency, authenticity, scope, and whether artifacts actually demonstrate data-flow maps, authoritative sources, stewardship, classification and lifecycle rules. Reference: TOGAF architecture repository (https://www.opengroup.org/architecture/doc-review/protected-d3/htmlclean/chap40.html)."
+    },
+    {
+      "id": "q043",
+      "criterionId": "c011",
+      "text": "Describe a practical approach to application data ownership and information flows, including governance, technical design, and validation.",
+      "type": "text",
+      "choices": [],
+      "modelAnswer": "Example of a high-quality response: \"I would define the scope and accountable stakeholders; baseline existing architecture and requirements; document data-flow maps, authoritative sources, stewardship, classification and lifecycle rules; compare the proposed design with approved standards; record trade-offs and risks; assign review and implementation owners; validate outcomes through appropriate tests or independent reviews; and maintain versioned evidence with periodic reassessment.\" Interpret against concrete examples, technical correctness, ownership and measurable validation. A generic process narrative without deliverables is insufficient; adapt controls to risk and context. Reference: TOGAF architecture repository (https://www.opengroup.org/architecture/doc-review/protected-d3/htmlclean/chap40.html)."
+    },
+    {
+      "id": "q044",
+      "criterionId": "c011",
+      "text": "How should the architect respond when guest profile records differ across systems?",
+      "type": "text",
+      "choices": [],
+      "modelAnswer": "Example of a high-quality response: \"First I would establish business impact and affected systems, then assess source-of-truth decisions, reconciliation, lineage and quality controls; consult solution, security, operations and business owners as applicable; document alternatives and residual risk; route exceptions to the authorized governance body; and verify corrective action before closure.\" Strong answers explicitly address the scenario, decision authority, evidence, stakeholder communication, and follow-through. Do not assume the architect can unilaterally approve exceptions or that every issue warrants the same process. Reference: TOGAF architecture repository (https://www.opengroup.org/architecture/doc-review/protected-d3/htmlclean/chap40.html)."
+    },
+    {
+      "id": "q045",
+      "criterionId": "c012",
+      "text": "What level of demonstrable practice exists for privacy impact and data protection architecture?",
+      "type": "single",
+      "choices": [
+        "Documented and independently verified",
+        "Documented but not independently verified",
+        "Informal or partially implemented",
+        "No demonstrable practice",
+        "Not applicable with justification"
+      ],
+      "modelAnswer": "Ideal: documented and independently verified practice supported by processing inventory, lawful basis review, minimization, retention, transfer assessment and privacy consultation. The first choice is strongest because independent review checks actual use; documented but unverified is next; informal practice is weaker; no practice is weakest. Not applicable is not automatically positive and requires a scope rationale. Request dated artifacts and distinguish candidate experience from organization-wide implementation. Reference: Saudi PDPL implementing regulation (https://sdaia.gov.sa/en/SDAIA/about/Documents/ImplementingRegulation.pdf)."
+    },
+    {
+      "id": "q046",
+      "criterionId": "c012",
+      "text": "Which evidence artifacts substantiate capability in privacy impact and data protection architecture?",
+      "type": "multiple",
+      "choices": [
+        "Approved architecture or policy artifacts",
+        "Design or configuration evidence",
+        "Test, review or audit results",
+        "Ownership and operational records",
+        "Only verbal assertions",
+        "Not applicable with justification"
+      ],
+      "modelAnswer": "Ideal: select all genuinely available, relevant artifacts, especially approved architecture/policy, design/configuration, tests/reviews and operational ownership records. These categories complement one another; no single artifact establishes full maturity. Verbal assertions alone are weak and must not be treated as verification. Not applicable requires an explicit reason; never select it merely because evidence is missing. Check recency, authenticity, scope, and whether artifacts actually demonstrate processing inventory, lawful basis review, minimization, retention, transfer assessment and privacy consultation. Reference: Saudi PDPL implementing regulation (https://sdaia.gov.sa/en/SDAIA/about/Documents/ImplementingRegulation.pdf)."
+    },
+    {
+      "id": "q047",
+      "criterionId": "c012",
+      "text": "Describe a practical approach to privacy impact and data protection architecture, including governance, technical design, and validation.",
+      "type": "text",
+      "choices": [],
+      "modelAnswer": "Example of a high-quality response: \"I would define the scope and accountable stakeholders; baseline existing architecture and requirements; document processing inventory, lawful basis review, minimization, retention, transfer assessment and privacy consultation; compare the proposed design with approved standards; record trade-offs and risks; assign review and implementation owners; validate outcomes through appropriate tests or independent reviews; and maintain versioned evidence with periodic reassessment.\" Interpret against concrete examples, technical correctness, ownership and measurable validation. A generic process narrative without deliverables is insufficient; adapt controls to risk and context. Reference: Saudi PDPL implementing regulation (https://sdaia.gov.sa/en/SDAIA/about/Documents/ImplementingRegulation.pdf)."
+    },
+    {
+      "id": "q048",
+      "criterionId": "c012",
+      "text": "How should the architect respond when a guest analytics feature collects identifiable location data?",
+      "type": "text",
+      "choices": [],
+      "modelAnswer": "Example of a high-quality response: \"First I would establish business impact and affected systems, then assess purpose assessment, necessity, controls, retention and applicable legal review; consult solution, security, operations and business owners as applicable; document alternatives and residual risk; route exceptions to the authorized governance body; and verify corrective action before closure.\" Strong answers explicitly address the scenario, decision authority, evidence, stakeholder communication, and follow-through. Do not assume the architect can unilaterally approve exceptions or that every issue warrants the same process. Reference: Saudi PDPL implementing regulation (https://sdaia.gov.sa/en/SDAIA/about/Documents/ImplementingRegulation.pdf)."
+    },
+    {
+      "id": "q049",
+      "criterionId": "c013",
+      "text": "What level of demonstrable practice exists for cloud and infrastructure dependency architecture?",
+      "type": "single",
+      "choices": [
+        "Documented and independently verified",
+        "Documented but not independently verified",
+        "Informal or partially implemented",
+        "No demonstrable practice",
+        "Not applicable with justification"
+      ],
+      "modelAnswer": "Ideal: documented and independently verified practice supported by deployment diagrams, network zones, responsibility matrix, capacity plan and security controls. The first choice is strongest because independent review checks actual use; documented but unverified is next; informal practice is weaker; no practice is weakest. Not applicable is not automatically positive and requires a scope rationale. Request dated artifacts and distinguish candidate experience from organization-wide implementation. Reference: NIST SP 800-53 Rev 5 (https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-53r5.pdf)."
+    },
+    {
+      "id": "q050",
+      "criterionId": "c013",
+      "text": "Which evidence artifacts substantiate capability in cloud and infrastructure dependency architecture?",
+      "type": "multiple",
+      "choices": [
+        "Approved architecture or policy artifacts",
+        "Design or configuration evidence",
+        "Test, review or audit results",
+        "Ownership and operational records",
+        "Only verbal assertions",
+        "Not applicable with justification"
+      ],
+      "modelAnswer": "Ideal: select all genuinely available, relevant artifacts, especially approved architecture/policy, design/configuration, tests/reviews and operational ownership records. These categories complement one another; no single artifact establishes full maturity. Verbal assertions alone are weak and must not be treated as verification. Not applicable requires an explicit reason; never select it merely because evidence is missing. Check recency, authenticity, scope, and whether artifacts actually demonstrate deployment diagrams, network zones, responsibility matrix, capacity plan and security controls. Reference: NIST SP 800-53 Rev 5 (https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-53r5.pdf)."
+    },
+    {
+      "id": "q051",
+      "criterionId": "c013",
+      "text": "Describe a practical approach to cloud and infrastructure dependency architecture, including governance, technical design, and validation.",
+      "type": "text",
+      "choices": [],
+      "modelAnswer": "Example of a high-quality response: \"I would define the scope and accountable stakeholders; baseline existing architecture and requirements; document deployment diagrams, network zones, responsibility matrix, capacity plan and security controls; compare the proposed design with approved standards; record trade-offs and risks; assign review and implementation owners; validate outcomes through appropriate tests or independent reviews; and maintain versioned evidence with periodic reassessment.\" Interpret against concrete examples, technical correctness, ownership and measurable validation. A generic process narrative without deliverables is insufficient; adapt controls to risk and context. Reference: NIST SP 800-53 Rev 5 (https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-53r5.pdf)."
+    },
+    {
+      "id": "q052",
+      "criterionId": "c013",
+      "text": "How should the architect respond when an application spans cloud and on-premises dependencies?",
+      "type": "text",
+      "choices": [],
+      "modelAnswer": "Example of a high-quality response: \"First I would establish business impact and affected systems, then assess connectivity, latency, failure domains, ownership and security boundaries; consult solution, security, operations and business owners as applicable; document alternatives and residual risk; route exceptions to the authorized governance body; and verify corrective action before closure.\" Strong answers explicitly address the scenario, decision authority, evidence, stakeholder communication, and follow-through. Do not assume the architect can unilaterally approve exceptions or that every issue warrants the same process. Reference: NIST SP 800-53 Rev 5 (https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-53r5.pdf)."
+    },
+    {
+      "id": "q053",
+      "criterionId": "c014",
+      "text": "What level of demonstrable practice exists for service continuity and recoverability?",
+      "type": "single",
+      "choices": [
+        "Documented and independently verified",
+        "Documented but not independently verified",
+        "Informal or partially implemented",
+        "No demonstrable practice",
+        "Not applicable with justification"
+      ],
+      "modelAnswer": "Ideal: documented and independently verified practice supported by failure-mode analysis, RTO/RPO, recovery runbooks, test results and dependency mapping. The first choice is strongest because independent review checks actual use; documented but unverified is next; informal practice is weaker; no practice is weakest. Not applicable is not automatically positive and requires a scope rationale. Request dated artifacts and distinguish candidate experience from organization-wide implementation. Reference: ISO/IEC 25010:2023 (https://www.iso.org/standard/78176.html)."
+    },
+    {
+      "id": "q054",
+      "criterionId": "c014",
+      "text": "Which evidence artifacts substantiate capability in service continuity and recoverability?",
+      "type": "multiple",
+      "choices": [
+        "Approved architecture or policy artifacts",
+        "Design or configuration evidence",
+        "Test, review or audit results",
+        "Ownership and operational records",
+        "Only verbal assertions",
+        "Not applicable with justification"
+      ],
+      "modelAnswer": "Ideal: select all genuinely available, relevant artifacts, especially approved architecture/policy, design/configuration, tests/reviews and operational ownership records. These categories complement one another; no single artifact establishes full maturity. Verbal assertions alone are weak and must not be treated as verification. Not applicable requires an explicit reason; never select it merely because evidence is missing. Check recency, authenticity, scope, and whether artifacts actually demonstrate failure-mode analysis, RTO/RPO, recovery runbooks, test results and dependency mapping. Reference: ISO/IEC 25010:2023 (https://www.iso.org/standard/78176.html)."
+    },
+    {
+      "id": "q055",
+      "criterionId": "c014",
+      "text": "Describe a practical approach to service continuity and recoverability, including governance, technical design, and validation.",
+      "type": "text",
+      "choices": [],
+      "modelAnswer": "Example of a high-quality response: \"I would define the scope and accountable stakeholders; baseline existing architecture and requirements; document failure-mode analysis, RTO/RPO, recovery runbooks, test results and dependency mapping; compare the proposed design with approved standards; record trade-offs and risks; assign review and implementation owners; validate outcomes through appropriate tests or independent reviews; and maintain versioned evidence with periodic reassessment.\" Interpret against concrete examples, technical correctness, ownership and measurable validation. A generic process narrative without deliverables is insufficient; adapt controls to risk and context. Reference: ISO/IEC 25010:2023 (https://www.iso.org/standard/78176.html)."
+    },
+    {
+      "id": "q056",
+      "criterionId": "c014",
+      "text": "How should the architect respond when a critical guest service loses its primary region?",
+      "type": "text",
+      "choices": [],
+      "modelAnswer": "Example of a high-quality response: \"First I would establish business impact and affected systems, then assess failover sequence, data-loss tolerance, communications and recovery testing; consult solution, security, operations and business owners as applicable; document alternatives and residual risk; route exceptions to the authorized governance body; and verify corrective action before closure.\" Strong answers explicitly address the scenario, decision authority, evidence, stakeholder communication, and follow-through. Do not assume the architect can unilaterally approve exceptions or that every issue warrants the same process. Reference: ISO/IEC 25010:2023 (https://www.iso.org/standard/78176.html)."
+    },
+    {
+      "id": "q057",
+      "criterionId": "c015",
+      "text": "What level of demonstrable practice exists for peak-load performance engineering?",
+      "type": "single",
+      "choices": [
+        "Documented and independently verified",
+        "Documented but not independently verified",
+        "Informal or partially implemented",
+        "No demonstrable practice",
+        "Not applicable with justification"
+      ],
+      "modelAnswer": "Ideal: documented and independently verified practice supported by traffic forecast, performance budgets, load tests, bottleneck analysis and scaling limits. The first choice is strongest because independent review checks actual use; documented but unverified is next; informal practice is weaker; no practice is weakest. Not applicable is not automatically positive and requires a scope rationale. Request dated artifacts and distinguish candidate experience from organization-wide implementation. Reference: ISO/IEC 25010:2023 (https://www.iso.org/standard/78176.html)."
+    },
+    {
+      "id": "q058",
+      "criterionId": "c015",
+      "text": "Which evidence artifacts substantiate capability in peak-load performance engineering?",
+      "type": "multiple",
+      "choices": [
+        "Approved architecture or policy artifacts",
+        "Design or configuration evidence",
+        "Test, review or audit results",
+        "Ownership and operational records",
+        "Only verbal assertions",
+        "Not applicable with justification"
+      ],
+      "modelAnswer": "Ideal: select all genuinely available, relevant artifacts, especially approved architecture/policy, design/configuration, tests/reviews and operational ownership records. These categories complement one another; no single artifact establishes full maturity. Verbal assertions alone are weak and must not be treated as verification. Not applicable requires an explicit reason; never select it merely because evidence is missing. Check recency, authenticity, scope, and whether artifacts actually demonstrate traffic forecast, performance budgets, load tests, bottleneck analysis and scaling limits. Reference: ISO/IEC 25010:2023 (https://www.iso.org/standard/78176.html)."
+    },
+    {
+      "id": "q059",
+      "criterionId": "c015",
+      "text": "Describe a practical approach to peak-load performance engineering, including governance, technical design, and validation.",
+      "type": "text",
+      "choices": [],
+      "modelAnswer": "Example of a high-quality response: \"I would define the scope and accountable stakeholders; baseline existing architecture and requirements; document traffic forecast, performance budgets, load tests, bottleneck analysis and scaling limits; compare the proposed design with approved standards; record trade-offs and risks; assign review and implementation owners; validate outcomes through appropriate tests or independent reviews; and maintain versioned evidence with periodic reassessment.\" Interpret against concrete examples, technical correctness, ownership and measurable validation. A generic process narrative without deliverables is insufficient; adapt controls to risk and context. Reference: ISO/IEC 25010:2023 (https://www.iso.org/standard/78176.html)."
+    },
+    {
+      "id": "q060",
+      "criterionId": "c015",
+      "text": "How should the architect respond when a ticketing launch produces a sudden demand spike?",
+      "type": "text",
+      "choices": [],
+      "modelAnswer": "Example of a high-quality response: \"First I would establish business impact and affected systems, then assess workload model, rate controls, caching, queues and measured thresholds; consult solution, security, operations and business owners as applicable; document alternatives and residual risk; route exceptions to the authorized governance body; and verify corrective action before closure.\" Strong answers explicitly address the scenario, decision authority, evidence, stakeholder communication, and follow-through. Do not assume the architect can unilaterally approve exceptions or that every issue warrants the same process. Reference: ISO/IEC 25010:2023 (https://www.iso.org/standard/78176.html)."
+    },
+    {
+      "id": "q061",
+      "criterionId": "c016",
+      "text": "What level of demonstrable practice exists for production observability and supportability?",
+      "type": "single",
+      "choices": [
+        "Documented and independently verified",
+        "Documented but not independently verified",
+        "Informal or partially implemented",
+        "No demonstrable practice",
+        "Not applicable with justification"
+      ],
+      "modelAnswer": "Ideal: documented and independently verified practice supported by service-level indicators, dashboards, actionable alerts, runbooks and ownership. The first choice is strongest because independent review checks actual use; documented but unverified is next; informal practice is weaker; no practice is weakest. Not applicable is not automatically positive and requires a scope rationale. Request dated artifacts and distinguish candidate experience from organization-wide implementation. Reference: NIST SP 800-53 Rev 5 (https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-53r5.pdf)."
+    },
+    {
+      "id": "q062",
+      "criterionId": "c016",
+      "text": "Which evidence artifacts substantiate capability in production observability and supportability?",
+      "type": "multiple",
+      "choices": [
+        "Approved architecture or policy artifacts",
+        "Design or configuration evidence",
+        "Test, review or audit results",
+        "Ownership and operational records",
+        "Only verbal assertions",
+        "Not applicable with justification"
+      ],
+      "modelAnswer": "Ideal: select all genuinely available, relevant artifacts, especially approved architecture/policy, design/configuration, tests/reviews and operational ownership records. These categories complement one another; no single artifact establishes full maturity. Verbal assertions alone are weak and must not be treated as verification. Not applicable requires an explicit reason; never select it merely because evidence is missing. Check recency, authenticity, scope, and whether artifacts actually demonstrate service-level indicators, dashboards, actionable alerts, runbooks and ownership. Reference: NIST SP 800-53 Rev 5 (https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-53r5.pdf)."
+    },
+    {
+      "id": "q063",
+      "criterionId": "c016",
+      "text": "Describe a practical approach to production observability and supportability, including governance, technical design, and validation.",
+      "type": "text",
+      "choices": [],
+      "modelAnswer": "Example of a high-quality response: \"I would define the scope and accountable stakeholders; baseline existing architecture and requirements; document service-level indicators, dashboards, actionable alerts, runbooks and ownership; compare the proposed design with approved standards; record trade-offs and risks; assign review and implementation owners; validate outcomes through appropriate tests or independent reviews; and maintain versioned evidence with periodic reassessment.\" Interpret against concrete examples, technical correctness, ownership and measurable validation. A generic process narrative without deliverables is insufficient; adapt controls to risk and context. Reference: NIST SP 800-53 Rev 5 (https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-53r5.pdf)."
+    },
+    {
+      "id": "q064",
+      "criterionId": "c016",
+      "text": "How should the architect respond when guests report intermittent checkout failures?",
+      "type": "text",
+      "choices": [],
+      "modelAnswer": "Example of a high-quality response: \"First I would establish business impact and affected systems, then assess trace correlation, symptom-based alerts, triage ownership and remediation evidence; consult solution, security, operations and business owners as applicable; document alternatives and residual risk; route exceptions to the authorized governance body; and verify corrective action before closure.\" Strong answers explicitly address the scenario, decision authority, evidence, stakeholder communication, and follow-through. Do not assume the architect can unilaterally approve exceptions or that every issue warrants the same process. Reference: NIST SP 800-53 Rev 5 (https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-53r5.pdf)."
+    },
+    {
+      "id": "q065",
+      "criterionId": "c017",
+      "text": "What level of demonstrable practice exists for secure delivery pipelines and release controls?",
+      "type": "single",
+      "choices": [
+        "Documented and independently verified",
+        "Documented but not independently verified",
+        "Informal or partially implemented",
+        "No demonstrable practice",
+        "Not applicable with justification"
+      ],
+      "modelAnswer": "Ideal: documented and independently verified practice supported by versioned pipelines, code and dependency scans, policy checks, release evidence and rollback. The first choice is strongest because independent review checks actual use; documented but unverified is next; informal practice is weaker; no practice is weakest. Not applicable is not automatically positive and requires a scope rationale. Request dated artifacts and distinguish candidate experience from organization-wide implementation. Reference: CISA Secure by Design (https://www.cisa.gov/securebydesign)."
+    },
+    {
+      "id": "q066",
+      "criterionId": "c017",
+      "text": "Which evidence artifacts substantiate capability in secure delivery pipelines and release controls?",
+      "type": "multiple",
+      "choices": [
+        "Approved architecture or policy artifacts",
+        "Design or configuration evidence",
+        "Test, review or audit results",
+        "Ownership and operational records",
+        "Only verbal assertions",
+        "Not applicable with justification"
+      ],
+      "modelAnswer": "Ideal: select all genuinely available, relevant artifacts, especially approved architecture/policy, design/configuration, tests/reviews and operational ownership records. These categories complement one another; no single artifact establishes full maturity. Verbal assertions alone are weak and must not be treated as verification. Not applicable requires an explicit reason; never select it merely because evidence is missing. Check recency, authenticity, scope, and whether artifacts actually demonstrate versioned pipelines, code and dependency scans, policy checks, release evidence and rollback. Reference: CISA Secure by Design (https://www.cisa.gov/securebydesign)."
+    },
+    {
+      "id": "q067",
+      "criterionId": "c017",
+      "text": "Describe a practical approach to secure delivery pipelines and release controls, including governance, technical design, and validation.",
+      "type": "text",
+      "choices": [],
+      "modelAnswer": "Example of a high-quality response: \"I would define the scope and accountable stakeholders; baseline existing architecture and requirements; document versioned pipelines, code and dependency scans, policy checks, release evidence and rollback; compare the proposed design with approved standards; record trade-offs and risks; assign review and implementation owners; validate outcomes through appropriate tests or independent reviews; and maintain versioned evidence with periodic reassessment.\" Interpret against concrete examples, technical correctness, ownership and measurable validation. A generic process narrative without deliverables is insufficient; adapt controls to risk and context. Reference: CISA Secure by Design (https://www.cisa.gov/securebydesign)."
+    },
+    {
+      "id": "q068",
+      "criterionId": "c017",
+      "text": "How should the architect respond when a team wants to bypass security checks to meet a deadline?",
+      "type": "text",
+      "choices": [],
+      "modelAnswer": "Example of a high-quality response: \"First I would establish business impact and affected systems, then assess risk-based exception, compensating controls, expiry and audit trail; consult solution, security, operations and business owners as applicable; document alternatives and residual risk; route exceptions to the authorized governance body; and verify corrective action before closure.\" Strong answers explicitly address the scenario, decision authority, evidence, stakeholder communication, and follow-through. Do not assume the architect can unilaterally approve exceptions or that every issue warrants the same process. Reference: CISA Secure by Design (https://www.cisa.gov/securebydesign)."
+    },
+    {
+      "id": "q069",
+      "criterionId": "c018",
+      "text": "What level of demonstrable practice exists for controlled architectural change?",
+      "type": "single",
+      "choices": [
+        "Documented and independently verified",
+        "Documented but not independently verified",
+        "Informal or partially implemented",
+        "No demonstrable practice",
+        "Not applicable with justification"
+      ],
+      "modelAnswer": "Ideal: documented and independently verified practice supported by impact assessment, dependency inventory, approval routing, test evidence and backout plan. The first choice is strongest because independent review checks actual use; documented but unverified is next; informal practice is weaker; no practice is weakest. Not applicable is not automatically positive and requires a scope rationale. Request dated artifacts and distinguish candidate experience from organization-wide implementation. Reference: TOGAF ADM change management (https://www.opengroup.org/architecture/doc-review/protected-d3/htmlclean/chap02.html)."
+    },
+    {
+      "id": "q070",
+      "criterionId": "c018",
+      "text": "Which evidence artifacts substantiate capability in controlled architectural change?",
+      "type": "multiple",
+      "choices": [
+        "Approved architecture or policy artifacts",
+        "Design or configuration evidence",
+        "Test, review or audit results",
+        "Ownership and operational records",
+        "Only verbal assertions",
+        "Not applicable with justification"
+      ],
+      "modelAnswer": "Ideal: select all genuinely available, relevant artifacts, especially approved architecture/policy, design/configuration, tests/reviews and operational ownership records. These categories complement one another; no single artifact establishes full maturity. Verbal assertions alone are weak and must not be treated as verification. Not applicable requires an explicit reason; never select it merely because evidence is missing. Check recency, authenticity, scope, and whether artifacts actually demonstrate impact assessment, dependency inventory, approval routing, test evidence and backout plan. Reference: TOGAF ADM change management (https://www.opengroup.org/architecture/doc-review/protected-d3/htmlclean/chap02.html)."
+    },
+    {
+      "id": "q071",
+      "criterionId": "c018",
+      "text": "Describe a practical approach to controlled architectural change, including governance, technical design, and validation.",
+      "type": "text",
+      "choices": [],
+      "modelAnswer": "Example of a high-quality response: \"I would define the scope and accountable stakeholders; baseline existing architecture and requirements; document impact assessment, dependency inventory, approval routing, test evidence and backout plan; compare the proposed design with approved standards; record trade-offs and risks; assign review and implementation owners; validate outcomes through appropriate tests or independent reviews; and maintain versioned evidence with periodic reassessment.\" Interpret against concrete examples, technical correctness, ownership and measurable validation. A generic process narrative without deliverables is insufficient; adapt controls to risk and context. Reference: TOGAF ADM change management (https://www.opengroup.org/architecture/doc-review/protected-d3/htmlclean/chap02.html)."
+    },
+    {
+      "id": "q072",
+      "criterionId": "c018",
+      "text": "How should the architect respond when a change alters a shared API used by several applications?",
+      "type": "text",
+      "choices": [],
+      "modelAnswer": "Example of a high-quality response: \"First I would establish business impact and affected systems, then assess consumer analysis, compatibility testing, communication and rollback; consult solution, security, operations and business owners as applicable; document alternatives and residual risk; route exceptions to the authorized governance body; and verify corrective action before closure.\" Strong answers explicitly address the scenario, decision authority, evidence, stakeholder communication, and follow-through. Do not assume the architect can unilaterally approve exceptions or that every issue warrants the same process. Reference: TOGAF ADM change management (https://www.opengroup.org/architecture/doc-review/protected-d3/htmlclean/chap02.html)."
+    },
+    {
+      "id": "q073",
+      "criterionId": "c019",
+      "text": "What level of demonstrable practice exists for architecture diagrams and configuration records?",
+      "type": "single",
+      "choices": [
+        "Documented and independently verified",
+        "Documented but not independently verified",
+        "Informal or partially implemented",
+        "No demonstrable practice",
+        "Not applicable with justification"
+      ],
+      "modelAnswer": "Ideal: documented and independently verified practice supported by current diagrams, interface catalog, assumptions, owners, revisions and review dates. The first choice is strongest because independent review checks actual use; documented but unverified is next; informal practice is weaker; no practice is weakest. Not applicable is not automatically positive and requires a scope rationale. Request dated artifacts and distinguish candidate experience from organization-wide implementation. Reference: TOGAF architecture repository (https://www.opengroup.org/architecture/doc-review/protected-d3/htmlclean/chap40.html)."
+    },
+    {
+      "id": "q074",
+      "criterionId": "c019",
+      "text": "Which evidence artifacts substantiate capability in architecture diagrams and configuration records?",
+      "type": "multiple",
+      "choices": [
+        "Approved architecture or policy artifacts",
+        "Design or configuration evidence",
+        "Test, review or audit results",
+        "Ownership and operational records",
+        "Only verbal assertions",
+        "Not applicable with justification"
+      ],
+      "modelAnswer": "Ideal: select all genuinely available, relevant artifacts, especially approved architecture/policy, design/configuration, tests/reviews and operational ownership records. These categories complement one another; no single artifact establishes full maturity. Verbal assertions alone are weak and must not be treated as verification. Not applicable requires an explicit reason; never select it merely because evidence is missing. Check recency, authenticity, scope, and whether artifacts actually demonstrate current diagrams, interface catalog, assumptions, owners, revisions and review dates. Reference: TOGAF architecture repository (https://www.opengroup.org/architecture/doc-review/protected-d3/htmlclean/chap40.html)."
+    },
+    {
+      "id": "q075",
+      "criterionId": "c019",
+      "text": "Describe a practical approach to architecture diagrams and configuration records, including governance, technical design, and validation.",
+      "type": "text",
+      "choices": [],
+      "modelAnswer": "Example of a high-quality response: \"I would define the scope and accountable stakeholders; baseline existing architecture and requirements; document current diagrams, interface catalog, assumptions, owners, revisions and review dates; compare the proposed design with approved standards; record trade-offs and risks; assign review and implementation owners; validate outcomes through appropriate tests or independent reviews; and maintain versioned evidence with periodic reassessment.\" Interpret against concrete examples, technical correctness, ownership and measurable validation. A generic process narrative without deliverables is insufficient; adapt controls to risk and context. Reference: TOGAF architecture repository (https://www.opengroup.org/architecture/doc-review/protected-d3/htmlclean/chap40.html)."
+    },
+    {
+      "id": "q076",
+      "criterionId": "c019",
+      "text": "How should the architect respond when operations cannot determine a production dependency from existing diagrams?",
+      "type": "text",
+      "choices": [],
+      "modelAnswer": "Example of a high-quality response: \"First I would establish business impact and affected systems, then assess updated topology, dependency mapping, versioning and repository ownership; consult solution, security, operations and business owners as applicable; document alternatives and residual risk; route exceptions to the authorized governance body; and verify corrective action before closure.\" Strong answers explicitly address the scenario, decision authority, evidence, stakeholder communication, and follow-through. Do not assume the architect can unilaterally approve exceptions or that every issue warrants the same process. Reference: TOGAF architecture repository (https://www.opengroup.org/architecture/doc-review/protected-d3/htmlclean/chap40.html)."
+    },
+    {
+      "id": "q077",
+      "criterionId": "c020",
+      "text": "What level of demonstrable practice exists for application inventory and lifecycle governance?",
+      "type": "single",
+      "choices": [
+        "Documented and independently verified",
+        "Documented but not independently verified",
+        "Informal or partially implemented",
+        "No demonstrable practice",
+        "Not applicable with justification"
+      ],
+      "modelAnswer": "Ideal: documented and independently verified practice supported by unique application records, owner, business capability, integrations, lifecycle, criticality and update cadence. The first choice is strongest because independent review checks actual use; documented but unverified is next; informal practice is weaker; no practice is weakest. Not applicable is not automatically positive and requires a scope rationale. Request dated artifacts and distinguish candidate experience from organization-wide implementation. Reference: TOGAF architecture repository (https://www.opengroup.org/architecture/doc-review/protected-d3/htmlclean/chap40.html)."
+    },
+    {
+      "id": "q078",
+      "criterionId": "c020",
+      "text": "Which evidence artifacts substantiate capability in application inventory and lifecycle governance?",
+      "type": "multiple",
+      "choices": [
+        "Approved architecture or policy artifacts",
+        "Design or configuration evidence",
+        "Test, review or audit results",
+        "Ownership and operational records",
+        "Only verbal assertions",
+        "Not applicable with justification"
+      ],
+      "modelAnswer": "Ideal: select all genuinely available, relevant artifacts, especially approved architecture/policy, design/configuration, tests/reviews and operational ownership records. These categories complement one another; no single artifact establishes full maturity. Verbal assertions alone are weak and must not be treated as verification. Not applicable requires an explicit reason; never select it merely because evidence is missing. Check recency, authenticity, scope, and whether artifacts actually demonstrate unique application records, owner, business capability, integrations, lifecycle, criticality and update cadence. Reference: TOGAF architecture repository (https://www.opengroup.org/architecture/doc-review/protected-d3/htmlclean/chap40.html)."
+    },
+    {
+      "id": "q079",
+      "criterionId": "c020",
+      "text": "Describe a practical approach to application inventory and lifecycle governance, including governance, technical design, and validation.",
+      "type": "text",
+      "choices": [],
+      "modelAnswer": "Example of a high-quality response: \"I would define the scope and accountable stakeholders; baseline existing architecture and requirements; document unique application records, owner, business capability, integrations, lifecycle, criticality and update cadence; compare the proposed design with approved standards; record trade-offs and risks; assign review and implementation owners; validate outcomes through appropriate tests or independent reviews; and maintain versioned evidence with periodic reassessment.\" Interpret against concrete examples, technical correctness, ownership and measurable validation. A generic process narrative without deliverables is insufficient; adapt controls to risk and context. Reference: TOGAF architecture repository (https://www.opengroup.org/architecture/doc-review/protected-d3/htmlclean/chap40.html)."
+    },
+    {
+      "id": "q080",
+      "criterionId": "c020",
+      "text": "How should the architect respond when an unknown legacy service blocks modernization?",
+      "type": "text",
+      "choices": [],
+      "modelAnswer": "Example of a high-quality response: \"First I would establish business impact and affected systems, then assess discovery, ownership validation, dependency mapping and lifecycle action; consult solution, security, operations and business owners as applicable; document alternatives and residual risk; route exceptions to the authorized governance body; and verify corrective action before closure.\" Strong answers explicitly address the scenario, decision authority, evidence, stakeholder communication, and follow-through. Do not assume the architect can unilaterally approve exceptions or that every issue warrants the same process. Reference: TOGAF architecture repository (https://www.opengroup.org/architecture/doc-review/protected-d3/htmlclean/chap40.html)."
+    },
+    {
+      "id": "q081",
+      "criterionId": "c021",
+      "text": "What level of demonstrable practice exists for technology due diligence and architectural fit?",
+      "type": "single",
+      "choices": [
+        "Documented and independently verified",
+        "Documented but not independently verified",
+        "Informal or partially implemented",
+        "No demonstrable practice",
+        "Not applicable with justification"
+      ],
+      "modelAnswer": "Ideal: documented and independently verified practice supported by evaluation rubric, requirements traceability, POC evidence, risks and independent review. The first choice is strongest because independent review checks actual use; documented but unverified is next; informal practice is weaker; no practice is weakest. Not applicable is not automatically positive and requires a scope rationale. Request dated artifacts and distinguish candidate experience from organization-wide implementation. Reference: TOGAF architecture compliance (https://www.opengroup.org/architecture/doc-review/protected-d3/htmlclean/chap46.html)."
+    },
+    {
+      "id": "q082",
+      "criterionId": "c021",
+      "text": "Which evidence artifacts substantiate capability in technology due diligence and architectural fit?",
+      "type": "multiple",
+      "choices": [
+        "Approved architecture or policy artifacts",
+        "Design or configuration evidence",
+        "Test, review or audit results",
+        "Ownership and operational records",
+        "Only verbal assertions",
+        "Not applicable with justification"
+      ],
+      "modelAnswer": "Ideal: select all genuinely available, relevant artifacts, especially approved architecture/policy, design/configuration, tests/reviews and operational ownership records. These categories complement one another; no single artifact establishes full maturity. Verbal assertions alone are weak and must not be treated as verification. Not applicable requires an explicit reason; never select it merely because evidence is missing. Check recency, authenticity, scope, and whether artifacts actually demonstrate evaluation rubric, requirements traceability, POC evidence, risks and independent review. Reference: TOGAF architecture compliance (https://www.opengroup.org/architecture/doc-review/protected-d3/htmlclean/chap46.html)."
+    },
+    {
+      "id": "q083",
+      "criterionId": "c021",
+      "text": "Describe a practical approach to technology due diligence and architectural fit, including governance, technical design, and validation.",
+      "type": "text",
+      "choices": [],
+      "modelAnswer": "Example of a high-quality response: \"I would define the scope and accountable stakeholders; baseline existing architecture and requirements; document evaluation rubric, requirements traceability, POC evidence, risks and independent review; compare the proposed design with approved standards; record trade-offs and risks; assign review and implementation owners; validate outcomes through appropriate tests or independent reviews; and maintain versioned evidence with periodic reassessment.\" Interpret against concrete examples, technical correctness, ownership and measurable validation. A generic process narrative without deliverables is insufficient; adapt controls to risk and context. Reference: TOGAF architecture compliance (https://www.opengroup.org/architecture/doc-review/protected-d3/htmlclean/chap46.html)."
+    },
+    {
+      "id": "q084",
+      "criterionId": "c021",
+      "text": "How should the architect respond when a vendor claims full compliance without supporting artifacts?",
+      "type": "text",
+      "choices": [],
+      "modelAnswer": "Example of a high-quality response: \"First I would establish business impact and affected systems, then assess evidence requests, controlled POC, exception review and lifecycle analysis; consult solution, security, operations and business owners as applicable; document alternatives and residual risk; route exceptions to the authorized governance body; and verify corrective action before closure.\" Strong answers explicitly address the scenario, decision authority, evidence, stakeholder communication, and follow-through. Do not assume the architect can unilaterally approve exceptions or that every issue warrants the same process. Reference: TOGAF architecture compliance (https://www.opengroup.org/architecture/doc-review/protected-d3/htmlclean/chap46.html)."
+    },
+    {
+      "id": "q085",
+      "criterionId": "c022",
+      "text": "What level of demonstrable practice exists for emerging technology assessment and controlled pilots?",
+      "type": "single",
+      "choices": [
+        "Documented and independently verified",
+        "Documented but not independently verified",
+        "Informal or partially implemented",
+        "No demonstrable practice",
+        "Not applicable with justification"
+      ],
+      "modelAnswer": "Ideal: documented and independently verified practice supported by use-case hypothesis, risk assessment, pilot metrics, decision gates and learning record. The first choice is strongest because independent review checks actual use; documented but unverified is next; informal practice is weaker; no practice is weakest. Not applicable is not automatically positive and requires a scope rationale. Request dated artifacts and distinguish candidate experience from organization-wide implementation. Reference: NIST AI RMF 1.0 (https://nvlpubs.nist.gov/nistpubs/ai/NIST.AI.100-1.pdf)."
+    },
+    {
+      "id": "q086",
+      "criterionId": "c022",
+      "text": "Which evidence artifacts substantiate capability in emerging technology assessment and controlled pilots?",
+      "type": "multiple",
+      "choices": [
+        "Approved architecture or policy artifacts",
+        "Design or configuration evidence",
+        "Test, review or audit results",
+        "Ownership and operational records",
+        "Only verbal assertions",
+        "Not applicable with justification"
+      ],
+      "modelAnswer": "Ideal: select all genuinely available, relevant artifacts, especially approved architecture/policy, design/configuration, tests/reviews and operational ownership records. These categories complement one another; no single artifact establishes full maturity. Verbal assertions alone are weak and must not be treated as verification. Not applicable requires an explicit reason; never select it merely because evidence is missing. Check recency, authenticity, scope, and whether artifacts actually demonstrate use-case hypothesis, risk assessment, pilot metrics, decision gates and learning record. Reference: NIST AI RMF 1.0 (https://nvlpubs.nist.gov/nistpubs/ai/NIST.AI.100-1.pdf)."
+    },
+    {
+      "id": "q087",
+      "criterionId": "c022",
+      "text": "Describe a practical approach to emerging technology assessment and controlled pilots, including governance, technical design, and validation.",
+      "type": "text",
+      "choices": [],
+      "modelAnswer": "Example of a high-quality response: \"I would define the scope and accountable stakeholders; baseline existing architecture and requirements; document use-case hypothesis, risk assessment, pilot metrics, decision gates and learning record; compare the proposed design with approved standards; record trade-offs and risks; assign review and implementation owners; validate outcomes through appropriate tests or independent reviews; and maintain versioned evidence with periodic reassessment.\" Interpret against concrete examples, technical correctness, ownership and measurable validation. A generic process narrative without deliverables is insufficient; adapt controls to risk and context. Reference: NIST AI RMF 1.0 (https://nvlpubs.nist.gov/nistpubs/ai/NIST.AI.100-1.pdf)."
+    },
+    {
+      "id": "q088",
+      "criterionId": "c022",
+      "text": "How should the architect respond when a team proposes generative AI for guest assistance?",
+      "type": "text",
+      "choices": [],
+      "modelAnswer": "Example of a high-quality response: \"First I would establish business impact and affected systems, then assess data protection, model risk, human escalation, pilot KPIs and exit criteria; consult solution, security, operations and business owners as applicable; document alternatives and residual risk; route exceptions to the authorized governance body; and verify corrective action before closure.\" Strong answers explicitly address the scenario, decision authority, evidence, stakeholder communication, and follow-through. Do not assume the architect can unilaterally approve exceptions or that every issue warrants the same process. Reference: NIST AI RMF 1.0 (https://nvlpubs.nist.gov/nistpubs/ai/NIST.AI.100-1.pdf)."
+    },
+    {
+      "id": "q089",
+      "criterionId": "c023",
+      "text": "What level of demonstrable practice exists for cross-functional architecture collaboration?",
+      "type": "single",
+      "choices": [
+        "Documented and independently verified",
+        "Documented but not independently verified",
+        "Informal or partially implemented",
+        "No demonstrable practice",
+        "Not applicable with justification"
+      ],
+      "modelAnswer": "Ideal: documented and independently verified practice supported by stakeholder map, clear RACI, review workshops, guidance artifacts and issue resolution. The first choice is strongest because independent review checks actual use; documented but unverified is next; informal practice is weaker; no practice is weakest. Not applicable is not automatically positive and requires a scope rationale. Request dated artifacts and distinguish candidate experience from organization-wide implementation. Reference: TOGAF architecture governance (https://www.opengroup.org/architecture/doc-review/protected-d3/htmlclean/chap46.html)."
+    },
+    {
+      "id": "q090",
+      "criterionId": "c023",
+      "text": "Which evidence artifacts substantiate capability in cross-functional architecture collaboration?",
+      "type": "multiple",
+      "choices": [
+        "Approved architecture or policy artifacts",
+        "Design or configuration evidence",
+        "Test, review or audit results",
+        "Ownership and operational records",
+        "Only verbal assertions",
+        "Not applicable with justification"
+      ],
+      "modelAnswer": "Ideal: select all genuinely available, relevant artifacts, especially approved architecture/policy, design/configuration, tests/reviews and operational ownership records. These categories complement one another; no single artifact establishes full maturity. Verbal assertions alone are weak and must not be treated as verification. Not applicable requires an explicit reason; never select it merely because evidence is missing. Check recency, authenticity, scope, and whether artifacts actually demonstrate stakeholder map, clear RACI, review workshops, guidance artifacts and issue resolution. Reference: TOGAF architecture governance (https://www.opengroup.org/architecture/doc-review/protected-d3/htmlclean/chap46.html)."
+    },
+    {
+      "id": "q091",
+      "criterionId": "c023",
+      "text": "Describe a practical approach to cross-functional architecture collaboration, including governance, technical design, and validation.",
+      "type": "text",
+      "choices": [],
+      "modelAnswer": "Example of a high-quality response: \"I would define the scope and accountable stakeholders; baseline existing architecture and requirements; document stakeholder map, clear RACI, review workshops, guidance artifacts and issue resolution; compare the proposed design with approved standards; record trade-offs and risks; assign review and implementation owners; validate outcomes through appropriate tests or independent reviews; and maintain versioned evidence with periodic reassessment.\" Interpret against concrete examples, technical correctness, ownership and measurable validation. A generic process narrative without deliverables is insufficient; adapt controls to risk and context. Reference: TOGAF architecture governance (https://www.opengroup.org/architecture/doc-review/protected-d3/htmlclean/chap46.html)."
+    },
+    {
+      "id": "q092",
+      "criterionId": "c023",
+      "text": "How should the architect respond when security and delivery teams disagree about a launch blocker?",
+      "type": "text",
+      "choices": [],
+      "modelAnswer": "Example of a high-quality response: \"First I would establish business impact and affected systems, then assess facilitated trade-off, documented risk owner and escalation; consult solution, security, operations and business owners as applicable; document alternatives and residual risk; route exceptions to the authorized governance body; and verify corrective action before closure.\" Strong answers explicitly address the scenario, decision authority, evidence, stakeholder communication, and follow-through. Do not assume the architect can unilaterally approve exceptions or that every issue warrants the same process. Reference: TOGAF architecture governance (https://www.opengroup.org/architecture/doc-review/protected-d3/htmlclean/chap46.html)."
+    },
+    {
+      "id": "q093",
+      "criterionId": "c024",
+      "text": "What level of demonstrable practice exists for architecture risk and debt governance?",
+      "type": "single",
+      "choices": [
+        "Documented and independently verified",
+        "Documented but not independently verified",
+        "Informal or partially implemented",
+        "No demonstrable practice",
+        "Not applicable with justification"
+      ],
+      "modelAnswer": "Ideal: documented and independently verified practice supported by risk register, exposure evidence, mitigation milestones, owners and review cadence. The first choice is strongest because independent review checks actual use; documented but unverified is next; informal practice is weaker; no practice is weakest. Not applicable is not automatically positive and requires a scope rationale. Request dated artifacts and distinguish candidate experience from organization-wide implementation. Reference: NIST SP 800-53 Rev 5 (https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-53r5.pdf)."
+    },
+    {
+      "id": "q094",
+      "criterionId": "c024",
+      "text": "Which evidence artifacts substantiate capability in architecture risk and debt governance?",
+      "type": "multiple",
+      "choices": [
+        "Approved architecture or policy artifacts",
+        "Design or configuration evidence",
+        "Test, review or audit results",
+        "Ownership and operational records",
+        "Only verbal assertions",
+        "Not applicable with justification"
+      ],
+      "modelAnswer": "Ideal: select all genuinely available, relevant artifacts, especially approved architecture/policy, design/configuration, tests/reviews and operational ownership records. These categories complement one another; no single artifact establishes full maturity. Verbal assertions alone are weak and must not be treated as verification. Not applicable requires an explicit reason; never select it merely because evidence is missing. Check recency, authenticity, scope, and whether artifacts actually demonstrate risk register, exposure evidence, mitigation milestones, owners and review cadence. Reference: NIST SP 800-53 Rev 5 (https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-53r5.pdf)."
+    },
+    {
+      "id": "q095",
+      "criterionId": "c024",
+      "text": "Describe a practical approach to architecture risk and debt governance, including governance, technical design, and validation.",
+      "type": "text",
+      "choices": [],
+      "modelAnswer": "Example of a high-quality response: \"I would define the scope and accountable stakeholders; baseline existing architecture and requirements; document risk register, exposure evidence, mitigation milestones, owners and review cadence; compare the proposed design with approved standards; record trade-offs and risks; assign review and implementation owners; validate outcomes through appropriate tests or independent reviews; and maintain versioned evidence with periodic reassessment.\" Interpret against concrete examples, technical correctness, ownership and measurable validation. A generic process narrative without deliverables is insufficient; adapt controls to risk and context. Reference: NIST SP 800-53 Rev 5 (https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-53r5.pdf)."
+    },
+    {
+      "id": "q096",
+      "criterionId": "c024",
+      "text": "How should the architect respond when a critical component is end-of-support but cannot be replaced immediately?",
+      "type": "text",
+      "choices": [],
+      "modelAnswer": "Example of a high-quality response: \"First I would establish business impact and affected systems, then assess risk containment, supported migration path, timeline and exception approval; consult solution, security, operations and business owners as applicable; document alternatives and residual risk; route exceptions to the authorized governance body; and verify corrective action before closure.\" Strong answers explicitly address the scenario, decision authority, evidence, stakeholder communication, and follow-through. Do not assume the architect can unilaterally approve exceptions or that every issue warrants the same process. Reference: NIST SP 800-53 Rev 5 (https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-53r5.pdf)."
+    },
+    {
+      "id": "q097",
+      "criterionId": "c025",
+      "text": "What level of demonstrable practice exists for commercial sustainability of application architecture?",
+      "type": "single",
+      "choices": [
+        "Documented and independently verified",
+        "Documented but not independently verified",
+        "Informal or partially implemented",
+        "No demonstrable practice",
+        "Not applicable with justification"
+      ],
+      "modelAnswer": "Ideal: documented and independently verified practice supported by TCO assumptions, licensing model, support terms, portability and exit plan. The first choice is strongest because independent review checks actual use; documented but unverified is next; informal practice is weaker; no practice is weakest. Not applicable is not automatically positive and requires a scope rationale. Request dated artifacts and distinguish candidate experience from organization-wide implementation. Reference: TOGAF architecture compliance (https://www.opengroup.org/architecture/doc-review/protected-d3/htmlclean/chap46.html)."
+    },
+    {
+      "id": "q098",
+      "criterionId": "c025",
+      "text": "Which evidence artifacts substantiate capability in commercial sustainability of application architecture?",
+      "type": "multiple",
+      "choices": [
+        "Approved architecture or policy artifacts",
+        "Design or configuration evidence",
+        "Test, review or audit results",
+        "Ownership and operational records",
+        "Only verbal assertions",
+        "Not applicable with justification"
+      ],
+      "modelAnswer": "Ideal: select all genuinely available, relevant artifacts, especially approved architecture/policy, design/configuration, tests/reviews and operational ownership records. These categories complement one another; no single artifact establishes full maturity. Verbal assertions alone are weak and must not be treated as verification. Not applicable requires an explicit reason; never select it merely because evidence is missing. Check recency, authenticity, scope, and whether artifacts actually demonstrate TCO assumptions, licensing model, support terms, portability and exit plan. Reference: TOGAF architecture compliance (https://www.opengroup.org/architecture/doc-review/protected-d3/htmlclean/chap46.html)."
+    },
+    {
+      "id": "q099",
+      "criterionId": "c025",
+      "text": "Describe a practical approach to commercial sustainability of application architecture, including governance, technical design, and validation.",
+      "type": "text",
+      "choices": [],
+      "modelAnswer": "Example of a high-quality response: \"I would define the scope and accountable stakeholders; baseline existing architecture and requirements; document TCO assumptions, licensing model, support terms, portability and exit plan; compare the proposed design with approved standards; record trade-offs and risks; assign review and implementation owners; validate outcomes through appropriate tests or independent reviews; and maintain versioned evidence with periodic reassessment.\" Interpret against concrete examples, technical correctness, ownership and measurable validation. A generic process narrative without deliverables is insufficient; adapt controls to risk and context. Reference: TOGAF architecture compliance (https://www.opengroup.org/architecture/doc-review/protected-d3/htmlclean/chap46.html)."
+    },
+    {
+      "id": "q100",
+      "criterionId": "c025",
+      "text": "How should the architect respond when a low upfront-cost platform has restrictive exit terms?",
+      "type": "text",
+      "choices": [],
+      "modelAnswer": "Example of a high-quality response: \"First I would establish business impact and affected systems, then assess multi-year TCO, dependency risk, portability and contractual review; consult solution, security, operations and business owners as applicable; document alternatives and residual risk; route exceptions to the authorized governance body; and verify corrective action before closure.\" Strong answers explicitly address the scenario, decision authority, evidence, stakeholder communication, and follow-through. Do not assume the architect can unilaterally approve exceptions or that every issue warrants the same process. Reference: TOGAF architecture compliance (https://www.opengroup.org/architecture/doc-review/protected-d3/htmlclean/chap46.html)."
+    },
+    {
+      "id": "q101",
+      "criterionId": "c026",
+      "text": "What level of demonstrable practice exists for inclusive multilingual guest interfaces?",
+      "type": "single",
+      "choices": [
+        "Documented and independently verified",
+        "Documented but not independently verified",
+        "Informal or partially implemented",
+        "No demonstrable practice",
+        "Not applicable with justification"
+      ],
+      "modelAnswer": "Ideal: documented and independently verified practice supported by accessibility acceptance criteria, assistive testing, localization and RTL test cases. The first choice is strongest because independent review checks actual use; documented but unverified is next; informal practice is weaker; no practice is weakest. Not applicable is not automatically positive and requires a scope rationale. Request dated artifacts and distinguish candidate experience from organization-wide implementation. Reference: WCAG 2.2 (https://www.w3.org/TR/WCAG22/)."
+    },
+    {
+      "id": "q102",
+      "criterionId": "c026",
+      "text": "Which evidence artifacts substantiate capability in inclusive multilingual guest interfaces?",
+      "type": "multiple",
+      "choices": [
+        "Approved architecture or policy artifacts",
+        "Design or configuration evidence",
+        "Test, review or audit results",
+        "Ownership and operational records",
+        "Only verbal assertions",
+        "Not applicable with justification"
+      ],
+      "modelAnswer": "Ideal: select all genuinely available, relevant artifacts, especially approved architecture/policy, design/configuration, tests/reviews and operational ownership records. These categories complement one another; no single artifact establishes full maturity. Verbal assertions alone are weak and must not be treated as verification. Not applicable requires an explicit reason; never select it merely because evidence is missing. Check recency, authenticity, scope, and whether artifacts actually demonstrate accessibility acceptance criteria, assistive testing, localization and RTL test cases. Reference: WCAG 2.2 (https://www.w3.org/TR/WCAG22/)."
+    },
+    {
+      "id": "q103",
+      "criterionId": "c026",
+      "text": "Describe a practical approach to inclusive multilingual guest interfaces, including governance, technical design, and validation.",
+      "type": "text",
+      "choices": [],
+      "modelAnswer": "Example of a high-quality response: \"I would define the scope and accountable stakeholders; baseline existing architecture and requirements; document accessibility acceptance criteria, assistive testing, localization and RTL test cases; compare the proposed design with approved standards; record trade-offs and risks; assign review and implementation owners; validate outcomes through appropriate tests or independent reviews; and maintain versioned evidence with periodic reassessment.\" Interpret against concrete examples, technical correctness, ownership and measurable validation. A generic process narrative without deliverables is insufficient; adapt controls to risk and context. Reference: WCAG 2.2 (https://www.w3.org/TR/WCAG22/)."
+    },
+    {
+      "id": "q104",
+      "criterionId": "c026",
+      "text": "How should the architect respond when an Arabic booking flow breaks with a screen reader?",
+      "type": "text",
+      "choices": [],
+      "modelAnswer": "Example of a high-quality response: \"First I would establish business impact and affected systems, then assess semantic controls, keyboard path, language/RTL testing and remediation; consult solution, security, operations and business owners as applicable; document alternatives and residual risk; route exceptions to the authorized governance body; and verify corrective action before closure.\" Strong answers explicitly address the scenario, decision authority, evidence, stakeholder communication, and follow-through. Do not assume the architect can unilaterally approve exceptions or that every issue warrants the same process. Reference: WCAG 2.2 (https://www.w3.org/TR/WCAG22/)."
+    },
+    {
+      "id": "q105",
+      "criterionId": "c027",
+      "text": "What level of demonstrable practice exists for relevant architecture experience and scope?",
+      "type": "single",
+      "choices": [
+        "Documented and independently verified",
+        "Documented but not independently verified",
+        "Informal or partially implemented",
+        "No demonstrable practice",
+        "Not applicable with justification"
+      ],
+      "modelAnswer": "Ideal: documented and independently verified practice supported by dated role history, architecture responsibilities, project complexity and verifiable deliverables. The first choice is strongest because independent review checks actual use; documented but unverified is next; informal practice is weaker; no practice is weakest. Not applicable is not automatically positive and requires a scope rationale. Request dated artifacts and distinguish candidate experience from organization-wide implementation. Source: job description supplied for this evaluation; no external source is claimed for this eligibility requirement."
+    },
+    {
+      "id": "q106",
+      "criterionId": "c027",
+      "text": "Which evidence artifacts substantiate capability in relevant architecture experience and scope?",
+      "type": "multiple",
+      "choices": [
+        "Approved architecture or policy artifacts",
+        "Design or configuration evidence",
+        "Test, review or audit results",
+        "Ownership and operational records",
+        "Only verbal assertions",
+        "Not applicable with justification"
+      ],
+      "modelAnswer": "Ideal: select all genuinely available, relevant artifacts, especially approved architecture/policy, design/configuration, tests/reviews and operational ownership records. These categories complement one another; no single artifact establishes full maturity. Verbal assertions alone are weak and must not be treated as verification. Not applicable requires an explicit reason; never select it merely because evidence is missing. Check recency, authenticity, scope, and whether artifacts actually demonstrate dated role history, architecture responsibilities, project complexity and verifiable deliverables. Source: job description supplied for this evaluation; no external source is claimed for this eligibility requirement."
+    },
+    {
+      "id": "q107",
+      "criterionId": "c027",
+      "text": "Describe a practical approach to relevant architecture experience and scope, including governance, technical design, and validation.",
+      "type": "text",
+      "choices": [],
+      "modelAnswer": "Example of a high-quality response: \"I would define the scope and accountable stakeholders; baseline existing architecture and requirements; document dated role history, architecture responsibilities, project complexity and verifiable deliverables; compare the proposed design with approved standards; record trade-offs and risks; assign review and implementation owners; validate outcomes through appropriate tests or independent reviews; and maintain versioned evidence with periodic reassessment.\" Interpret against concrete examples, technical correctness, ownership and measurable validation. A generic process narrative without deliverables is insufficient; adapt controls to risk and context. Source: job description supplied for this evaluation; no external source is claimed for this eligibility requirement."
+    },
+    {
+      "id": "q108",
+      "criterionId": "c027",
+      "text": "How should the architect respond when an applicant has extensive operations experience but limited architecture ownership?",
+      "type": "text",
+      "choices": [],
+      "modelAnswer": "Example of a high-quality response: \"First I would establish business impact and affected systems, then assess role-specific architecture evidence, design accountability and transferable skills; consult solution, security, operations and business owners as applicable; document alternatives and residual risk; route exceptions to the authorized governance body; and verify corrective action before closure.\" Strong answers explicitly address the scenario, decision authority, evidence, stakeholder communication, and follow-through. Do not assume the architect can unilaterally approve exceptions or that every issue warrants the same process. Source: job description supplied for this evaluation; no external source is claimed for this eligibility requirement."
+    },
+    {
+      "id": "q109",
+      "criterionId": "c028",
+      "text": "What level of demonstrable practice exists for education and ongoing architecture learning?",
+      "type": "single",
+      "choices": [
+        "Documented and independently verified",
+        "Documented but not independently verified",
+        "Informal or partially implemented",
+        "No demonstrable practice",
+        "Not applicable with justification"
+      ],
+      "modelAnswer": "Ideal: documented and independently verified practice supported by degree verification, relevant study, documented learning and applied skill growth. The first choice is strongest because independent review checks actual use; documented but unverified is next; informal practice is weaker; no practice is weakest. Not applicable is not automatically positive and requires a scope rationale. Request dated artifacts and distinguish candidate experience from organization-wide implementation. Source: job description supplied for this evaluation; no external source is claimed for this eligibility requirement."
+    },
+    {
+      "id": "q110",
+      "criterionId": "c028",
+      "text": "Which evidence artifacts substantiate capability in education and ongoing architecture learning?",
+      "type": "multiple",
+      "choices": [
+        "Approved architecture or policy artifacts",
+        "Design or configuration evidence",
+        "Test, review or audit results",
+        "Ownership and operational records",
+        "Only verbal assertions",
+        "Not applicable with justification"
+      ],
+      "modelAnswer": "Ideal: select all genuinely available, relevant artifacts, especially approved architecture/policy, design/configuration, tests/reviews and operational ownership records. These categories complement one another; no single artifact establishes full maturity. Verbal assertions alone are weak and must not be treated as verification. Not applicable requires an explicit reason; never select it merely because evidence is missing. Check recency, authenticity, scope, and whether artifacts actually demonstrate degree verification, relevant study, documented learning and applied skill growth. Source: job description supplied for this evaluation; no external source is claimed for this eligibility requirement."
+    },
+    {
+      "id": "q111",
+      "criterionId": "c028",
+      "text": "Describe a practical approach to education and ongoing architecture learning, including governance, technical design, and validation.",
+      "type": "text",
+      "choices": [],
+      "modelAnswer": "Example of a high-quality response: \"I would define the scope and accountable stakeholders; baseline existing architecture and requirements; document degree verification, relevant study, documented learning and applied skill growth; compare the proposed design with approved standards; record trade-offs and risks; assign review and implementation owners; validate outcomes through appropriate tests or independent reviews; and maintain versioned evidence with periodic reassessment.\" Interpret against concrete examples, technical correctness, ownership and measurable validation. A generic process narrative without deliverables is insufficient; adapt controls to risk and context. Source: job description supplied for this evaluation; no external source is claimed for this eligibility requirement."
+    },
+    {
+      "id": "q112",
+      "criterionId": "c028",
+      "text": "How should the architect respond when an applicant has strong experience but does not meet the stated degree requirement?",
+      "type": "text",
+      "choices": [],
+      "modelAnswer": "Example of a high-quality response: \"First I would establish business impact and affected systems, then assess transparent eligibility check, employer policy and distinction between required and preferred; consult solution, security, operations and business owners as applicable; document alternatives and residual risk; route exceptions to the authorized governance body; and verify corrective action before closure.\" Strong answers explicitly address the scenario, decision authority, evidence, stakeholder communication, and follow-through. Do not assume the architect can unilaterally approve exceptions or that every issue warrants the same process. Source: job description supplied for this evaluation; no external source is claimed for this eligibility requirement."
+    }
+  ],
+  "solutions": [],
+  "journalEntries": [
+    {
+      "id": "j001",
+      "datetime": "2026-12-03T18:31",
+      "type": "Evaluation Planning / Evaluation Objectives",
+      "notes": "Scope: assess the Application Architect job responsibilities and eligibility requirements using reusable criteria and model-answer guidance. This framework does not evaluate any candidate, product, vendor or solution.",
+      "relatedTo": [],
+      "relatedCriteria": [
+        "c001",
+        "c002",
+        "c003",
+        "c004",
+        "c005",
+        "c006",
+        "c007",
+        "c008",
+        "c009",
+        "c010",
+        "c011",
+        "c012",
+        "c013",
+        "c014",
+        "c015",
+        "c016",
+        "c017",
+        "c018",
+        "c019",
+        "c020",
+        "c021",
+        "c022",
+        "c023",
+        "c024",
+        "c025",
+        "c026",
+        "c027",
+        "c028"
+      ]
+    },
+    {
+      "id": "j002",
+      "datetime": "2026-12-03T18:31",
+      "type": "Evaluation Planning / Methodology",
+      "notes": "Proposed methodology: review role-specific documentary evidence and structured interview responses; apply independent verification where feasible; separate evidence strength from competency claims; avoid generating scores until options are explicitly provided.",
+      "relatedTo": [],
+      "relatedCriteria": [
+        "c001",
+        "c003",
+        "c005",
+        "c021",
+        "c027",
+        "c028"
+      ]
+    },
+    {
+      "id": "j003",
+      "datetime": "2026-12-03T18:31",
+      "type": "Evaluation Planning / Assumptions",
+      "notes": "Assumption: digital and guest-facing applications are within scope; exact sector, organization, hosting landscape, governing policies and jurisdiction are unspecified. Examples are illustrative, not claims about an employer.",
+      "relatedTo": [],
+      "relatedCriteria": [
+        "c002",
+        "c008",
+        "c012",
+        "c013",
+        "c026"
+      ]
+    },
+    {
+      "id": "j004",
+      "datetime": "2026-12-03T18:31",
+      "type": "Evaluation Planning / Weighting",
+      "notes": "Initial 0-5 importance weights prioritize EA compliance, design assurance, implementation oversight, guest experience, security and portfolio responsibilities. Weights require stakeholder calibration; they are not assessment results.",
+      "relatedTo": [],
+      "relatedCriteria": [
+        "c001",
+        "c003",
+        "c005",
+        "c008",
+        "c009",
+        "c019",
+        "c020"
+      ]
+    },
+    {
+      "id": "j005",
+      "datetime": "2026-12-03T18:31",
+      "type": "Risk / Limitations",
+      "notes": "Potential overlap between application and infrastructure architecture is intentional only at integration boundaries. The stated 6+ years requirement is infrastructure architecture or related fields; confirm intended interpretation with the hiring owner.",
+      "relatedTo": [],
+      "relatedCriteria": [
+        "c013",
+        "c027",
+        "c028"
+      ]
+    },
+    {
+      "id": "j006",
+      "datetime": "2026-12-03T18:31",
+      "type": "Risk / Limitations",
+      "notes": "Privacy and regulatory applicability depend on employer jurisdiction and actual processing activities. Saudi PDPL is a conditional reference and does not establish that this role or organization is subject to it.",
+      "relatedTo": [],
+      "relatedCriteria": [
+        "c012"
+      ]
+    },
+    {
+      "id": "j007",
+      "datetime": "2026-12-03T18:31",
+      "type": "Research / Evidence Sources",
+      "notes": "Reference baseline: Open Group TOGAF architecture compliance, implementation governance and repository; OWASP ASVS 5.0; ISO/IEC 25010:2023; NIST SP 800-53; W3C WCAG 2.2; CISA Secure by Design; NIST AI RMF; Saudi PDPL implementing regulation. Sources inform guidance, not claims of employer compliance.",
+      "relatedTo": [],
+      "relatedCriteria": [
+        "c001",
+        "c005",
+        "c006",
+        "c009",
+        "c012",
+        "c022",
+        "c026"
+      ]
+    },
+    {
+      "id": "j008",
+      "datetime": "2026-12-03T18:31",
+      "type": "Research / Gap",
+      "notes": "Research gap: internal EA principles, design templates, approved patterns, architecture review board mandate, exception policy and required sign-off authorities have not been provided.",
+      "relatedTo": [],
+      "relatedCriteria": [
+        "c001",
+        "c003",
+        "c004",
+        "c005",
+        "c018"
+      ]
+    },
+    {
+      "id": "j009",
+      "datetime": "2026-12-03T18:31",
+      "type": "Research / Gap",
+      "notes": "Research gap: business-critical guest journeys, target SLOs, deployment footprint, RTO/RPO, application inventory and integration standards are unknown.",
+      "relatedTo": [],
+      "relatedCriteria": [
+        "c006",
+        "c007",
+        "c008",
+        "c014",
+        "c015",
+        "c020"
+      ]
+    },
+    {
+      "id": "j010",
+      "datetime": "2026-12-03T18:31",
+      "type": "Research / Gap",
+      "notes": "Research gap: no role competency rubric, interview evidence standard, degree-equivalency policy, or hiring eligibility exception policy supplied.",
+      "relatedTo": [],
+      "relatedCriteria": [
+        "c023",
+        "c027",
+        "c028"
+      ]
+    },
+    {
+      "id": "j011",
+      "datetime": "2026-12-03T18:31",
+      "type": "Follow-up / Proposed Action",
+      "notes": "Proposed action, not completed: confirm role ownership boundaries and whether the framework is intended for hiring, performance assessment, training needs, or capability maturity; tailor evidence expectations accordingly.",
+      "relatedTo": [],
+      "relatedCriteria": [
+        "c001",
+        "c023",
+        "c027",
+        "c028"
+      ]
+    },
+    {
+      "id": "j012",
+      "datetime": "2026-12-03T18:31",
+      "type": "Follow-up / Proposed Action",
+      "notes": "Proposed action, not completed: ask EA, security, cloud and application stakeholders to validate criteria coverage, weights, local regulatory scope and governance decision rights.",
+      "relatedTo": [],
+      "relatedCriteria": [
+        "c001",
+        "c009",
+        "c012",
+        "c013",
+        "c023"
+      ]
+    },
+    {
+      "id": "j013",
+      "datetime": "2026-12-03T18:31",
+      "type": "Follow-up / Proposed Action",
+      "notes": "Proposed action, not completed: map each question to available internal policy, artifact or practical exercise and establish a documented not-applicable policy before assessment.",
+      "relatedTo": [],
+      "relatedCriteria": [
+        "c003",
+        "c006",
+        "c019",
+        "c027",
+        "c028"
+      ]
+    },
+    {
+      "id": "j014",
+      "datetime": "2026-12-03T18:31",
+      "type": "Follow-up / Proposed Action",
+      "notes": "Proposed action, not completed: periodically review cited standards and verify any local policy changes before applying the framework to a live evaluation.",
+      "relatedTo": [],
+      "relatedCriteria": [
+        "c009",
+        "c012",
+        "c022",
+        "c026"
+      ]
+    }
+  ],
+  "nextId": 113
+}

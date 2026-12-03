@@ -1,0 +1,1369 @@
+{
+  "format": "universal-evaluation",
+  "version": 3,
+  "title": "Most critical criteria and skills for interview .NET fullstack developer Evaluation",
+  "context": "Interview evaluation framework for a .NET full-stack developer. Evaluate technical depth and practical judgment through standardized questions and scenarios, not credentials alone. Suggested weights 0-5 are importance indicators, not scores. Assumes ASP.NET Core, C#, EF Core/SQL and a modern web frontend; adapt framework-specific prompts to actual role. References are topical primary sources, not candidate evidence. No options, responses, rankings or decisions are included.",
+  "rankingSummaryNotes": "",
+  "criteria": [
+    {
+      "id": "c001",
+      "name": "C# language and type system",
+      "weight": 5,
+      "comment": "Evaluate demonstrable proficiency in Generics, nullable reference types, records, pattern matching, value/reference semantics and exceptions. Ask for precise explanations, a realistic implementation or debugging example, tradeoffs, failure modes and verification evidence. Strong evidence: accurate reasoning, secure and maintainable choices, explicit constraints, tests or measurable results. Weak evidence: memorized definitions without application, unsupported claims or unsafe shortcuts. Adjust depth for seniority and actual project stack; avoid penalizing equivalent frameworks. Reference: https://learn.microsoft.com/en-us/dotnet/csharp/nullable-references"
+    },
+    {
+      "id": "c002",
+      "name": "Object-oriented design and SOLID",
+      "weight": 5,
+      "comment": "Evaluate demonstrable proficiency in Abstraction, encapsulation, composition, interfaces, dependency inversion and maintainability. Ask for precise explanations, a realistic implementation or debugging example, tradeoffs, failure modes and verification evidence. Strong evidence: accurate reasoning, secure and maintainable choices, explicit constraints, tests or measurable results. Weak evidence: memorized definitions without application, unsupported claims or unsafe shortcuts. Adjust depth for seniority and actual project stack; avoid penalizing equivalent frameworks. Reference: https://learn.microsoft.com/en-us/dotnet/standard/modern-web-apps-azure-architecture/architectural-principles"
+    },
+    {
+      "id": "c003",
+      "name": "Async programming and concurrency",
+      "weight": 5,
+      "comment": "Evaluate demonstrable proficiency in Task, async/await, cancellation, thread pool, race conditions and deadlocks. Ask for precise explanations, a realistic implementation or debugging example, tradeoffs, failure modes and verification evidence. Strong evidence: accurate reasoning, secure and maintainable choices, explicit constraints, tests or measurable results. Weak evidence: memorized definitions without application, unsupported claims or unsafe shortcuts. Adjust depth for seniority and actual project stack; avoid penalizing equivalent frameworks. Reference: https://learn.microsoft.com/en-us/dotnet/csharp/asynchronous-programming/"
+    },
+    {
+      "id": "c004",
+      "name": "ASP.NET Core request pipeline and DI",
+      "weight": 5,
+      "comment": "Evaluate demonstrable proficiency in Middleware ordering, service lifetimes, configuration, routing, model binding and exception handling. Ask for precise explanations, a realistic implementation or debugging example, tradeoffs, failure modes and verification evidence. Strong evidence: accurate reasoning, secure and maintainable choices, explicit constraints, tests or measurable results. Weak evidence: memorized definitions without application, unsupported claims or unsafe shortcuts. Adjust depth for seniority and actual project stack; avoid penalizing equivalent frameworks. Reference: https://learn.microsoft.com/en-us/aspnet/core/fundamentals/?view=aspnetcore-10.0"
+    },
+    {
+      "id": "c005",
+      "name": "REST API design and contracts",
+      "weight": 5,
+      "comment": "Evaluate demonstrable proficiency in HTTP semantics, resource modeling, pagination, versioning, validation, idempotency and OpenAPI. Ask for precise explanations, a realistic implementation or debugging example, tradeoffs, failure modes and verification evidence. Strong evidence: accurate reasoning, secure and maintainable choices, explicit constraints, tests or measurable results. Weak evidence: memorized definitions without application, unsupported claims or unsafe shortcuts. Adjust depth for seniority and actual project stack; avoid penalizing equivalent frameworks. Reference: https://learn.microsoft.com/en-us/aspnet/core/web-api/?view=aspnetcore-10.0"
+    },
+    {
+      "id": "c006",
+      "name": "Authentication, authorization and identity",
+      "weight": 5,
+      "comment": "Evaluate demonstrable proficiency in OIDC, OAuth2, cookies, bearer tokens, claims, policy and resource-level access. Ask for precise explanations, a realistic implementation or debugging example, tradeoffs, failure modes and verification evidence. Strong evidence: accurate reasoning, secure and maintainable choices, explicit constraints, tests or measurable results. Weak evidence: memorized definitions without application, unsupported claims or unsafe shortcuts. Adjust depth for seniority and actual project stack; avoid penalizing equivalent frameworks. Reference: https://learn.microsoft.com/en-us/aspnet/core/security/?view=aspnetcore-10.0"
+    },
+    {
+      "id": "c007",
+      "name": "Web application and API security",
+      "weight": 5,
+      "comment": "Evaluate demonstrable proficiency in OWASP risks, XSS, CSRF, injection, SSRF, CORS, secrets and secure defaults. Ask for precise explanations, a realistic implementation or debugging example, tradeoffs, failure modes and verification evidence. Strong evidence: accurate reasoning, secure and maintainable choices, explicit constraints, tests or measurable results. Weak evidence: memorized definitions without application, unsupported claims or unsafe shortcuts. Adjust depth for seniority and actual project stack; avoid penalizing equivalent frameworks. Reference: https://api-security.owasp.org/editions/2023/en/0x11-t10/"
+    },
+    {
+      "id": "c008",
+      "name": "SQL and relational data modeling",
+      "weight": 5,
+      "comment": "Evaluate demonstrable proficiency in Normalization, indexes, joins, transactions, query plans and isolation. Ask for precise explanations, a realistic implementation or debugging example, tradeoffs, failure modes and verification evidence. Strong evidence: accurate reasoning, secure and maintainable choices, explicit constraints, tests or measurable results. Weak evidence: memorized definitions without application, unsupported claims or unsafe shortcuts. Adjust depth for seniority and actual project stack; avoid penalizing equivalent frameworks. Reference: https://learn.microsoft.com/en-us/sql/relational-databases/sql-server-index-design-guide"
+    },
+    {
+      "id": "c009",
+      "name": "Entity Framework Core and persistence",
+      "weight": 5,
+      "comment": "Evaluate demonstrable proficiency in DbContext lifetime, tracking, LINQ translation, migrations, N+1 and optimistic concurrency. Ask for precise explanations, a realistic implementation or debugging example, tradeoffs, failure modes and verification evidence. Strong evidence: accurate reasoning, secure and maintainable choices, explicit constraints, tests or measurable results. Weak evidence: memorized definitions without application, unsupported claims or unsafe shortcuts. Adjust depth for seniority and actual project stack; avoid penalizing equivalent frameworks. Reference: https://learn.microsoft.com/en-us/ef/core/saving/concurrency"
+    },
+    {
+      "id": "c010",
+      "name": "JavaScript and TypeScript fundamentals",
+      "weight": 5,
+      "comment": "Evaluate demonstrable proficiency in Promises, event loop, closures, types, modules, browser APIs and error handling. Ask for precise explanations, a realistic implementation or debugging example, tradeoffs, failure modes and verification evidence. Strong evidence: accurate reasoning, secure and maintainable choices, explicit constraints, tests or measurable results. Weak evidence: memorized definitions without application, unsupported claims or unsafe shortcuts. Adjust depth for seniority and actual project stack; avoid penalizing equivalent frameworks. Reference: https://www.typescriptlang.org/docs/handbook/2/narrowing.html"
+    },
+    {
+      "id": "c011",
+      "name": "Frontend framework and state management",
+      "weight": 5,
+      "comment": "Evaluate demonstrable proficiency in React, Angular or Blazor component lifecycle, rendering, state, forms and architecture. Ask for precise explanations, a realistic implementation or debugging example, tradeoffs, failure modes and verification evidence. Strong evidence: accurate reasoning, secure and maintainable choices, explicit constraints, tests or measurable results. Weak evidence: memorized definitions without application, unsupported claims or unsafe shortcuts. Adjust depth for seniority and actual project stack; avoid penalizing equivalent frameworks. Reference: https://react.dev/learn/managing-state"
+    },
+    {
+      "id": "c012",
+      "name": "HTML, CSS, responsive design and accessibility",
+      "weight": 4,
+      "comment": "Evaluate demonstrable proficiency in Semantic HTML, responsive layouts, keyboard support, WCAG and usability. Ask for precise explanations, a realistic implementation or debugging example, tradeoffs, failure modes and verification evidence. Strong evidence: accurate reasoning, secure and maintainable choices, explicit constraints, tests or measurable results. Weak evidence: memorized definitions without application, unsupported claims or unsafe shortcuts. Adjust depth for seniority and actual project stack; avoid penalizing equivalent frameworks. Reference: https://www.w3.org/WAI/WCAG22/quickref/"
+    },
+    {
+      "id": "c013",
+      "name": "Frontend-backend integration",
+      "weight": 5,
+      "comment": "Evaluate demonstrable proficiency in Contract alignment, HTTP clients, CORS, validation, serialization and resilient UX. Ask for precise explanations, a realistic implementation or debugging example, tradeoffs, failure modes and verification evidence. Strong evidence: accurate reasoning, secure and maintainable choices, explicit constraints, tests or measurable results. Weak evidence: memorized definitions without application, unsupported claims or unsafe shortcuts. Adjust depth for seniority and actual project stack; avoid penalizing equivalent frameworks. Reference: https://learn.microsoft.com/en-us/aspnet/core/web-api/?view=aspnetcore-10.0"
+    },
+    {
+      "id": "c014",
+      "name": "System architecture and tradeoffs",
+      "weight": 5,
+      "comment": "Evaluate demonstrable proficiency in Modularity, layered/clean architecture, DDD boundaries, monolith versus microservices. Ask for precise explanations, a realistic implementation or debugging example, tradeoffs, failure modes and verification evidence. Strong evidence: accurate reasoning, secure and maintainable choices, explicit constraints, tests or measurable results. Weak evidence: memorized definitions without application, unsupported claims or unsafe shortcuts. Adjust depth for seniority and actual project stack; avoid penalizing equivalent frameworks. Reference: https://learn.microsoft.com/en-us/dotnet/architecture/"
+    },
+    {
+      "id": "c015",
+      "name": "Distributed systems and messaging",
+      "weight": 4,
+      "comment": "Evaluate demonstrable proficiency in Queues, retries, outbox, idempotency, eventual consistency and failure modes. Ask for precise explanations, a realistic implementation or debugging example, tradeoffs, failure modes and verification evidence. Strong evidence: accurate reasoning, secure and maintainable choices, explicit constraints, tests or measurable results. Weak evidence: memorized definitions without application, unsupported claims or unsafe shortcuts. Adjust depth for seniority and actual project stack; avoid penalizing equivalent frameworks. Reference: https://learn.microsoft.com/en-us/azure/architecture/patterns/transactional-outbox"
+    },
+    {
+      "id": "c016",
+      "name": "Testing strategy and automation",
+      "weight": 5,
+      "comment": "Evaluate demonstrable proficiency in Unit, integration, contract, E2E, mocking, test data and CI quality. Ask for precise explanations, a realistic implementation or debugging example, tradeoffs, failure modes and verification evidence. Strong evidence: accurate reasoning, secure and maintainable choices, explicit constraints, tests or measurable results. Weak evidence: memorized definitions without application, unsupported claims or unsafe shortcuts. Adjust depth for seniority and actual project stack; avoid penalizing equivalent frameworks. Reference: https://learn.microsoft.com/en-us/aspnet/core/test/integration-tests?view=aspnetcore-10.0"
+    },
+    {
+      "id": "c017",
+      "name": "Debugging, profiling and performance",
+      "weight": 5,
+      "comment": "Evaluate demonstrable proficiency in Latency, allocations, GC, browser profiling, database bottlenecks and measurement. Ask for precise explanations, a realistic implementation or debugging example, tradeoffs, failure modes and verification evidence. Strong evidence: accurate reasoning, secure and maintainable choices, explicit constraints, tests or measurable results. Weak evidence: memorized definitions without application, unsupported claims or unsafe shortcuts. Adjust depth for seniority and actual project stack; avoid penalizing equivalent frameworks. Reference: https://learn.microsoft.com/en-us/dotnet/core/diagnostics/"
+    },
+    {
+      "id": "c018",
+      "name": "Caching, scalability and resilience",
+      "weight": 4,
+      "comment": "Evaluate demonstrable proficiency in Cache invalidation, CDN, rate limiting, timeouts, circuit breakers and capacity. Ask for precise explanations, a realistic implementation or debugging example, tradeoffs, failure modes and verification evidence. Strong evidence: accurate reasoning, secure and maintainable choices, explicit constraints, tests or measurable results. Weak evidence: memorized definitions without application, unsupported claims or unsafe shortcuts. Adjust depth for seniority and actual project stack; avoid penalizing equivalent frameworks. Reference: https://learn.microsoft.com/en-us/azure/architecture/patterns/cache-aside"
+    },
+    {
+      "id": "c019",
+      "name": "Cloud, containers and deployment",
+      "weight": 4,
+      "comment": "Evaluate demonstrable proficiency in Docker, environments, IaC, deployment strategies, secrets and runtime support. Ask for precise explanations, a realistic implementation or debugging example, tradeoffs, failure modes and verification evidence. Strong evidence: accurate reasoning, secure and maintainable choices, explicit constraints, tests or measurable results. Weak evidence: memorized definitions without application, unsupported claims or unsafe shortcuts. Adjust depth for seniority and actual project stack; avoid penalizing equivalent frameworks. Reference: https://learn.microsoft.com/en-us/dotnet/core/docker/introduction"
+    },
+    {
+      "id": "c020",
+      "name": "Observability and production operations",
+      "weight": 4,
+      "comment": "Evaluate demonstrable proficiency in Structured logs, traces, metrics, SLOs, incident response and runbooks. Ask for precise explanations, a realistic implementation or debugging example, tradeoffs, failure modes and verification evidence. Strong evidence: accurate reasoning, secure and maintainable choices, explicit constraints, tests or measurable results. Weak evidence: memorized definitions without application, unsupported claims or unsafe shortcuts. Adjust depth for seniority and actual project stack; avoid penalizing equivalent frameworks. Reference: https://learn.microsoft.com/en-us/dotnet/core/diagnostics/observability-with-otel"
+    },
+    {
+      "id": "c021",
+      "name": "Git, code review and engineering collaboration",
+      "weight": 4,
+      "comment": "Evaluate demonstrable proficiency in Branching, PR quality, review, communication, maintainability and conflict resolution. Ask for precise explanations, a realistic implementation or debugging example, tradeoffs, failure modes and verification evidence. Strong evidence: accurate reasoning, secure and maintainable choices, explicit constraints, tests or measurable results. Weak evidence: memorized definitions without application, unsupported claims or unsafe shortcuts. Adjust depth for seniority and actual project stack; avoid penalizing equivalent frameworks. Reference: https://docs.github.com/en/pull-requests/collaborating-with-pull-requests"
+    },
+    {
+      "id": "c022",
+      "name": "Requirements, business understanding and communication",
+      "weight": 4,
+      "comment": "Evaluate demonstrable proficiency in Discovery, acceptance criteria, estimation, stakeholder alignment and prioritization. Ask for precise explanations, a realistic implementation or debugging example, tradeoffs, failure modes and verification evidence. Strong evidence: accurate reasoning, secure and maintainable choices, explicit constraints, tests or measurable results. Weak evidence: memorized definitions without application, unsupported claims or unsafe shortcuts. Adjust depth for seniority and actual project stack; avoid penalizing equivalent frameworks. Reference: https://learn.microsoft.com/en-us/azure/devops/boards/backlogs/define-features-epics"
+    },
+    {
+      "id": "c023",
+      "name": "Practical coding and problem solving",
+      "weight": 5,
+      "comment": "Evaluate demonstrable proficiency in Readable implementation, algorithms, data structures, edge cases and reasoning. Ask for precise explanations, a realistic implementation or debugging example, tradeoffs, failure modes and verification evidence. Strong evidence: accurate reasoning, secure and maintainable choices, explicit constraints, tests or measurable results. Weak evidence: memorized definitions without application, unsupported claims or unsafe shortcuts. Adjust depth for seniority and actual project stack; avoid penalizing equivalent frameworks. Reference: https://learn.microsoft.com/en-us/dotnet/standard/collections/"
+    },
+    {
+      "id": "c024",
+      "name": "Data privacy, compliance and secure SDLC",
+      "weight": 4,
+      "comment": "Evaluate demonstrable proficiency in PII minimization, retention, supply-chain security, threat modeling and auditability. Ask for precise explanations, a realistic implementation or debugging example, tradeoffs, failure modes and verification evidence. Strong evidence: accurate reasoning, secure and maintainable choices, explicit constraints, tests or measurable results. Weak evidence: memorized definitions without application, unsupported claims or unsafe shortcuts. Adjust depth for seniority and actual project stack; avoid penalizing equivalent frameworks. Reference: https://learn.microsoft.com/en-us/aspnet/core/security/?view=aspnetcore-10.0"
+    },
+    {
+      "id": "c025",
+      "name": "Cost awareness and technology choices",
+      "weight": 3,
+      "comment": "Evaluate demonstrable proficiency in Cloud cost drivers, licensing, managed-service tradeoffs and build-versus-buy. Ask for precise explanations, a realistic implementation or debugging example, tradeoffs, failure modes and verification evidence. Strong evidence: accurate reasoning, secure and maintainable choices, explicit constraints, tests or measurable results. Weak evidence: memorized definitions without application, unsupported claims or unsafe shortcuts. Adjust depth for seniority and actual project stack; avoid penalizing equivalent frameworks. Reference: https://learn.microsoft.com/en-us/azure/architecture/framework/cost/overview"
+    }
+  ],
+  "questions": [
+    {
+      "id": "q001",
+      "criterionId": "c001",
+      "text": "Which statement best describes nullable reference types?",
+      "type": "single",
+      "choices": [
+        "They prevent all null values at runtime",
+        "They provide compile-time flow analysis and warnings",
+        "They convert references into value types"
+      ],
+      "modelAnswer": "Expected choice: They provide compile-time flow analysis and warnings. Annotations and flow analysis improve correctness but runtime nulls remain possible. Stronger responses select this choice and explain its assumptions and limits; the other choices are inaccurate or unsafe in the stated context. Evaluate reasoning rather than guessing. Reference: https://learn.microsoft.com/en-us/dotnet/csharp/nullable-references"
+    },
+    {
+      "id": "q002",
+      "criterionId": "c001",
+      "text": "Which practices improve C# API correctness?",
+      "type": "multiple",
+      "choices": [
+        "Use nullable annotations",
+        "Use meaningful exception types",
+        "Suppress every compiler warning",
+        "Use generics for type-safe reusable code"
+      ],
+      "modelAnswer": "Expected selections: Use nullable annotations; Use meaningful exception types; Use generics for type-safe reusable code. Do not blanket-suppress warnings. Credit a response that selects all appropriate practices without selecting unsafe or false alternatives, and explains when each practice applies. Partial selections indicate gaps; an unsafe selection should prompt follow-up. Reference: https://learn.microsoft.com/en-us/dotnet/csharp/nullable-references"
+    },
+    {
+      "id": "q003",
+      "criterionId": "c001",
+      "text": "Explain value types, reference types, records and equality semantics.",
+      "type": "text",
+      "choices": [],
+      "modelAnswer": "Example high-quality answer: Value types copy values by default; reference-type variables copy references. Records offer value-oriented equality by default, with record class versus record struct distinctions. Mutable reference members can still affect equality and immutability assumptions. Evaluate completeness, technical accuracy, concrete examples, and awareness of constraints, exceptions and tradeoffs; alternative correct approaches are acceptable. Reference: https://learn.microsoft.com/en-us/dotnet/csharp/nullable-references"
+    },
+    {
+      "id": "q004",
+      "criterionId": "c001",
+      "text": "Review a C# service with frequent NullReferenceException failures.",
+      "type": "text",
+      "choices": [],
+      "modelAnswer": "Example high-quality answer: Enable nullable analysis incrementally, model optional values explicitly, validate boundaries, eliminate unsafe dereferences, add targeted tests and monitor regressions. Look for a hypothesis-driven sequence, validation/tests, risk containment and practical operational considerations; allow different defensible solutions when assumptions differ. Reference: https://learn.microsoft.com/en-us/dotnet/csharp/nullable-references"
+    },
+    {
+      "id": "q005",
+      "criterionId": "c002",
+      "text": "Which approach generally reduces coupling between application logic and infrastructure?",
+      "type": "single",
+      "choices": [
+        "Depend on interfaces at boundaries",
+        "Instantiate database clients throughout domain logic",
+        "Use global mutable state"
+      ],
+      "modelAnswer": "Expected choice: Depend on interfaces at boundaries. Interfaces are useful at meaningful boundaries, not mandatory for every class. Stronger responses select this choice and explain its assumptions and limits; the other choices are inaccurate or unsafe in the stated context. Evaluate reasoning rather than guessing. Reference: https://learn.microsoft.com/en-us/dotnet/standard/modern-web-apps-azure-architecture/architectural-principles"
+    },
+    {
+      "id": "q006",
+      "criterionId": "c002",
+      "text": "Which changes typically improve maintainability?",
+      "type": "multiple",
+      "choices": [
+        "Separate domain rules from HTTP concerns",
+        "Prefer composition when appropriate",
+        "Create an interface for every private helper",
+        "Keep modules cohesive"
+      ],
+      "modelAnswer": "Expected selections: Separate domain rules from HTTP concerns; Prefer composition when appropriate; Keep modules cohesive. Avoid unnecessary abstraction. Credit a response that selects all appropriate practices without selecting unsafe or false alternatives, and explains when each practice applies. Partial selections indicate gaps; an unsafe selection should prompt follow-up. Reference: https://learn.microsoft.com/en-us/dotnet/standard/modern-web-apps-azure-architecture/architectural-principles"
+    },
+    {
+      "id": "q007",
+      "criterionId": "c002",
+      "text": "Explain SOLID with a concrete full-stack example.",
+      "type": "text",
+      "choices": [],
+      "modelAnswer": "Example high-quality answer: An order service owns business rules; a repository or gateway abstraction isolates persistence; small cohesive interfaces prevent unrelated clients depending on extra methods; dependency injection supplies implementations. Explain when a simple direct dependency is preferable. Evaluate completeness, technical accuracy, concrete examples, and awareness of constraints, exceptions and tradeoffs; alternative correct approaches are acceptable. Reference: https://learn.microsoft.com/en-us/dotnet/standard/modern-web-apps-azure-architecture/architectural-principles"
+    },
+    {
+      "id": "q008",
+      "criterionId": "c002",
+      "text": "Refactor a controller that handles validation, pricing, SQL and email.",
+      "type": "text",
+      "choices": [],
+      "modelAnswer": "Example high-quality answer: Move domain logic to a cohesive application service, persist via bounded abstraction, queue email after commit or via outbox, and retain thin HTTP mapping. Add characterization tests before refactoring. Look for a hypothesis-driven sequence, validation/tests, risk containment and practical operational considerations; allow different defensible solutions when assumptions differ. Reference: https://learn.microsoft.com/en-us/dotnet/standard/modern-web-apps-azure-architecture/architectural-principles"
+    },
+    {
+      "id": "q009",
+      "criterionId": "c003",
+      "text": "What is the preferred approach for asynchronous I/O in ASP.NET Core?",
+      "type": "single",
+      "choices": [
+        "Await naturally asynchronous APIs",
+        "Wrap every database call in Task.Run",
+        "Block using .Result"
+      ],
+      "modelAnswer": "Expected choice: Await naturally asynchronous APIs. Async improves I/O scalability but does not automatically accelerate CPU-bound work. Stronger responses select this choice and explain its assumptions and limits; the other choices are inaccurate or unsafe in the stated context. Evaluate reasoning rather than guessing. Reference: https://learn.microsoft.com/en-us/dotnet/csharp/asynchronous-programming/"
+    },
+    {
+      "id": "q010",
+      "criterionId": "c003",
+      "text": "Which are appropriate for robust asynchronous operations?",
+      "type": "multiple",
+      "choices": [
+        "Propagate CancellationToken",
+        "Avoid sync-over-async blocking",
+        "Assume async removes all race conditions",
+        "Bound parallelism for external services"
+      ],
+      "modelAnswer": "Expected selections: Propagate CancellationToken; Avoid sync-over-async blocking; Bound parallelism for external services. Concurrency safety still requires coordination. Credit a response that selects all appropriate practices without selecting unsafe or false alternatives, and explains when each practice applies. Partial selections indicate gaps; an unsafe selection should prompt follow-up. Reference: https://learn.microsoft.com/en-us/dotnet/csharp/asynchronous-programming/"
+    },
+    {
+      "id": "q011",
+      "criterionId": "c003",
+      "text": "Describe Task vs Thread and how to prevent async deadlocks or starvation.",
+      "type": "text",
+      "choices": [],
+      "modelAnswer": "Example high-quality answer: Task models an operation; a thread is an execution resource. Await nonblocking I/O, avoid .Wait/.Result, use cancellation, control concurrency, and protect shared state. UI synchronization contexts differ from typical ASP.NET Core requests. Evaluate completeness, technical accuracy, concrete examples, and awareness of constraints, exceptions and tradeoffs; alternative correct approaches are acceptable. Reference: https://learn.microsoft.com/en-us/dotnet/csharp/asynchronous-programming/"
+    },
+    {
+      "id": "q012",
+      "criterionId": "c003",
+      "text": "An endpoint becomes slow when 500 requests arrive simultaneously; diagnose it.",
+      "type": "text",
+      "choices": [],
+      "modelAnswer": "Example high-quality answer: Measure thread-pool queues, dependency latency and saturation; locate blocking calls, uncontrolled fan-out and connection pool exhaustion; use async I/O, timeouts, backpressure and load tests. Look for a hypothesis-driven sequence, validation/tests, risk containment and practical operational considerations; allow different defensible solutions when assumptions differ. Reference: https://learn.microsoft.com/en-us/dotnet/csharp/asynchronous-programming/"
+    },
+    {
+      "id": "q013",
+      "criterionId": "c004",
+      "text": "Which dependency injection lifetime normally creates one service instance per HTTP request scope?",
+      "type": "single",
+      "choices": [
+        "Singleton",
+        "Scoped",
+        "Transient"
+      ],
+      "modelAnswer": "Expected choice: Scoped. Scoped follows the created scope, usually a request, not necessarily all execution contexts. Stronger responses select this choice and explain its assumptions and limits; the other choices are inaccurate or unsafe in the stated context. Evaluate reasoning rather than guessing. Reference: https://learn.microsoft.com/en-us/aspnet/core/fundamentals/?view=aspnetcore-10.0"
+    },
+    {
+      "id": "q014",
+      "criterionId": "c004",
+      "text": "Which pipeline practices are sound?",
+      "type": "multiple",
+      "choices": [
+        "Use centralized exception handling",
+        "Keep singleton services free of captured scoped dependencies",
+        "Put authentication after authorization",
+        "Validate configuration at startup"
+      ],
+      "modelAnswer": "Expected selections: Use centralized exception handling; Keep singleton services free of captured scoped dependencies; Validate configuration at startup. Middleware ordering and scope lifetimes matter. Credit a response that selects all appropriate practices without selecting unsafe or false alternatives, and explains when each practice applies. Partial selections indicate gaps; an unsafe selection should prompt follow-up. Reference: https://learn.microsoft.com/en-us/aspnet/core/fundamentals/?view=aspnetcore-10.0"
+    },
+    {
+      "id": "q015",
+      "criterionId": "c004",
+      "text": "Walk through an ASP.NET Core HTTP request from entry to response.",
+      "type": "text",
+      "choices": [],
+      "modelAnswer": "Example high-quality answer: Describe hosting, middleware, routing, authentication, authorization, endpoint binding, validation, business logic, serialization and error handling; discuss ordering and correlation IDs. Evaluate completeness, technical accuracy, concrete examples, and awareness of constraints, exceptions and tradeoffs; alternative correct approaches are acceptable. Reference: https://learn.microsoft.com/en-us/aspnet/core/fundamentals/?view=aspnetcore-10.0"
+    },
+    {
+      "id": "q016",
+      "criterionId": "c004",
+      "text": "A singleton captures a scoped DbContext and intermittently fails.",
+      "type": "text",
+      "choices": [],
+      "modelAnswer": "Example high-quality answer: Identify captive dependency, change lifetime or create explicit scopes via IServiceScopeFactory where justified; DbContext is not thread-safe; add tests for concurrent requests. Look for a hypothesis-driven sequence, validation/tests, risk containment and practical operational considerations; allow different defensible solutions when assumptions differ. Reference: https://learn.microsoft.com/en-us/aspnet/core/fundamentals/?view=aspnetcore-10.0"
+    },
+    {
+      "id": "q017",
+      "criterionId": "c005",
+      "text": "Which HTTP method is defined to be idempotent by semantics?",
+      "type": "single",
+      "choices": [
+        "POST",
+        "PUT",
+        "PATCH always"
+      ],
+      "modelAnswer": "Expected choice: PUT. Idempotency concerns intended server state, not identical response codes; PATCH may or may not be idempotent. Stronger responses select this choice and explain its assumptions and limits; the other choices are inaccurate or unsafe in the stated context. Evaluate reasoning rather than guessing. Reference: https://learn.microsoft.com/en-us/aspnet/core/web-api/?view=aspnetcore-10.0"
+    },
+    {
+      "id": "q018",
+      "criterionId": "c005",
+      "text": "Which API practices improve reliability?",
+      "type": "multiple",
+      "choices": [
+        "Use appropriate HTTP status codes",
+        "Provide pagination for large collections",
+        "Return stack traces to clients",
+        "Document contracts with OpenAPI"
+      ],
+      "modelAnswer": "Expected selections: Use appropriate HTTP status codes; Provide pagination for large collections; Document contracts with OpenAPI. Never leak internal diagnostics. Credit a response that selects all appropriate practices without selecting unsafe or false alternatives, and explains when each practice applies. Partial selections indicate gaps; an unsafe selection should prompt follow-up. Reference: https://learn.microsoft.com/en-us/aspnet/core/web-api/?view=aspnetcore-10.0"
+    },
+    {
+      "id": "q019",
+      "criterionId": "c005",
+      "text": "Design a versioned order API including errors and concurrency behavior.",
+      "type": "text",
+      "choices": [],
+      "modelAnswer": "Example high-quality answer: Use resource-oriented routes, validated DTOs, 201 with Location for creation, 400/401/403/404/409 or 412 as appropriate, problem details, pagination, ETags or version tokens, idempotency keys for retryable creation, OpenAPI and backward compatibility. Evaluate completeness, technical accuracy, concrete examples, and awareness of constraints, exceptions and tradeoffs; alternative correct approaches are acceptable. Reference: https://learn.microsoft.com/en-us/aspnet/core/web-api/?view=aspnetcore-10.0"
+    },
+    {
+      "id": "q020",
+      "criterionId": "c005",
+      "text": "A mobile app retries a payment POST after a timeout.",
+      "type": "text",
+      "choices": [],
+      "modelAnswer": "Example high-quality answer: Use server-enforced idempotency keys with durable request/result association, unique constraints and safe replay; distinguish transport retries from business duplicate processing. Look for a hypothesis-driven sequence, validation/tests, risk containment and practical operational considerations; allow different defensible solutions when assumptions differ. Reference: https://learn.microsoft.com/en-us/aspnet/core/web-api/?view=aspnetcore-10.0"
+    },
+    {
+      "id": "q021",
+      "criterionId": "c006",
+      "text": "What is the purpose of authorization?",
+      "type": "single",
+      "choices": [
+        "Determine permitted actions and resources",
+        "Verify password ownership only",
+        "Encrypt the database"
+      ],
+      "modelAnswer": "Expected choice: Determine permitted actions and resources. Authentication identifies caller; authorization checks permissions for action and resource. Stronger responses select this choice and explain its assumptions and limits; the other choices are inaccurate or unsafe in the stated context. Evaluate reasoning rather than guessing. Reference: https://learn.microsoft.com/en-us/aspnet/core/security/?view=aspnetcore-10.0"
+    },
+    {
+      "id": "q022",
+      "criterionId": "c006",
+      "text": "Which are sound API identity practices?",
+      "type": "multiple",
+      "choices": [
+        "Validate token issuer and audience",
+        "Enforce object-level authorization",
+        "Store long-lived access tokens in localStorage by default",
+        "Use least-privilege scopes and roles"
+      ],
+      "modelAnswer": "Expected selections: Validate token issuer and audience; Enforce object-level authorization; Use least-privilege scopes and roles. Browser session design needs careful CSRF/XSS tradeoffs. Credit a response that selects all appropriate practices without selecting unsafe or false alternatives, and explains when each practice applies. Partial selections indicate gaps; an unsafe selection should prompt follow-up. Reference: https://learn.microsoft.com/en-us/aspnet/core/security/?view=aspnetcore-10.0"
+    },
+    {
+      "id": "q023",
+      "criterionId": "c006",
+      "text": "Compare cookie-based sessions with OAuth/OIDC bearer-token APIs.",
+      "type": "text",
+      "choices": [],
+      "modelAnswer": "Example high-quality answer: Discuss browser cookie HttpOnly/Secure/SameSite and CSRF protection, OIDC sign-in, OAuth delegated authorization, JWT signature/issuer/audience/expiry validation, key rotation, logout/revocation limits and resource authorization. Evaluate completeness, technical accuracy, concrete examples, and awareness of constraints, exceptions and tradeoffs; alternative correct approaches are acceptable. Reference: https://learn.microsoft.com/en-us/aspnet/core/security/?view=aspnetcore-10.0"
+    },
+    {
+      "id": "q024",
+      "criterionId": "c006",
+      "text": "A user changes /orders/123 to /orders/124 and sees another customer order.",
+      "type": "text",
+      "choices": [],
+      "modelAnswer": "Example high-quality answer: Recognize broken object-level authorization; enforce tenant/owner access in server-side policy/query for every object, deny by default, test cross-tenant access and audit exposure. Look for a hypothesis-driven sequence, validation/tests, risk containment and practical operational considerations; allow different defensible solutions when assumptions differ. Reference: https://learn.microsoft.com/en-us/aspnet/core/security/?view=aspnetcore-10.0"
+    },
+    {
+      "id": "q025",
+      "criterionId": "c007",
+      "text": "Which control best prevents SQL injection in ordinary parameterized queries?",
+      "type": "single",
+      "choices": [
+        "String concatenation with escaping",
+        "Parameterized queries",
+        "Client-side validation only"
+      ],
+      "modelAnswer": "Expected choice: Parameterized queries. Parameters separate data from SQL code; dynamic identifiers require allowlists. Stronger responses select this choice and explain its assumptions and limits; the other choices are inaccurate or unsafe in the stated context. Evaluate reasoning rather than guessing. Reference: https://api-security.owasp.org/editions/2023/en/0x11-t10/"
+    },
+    {
+      "id": "q026",
+      "criterionId": "c007",
+      "text": "Which controls reduce web attack surface?",
+      "type": "multiple",
+      "choices": [
+        "Output encode untrusted content",
+        "Validate authorization per object",
+        "Treat CORS as authentication",
+        "Store secrets outside source control"
+      ],
+      "modelAnswer": "Expected selections: Output encode untrusted content; Validate authorization per object; Store secrets outside source control. CORS is a browser policy, not access control. Credit a response that selects all appropriate practices without selecting unsafe or false alternatives, and explains when each practice applies. Partial selections indicate gaps; an unsafe selection should prompt follow-up. Reference: https://api-security.owasp.org/editions/2023/en/0x11-t10/"
+    },
+    {
+      "id": "q027",
+      "criterionId": "c007",
+      "text": "Explain XSS, CSRF, SSRF and their mitigations in a SPA plus .NET API.",
+      "type": "text",
+      "choices": [],
+      "modelAnswer": "Example high-quality answer: Use context-aware encoding, safe DOM APIs/CSP; CSRF tokens and SameSite for cookie-authenticated state changes; outbound URL allowlists, network egress controls and redirect restrictions for SSRF; validate inputs and authorize every request. Evaluate completeness, technical accuracy, concrete examples, and awareness of constraints, exceptions and tradeoffs; alternative correct approaches are acceptable. Reference: https://api-security.owasp.org/editions/2023/en/0x11-t10/"
+    },
+    {
+      "id": "q028",
+      "criterionId": "c007",
+      "text": "An API fetches an arbitrary user-provided URL for preview.",
+      "type": "text",
+      "choices": [],
+      "modelAnswer": "Example high-quality answer: Prevent SSRF via strict URL scheme/host allowlist, DNS/IP validation including redirect hops, egress restrictions, timeout/size caps, logging and negative tests; no single DNS check is sufficient. Look for a hypothesis-driven sequence, validation/tests, risk containment and practical operational considerations; allow different defensible solutions when assumptions differ. Reference: https://api-security.owasp.org/editions/2023/en/0x11-t10/"
+    },
+    {
+      "id": "q029",
+      "criterionId": "c008",
+      "text": "What usually makes a selective indexed lookup more efficient?",
+      "type": "single",
+      "choices": [
+        "Appropriate index and sargable predicate",
+        "SELECT * on every table",
+        "Wrapping indexed columns in functions"
+      ],
+      "modelAnswer": "Expected choice: Appropriate index and sargable predicate. Query planner, cardinality and workload determine actual benefit. Stronger responses select this choice and explain its assumptions and limits; the other choices are inaccurate or unsafe in the stated context. Evaluate reasoning rather than guessing. Reference: https://learn.microsoft.com/en-us/sql/relational-databases/sql-server-index-design-guide"
+    },
+    {
+      "id": "q030",
+      "criterionId": "c008",
+      "text": "Which practices support relational correctness?",
+      "type": "multiple",
+      "choices": [
+        "Use foreign keys and constraints",
+        "Review execution plans",
+        "Assume indexes have zero write cost",
+        "Choose transaction isolation deliberately"
+      ],
+      "modelAnswer": "Expected selections: Use foreign keys and constraints; Review execution plans; Choose transaction isolation deliberately. Indexes increase storage and write overhead. Credit a response that selects all appropriate practices without selecting unsafe or false alternatives, and explains when each practice applies. Partial selections indicate gaps; an unsafe selection should prompt follow-up. Reference: https://learn.microsoft.com/en-us/sql/relational-databases/sql-server-index-design-guide"
+    },
+    {
+      "id": "q031",
+      "criterionId": "c008",
+      "text": "Design a relational schema for orders, items and inventory.",
+      "type": "text",
+      "choices": [],
+      "modelAnswer": "Example high-quality answer: Normalize order headers/items, use PK/FK, appropriate unique constraints, decimal money representation, indexes on access paths, transaction boundaries and concurrency controls; explain reporting denormalization tradeoffs. Evaluate completeness, technical accuracy, concrete examples, and awareness of constraints, exceptions and tradeoffs; alternative correct approaches are acceptable. Reference: https://learn.microsoft.com/en-us/sql/relational-databases/sql-server-index-design-guide"
+    },
+    {
+      "id": "q032",
+      "criterionId": "c008",
+      "text": "A report query regresses from 200 ms to 20 seconds.",
+      "type": "text",
+      "choices": [],
+      "modelAnswer": "Example high-quality answer: Compare actual execution plans, row estimates, index/statistics changes, parameters, locks and data growth; fix query/index or projection and benchmark representative workloads. Look for a hypothesis-driven sequence, validation/tests, risk containment and practical operational considerations; allow different defensible solutions when assumptions differ. Reference: https://learn.microsoft.com/en-us/sql/relational-databases/sql-server-index-design-guide"
+    },
+    {
+      "id": "q033",
+      "criterionId": "c009",
+      "text": "What does AsNoTracking generally do?",
+      "type": "single",
+      "choices": [
+        "Disable change tracking for queried entities",
+        "Disable database transactions",
+        "Guarantee faster queries in all cases"
+      ],
+      "modelAnswer": "Expected choice: Disable change tracking for queried entities. Useful for read-only queries; performance depends on identity resolution and workload. Stronger responses select this choice and explain its assumptions and limits; the other choices are inaccurate or unsafe in the stated context. Evaluate reasoning rather than guessing. Reference: https://learn.microsoft.com/en-us/ef/core/saving/concurrency"
+    },
+    {
+      "id": "q034",
+      "criterionId": "c009",
+      "text": "Which EF Core techniques help?",
+      "type": "multiple",
+      "choices": [
+        "Project only required columns",
+        "Review generated SQL",
+        "Use Include indiscriminately",
+        "Use concurrency tokens for conflicting updates"
+      ],
+      "modelAnswer": "Expected selections: Project only required columns; Review generated SQL; Use concurrency tokens for conflicting updates. Avoid N+1 and oversized joins; split queries have tradeoffs. Credit a response that selects all appropriate practices without selecting unsafe or false alternatives, and explains when each practice applies. Partial selections indicate gaps; an unsafe selection should prompt follow-up. Reference: https://learn.microsoft.com/en-us/ef/core/saving/concurrency"
+    },
+    {
+      "id": "q035",
+      "criterionId": "c009",
+      "text": "Explain EF Core tracking, migrations, and optimistic concurrency.",
+      "type": "text",
+      "choices": [],
+      "modelAnswer": "Example high-quality answer: DbContext is a unit-of-work scoped component, tracking manages changes; migrations evolve schema with reviewed deployment steps; concurrency tokens detect conflicting writes and require explicit resolution/retry policy. Evaluate completeness, technical accuracy, concrete examples, and awareness of constraints, exceptions and tradeoffs; alternative correct approaches are acceptable. Reference: https://learn.microsoft.com/en-us/ef/core/saving/concurrency"
+    },
+    {
+      "id": "q036",
+      "criterionId": "c009",
+      "text": "Two operators update the same customer balance concurrently.",
+      "type": "text",
+      "choices": [],
+      "modelAnswer": "Example high-quality answer: Use transaction-safe domain operation, concurrency token or atomic SQL update, handle DbUpdateConcurrencyException, reload/merge/reject appropriately; financial operations may require stronger isolation and audit. Look for a hypothesis-driven sequence, validation/tests, risk containment and practical operational considerations; allow different defensible solutions when assumptions differ. Reference: https://learn.microsoft.com/en-us/ef/core/saving/concurrency"
+    },
+    {
+      "id": "q037",
+      "criterionId": "c010",
+      "text": "What does TypeScript type checking guarantee?",
+      "type": "single",
+      "choices": [
+        "Runtime validation of every JSON response",
+        "Static checks before execution, not runtime validation",
+        "No need for tests"
+      ],
+      "modelAnswer": "Expected choice: Static checks before execution, not runtime validation. External input still requires runtime validation. Stronger responses select this choice and explain its assumptions and limits; the other choices are inaccurate or unsafe in the stated context. Evaluate reasoning rather than guessing. Reference: https://www.typescriptlang.org/docs/handbook/2/narrowing.html"
+    },
+    {
+      "id": "q038",
+      "criterionId": "c010",
+      "text": "Which approaches improve browser code quality?",
+      "type": "multiple",
+      "choices": [
+        "Use async/await with error handling",
+        "Avoid mutating shared state unexpectedly",
+        "Assume TypeScript interfaces validate network payloads",
+        "Use explicit types for API contracts"
+      ],
+      "modelAnswer": "Expected selections: Use async/await with error handling; Avoid mutating shared state unexpectedly; Use explicit types for API contracts. Promises schedule continuation through the event loop; do not block the main thread. Credit a response that selects all appropriate practices without selecting unsafe or false alternatives, and explains when each practice applies. Partial selections indicate gaps; an unsafe selection should prompt follow-up. Reference: https://www.typescriptlang.org/docs/handbook/2/narrowing.html"
+    },
+    {
+      "id": "q039",
+      "criterionId": "c010",
+      "text": "Explain event loop, promises, closures and TypeScript narrowing.",
+      "type": "text",
+      "choices": [],
+      "modelAnswer": "Example high-quality answer: Explain call stack, tasks/microtasks, asynchronous callbacks, lexical capture, union types and narrowing; show safe fetch with abort and runtime response validation. Evaluate completeness, technical accuracy, concrete examples, and awareness of constraints, exceptions and tradeoffs; alternative correct approaches are acceptable. Reference: https://www.typescriptlang.org/docs/handbook/2/narrowing.html"
+    },
+    {
+      "id": "q040",
+      "criterionId": "c010",
+      "text": "A search input shows stale results when users type quickly.",
+      "type": "text",
+      "choices": [],
+      "modelAnswer": "Example high-quality answer: Debounce when appropriate, cancel prior requests with AbortController, use sequence guards, represent loading/error/empty states, and test race conditions. Look for a hypothesis-driven sequence, validation/tests, risk containment and practical operational considerations; allow different defensible solutions when assumptions differ. Reference: https://www.typescriptlang.org/docs/handbook/2/narrowing.html"
+    },
+    {
+      "id": "q041",
+      "criterionId": "c011",
+      "text": "Where should state shared by multiple components generally live?",
+      "type": "single",
+      "choices": [
+        "In an appropriate shared owner/store",
+        "In arbitrary DOM attributes",
+        "Duplicated unsynchronized in every component"
+      ],
+      "modelAnswer": "Expected choice: In an appropriate shared owner/store. Choose simplest state ownership matching application complexity. Stronger responses select this choice and explain its assumptions and limits; the other choices are inaccurate or unsafe in the stated context. Evaluate reasoning rather than guessing. Reference: https://react.dev/learn/managing-state"
+    },
+    {
+      "id": "q042",
+      "criterionId": "c011",
+      "text": "Which practices improve component architecture?",
+      "type": "multiple",
+      "choices": [
+        "Separate presentation from data access",
+        "Use stable list keys where applicable",
+        "Trigger network calls on every render unconditionally",
+        "Clean up subscriptions and effects"
+      ],
+      "modelAnswer": "Expected selections: Separate presentation from data access; Use stable list keys where applicable; Clean up subscriptions and effects. Framework-specific lifecycle details differ. Credit a response that selects all appropriate practices without selecting unsafe or false alternatives, and explains when each practice applies. Partial selections indicate gaps; an unsafe selection should prompt follow-up. Reference: https://react.dev/learn/managing-state"
+    },
+    {
+      "id": "q043",
+      "criterionId": "c011",
+      "text": "Describe a complex editable form using your strongest frontend framework.",
+      "type": "text",
+      "choices": [],
+      "modelAnswer": "Example high-quality answer: Cover schema-driven or explicit validation, controlled state, server validation errors, async save, optimistic UI tradeoffs, dirty-state handling, accessible feedback, and component tests. State the framework/version assumed. Evaluate completeness, technical accuracy, concrete examples, and awareness of constraints, exceptions and tradeoffs; alternative correct approaches are acceptable. Reference: https://react.dev/learn/managing-state"
+    },
+    {
+      "id": "q044",
+      "criterionId": "c011",
+      "text": "A dashboard rerenders excessively after every keystroke.",
+      "type": "text",
+      "choices": [],
+      "modelAnswer": "Example high-quality answer: Profile before optimizing, localize state, memoize only where beneficial, virtualize large lists, avoid unstable dependencies and excessive global state; test perceived latency. Look for a hypothesis-driven sequence, validation/tests, risk containment and practical operational considerations; allow different defensible solutions when assumptions differ. Reference: https://react.dev/learn/managing-state"
+    },
+    {
+      "id": "q045",
+      "criterionId": "c012",
+      "text": "Which control is most accessible for an action?",
+      "type": "single",
+      "choices": [
+        "A semantic button element",
+        "A clickable div without keyboard support",
+        "An image with no alternative text"
+      ],
+      "modelAnswer": "Expected choice: A semantic button element. Native controls supply keyboard and accessibility semantics. Stronger responses select this choice and explain its assumptions and limits; the other choices are inaccurate or unsafe in the stated context. Evaluate reasoning rather than guessing. Reference: https://www.w3.org/WAI/WCAG22/quickref/"
+    },
+    {
+      "id": "q046",
+      "criterionId": "c012",
+      "text": "Which practices support inclusive UI?",
+      "type": "multiple",
+      "choices": [
+        "Label inputs programmatically",
+        "Ensure keyboard focus visibility",
+        "Communicate errors with text",
+        "Use color alone for errors"
+      ],
+      "modelAnswer": "Expected selections: Label inputs programmatically; Ensure keyboard focus visibility; Communicate errors with text. Color alone is insufficient. Credit a response that selects all appropriate practices without selecting unsafe or false alternatives, and explains when each practice applies. Partial selections indicate gaps; an unsafe selection should prompt follow-up. Reference: https://www.w3.org/WAI/WCAG22/quickref/"
+    },
+    {
+      "id": "q047",
+      "criterionId": "c012",
+      "text": "Describe how to implement a responsive, accessible data-entry screen.",
+      "type": "text",
+      "choices": [],
+      "modelAnswer": "Example high-quality answer: Use semantic landmarks/labels, responsive CSS grid/flex, logical focus order, error summaries and field descriptions, contrast checks, keyboard testing and screen-reader smoke tests. Evaluate completeness, technical accuracy, concrete examples, and awareness of constraints, exceptions and tradeoffs; alternative correct approaches are acceptable. Reference: https://www.w3.org/WAI/WCAG22/quickref/"
+    },
+    {
+      "id": "q048",
+      "criterionId": "c012",
+      "text": "A modal cannot be closed with a keyboard.",
+      "type": "text",
+      "choices": [],
+      "modelAnswer": "Example high-quality answer: Use accessible dialog semantics, focus placement and restoration, Escape handling when appropriate, focus trapping for modal behavior and automated/manual keyboard tests. Look for a hypothesis-driven sequence, validation/tests, risk containment and practical operational considerations; allow different defensible solutions when assumptions differ. Reference: https://www.w3.org/WAI/WCAG22/quickref/"
+    },
+    {
+      "id": "q049",
+      "criterionId": "c013",
+      "text": "Which layer must enforce business authorization?",
+      "type": "single",
+      "choices": [
+        "Server API",
+        "Only hidden frontend buttons",
+        "Only client-side route guard"
+      ],
+      "modelAnswer": "Expected choice: Server API. UI checks improve experience but cannot enforce access. Stronger responses select this choice and explain its assumptions and limits; the other choices are inaccurate or unsafe in the stated context. Evaluate reasoning rather than guessing. Reference: https://learn.microsoft.com/en-us/aspnet/core/web-api/?view=aspnetcore-10.0"
+    },
+    {
+      "id": "q050",
+      "criterionId": "c013",
+      "text": "Which improve integration reliability?",
+      "type": "multiple",
+      "choices": [
+        "Use typed API contracts",
+        "Handle loading and error states",
+        "Trust all client input",
+        "Propagate correlation IDs"
+      ],
+      "modelAnswer": "Expected selections: Use typed API contracts; Handle loading and error states; Propagate correlation IDs. Contracts can drift; use contract tests. Credit a response that selects all appropriate practices without selecting unsafe or false alternatives, and explains when each practice applies. Partial selections indicate gaps; an unsafe selection should prompt follow-up. Reference: https://learn.microsoft.com/en-us/aspnet/core/web-api/?view=aspnetcore-10.0"
+    },
+    {
+      "id": "q051",
+      "criterionId": "c013",
+      "text": "Describe end-to-end flow for editing an order from SPA to database.",
+      "type": "text",
+      "choices": [],
+      "modelAnswer": "Example high-quality answer: Validate locally for UX, send authenticated request with DTO and concurrency token, authorize server-side, validate rules, commit transaction, return versioned DTO/problem details and update UI consistently. Evaluate completeness, technical accuracy, concrete examples, and awareness of constraints, exceptions and tradeoffs; alternative correct approaches are acceptable. Reference: https://learn.microsoft.com/en-us/aspnet/core/web-api/?view=aspnetcore-10.0"
+    },
+    {
+      "id": "q052",
+      "criterionId": "c013",
+      "text": "An API changed a field from number to string, breaking the UI.",
+      "type": "text",
+      "choices": [],
+      "modelAnswer": "Example high-quality answer: Introduce contract/schema checks in CI, version breaking changes, backward compatibility windows, runtime validation and monitoring of client errors. Look for a hypothesis-driven sequence, validation/tests, risk containment and practical operational considerations; allow different defensible solutions when assumptions differ. Reference: https://learn.microsoft.com/en-us/aspnet/core/web-api/?view=aspnetcore-10.0"
+    },
+    {
+      "id": "q053",
+      "criterionId": "c014",
+      "text": "Which factor best justifies splitting a monolith into services?",
+      "type": "single",
+      "choices": [
+        "Clear independently evolving business boundaries and operational need",
+        "Using a fashionable architecture",
+        "Having more than five controllers"
+      ],
+      "modelAnswer": "Expected choice: Clear independently evolving business boundaries and operational need. Distributed systems introduce network, consistency and deployment costs. Stronger responses select this choice and explain its assumptions and limits; the other choices are inaccurate or unsafe in the stated context. Evaluate reasoning rather than guessing. Reference: https://learn.microsoft.com/en-us/dotnet/architecture/"
+    },
+    {
+      "id": "q054",
+      "criterionId": "c014",
+      "text": "Which are sound architectural practices?",
+      "type": "multiple",
+      "choices": [
+        "Document tradeoffs and constraints",
+        "Separate domain rules from transport",
+        "Assume microservices always reduce complexity",
+        "Define module ownership and contracts"
+      ],
+      "modelAnswer": "Expected selections: Document tradeoffs and constraints; Separate domain rules from transport; Define module ownership and contracts. Avoid speculative complexity. Credit a response that selects all appropriate practices without selecting unsafe or false alternatives, and explains when each practice applies. Partial selections indicate gaps; an unsafe selection should prompt follow-up. Reference: https://learn.microsoft.com/en-us/dotnet/architecture/"
+    },
+    {
+      "id": "q055",
+      "criterionId": "c014",
+      "text": "Design a maintainable .NET full-stack system for a growing business.",
+      "type": "text",
+      "choices": [],
+      "modelAnswer": "Example high-quality answer: Start with requirements and quality attributes; propose modular boundaries, API contracts, database ownership, authentication, observability, testing and deployment; justify scaling and team ownership choices. Evaluate completeness, technical accuracy, concrete examples, and awareness of constraints, exceptions and tradeoffs; alternative correct approaches are acceptable. Reference: https://learn.microsoft.com/en-us/dotnet/architecture/"
+    },
+    {
+      "id": "q056",
+      "criterionId": "c014",
+      "text": "A team wants microservices to fix a slow SQL query.",
+      "type": "text",
+      "choices": [],
+      "modelAnswer": "Example high-quality answer: Challenge causal assumption; profile query first, assess domain boundaries, deployment autonomy, reliability and data consistency before accepting distributed complexity. Look for a hypothesis-driven sequence, validation/tests, risk containment and practical operational considerations; allow different defensible solutions when assumptions differ. Reference: https://learn.microsoft.com/en-us/dotnet/architecture/"
+    },
+    {
+      "id": "q057",
+      "criterionId": "c015",
+      "text": "What does at-least-once delivery imply for consumers?",
+      "type": "single",
+      "choices": [
+        "Messages may be delivered more than once",
+        "Messages can never be duplicated",
+        "Transactions span all services automatically"
+      ],
+      "modelAnswer": "Expected choice: Messages may be delivered more than once. Idempotent handlers and deduplication are usually required. Stronger responses select this choice and explain its assumptions and limits; the other choices are inaccurate or unsafe in the stated context. Evaluate reasoning rather than guessing. Reference: https://learn.microsoft.com/en-us/azure/architecture/patterns/transactional-outbox"
+    },
+    {
+      "id": "q058",
+      "criterionId": "c015",
+      "text": "Which practices reduce integration failures?",
+      "type": "multiple",
+      "choices": [
+        "Use bounded retries with jitter",
+        "Implement idempotent consumers",
+        "Assume exactly-once end-to-end delivery by default",
+        "Use outbox when DB changes and event publication must align"
+      ],
+      "modelAnswer": "Expected selections: Use bounded retries with jitter; Implement idempotent consumers; Use outbox when DB changes and event publication must align. Retries can amplify overload; dead-letter policy matters. Credit a response that selects all appropriate practices without selecting unsafe or false alternatives, and explains when each practice applies. Partial selections indicate gaps; an unsafe selection should prompt follow-up. Reference: https://learn.microsoft.com/en-us/azure/architecture/patterns/transactional-outbox"
+    },
+    {
+      "id": "q059",
+      "criterionId": "c015",
+      "text": "Explain outbox, sagas and eventual consistency with an order workflow.",
+      "type": "text",
+      "choices": [],
+      "modelAnswer": "Example high-quality answer: Persist order and outbox event atomically, publish asynchronously, handle duplicate messages, orchestrate or choreograph compensation for cross-service workflows, monitor stuck messages and communicate eventual states. Evaluate completeness, technical accuracy, concrete examples, and awareness of constraints, exceptions and tradeoffs; alternative correct approaches are acceptable. Reference: https://learn.microsoft.com/en-us/azure/architecture/patterns/transactional-outbox"
+    },
+    {
+      "id": "q060",
+      "criterionId": "c015",
+      "text": "A payment callback is received twice and an order ships twice.",
+      "type": "text",
+      "choices": [],
+      "modelAnswer": "Example high-quality answer: Deduplicate by provider event ID and business invariant, enforce unique constraints, make fulfillment transition atomic, log/audit retries and reconcile downstream side effects. Look for a hypothesis-driven sequence, validation/tests, risk containment and practical operational considerations; allow different defensible solutions when assumptions differ. Reference: https://learn.microsoft.com/en-us/azure/architecture/patterns/transactional-outbox"
+    },
+    {
+      "id": "q061",
+      "criterionId": "c016",
+      "text": "Which test most directly verifies API/database integration?",
+      "type": "single",
+      "choices": [
+        "Integration test using realistic dependencies",
+        "Pure mocked unit test",
+        "Snapshot of a CSS file"
+      ],
+      "modelAnswer": "Expected choice: Integration test using realistic dependencies. Use containers/test databases when feasible; avoid fragile shared state. Stronger responses select this choice and explain its assumptions and limits; the other choices are inaccurate or unsafe in the stated context. Evaluate reasoning rather than guessing. Reference: https://learn.microsoft.com/en-us/aspnet/core/test/integration-tests?view=aspnetcore-10.0"
+    },
+    {
+      "id": "q062",
+      "criterionId": "c016",
+      "text": "Which make tests trustworthy?",
+      "type": "multiple",
+      "choices": [
+        "Test boundary and failure cases",
+        "Keep tests deterministic",
+        "Mock every internal method",
+        "Run security-sensitive negative tests"
+      ],
+      "modelAnswer": "Expected selections: Test boundary and failure cases; Keep tests deterministic; Run security-sensitive negative tests. Mocks should isolate external dependencies, not hide integration defects. Credit a response that selects all appropriate practices without selecting unsafe or false alternatives, and explains when each practice applies. Partial selections indicate gaps; an unsafe selection should prompt follow-up. Reference: https://learn.microsoft.com/en-us/aspnet/core/test/integration-tests?view=aspnetcore-10.0"
+    },
+    {
+      "id": "q063",
+      "criterionId": "c016",
+      "text": "Propose a test pyramid for a .NET API and SPA.",
+      "type": "text",
+      "choices": [],
+      "modelAnswer": "Example high-quality answer: Use fast domain unit tests, API/database integration tests, contract tests, selected E2E user journeys, accessibility/security checks, representative data and CI gates. Coverage is a signal, not proof. Evaluate completeness, technical accuracy, concrete examples, and awareness of constraints, exceptions and tradeoffs; alternative correct approaches are acceptable. Reference: https://learn.microsoft.com/en-us/aspnet/core/test/integration-tests?view=aspnetcore-10.0"
+    },
+    {
+      "id": "q064",
+      "criterionId": "c016",
+      "text": "A production bug occurs only under concurrent updates.",
+      "type": "text",
+      "choices": [],
+      "modelAnswer": "Example high-quality answer: Reproduce with concurrent integration tests, assert invariants and conflict handling, instrument transaction timing, add regression tests and avoid timing-dependent sleeps. Look for a hypothesis-driven sequence, validation/tests, risk containment and practical operational considerations; allow different defensible solutions when assumptions differ. Reference: https://learn.microsoft.com/en-us/aspnet/core/test/integration-tests?view=aspnetcore-10.0"
+    },
+    {
+      "id": "q065",
+      "criterionId": "c017",
+      "text": "What should precede a performance optimization?",
+      "type": "single",
+      "choices": [
+        "Measure and identify bottleneck",
+        "Rewrite everything using async",
+        "Add caching everywhere"
+      ],
+      "modelAnswer": "Expected choice: Measure and identify bottleneck. Baseline and representative load are necessary to attribute improvements. Stronger responses select this choice and explain its assumptions and limits; the other choices are inaccurate or unsafe in the stated context. Evaluate reasoning rather than guessing. Reference: https://learn.microsoft.com/en-us/dotnet/core/diagnostics/"
+    },
+    {
+      "id": "q066",
+      "criterionId": "c017",
+      "text": "Which signals aid troubleshooting?",
+      "type": "multiple",
+      "choices": [
+        "Latency percentiles",
+        "CPU and allocation profiles",
+        "Distributed traces",
+        "Only average response time"
+      ],
+      "modelAnswer": "Expected selections: Latency percentiles; CPU and allocation profiles; Distributed traces. Averages conceal tail latency. Credit a response that selects all appropriate practices without selecting unsafe or false alternatives, and explains when each practice applies. Partial selections indicate gaps; an unsafe selection should prompt follow-up. Reference: https://learn.microsoft.com/en-us/dotnet/core/diagnostics/"
+    },
+    {
+      "id": "q067",
+      "criterionId": "c017",
+      "text": "Describe an evidence-driven approach to slow end-to-end page loads.",
+      "type": "text",
+      "choices": [],
+      "modelAnswer": "Example high-quality answer: Capture browser waterfall and Web Vitals, API traces, DB plans, p95/p99 latency and resource metrics; isolate bottleneck, change one variable, benchmark and monitor regression. Evaluate completeness, technical accuracy, concrete examples, and awareness of constraints, exceptions and tradeoffs; alternative correct approaches are acceptable. Reference: https://learn.microsoft.com/en-us/dotnet/core/diagnostics/"
+    },
+    {
+      "id": "q068",
+      "criterionId": "c017",
+      "text": "Memory rises after each deployment until process restarts.",
+      "type": "text",
+      "choices": [],
+      "modelAnswer": "Example high-quality answer: Inspect managed heap and GC, object retention, unbounded caches, event subscriptions, disposable resources and native allocations using dotnet diagnostics; validate fix under sustained load. Look for a hypothesis-driven sequence, validation/tests, risk containment and practical operational considerations; allow different defensible solutions when assumptions differ. Reference: https://learn.microsoft.com/en-us/dotnet/core/diagnostics/"
+    },
+    {
+      "id": "q069",
+      "criterionId": "c018",
+      "text": "Which is a primary risk of caching mutable data?",
+      "type": "single",
+      "choices": [
+        "Serving stale information",
+        "Automatic transaction isolation",
+        "Eliminating all database queries"
+      ],
+      "modelAnswer": "Expected choice: Serving stale information. Invalidation and consistency requirements drive cache design. Stronger responses select this choice and explain its assumptions and limits; the other choices are inaccurate or unsafe in the stated context. Evaluate reasoning rather than guessing. Reference: https://learn.microsoft.com/en-us/azure/architecture/patterns/cache-aside"
+    },
+    {
+      "id": "q070",
+      "criterionId": "c018",
+      "text": "Which are sensible resilience controls?",
+      "type": "multiple",
+      "choices": [
+        "Set dependency timeouts",
+        "Use rate limits where appropriate",
+        "Retry every 4xx forever",
+        "Measure cache hit rate and stale-data impact"
+      ],
+      "modelAnswer": "Expected selections: Set dependency timeouts; Use rate limits where appropriate; Measure cache hit rate and stale-data impact. Retries should target transient failures only. Credit a response that selects all appropriate practices without selecting unsafe or false alternatives, and explains when each practice applies. Partial selections indicate gaps; an unsafe selection should prompt follow-up. Reference: https://learn.microsoft.com/en-us/azure/architecture/patterns/cache-aside"
+    },
+    {
+      "id": "q071",
+      "criterionId": "c018",
+      "text": "Design scaling and caching for a read-heavy product catalog.",
+      "type": "text",
+      "choices": [],
+      "modelAnswer": "Example high-quality answer: Use measured caching at CDN/application layers, TTL and event-driven invalidation as needed, pagination, database indexes, horizontal scale and cache-stampede protection; explain consistency boundaries. Evaluate completeness, technical accuracy, concrete examples, and awareness of constraints, exceptions and tradeoffs; alternative correct approaches are acceptable. Reference: https://learn.microsoft.com/en-us/azure/architecture/patterns/cache-aside"
+    },
+    {
+      "id": "q072",
+      "criterionId": "c018",
+      "text": "A dependency begins returning 503 during a traffic spike.",
+      "type": "text",
+      "choices": [],
+      "modelAnswer": "Example high-quality answer: Use bounded exponential backoff/jitter, timeout budgets, circuit breakers, load shedding and graceful degradation; prevent retry storms and capture telemetry. Look for a hypothesis-driven sequence, validation/tests, risk containment and practical operational considerations; allow different defensible solutions when assumptions differ. Reference: https://learn.microsoft.com/en-us/azure/architecture/patterns/cache-aside"
+    },
+    {
+      "id": "q073",
+      "criterionId": "c019",
+      "text": "Which deployment practice reduces release risk?",
+      "type": "single",
+      "choices": [
+        "Automated repeatable pipeline with rollback",
+        "Manual edits to production servers",
+        "Storing credentials in Docker images"
+      ],
+      "modelAnswer": "Expected choice: Automated repeatable pipeline with rollback. Rollbacks may require forward-compatible database migrations. Stronger responses select this choice and explain its assumptions and limits; the other choices are inaccurate or unsafe in the stated context. Evaluate reasoning rather than guessing. Reference: https://learn.microsoft.com/en-us/dotnet/core/docker/introduction"
+    },
+    {
+      "id": "q074",
+      "criterionId": "c019",
+      "text": "Which are deployment hygiene practices?",
+      "type": "multiple",
+      "choices": [
+        "Use immutable versioned artifacts",
+        "Externalize secrets",
+        "Run containers as root by default",
+        "Add health checks and resource limits"
+      ],
+      "modelAnswer": "Expected selections: Use immutable versioned artifacts; Externalize secrets; Add health checks and resource limits. Health checks need to distinguish liveness and readiness. Credit a response that selects all appropriate practices without selecting unsafe or false alternatives, and explains when each practice applies. Partial selections indicate gaps; an unsafe selection should prompt follow-up. Reference: https://learn.microsoft.com/en-us/dotnet/core/docker/introduction"
+    },
+    {
+      "id": "q075",
+      "criterionId": "c019",
+      "text": "Describe CI/CD for an ASP.NET Core plus SPA application.",
+      "type": "text",
+      "choices": [],
+      "modelAnswer": "Example high-quality answer: Build/test/scan, produce versioned images/assets, deploy via IaC, configure secret store, stage migrations, smoke test, progressive rollout, monitor SLOs and provide rollback plan. Evaluate completeness, technical accuracy, concrete examples, and awareness of constraints, exceptions and tradeoffs; alternative correct approaches are acceptable. Reference: https://learn.microsoft.com/en-us/dotnet/core/docker/introduction"
+    },
+    {
+      "id": "q076",
+      "criterionId": "c019",
+      "text": "A deployment succeeds but users see errors for ten minutes.",
+      "type": "text",
+      "choices": [],
+      "modelAnswer": "Example high-quality answer: Check readiness, migration compatibility, stale CDN assets, config drift, telemetry and rollout gates; use canary/blue-green with safe rollback. Look for a hypothesis-driven sequence, validation/tests, risk containment and practical operational considerations; allow different defensible solutions when assumptions differ. Reference: https://learn.microsoft.com/en-us/dotnet/core/docker/introduction"
+    },
+    {
+      "id": "q077",
+      "criterionId": "c020",
+      "text": "Which telemetry helps follow one request across services?",
+      "type": "single",
+      "choices": [
+        "Distributed traces with correlation context",
+        "Only local console print statements",
+        "Only CPU temperature"
+      ],
+      "modelAnswer": "Expected choice: Distributed traces with correlation context. Trace propagation and privacy-aware attributes matter. Stronger responses select this choice and explain its assumptions and limits; the other choices are inaccurate or unsafe in the stated context. Evaluate reasoning rather than guessing. Reference: https://learn.microsoft.com/en-us/dotnet/core/diagnostics/observability-with-otel"
+    },
+    {
+      "id": "q078",
+      "criterionId": "c020",
+      "text": "Which are good operational practices?",
+      "type": "multiple",
+      "choices": [
+        "Use structured logs",
+        "Define actionable alerts",
+        "Log passwords for troubleshooting",
+        "Track service-level indicators"
+      ],
+      "modelAnswer": "Expected selections: Use structured logs; Define actionable alerts; Track service-level indicators. Avoid sensitive data in telemetry. Credit a response that selects all appropriate practices without selecting unsafe or false alternatives, and explains when each practice applies. Partial selections indicate gaps; an unsafe selection should prompt follow-up. Reference: https://learn.microsoft.com/en-us/dotnet/core/diagnostics/observability-with-otel"
+    },
+    {
+      "id": "q079",
+      "criterionId": "c020",
+      "text": "Explain an operational dashboard and incident response for a .NET service.",
+      "type": "text",
+      "choices": [],
+      "modelAnswer": "Example high-quality answer: Track request rate, errors, latency, saturation, dependencies and business events; correlate logs/traces, define SLO and error budget, alert on impact, document triage and post-incident follow-ups. Evaluate completeness, technical accuracy, concrete examples, and awareness of constraints, exceptions and tradeoffs; alternative correct approaches are acceptable. Reference: https://learn.microsoft.com/en-us/dotnet/core/diagnostics/observability-with-otel"
+    },
+    {
+      "id": "q080",
+      "criterionId": "c020",
+      "text": "A customer reports intermittent 500s with no obvious reproduction.",
+      "type": "text",
+      "choices": [],
+      "modelAnswer": "Example high-quality answer: Use correlation IDs, exception grouping, distributed traces and deployment timelines; inspect dependencies, create focused reproducer and add durable alert/runbook. Look for a hypothesis-driven sequence, validation/tests, risk containment and practical operational considerations; allow different defensible solutions when assumptions differ. Reference: https://learn.microsoft.com/en-us/dotnet/core/diagnostics/observability-with-otel"
+    },
+    {
+      "id": "q081",
+      "criterionId": "c021",
+      "text": "What is the primary purpose of a code review?",
+      "type": "single",
+      "choices": [
+        "Find defects and improve shared understanding",
+        "Assign blame for mistakes",
+        "Replace automated tests"
+      ],
+      "modelAnswer": "Expected choice: Find defects and improve shared understanding. Reviews also support design and knowledge sharing. Stronger responses select this choice and explain its assumptions and limits; the other choices are inaccurate or unsafe in the stated context. Evaluate reasoning rather than guessing. Reference: https://docs.github.com/en/pull-requests/collaborating-with-pull-requests"
+    },
+    {
+      "id": "q082",
+      "criterionId": "c021",
+      "text": "Which behaviors improve team delivery?",
+      "type": "multiple",
+      "choices": [
+        "Small focused pull requests",
+        "Explain tradeoffs in reviews",
+        "Commit secrets for reproducibility",
+        "Respond constructively to feedback"
+      ],
+      "modelAnswer": "Expected selections: Small focused pull requests; Explain tradeoffs in reviews; Respond constructively to feedback. Automation supplements human review. Credit a response that selects all appropriate practices without selecting unsafe or false alternatives, and explains when each practice applies. Partial selections indicate gaps; an unsafe selection should prompt follow-up. Reference: https://docs.github.com/en/pull-requests/collaborating-with-pull-requests"
+    },
+    {
+      "id": "q083",
+      "criterionId": "c021",
+      "text": "Describe how you review a risky authentication change.",
+      "type": "text",
+      "choices": [],
+      "modelAnswer": "Example high-quality answer: Check threat model, authorization boundaries, tests, backwards compatibility, secrets, logs, migration plan, rollback, documentation and request independent security review if warranted. Evaluate completeness, technical accuracy, concrete examples, and awareness of constraints, exceptions and tradeoffs; alternative correct approaches are acceptable. Reference: https://docs.github.com/en/pull-requests/collaborating-with-pull-requests"
+    },
+    {
+      "id": "q084",
+      "criterionId": "c021",
+      "text": "Two developers disagree on a major refactor near release.",
+      "type": "text",
+      "choices": [],
+      "modelAnswer": "Example high-quality answer: Clarify risks, evidence and deadline, prototype or benchmark alternatives, seek team decision, document tradeoffs and choose incremental safe change when justified. Look for a hypothesis-driven sequence, validation/tests, risk containment and practical operational considerations; allow different defensible solutions when assumptions differ. Reference: https://docs.github.com/en/pull-requests/collaborating-with-pull-requests"
+    },
+    {
+      "id": "q085",
+      "criterionId": "c022",
+      "text": "Which requirement is most testable?",
+      "type": "single",
+      "choices": [
+        "The checkout API rejects duplicate idempotency keys without duplicate charges",
+        "The app should be modern",
+        "The page should feel nice"
+      ],
+      "modelAnswer": "Expected choice: The checkout API rejects duplicate idempotency keys without duplicate charges. Observable acceptance criteria allow objective validation. Stronger responses select this choice and explain its assumptions and limits; the other choices are inaccurate or unsafe in the stated context. Evaluate reasoning rather than guessing. Reference: https://learn.microsoft.com/en-us/azure/devops/boards/backlogs/define-features-epics"
+    },
+    {
+      "id": "q086",
+      "criterionId": "c022",
+      "text": "Which discovery practices reduce rework?",
+      "type": "multiple",
+      "choices": [
+        "Clarify business rules and edge cases",
+        "Record nonfunctional constraints",
+        "Assume all stakeholders agree",
+        "Validate examples with users"
+      ],
+      "modelAnswer": "Expected selections: Clarify business rules and edge cases; Record nonfunctional constraints; Validate examples with users. Distinguish assumptions from confirmed requirements. Credit a response that selects all appropriate practices without selecting unsafe or false alternatives, and explains when each practice applies. Partial selections indicate gaps; an unsafe selection should prompt follow-up. Reference: https://learn.microsoft.com/en-us/azure/devops/boards/backlogs/define-features-epics"
+    },
+    {
+      "id": "q087",
+      "criterionId": "c022",
+      "text": "Turn an ambiguous request for a fast customer portal into acceptance criteria.",
+      "type": "text",
+      "choices": [],
+      "modelAnswer": "Example high-quality answer: Clarify user journeys, target p95 latency under stated load, accessibility, data privacy, uptime and measurable success; split stories and identify dependencies, uncertainties and acceptance tests. Evaluate completeness, technical accuracy, concrete examples, and awareness of constraints, exceptions and tradeoffs; alternative correct approaches are acceptable. Reference: https://learn.microsoft.com/en-us/azure/devops/boards/backlogs/define-features-epics"
+    },
+    {
+      "id": "q088",
+      "criterionId": "c022",
+      "text": "Product asks for a deadline before scope is known.",
+      "type": "text",
+      "choices": [],
+      "modelAnswer": "Example high-quality answer: Offer ranges with assumptions, identify unknowns and spikes, decompose deliverables, discuss scope/time/quality tradeoffs and update forecast with evidence. Look for a hypothesis-driven sequence, validation/tests, risk containment and practical operational considerations; allow different defensible solutions when assumptions differ. Reference: https://learn.microsoft.com/en-us/azure/devops/boards/backlogs/define-features-epics"
+    },
+    {
+      "id": "q089",
+      "criterionId": "c023",
+      "text": "For repeated exact-key lookup over many items, which structure is generally appropriate?",
+      "type": "single",
+      "choices": [
+        "Hash-based dictionary",
+        "Repeated full list scan only",
+        "Sorting after every lookup"
+      ],
+      "modelAnswer": "Expected choice: Hash-based dictionary. Expected O(1) lookup depends on hashing and collision behavior; memory tradeoff applies. Stronger responses select this choice and explain its assumptions and limits; the other choices are inaccurate or unsafe in the stated context. Evaluate reasoning rather than guessing. Reference: https://learn.microsoft.com/en-us/dotnet/standard/collections/"
+    },
+    {
+      "id": "q090",
+      "criterionId": "c023",
+      "text": "Which habits improve live coding quality?",
+      "type": "multiple",
+      "choices": [
+        "Clarify requirements and constraints",
+        "Test edge cases",
+        "Ignore time and space complexity",
+        "Explain design decisions"
+      ],
+      "modelAnswer": "Expected selections: Clarify requirements and constraints; Test edge cases; Explain design decisions. Correctness and clarity outweigh memorized tricks. Credit a response that selects all appropriate practices without selecting unsafe or false alternatives, and explains when each practice applies. Partial selections indicate gaps; an unsafe selection should prompt follow-up. Reference: https://learn.microsoft.com/en-us/dotnet/standard/collections/"
+    },
+    {
+      "id": "q091",
+      "criterionId": "c023",
+      "text": "Implement or outline a paginated filtered search endpoint and UI.",
+      "type": "text",
+      "choices": [],
+      "modelAnswer": "Example high-quality answer: Specify validation, parameterized/sargable query, deterministic sort with tie-breaker, keyset or offset pagination tradeoffs, DTO projection, cancellation, API contract, UI loading/errors and tests. Evaluate completeness, technical accuracy, concrete examples, and awareness of constraints, exceptions and tradeoffs; alternative correct approaches are acceptable. Reference: https://learn.microsoft.com/en-us/dotnet/standard/collections/"
+    },
+    {
+      "id": "q092",
+      "criterionId": "c023",
+      "text": "A candidate implementation passes happy path but fails on empty input and duplicates.",
+      "type": "text",
+      "choices": [],
+      "modelAnswer": "Example high-quality answer: State invariants, reproduce with minimal cases, fix algorithm, add boundary/property-based tests, analyze complexity and explain tradeoffs. Look for a hypothesis-driven sequence, validation/tests, risk containment and practical operational considerations; allow different defensible solutions when assumptions differ. Reference: https://learn.microsoft.com/en-us/dotnet/standard/collections/"
+    },
+    {
+      "id": "q093",
+      "criterionId": "c024",
+      "text": "Which practice best supports privacy by design?",
+      "type": "single",
+      "choices": [
+        "Collect only data needed for a stated purpose",
+        "Log full customer records by default",
+        "Keep all data indefinitely"
+      ],
+      "modelAnswer": "Expected choice: Collect only data needed for a stated purpose. Specific legal duties vary by jurisdiction and organization. Stronger responses select this choice and explain its assumptions and limits; the other choices are inaccurate or unsafe in the stated context. Evaluate reasoning rather than guessing. Reference: https://learn.microsoft.com/en-us/aspnet/core/security/?view=aspnetcore-10.0"
+    },
+    {
+      "id": "q094",
+      "criterionId": "c024",
+      "text": "Which controls strengthen secure development?",
+      "type": "multiple",
+      "choices": [
+        "Dependency vulnerability scanning",
+        "Threat modeling for sensitive flows",
+        "Least-privilege access",
+        "Disable audit trails for performance"
+      ],
+      "modelAnswer": "Expected selections: Dependency vulnerability scanning; Threat modeling for sensitive flows; Least-privilege access. Security controls require maintenance and validation. Credit a response that selects all appropriate practices without selecting unsafe or false alternatives, and explains when each practice applies. Partial selections indicate gaps; an unsafe selection should prompt follow-up. Reference: https://learn.microsoft.com/en-us/aspnet/core/security/?view=aspnetcore-10.0"
+    },
+    {
+      "id": "q095",
+      "criterionId": "c024",
+      "text": "Explain secure SDLC for a full-stack product handling personal data.",
+      "type": "text",
+      "choices": [],
+      "modelAnswer": "Example high-quality answer: Classify data, minimize collection, define retention/deletion, encrypt in transit/at rest, restrict access, scan dependencies/secrets, review threats, test security and document incident response; verify applicable law separately. Evaluate completeness, technical accuracy, concrete examples, and awareness of constraints, exceptions and tradeoffs; alternative correct approaches are acceptable. Reference: https://learn.microsoft.com/en-us/aspnet/core/security/?view=aspnetcore-10.0"
+    },
+    {
+      "id": "q096",
+      "criterionId": "c024",
+      "text": "A third-party package is reported vulnerable shortly before release.",
+      "type": "text",
+      "choices": [],
+      "modelAnswer": "Example high-quality answer: Assess exploitability and exposure, pin/upgrade safely, test compatibility, use compensating controls if needed, document risk and follow organizational incident/change processes. Look for a hypothesis-driven sequence, validation/tests, risk containment and practical operational considerations; allow different defensible solutions when assumptions differ. Reference: https://learn.microsoft.com/en-us/aspnet/core/security/?view=aspnetcore-10.0"
+    },
+    {
+      "id": "q097",
+      "criterionId": "c025",
+      "text": "Which is a responsible way to choose a hosting tier?",
+      "type": "single",
+      "choices": [
+        "Use measured workload and availability requirements",
+        "Always choose largest instance",
+        "Optimize only purchase price"
+      ],
+      "modelAnswer": "Expected choice: Use measured workload and availability requirements. Include operations, scaling, support and data-transfer costs. Stronger responses select this choice and explain its assumptions and limits; the other choices are inaccurate or unsafe in the stated context. Evaluate reasoning rather than guessing. Reference: https://learn.microsoft.com/en-us/azure/architecture/framework/cost/overview"
+    },
+    {
+      "id": "q098",
+      "criterionId": "c025",
+      "text": "Which should influence technology decisions?",
+      "type": "multiple",
+      "choices": [
+        "Team expertise and maintainability",
+        "Licensing and support lifecycle",
+        "Vendor lock-in and exit cost",
+        "Only benchmark peak throughput"
+      ],
+      "modelAnswer": "Expected selections: Team expertise and maintainability; Licensing and support lifecycle; Vendor lock-in and exit cost. Evaluate total cost and risk, not only performance. Credit a response that selects all appropriate practices without selecting unsafe or false alternatives, and explains when each practice applies. Partial selections indicate gaps; an unsafe selection should prompt follow-up. Reference: https://learn.microsoft.com/en-us/azure/architecture/framework/cost/overview"
+    },
+    {
+      "id": "q099",
+      "criterionId": "c025",
+      "text": "Explain build-versus-buy for identity, search or reporting capability.",
+      "type": "text",
+      "choices": [],
+      "modelAnswer": "Example high-quality answer: Compare functional fit, security/compliance, integration, licensing, support, operational burden, lock-in, time to market and exit plan; use documented assumptions and proof of concept where uncertain. Evaluate completeness, technical accuracy, concrete examples, and awareness of constraints, exceptions and tradeoffs; alternative correct approaches are acceptable. Reference: https://learn.microsoft.com/en-us/azure/architecture/framework/cost/overview"
+    },
+    {
+      "id": "q100",
+      "criterionId": "c025",
+      "text": "An architect proposes a costly managed cache with no baseline metrics.",
+      "type": "text",
+      "choices": [],
+      "modelAnswer": "Example high-quality answer: Request workload measurements, latency SLO, alternatives and TCO estimate; run limited pilot and include operational risks before procurement. Look for a hypothesis-driven sequence, validation/tests, risk containment and practical operational considerations; allow different defensible solutions when assumptions differ. Reference: https://learn.microsoft.com/en-us/azure/architecture/framework/cost/overview"
+    }
+  ],
+  "solutions": [],
+  "journalEntries": [
+    {
+      "id": "j001",
+      "datetime": "2026-12-03T18:00",
+      "type": "Evaluation Planning / Evaluation Objectives",
+      "notes": "Scope: structured interview for .NET full-stack developers across C#, ASP.NET Core, APIs, data, frontend, security, delivery and communication. Questions are prompts and model answers are guidance only; no candidate assessment is recorded.",
+      "relatedTo": [],
+      "relatedCriteria": [
+        "c001",
+        "c002",
+        "c003",
+        "c004",
+        "c005",
+        "c006",
+        "c007",
+        "c008",
+        "c009",
+        "c010",
+        "c011",
+        "c012",
+        "c013",
+        "c014",
+        "c015",
+        "c016",
+        "c017",
+        "c018",
+        "c019",
+        "c020",
+        "c021",
+        "c022",
+        "c023",
+        "c024",
+        "c025"
+      ]
+    },
+    {
+      "id": "j002",
+      "datetime": "2026-12-03T18:00",
+      "type": "Research Methodology",
+      "notes": "Use official Microsoft Learn, TypeScript/React documentation, W3C accessibility guidance and OWASP API Security Top 10 where applicable. References in model answers point to topical primary documentation; they are not proof of candidate competence.",
+      "relatedTo": [],
+      "relatedCriteria": [
+        "c001",
+        "c004",
+        "c006",
+        "c007",
+        "c009",
+        "c010",
+        "c011",
+        "c012"
+      ]
+    },
+    {
+      "id": "j003",
+      "datetime": "2026-12-03T18:00",
+      "type": "Assumptions and Constraints",
+      "notes": "Assume a modern ASP.NET Core API with SQL/EF Core and a JavaScript/TypeScript SPA or Blazor frontend. No exact frontend framework, seniority, industry, jurisdiction, or deployment platform has been specified; tailor questions accordingly.",
+      "relatedTo": [],
+      "relatedCriteria": [
+        "c004",
+        "c009",
+        "c011",
+        "c014",
+        "c020",
+        "c024"
+      ]
+    },
+    {
+      "id": "j004",
+      "datetime": "2026-12-03T18:00",
+      "type": "Evaluation Methodology",
+      "notes": "Use the same core questions and timebox for each interview, combine conceptual checks with practical scenarios, document observable evidence and ask consistent follow-ups. Avoid evaluating protected personal characteristics or unsupported impressions.",
+      "relatedTo": [],
+      "relatedCriteria": [
+        "c016",
+        "c021",
+        "c022",
+        "c023"
+      ]
+    },
+    {
+      "id": "j005",
+      "datetime": "2026-12-03T18:00",
+      "type": "Criteria and Weighting Decisions",
+      "notes": "Weights reflect suggested interview importance on a 0-5 scale, not candidate scores or normalized percentages. Core engineering, security, APIs, testing and problem solving receive higher emphasis; commercial/cost receives lower emphasis unless role demands otherwise.",
+      "relatedTo": [],
+      "relatedCriteria": [
+        "c001",
+        "c002",
+        "c003",
+        "c004",
+        "c005",
+        "c006",
+        "c007",
+        "c008",
+        "c009",
+        "c010",
+        "c011",
+        "c012",
+        "c013",
+        "c014",
+        "c015",
+        "c016",
+        "c017",
+        "c018",
+        "c019",
+        "c020",
+        "c021",
+        "c022",
+        "c023",
+        "c024",
+        "c025"
+      ]
+    },
+    {
+      "id": "j006",
+      "datetime": "2026-12-03T18:00",
+      "type": "Risks and Limitations",
+      "notes": "Breadth may exceed one interview; choose a balanced subset. Multiple-choice answers can overstate competence; validate through code, design discussion and real examples. Documentation evolves and should be checked against the deployed runtime.",
+      "relatedTo": [],
+      "relatedCriteria": [
+        "c001",
+        "c004",
+        "c007",
+        "c016",
+        "c023"
+      ]
+    },
+    {
+      "id": "j007",
+      "datetime": "2026-12-03T18:00",
+      "type": "Research Gaps",
+      "notes": "Role-specific frontend framework, .NET support baseline, cloud provider, seniority, regulated-data requirements, expected coding exercise duration and company architecture are not supplied. Confirm before finalizing interview sequence.",
+      "relatedTo": [],
+      "relatedCriteria": [
+        "c011",
+        "c014",
+        "c019",
+        "c024",
+        "c025"
+      ]
+    },
+    {
+      "id": "j008",
+      "datetime": "2026-12-03T18:00",
+      "type": "Follow-up Actions",
+      "notes": "Confirm role requirements and seniority; choose mandatory questions and practical exercise; calibrate interviewer expectations with sample responses; review references before use; document accessibility accommodations and consistent interview timing.",
+      "relatedTo": [],
+      "relatedCriteria": [
+        "c012",
+        "c016",
+        "c022",
+        "c023"
+      ]
+    },
+    {
+      "id": "j009",
+      "datetime": "2026-12-03T18:00",
+      "type": "Interview Design / Evidence Collection",
+      "notes": "For each selected question, capture specific explanation, design artifact, code or troubleshooting evidence. Distinguish correctness, depth, tradeoff awareness and clarity; leave actual answers and option comparisons outside this seed framework.",
+      "relatedTo": [],
+      "relatedCriteria": [
+        "c002",
+        "c015",
+        "c017",
+        "c023"
+      ]
+    },
+    {
+      "id": "j010",
+      "datetime": "2026-12-03T18:00",
+      "type": "Security Review / Follow-up",
+      "notes": "Validate that interview scenarios include object-level authorization, input handling, token validation, secret protection and privacy-by-design. Escalate role-specific regulatory obligations for separate legal/security review.",
+      "relatedTo": [],
+      "relatedCriteria": [
+        "c006",
+        "c007",
+        "c024"
+      ]
+    }
+  ],
+  "nextId": 101
+}
