@@ -1,0 +1,1109 @@
+{
+  "format": "universal-evaluation",
+  "version": 3,
+  "title": "AIOps Solutions Evaluation",
+  "context": "Evaluation framework for AIOps (Artificial Intelligence for IT Operations) solutions. Objective: compare AIOps platforms on their ability to ingest cross-domain telemetry and events, model topology, correlate events into actionable incidents, detect anomalies, identify probable root causes, augment or automate remediation, and deliver measurable operational outcomes, while meeting security, data residency (e.g., Saudi PDPL, NCA ECC where applicable), AI governance and commercial requirements. Methodology: evidence-based scoring using official documentation, structured RFI responses, a PoC using the organisation's own historical data (including replay of incidents with known root causes), reference checks and 3-5 year TCO modelling. Assumptions: weights are draft pending stakeholder validation; vendor claims are treated as unverified until evidenced; no options have been added or scored.",
+  "rankingSummaryNotes": "",
+  "criteria": [
+    {
+      "id": "c001",
+      "name": "Data Ingestion & Telemetry Coverage",
+      "weight": 5,
+      "comment": "Assess breadth and depth of operational data the solution can ingest: metrics, events, logs, traces, alerts from existing monitoring tools, topology/CMDB data, change records and tickets. Verify native connectors for the organisation's actual estate (on-premises, virtualization, network, storage, mainframe if any, public cloud, Kubernetes, SaaS), support for open standards such as OpenTelemetry, ingestion latency, and data normalization/enrichment. Cross-domain ingestion is a defining AIOps characteristic (Gartner 2024). Evidence: connector catalogue, architecture documents, PoC ingestion of the organisation's own data. Weak scores apply when key domains require custom development or when the platform only analyses data from the vendor's own monitoring agents."
+    },
+    {
+      "id": "c002",
+      "name": "Topology Discovery & Service Dependency Mapping",
+      "weight": 5,
+      "comment": "Evaluate how the solution builds and maintains a model of infrastructure, applications and business services, including dependencies. Topology generation is one of the defining AIOps platform characteristics (Gartner 2024) and drives correlation and impact analysis. Assess automatic discovery, use of traces/flows/CMDB, real-time updates for dynamic environments (Kubernetes, autoscaling), mapping to business services, and topology accuracy. Evidence: discovery documentation, PoC map of a representative business service compared with known architecture."
+    },
+    {
+      "id": "c003",
+      "name": "Event Correlation & Noise Reduction",
+      "weight": 5,
+      "comment": "Assess the ability to group related alerts/events into actionable incidents and reduce alert noise. Gartner notes AIOps platforms use temporal and topological relationships to recognize that disparate events are a single issue with downstream effects. Evaluate correlation methods (time, topology, text/pattern similarity, ML clustering), deduplication, suppression, maintenance-window awareness, transparency of why events were grouped, and measured compression ratios on the organisation's own historical data. Vendor-quoted noise-reduction percentages must be validated in a PoC because they depend heavily on source data."
+    },
+    {
+      "id": "c004",
+      "name": "Anomaly Detection & Predictive Analytics",
+      "weight": 5,
+      "comment": "Evaluate ML-based baselining, anomaly detection on metrics/logs, seasonality handling, forecasting (capacity, saturation, SLO burn) and predictive incident detection. Assess model types, training data requirements, cold-start behaviour, false-positive rates, tunability and how anomalies feed into incidents. Evidence must come from tests on the organisation's data; precision and recall claims without context are not sufficient."
+    },
+    {
+      "id": "c005",
+      "name": "Root Cause Analysis & Probable Cause Identification",
+      "weight": 5,
+      "comment": "Assess the ability to identify probable root cause and accelerate diagnosis (MTTR reduction). Evaluate causal/topology-aware analysis, change correlation, log/trace evidence linking, ranking of probable causes with confidence, similar-incident retrieval, and accuracy measured against historical post-incident reviews. RCA output should be evidence-backed and reviewable by engineers."
+    },
+    {
+      "id": "c006",
+      "name": "Automated Remediation & Runbook Automation",
+      "weight": 4,
+      "comment": "Assess the capability to recommend and execute remediation: runbook automation, integration with automation tools (e.g., Ansible, scripts, cloud functions), approval workflows, guardrails, rollback, and closed-loop verification. Remediation augmentation is a defining AIOps characteristic (Gartner 2024). Weigh safety controls as heavily as automation breadth; automated actions in production require change governance and audit trails. Toil reduction is a key benefit (Google SRE)."
+    },
+    {
+      "id": "c007",
+      "name": "Generative AI & Agentic Operations Capabilities",
+      "weight": 4,
+      "comment": "Evaluate generative AI assistants and AI agents used for incident summaries, natural-language querying, runbook generation, post-incident report drafting and autonomous investigation. Assess grounding in the organisation's operational data, hallucination controls, model hosting location, data usage for training, Arabic/English language support if required, prompt-injection protections, permissions inheritance and human approval for actions. Generative features evolve quickly; verify GA status and regional availability. Reference OWASP LLM Top 10 and NIST AI RMF for risk review."
+    },
+    {
+      "id": "c008",
+      "name": "ITSM, Collaboration & Toolchain Integration",
+      "weight": 5,
+      "comment": "Assess bidirectional integration with ITSM (incident, problem, change, CMDB), on-call/paging, collaboration (Microsoft Teams, Slack), CI/CD, observability and security tools. Evaluate out-of-the-box versus custom integrations, bidirectional status sync, API completeness (REST/webhooks/streaming), and alignment with ITIL processes. AIOps value is realized only when insights flow into operational workflows."
+    },
+    {
+      "id": "c009",
+      "name": "AI/ML Transparency, Explainability & Model Governance",
+      "weight": 4,
+      "comment": "Evaluate trustworthiness of AI functions: explainability of correlations/anomalies/RCA, model lifecycle management, drift monitoring, ability to tune or disable models, bias and error reporting, documentation (model cards), and alignment with AI governance frameworks such as NIST AI RMF and ISO/IEC 42001. Also consider applicable AI regulations (e.g., EU AI Act where relevant to the organisation, SDAIA guidance in KSA)."
+    },
+    {
+      "id": "c010",
+      "name": "Scalability, Performance & Data Retention",
+      "weight": 4,
+      "comment": "Assess ability to handle current and projected event/telemetry volumes, number of monitored entities, concurrent users, query performance, and data retention tiers. Evaluate horizontal scaling, published sizing guides, multi-tenancy, and cost/performance trade-offs of retention. Evidence: reference architectures, sizing documents, load tests at expected peak plus growth headroom."
+    },
+    {
+      "id": "c011",
+      "name": "Deployment Model, Data Residency & Sovereignty",
+      "weight": 5,
+      "comment": "Assess deployment options (SaaS, in-country SaaS, customer-managed cloud, on-premises, air-gapped, hybrid collectors), data residency guarantees, cross-border data flows (including support and telemetry back to vendor), and feature parity across deployment models. For Saudi entities, consider PDPL cross-border transfer rules and NCA requirements (e.g., ECC and, where applicable, cloud cybersecurity controls) as well as sector regulators. Feature gaps in on-premises or sovereign editions are common and must be verified."
+    },
+    {
+      "id": "c012",
+      "name": "Security & Access Control",
+      "weight": 5,
+      "comment": "Evaluate the platform's own security: identity integration (SAML/OIDC, Entra ID), MFA, RBAC/ABAC granularity, data segregation, encryption in transit/at rest with customer-managed keys, secrets management for automation credentials, privileged access, vulnerability management, secure SDLC, penetration testing, and security logging to SIEM. AIOps platforms aggregate sensitive operational data and often hold privileged automation credentials, making them high-value targets."
+    },
+    {
+      "id": "c013",
+      "name": "Regulatory Compliance, Certifications & Privacy",
+      "weight": 5,
+      "comment": "Assess vendor certifications and the solution's ability to support the organisation's compliance obligations: ISO/IEC 27001, SOC 2 Type II, CSA STAR, national requirements such as NCA ECC and Saudi PDPL, sector regulators, and AI-related regulation where applicable. Evaluate personal data handling in logs/tickets (masking, redaction), data subject request support, retention/deletion, and audit evidence availability. Certifications must cover the specific product and hosting region in scope."
+    },
+    {
+      "id": "c014",
+      "name": "Platform Resilience & Availability",
+      "weight": 4,
+      "comment": "The AIOps platform must remain available during major incidents, when it is needed most. Assess SLA, high availability architecture, multi-zone/multi-region options, disaster recovery (RTO/RPO), behaviour when collectors lose connectivity (buffering), independence from monitored infrastructure, status page transparency and historical uptime. Self-hosted deployments shift resilience responsibility to the customer."
+    },
+    {
+      "id": "c015",
+      "name": "Usability, Visualization & Operator Experience",
+      "weight": 3,
+      "comment": "Assess ease of use for NOC operators, SREs, service owners and executives: incident views, unified timelines, topology visualization, dashboards, search/query language, role-based views, mobile access, accessibility and localization (including Arabic UI if required). Evaluate with real users during PoC using defined tasks and measure task completion time."
+    },
+    {
+      "id": "c016",
+      "name": "Openness, Extensibility & Vendor Lock-in",
+      "weight": 3,
+      "comment": "Assess the ability to extend and exit: open standards (OpenTelemetry), custom integrations/SDKs, custom ML models or bring-your-own-model, data export in open formats, query language portability, marketplace ecosystem, and contractual exit provisions (data return, deletion certification). Lower lock-in reduces long-term commercial and technical risk."
+    },
+    {
+      "id": "c017",
+      "name": "Implementation Effort & Time-to-Value",
+      "weight": 4,
+      "comment": "Assess implementation complexity, prerequisites (CMDB quality, tagging, instrumentation), required professional services, availability of certified local partners, phased rollout approach, and realistic time to first measurable value. Gartner observes that observability investments created data overload and siloed dashboards; AIOps value depends on data readiness, so assess organisational readiness alongside vendor capability."
+    },
+    {
+      "id": "c018",
+      "name": "Total Cost of Ownership & Licensing Model",
+      "weight": 5,
+      "comment": "Evaluate licensing metrics (per host, per entity, per event volume, per GB ingested, per user, consumption credits), predictability of costs as data grows, add-on charges (GenAI, automation, retention, connectors), infrastructure costs for self-hosted, implementation and services, training, internal FTE effort, and multi-year price protection. Model 3- to 5-year TCO under baseline and growth scenarios. Apply FinOps practices to consumption-based pricing."
+    },
+    {
+      "id": "c019",
+      "name": "Vendor Viability, Support & Local Presence",
+      "weight": 4,
+      "comment": "Assess vendor financial stability, product roadmap credibility, market presence, customer base in similar industries/regions, support model (24x7, severity SLAs, local language/timezone), local entity and presence in KSA/region, partner ecosystem and community. Analyst research may be used as input but should not substitute for direct verification and reference calls."
+    },
+    {
+      "id": "c020",
+      "name": "Business Outcomes, KPIs & Value Reporting",
+      "weight": 4,
+      "comment": "Assess the ability to measure and report AIOps outcomes: MTTD, MTTA, MTTR, incident volume, noise reduction, automation rate, toil hours saved, SLO attainment, availability and avoided outages. Evaluate built-in analytics, baselining against pre-implementation metrics, and executive reporting. Outcome measurement is required to justify investment and guide tuning."
+    },
+    {
+      "id": "c021",
+      "name": "Change Intelligence & Deployment Risk Awareness",
+      "weight": 3,
+      "comment": "Assess how the solution uses change and deployment data: correlating incidents with recent changes, change risk scoring, deployment verification (canary/health analysis), and feedback to change advisory processes. Many incidents are change-induced, so change awareness strongly influences RCA quality and prevention."
+    }
+  ],
+  "questions": [
+    {
+      "id": "q001",
+      "criterionId": "c001",
+      "text": "Which telemetry and operational data types can the solution ingest natively?",
+      "type": "multiple",
+      "choices": [
+        "Metrics",
+        "Logs",
+        "Distributed traces",
+        "Events/alerts from third-party monitoring tools",
+        "Topology / CMDB data",
+        "Change and deployment records",
+        "ITSM incident and problem tickets",
+        "Network flow / SNMP / streaming telemetry",
+        "Real user / synthetic monitoring data"
+      ],
+      "modelAnswer": "Stronger solutions ingest all signal types natively, because correlation and root-cause quality depend on joining alerts with topology, changes and tickets. Metrics, events from third-party tools, topology/CMDB and change records are the minimum for a credible cross-domain AIOps platform; missing change records or topology is a significant weakness for RCA. Logs and traces add diagnostic depth. Treat 'supported via custom API only' as partial. Verify against the official connector catalogue and in a PoC using real data, not demo datasets. References: Gartner, Solution Criteria for AIOps Platforms (2024) - defines AIOps platforms by cross-domain event ingestion, topology generation, event correlation, incident identification and remediation augmentation: https://www.gartner.com/en/documents/5398763"
+    },
+    {
+      "id": "q002",
+      "criterionId": "c001",
+      "text": "Does the solution natively support OpenTelemetry (OTLP) ingestion and semantic conventions?",
+      "type": "single",
+      "choices": [
+        "Yes - native OTLP ingestion for metrics, logs and traces with semantic-convention awareness",
+        "Partially - some signals or via collector/exporter only",
+        "No"
+      ],
+      "modelAnswer": "The first choice is strongest: native OTLP and use of OpenTelemetry semantic conventions (e.g., service.name, resource attributes) reduce vendor lock-in and enable consistent cross-tool correlation. 'Partially' is acceptable if a documented, supported OpenTelemetry Collector path exists. 'No' increases instrumentation lock-in and future migration cost. Confirm which signals are GA versus preview in official documentation. References: OpenTelemetry Semantic Conventions: https://opentelemetry.io/docs/specs/semconv/ | OpenTelemetry Semantic Conventions concepts: https://opentelemetry.io/docs/concepts/semantic-conventions/"
+    },
+    {
+      "id": "q003",
+      "criterionId": "c001",
+      "text": "Which deployment domains in our estate are covered by out-of-the-box connectors?",
+      "type": "multiple",
+      "choices": [
+        "On-premises servers (Windows/Linux)",
+        "Virtualization platforms",
+        "Kubernetes / containers",
+        "Public cloud (AWS/Azure/GCP/Oracle)",
+        "Local sovereign cloud providers",
+        "Network devices",
+        "Storage and backup",
+        "Databases and middleware",
+        "Mainframe / legacy platforms",
+        "SaaS applications"
+      ],
+      "modelAnswer": "Score by coverage of domains that actually exist in the organisation's estate, not by total connector count. Each uncovered critical domain should lower the score because it creates blind spots in correlation and RCA. Out-of-the-box connectors that are vendor-supported and maintained are stronger than community or professional-services-built integrations. Confirm connector versions and support status; local sovereign cloud coverage may require explicit vendor confirmation."
+    },
+    {
+      "id": "q004",
+      "criterionId": "c001",
+      "text": "Describe the ingestion pipeline, including normalization, enrichment, deduplication, buffering and typical end-to-end latency.",
+      "type": "text",
+      "choices": [],
+      "modelAnswer": "A high-quality answer describes the full pipeline: collection (agents, agentless, APIs, streaming), normalization to a common event/data model, enrichment with topology/CMDB/ownership tags, deduplication at source, back-pressure and buffering behaviour during spikes, and measured end-to-end latency (event received to correlated incident). Example of a strong answer: 'Events arrive via Kafka and REST; normalized to a common schema; enriched with CMDB service ownership; deduplicated on fingerprint; buffered with disk-backed queues; p95 ingest-to-incident latency under 60 seconds at 50k events/min in reference tests.' Latency claims should be tied to stated volumes and verified in PoC."
+    },
+    {
+      "id": "q005",
+      "criterionId": "c002",
+      "text": "How is topology and service dependency information obtained?",
+      "type": "multiple",
+      "choices": [
+        "Automatic discovery (agent or agentless)",
+        "Derived from distributed traces",
+        "Derived from network flows",
+        "Imported from CMDB",
+        "Derived from cloud/Kubernetes APIs",
+        "Manually modelled only"
+      ],
+      "modelAnswer": "Strong solutions combine several sources (discovery, traces, cloud/Kubernetes APIs and CMDB) and reconcile them. 'Manually modelled only' is a weak outcome because topology quickly becomes stale in dynamic environments. CMDB import alone is only as good as CMDB data quality. Ask how conflicts between sources are resolved. References: Gartner, Solution Criteria for AIOps Platforms (2024) - defines AIOps platforms by cross-domain event ingestion, topology generation, event correlation, incident identification and remediation augmentation: https://www.gartner.com/en/documents/5398763"
+    },
+    {
+      "id": "q006",
+      "criterionId": "c002",
+      "text": "How quickly does the topology model reflect infrastructure changes such as pod rescheduling or autoscaling?",
+      "type": "single",
+      "choices": [
+        "Near real time (seconds to a few minutes)",
+        "Periodic (hourly or less frequently)",
+        "Only on manual refresh or scheduled CMDB sync",
+        "Not documented"
+      ],
+      "modelAnswer": "Near-real-time updates are strongest for cloud-native and containerized estates; stale topology causes incorrect correlation and misleading RCA. Periodic updates may be acceptable for mostly static on-premises estates. 'Not documented' should be treated as a risk requiring PoC verification."
+    },
+    {
+      "id": "q007",
+      "criterionId": "c002",
+      "text": "Can technical components be mapped to business services and used for business impact assessment?",
+      "type": "single",
+      "choices": [
+        "Yes - automatic or rule-based business service mapping with impact propagation",
+        "Partially - manual mapping only",
+        "No"
+      ],
+      "modelAnswer": "Business service mapping enables prioritization by business impact rather than by technical severity, which is key for executive reporting and SLA management. Automatic or rule-based mapping with impact propagation is strongest. Manual mapping is workable but adds maintenance effort."
+    },
+    {
+      "id": "q008",
+      "criterionId": "c002",
+      "text": "Describe how topology accuracy is measured and how stale or incorrect relationships are detected and corrected.",
+      "type": "text",
+      "choices": [],
+      "modelAnswer": "A strong answer describes confidence scoring of relationships, aging/expiry of unobserved relationships, reconciliation with CMDB, drift reports, and a feedback loop for operators to correct relationships. Example: 'Relationships not observed for 24h are flagged; conflicts between CMDB and trace-derived dependencies are shown in a reconciliation view; corrections feed back to the CMDB through the ITSM integration.' Vague answers relying solely on 'AI discovers everything' should score low."
+    },
+    {
+      "id": "q009",
+      "criterionId": "c003",
+      "text": "Which correlation techniques are supported?",
+      "type": "multiple",
+      "choices": [
+        "Deduplication",
+        "Time-window based correlation",
+        "Topology-based correlation",
+        "Text / pattern similarity clustering",
+        "Machine-learning learned correlation patterns",
+        "Change-based correlation",
+        "User-defined rules / policies"
+      ],
+      "modelAnswer": "Stronger solutions combine topology-based, temporal and ML/pattern techniques with user-defined rules as a governance override. Deduplication and time-window correlation alone are basic event-management features, not differentiated AIOps capability. Change-based correlation materially improves RCA. Confirm that each technique is configurable and explainable. References: Gartner, Solution Criteria for AIOps Platforms (2024) - defines AIOps platforms by cross-domain event ingestion, topology generation, event correlation, incident identification and remediation augmentation: https://www.gartner.com/en/documents/5398763"
+    },
+    {
+      "id": "q010",
+      "criterionId": "c003",
+      "text": "What event-to-incident compression ratio was achieved in a PoC using our historical data?",
+      "type": "single",
+      "choices": [
+        ">90% reduction with validated incident accuracy",
+        "70-90% reduction",
+        "50-70% reduction",
+        "<50% reduction",
+        "Not tested on our data"
+      ],
+      "modelAnswer": "Higher compression is better only when incident accuracy is validated (no important events hidden, no unrelated events merged). Evaluators should sample correlated incidents and check false merges and missed groupings with operations staff. 'Not tested on our data' should not receive credit regardless of vendor marketing claims. Ranges are evaluation bands chosen for this framework, not industry benchmarks."
+    },
+    {
+      "id": "q011",
+      "criterionId": "c003",
+      "text": "Does the solution explain why events were correlated into an incident?",
+      "type": "single",
+      "choices": [
+        "Yes - shows contributing rules/relationships/similarity with confidence",
+        "Partially - grouping shown without reasoning",
+        "No"
+      ],
+      "modelAnswer": "Explainability builds operator trust and enables tuning; opaque grouping slows adoption and complicates audits. The strongest answer shows the correlation reason (shared topology node, time proximity, text similarity, learned pattern) and a confidence indicator. References: NIST AI Risk Management Framework: https://www.nist.gov/itl/ai-risk-management-framework"
+    },
+    {
+      "id": "q012",
+      "criterionId": "c003",
+      "text": "Describe how the solution handles alert storms, maintenance windows, flapping alerts and suppression governance.",
+      "type": "text",
+      "choices": [],
+      "modelAnswer": "A strong answer covers storm detection and rate limiting, automatic suppression during approved maintenance windows (ideally synchronized from ITSM change records), flap detection with dampening, auditability of suppression rules, and safeguards so that critical alerts are never silently dropped. Example: 'Maintenance windows are imported from approved changes; suppressed events remain searchable; every suppression rule has an owner, expiry date and audit log.'"
+    },
+    {
+      "id": "q013",
+      "criterionId": "c004",
+      "text": "Which analytical capabilities are available?",
+      "type": "multiple",
+      "choices": [
+        "Dynamic baselining with seasonality",
+        "Multivariate anomaly detection",
+        "Log anomaly / pattern detection",
+        "Capacity forecasting",
+        "Predictive incident / failure detection",
+        "SLO error-budget burn alerting",
+        "Outlier detection across peer entities"
+      ],
+      "modelAnswer": "Dynamic baselining with seasonality and log pattern detection are expected baseline capabilities. Multivariate detection, predictive incident detection and SLO burn-rate alerting are stronger differentiators. SLO-based alerting aligns with SRE practice and reduces alert fatigue compared with static thresholds. References: Google SRE Book - Service Level Objectives: https://sre.google/sre-book/service-level-objectives/ | Google SRE Book - Monitoring Distributed Systems: https://sre.google/sre-book/monitoring-distributed-systems/"
+    },
+    {
+      "id": "q014",
+      "criterionId": "c004",
+      "text": "How much historical data is required before anomaly detection becomes reliable?",
+      "type": "single",
+      "choices": [
+        "Hours to a few days",
+        "1-2 weeks",
+        "More than 2 weeks",
+        "Not documented"
+      ],
+      "modelAnswer": "Shorter cold-start periods accelerate time-to-value, but evaluators should confirm that seasonal patterns (weekly, month-end, Ramadan/holiday business cycles) are captured; longer learning periods may be appropriate for strongly seasonal workloads. 'Not documented' is a risk. Ask whether historical data can be back-loaded to shorten learning."
+    },
+    {
+      "id": "q015",
+      "criterionId": "c004",
+      "text": "What false-positive rate for anomaly alerts was observed during the PoC?",
+      "type": "single",
+      "choices": [
+        "Low - most anomalies judged actionable by operators",
+        "Moderate - requires tuning",
+        "High - majority not actionable",
+        "Not measured"
+      ],
+      "modelAnswer": "Measure actionability by having operators label a sample of anomalies. A high false-positive rate undermines trust and recreates alert fatigue. Strong solutions provide sensitivity controls and learn from operator feedback."
+    },
+    {
+      "id": "q016",
+      "criterionId": "c004",
+      "text": "Describe the anomaly detection models, how they are tuned, and how operator feedback improves them.",
+      "type": "text",
+      "choices": [],
+      "modelAnswer": "A strong answer names the model families used (e.g., statistical seasonal decomposition, clustering, forecasting models), explains per-metric versus global tuning, sensitivity configuration, feedback loops (mark as noise/valid), retraining frequency, and model drift monitoring. It should state limitations (e.g., sparse metrics, new services). Vague 'proprietary AI' statements without operational detail should score low. References: NIST AI Risk Management Framework: https://www.nist.gov/itl/ai-risk-management-framework"
+    },
+    {
+      "id": "q017",
+      "criterionId": "c005",
+      "text": "How does the solution determine probable root cause?",
+      "type": "multiple",
+      "choices": [
+        "Topology/dependency traversal",
+        "Causal inference / causal graphs",
+        "Change correlation",
+        "Log and trace evidence analysis",
+        "Similar historical incident matching",
+        "Generative AI summarization of evidence",
+        "Rule-based only"
+      ],
+      "modelAnswer": "Strong solutions combine topology traversal, change correlation and log/trace evidence, and present ranked probable causes. GenAI summarization is valuable for readability but should be grounded in retrieved evidence, not substitute for analysis. 'Rule-based only' indicates limited AIOps maturity. References: Gartner, Solution Criteria for AIOps Platforms (2024) - defines AIOps platforms by cross-domain event ingestion, topology generation, event correlation, incident identification and remediation augmentation: https://www.gartner.com/en/documents/5398763"
+    },
+    {
+      "id": "q018",
+      "criterionId": "c005",
+      "text": "In replaying historical incidents from our post-incident reviews, how often was the correct root cause within the top suggested causes?",
+      "type": "single",
+      "choices": [
+        "Majority of replayed incidents",
+        "About half",
+        "Minority",
+        "Not tested"
+      ],
+      "modelAnswer": "Replay testing against known-cause incidents is the most credible evidence of RCA accuracy. Choose a representative, pre-agreed sample (different domains and severities) before the PoC to avoid cherry-picking. 'Not tested' should not receive credit."
+    },
+    {
+      "id": "q019",
+      "criterionId": "c005",
+      "text": "Does RCA output include evidence links and confidence levels that engineers can verify?",
+      "type": "single",
+      "choices": [
+        "Yes - evidence links and confidence for each suggested cause",
+        "Partially - evidence without confidence or vice versa",
+        "No"
+      ],
+      "modelAnswer": "Verifiable evidence (metrics, logs, traces, changes) with confidence scores supports human-in-the-loop decision making and auditability, consistent with trustworthy AI principles. Black-box causes without evidence should score low. References: NIST AI Risk Management Framework: https://www.nist.gov/itl/ai-risk-management-framework"
+    },
+    {
+      "id": "q020",
+      "criterionId": "c006",
+      "text": "Which remediation modes are supported?",
+      "type": "multiple",
+      "choices": [
+        "Recommended actions only",
+        "One-click operator-triggered runbooks",
+        "Fully automated remediation with policy guardrails",
+        "Approval workflow before execution",
+        "Automatic rollback / verification after action",
+        "Integration with external automation tools"
+      ],
+      "modelAnswer": "Strongest solutions support a graduated model: recommendation, operator-triggered execution, and policy-governed full automation, with approvals, verification and rollback. Full automation without guardrails is a risk, not a strength. Integration with existing automation tools protects prior investment. References: Gartner, Solution Criteria for AIOps Platforms (2024) - defines AIOps platforms by cross-domain event ingestion, topology generation, event correlation, incident identification and remediation augmentation: https://www.gartner.com/en/documents/5398763 | Google SRE Book - Eliminating Toil: https://sre.google/sre-book/eliminating-toil/"
+    },
+    {
+      "id": "q021",
+      "criterionId": "c006",
+      "text": "Are all automated actions logged with who/what triggered them, inputs, outputs and approvals?",
+      "type": "single",
+      "choices": [
+        "Yes - full immutable audit trail",
+        "Partially",
+        "No"
+      ],
+      "modelAnswer": "Full audit trails are mandatory for regulated environments and for post-incident review. Logs should be exportable to the SIEM and retained per policy. 'No' should be treated as a blocking gap for production automation. References: NCA Essential Cybersecurity Controls (ECC-2:2024): https://nca.gov.sa/en/regulatory-documents/controls-list/ecc/"
+    },
+    {
+      "id": "q022",
+      "criterionId": "c006",
+      "text": "Describe the guardrails that prevent unsafe automated actions (blast radius limits, change freeze awareness, approvals, rollback).",
+      "type": "text",
+      "choices": [],
+      "modelAnswer": "A strong answer describes scope limits (per service/environment), rate limits, dry-run/simulation, change-freeze and maintenance-window awareness, approval policies by risk level, separation of duties, credentials vaulting, automatic verification and rollback, and kill switches. Example: 'Automations tagged high-risk require approval from the service owner; production actions are limited to 5 nodes per run; failed verification triggers rollback and opens a P2 incident.'"
+    },
+    {
+      "id": "q023",
+      "criterionId": "c007",
+      "text": "Which generative AI capabilities are generally available (not preview)?",
+      "type": "multiple",
+      "choices": [
+        "Incident summarization",
+        "Natural-language query of telemetry",
+        "Suggested remediation steps",
+        "Post-incident review drafting",
+        "Runbook / automation script generation",
+        "Agentic multi-step investigation",
+        "Conversational assistant in collaboration tools (Teams/Slack)"
+      ],
+      "modelAnswer": "Score only GA capabilities that are relevant to the operating model; preview features should be noted but carry little weight. Agentic investigation is a stronger differentiator only when grounded in evidence and governed by permissions and approvals. Verify GA status in official release notes for the evaluation region."
+    },
+    {
+      "id": "q024",
+      "criterionId": "c007",
+      "text": "Where are the large language models hosted and is customer data used for model training?",
+      "type": "single",
+      "choices": [
+        "Customer-controlled or in-country hosting; no training on customer data (contractually stated)",
+        "Vendor cloud in an approved region; no training on customer data",
+        "External third-party LLM service; data usage terms unclear",
+        "Not disclosed"
+      ],
+      "modelAnswer": "The first choice is strongest for data sovereignty and regulated sectors. Contractual commitments on training usage, retention and sub-processors matter more than marketing statements. For entities subject to Saudi PDPL or NCA controls, verify data location and cross-border transfer implications. References: SDAIA - Personal Data Protection (PDPL overview): https://sdaia.gov.sa/en/Research/Pages/DataProtection.aspx | NCA Essential Cybersecurity Controls (ECC-2:2024): https://nca.gov.sa/en/regulatory-documents/controls-list/ecc/"
+    },
+    {
+      "id": "q025",
+      "criterionId": "c007",
+      "text": "Describe controls against hallucination, prompt injection and unauthorized actions by AI assistants or agents.",
+      "type": "text",
+      "choices": [],
+      "modelAnswer": "A strong answer covers retrieval grounding with citations to source telemetry, response confidence or 'insufficient evidence' behaviour, prompt-injection mitigations (input sanitization, isolation of tool outputs), least-privilege tool permissions inheriting user RBAC, human approval before any change, logging of prompts/responses, and red-team testing. Mapping to OWASP LLM Top 10 risk categories is a positive indicator. References: OWASP Top 10 for LLM Applications: https://owasp.org/www-project-top-10-for-large-language-model-applications/ | NIST AI Risk Management Framework: https://www.nist.gov/itl/ai-risk-management-framework"
+    },
+    {
+      "id": "q026",
+      "criterionId": "c008",
+      "text": "Which integrations are available out of the box with bidirectional synchronization?",
+      "type": "multiple",
+      "choices": [
+        "ITSM incident management",
+        "ITSM change management",
+        "ITSM problem management",
+        "CMDB",
+        "On-call / paging tools",
+        "Microsoft Teams",
+        "Slack",
+        "CI/CD pipelines",
+        "SIEM / SOAR"
+      ],
+      "modelAnswer": "Bidirectional ITSM incident and change integration plus CMDB are the most important; without them, AIOps output remains disconnected from workflow. Score based on the specific tools in use in the organisation. One-way webhook notifications are weaker than bidirectional sync (status, assignment, notes, closure)."
+    },
+    {
+      "id": "q027",
+      "criterionId": "c008",
+      "text": "How complete and documented are the platform APIs?",
+      "type": "single",
+      "choices": [
+        "Comprehensive public REST/GraphQL APIs and webhooks covering all major functions, with versioning",
+        "APIs for core functions only",
+        "Limited or undocumented APIs"
+      ],
+      "modelAnswer": "Comprehensive, versioned, documented APIs enable automation, reporting and future integrations, and reduce lock-in. Check rate limits, authentication methods (OAuth2, tokens) and backward-compatibility policy."
+    },
+    {
+      "id": "q028",
+      "criterionId": "c008",
+      "text": "Describe how incidents created by the AIOps platform are synchronized with the ITSM lifecycle, including deduplication of tickets and closure.",
+      "type": "text",
+      "choices": [],
+      "modelAnswer": "A strong answer explains ticket creation rules, preventing duplicate tickets for the same correlated incident, updating tickets as new events arrive, priority mapping, assignment based on service ownership, bidirectional status and work-notes sync, automatic resolution when the condition clears (with configurable policy), and linkage to change and problem records."
+    },
+    {
+      "id": "q029",
+      "criterionId": "c009",
+      "text": "Does the vendor provide documentation describing the AI/ML models, their training data sources and limitations?",
+      "type": "single",
+      "choices": [
+        "Yes - detailed model documentation and known limitations",
+        "Partially - high-level descriptions only",
+        "No"
+      ],
+      "modelAnswer": "Model documentation supports risk assessment and audit. 'Partially' is common; seek clarifications in writing. 'No' is a governance risk, especially for regulated organisations. References: NIST AI Risk Management Framework: https://www.nist.gov/itl/ai-risk-management-framework | ISO/IEC 42001 AI management system: https://www.iso.org/standard/42001"
+    },
+    {
+      "id": "q030",
+      "criterionId": "c009",
+      "text": "Which model governance controls are available to the customer?",
+      "type": "multiple",
+      "choices": [
+        "Enable/disable individual AI features",
+        "Adjust sensitivity / thresholds",
+        "Model performance and drift metrics",
+        "Operator feedback loop",
+        "Versioning and rollback of models/policies",
+        "Audit logs of AI-driven decisions"
+      ],
+      "modelAnswer": "More controls indicate stronger governance. Ability to disable features and audit AI-driven decisions are essential; drift metrics and model versioning are differentiators. These controls support human oversight principles in NIST AI RMF. References: NIST AI Risk Management Framework: https://www.nist.gov/itl/ai-risk-management-framework"
+    },
+    {
+      "id": "q031",
+      "criterionId": "c009",
+      "text": "Does the vendor hold or align with AI management certifications or frameworks?",
+      "type": "multiple",
+      "choices": [
+        "ISO/IEC 42001 certification",
+        "Documented NIST AI RMF alignment",
+        "Published responsible AI policy",
+        "Independent AI audit / assessment",
+        "None stated"
+      ],
+      "modelAnswer": "Certification (ISO/IEC 42001) provides the strongest independent assurance; documented framework alignment and published policies are weaker but positive signals. Verify certificates and scope (which products and regions) rather than accepting logos. References: ISO/IEC 42001 AI management system: https://www.iso.org/standard/42001 | NIST AI Risk Management Framework: https://www.nist.gov/itl/ai-risk-management-framework | Regulation (EU) 2024/1689 (EU AI Act), EUR-Lex: https://eur-lex.europa.eu/eli/reg/2024/1689/oj"
+    },
+    {
+      "id": "q032",
+      "criterionId": "c010",
+      "text": "Has the solution been validated at our projected peak volume plus growth headroom?",
+      "type": "single",
+      "choices": [
+        "Yes - load-tested in PoC at peak plus headroom",
+        "Vendor reference customers at comparable scale (documented)",
+        "Vendor claim only",
+        "Not validated"
+      ],
+      "modelAnswer": "PoC load testing is the strongest evidence; documented references at comparable scale are acceptable secondary evidence. Vendor claims alone carry limited weight. Define projected volumes (events/min, metrics series, log GB/day, entities) before testing."
+    },
+    {
+      "id": "q033",
+      "criterionId": "c010",
+      "text": "What data retention options are available?",
+      "type": "multiple",
+      "choices": [
+        "Configurable hot retention",
+        "Warm/cold or archive tiers",
+        "Per-data-type retention policies",
+        "Export to customer-owned storage",
+        "Rehydration of archived data",
+        "Legal hold"
+      ],
+      "modelAnswer": "Strong solutions offer tiered, per-data-type retention and export to customer-owned storage, which helps meet regulatory retention requirements and controls cost. Retention requirements should be derived from internal policy and applicable regulation (e.g., NCA ECC log retention controls for in-scope entities). References: NCA Essential Cybersecurity Controls (ECC-2:2024): https://nca.gov.sa/en/regulatory-documents/controls-list/ecc/"
+    },
+    {
+      "id": "q034",
+      "criterionId": "c010",
+      "text": "Describe the scaling architecture and any documented limits (entities, events per second, series cardinality, query concurrency).",
+      "type": "text",
+      "choices": [],
+      "modelAnswer": "A strong answer cites official sizing guides and documented limits, explains horizontal scaling of ingestion, storage and analytics tiers, handling of high-cardinality metrics, and degradation behaviour under overload. Example: 'Ingestion scales horizontally behind a load balancer; documented limit of N entities per tenant; high-cardinality labels trigger alerts and sampling policies.' Unbounded 'infinitely scalable' claims without limits should be questioned. References: Prometheus documentation: https://prometheus.io/docs/"
+    },
+    {
+      "id": "q035",
+      "criterionId": "c011",
+      "text": "Which deployment models are supported?",
+      "type": "multiple",
+      "choices": [
+        "Multi-tenant SaaS",
+        "SaaS hosted in-country (KSA region)",
+        "Single-tenant / dedicated SaaS",
+        "Customer-managed in public cloud",
+        "On-premises",
+        "Air-gapped / disconnected",
+        "Hybrid (on-prem collectors + SaaS analytics)"
+      ],
+      "modelAnswer": "Strength depends on organisational policy. For government, critical national infrastructure or regulated sectors, in-country SaaS, on-premises or air-gapped options are typically stronger. Multiple supported models provide flexibility and exit options. Confirm current regional availability in official documentation. References: NCA Essential Cybersecurity Controls (ECC-2:2024): https://nca.gov.sa/en/regulatory-documents/controls-list/ecc/ | SDAIA - Personal Data Protection (PDPL overview): https://sdaia.gov.sa/en/Research/Pages/DataProtection.aspx"
+    },
+    {
+      "id": "q036",
+      "criterionId": "c011",
+      "text": "Is there feature parity between the SaaS and self-hosted/sovereign editions?",
+      "type": "single",
+      "choices": [
+        "Full parity",
+        "Minor gaps documented",
+        "Significant gaps (e.g., GenAI or advanced ML only in SaaS)",
+        "Not documented"
+      ],
+      "modelAnswer": "Full parity is strongest. Generative AI and advanced analytics features are frequently limited to specific SaaS regions; if the organisation requires in-country hosting, evaluate only features available in that model. Request a written feature matrix."
+    },
+    {
+      "id": "q037",
+      "criterionId": "c011",
+      "text": "Does any data (including telemetry, support diagnostics or AI prompts) leave the country or the customer's tenancy?",
+      "type": "single",
+      "choices": [
+        "No - all processing and storage in-country/customer-controlled, contractually guaranteed",
+        "Only with explicit customer opt-in",
+        "Yes - some processing abroad",
+        "Unclear"
+      ],
+      "modelAnswer": "'No' with contractual guarantees is strongest. Hidden cross-border flows (vendor support access, usage telemetry, external LLM calls) are frequent findings; ask explicitly. Under Saudi PDPL, transfer of personal data outside the Kingdom is regulated; logs and tickets can contain personal data (usernames, IPs, emails). References: SDAIA - Personal Data Protection (PDPL overview): https://sdaia.gov.sa/en/Research/Pages/DataProtection.aspx | Saudi Personal Data Protection Law (official English text): https://sdaia.gov.sa/en/SDAIA/about/Documents/PersonalDataProtectionLaw.pdf"
+    },
+    {
+      "id": "q038",
+      "criterionId": "c012",
+      "text": "Which identity and access controls are supported?",
+      "type": "multiple",
+      "choices": [
+        "SSO via SAML/OIDC",
+        "MFA enforcement",
+        "Role-based access control",
+        "Fine-grained data scoping (by service/team/tenant)",
+        "SCIM user provisioning",
+        "Privileged access management integration",
+        "Just-in-time access for vendor support"
+      ],
+      "modelAnswer": "SSO, MFA and RBAC with data scoping are baseline requirements. SCIM, PAM integration and just-in-time vendor access are stronger indicators of enterprise readiness and support least-privilege principles in NCA ECC identity and access management controls. References: NCA Essential Cybersecurity Controls (ECC-2:2024): https://nca.gov.sa/en/regulatory-documents/controls-list/ecc/"
+    },
+    {
+      "id": "q039",
+      "criterionId": "c012",
+      "text": "What encryption key options are available?",
+      "type": "single",
+      "choices": [
+        "Customer-managed keys (BYOK/HYOK) with HSM support",
+        "Customer-managed keys without HSM",
+        "Vendor-managed keys only"
+      ],
+      "modelAnswer": "Customer-managed keys, particularly with HSM or hold-your-own-key, give the strongest control over data and support revocation; vendor-managed keys are acceptable for lower-sensitivity contexts. Confirm coverage across all data stores, including backups and search indexes."
+    },
+    {
+      "id": "q040",
+      "criterionId": "c012",
+      "text": "How are credentials used by automation and connectors stored and protected?",
+      "type": "single",
+      "choices": [
+        "Integrated with enterprise vault, rotated, never exposed in UI/logs",
+        "Encrypted internal vault",
+        "Stored in configuration with limited protection",
+        "Not documented"
+      ],
+      "modelAnswer": "Enterprise vault integration with rotation is strongest because AIOps automation often uses privileged credentials across the estate. Credential exposure in configuration is a significant risk. Verify with security architecture documentation."
+    },
+    {
+      "id": "q041",
+      "criterionId": "c012",
+      "text": "Describe the vendor's secure development lifecycle, vulnerability disclosure and penetration testing practices.",
+      "type": "text",
+      "choices": [],
+      "modelAnswer": "A strong answer describes an established secure SDLC (threat modelling, code scanning, dependency/SBOM management), regular independent penetration tests with summaries available under NDA, a public vulnerability disclosure policy, defined patch SLAs by severity, and security advisories. Request recent evidence rather than policy statements only. References: ISO/IEC 27001: https://www.iso.org/standard/27001"
+    },
+    {
+      "id": "q042",
+      "criterionId": "c013",
+      "text": "Which certifications/attestations cover the product and region in scope?",
+      "type": "multiple",
+      "choices": [
+        "ISO/IEC 27001",
+        "SOC 2 Type II",
+        "CSA STAR",
+        "ISO/IEC 27017 / 27018",
+        "ISO/IEC 42001",
+        "NCA-related compliance for the hosting environment",
+        "Other sector-specific attestations",
+        "None"
+      ],
+      "modelAnswer": "More relevant certifications with scope covering the product and region indicate stronger assurance. Verify certificate scope, validity dates and issuing bodies; certifications of the parent company or a different hosting region do not automatically apply. References: ISO/IEC 27001: https://www.iso.org/standard/27001 | Cloud Security Alliance STAR Registry: https://cloudsecurityalliance.org/star | ISO/IEC 42001 AI management system: https://www.iso.org/standard/42001 | NCA Essential Cybersecurity Controls (ECC-2:2024): https://nca.gov.sa/en/regulatory-documents/controls-list/ecc/"
+    },
+    {
+      "id": "q043",
+      "criterionId": "c013",
+      "text": "Can the solution detect and mask/redact personal or sensitive data in logs, events and tickets?",
+      "type": "single",
+      "choices": [
+        "Yes - automatic detection with configurable masking at ingestion",
+        "Partially - manual rules only",
+        "No"
+      ],
+      "modelAnswer": "Masking at ingestion is strongest because it prevents sensitive data from being stored or sent to AI models. Logs commonly contain personal data (usernames, emails, national IDs, IPs). Supports data minimization principles under Saudi PDPL. References: SDAIA - Personal Data Protection (PDPL overview): https://sdaia.gov.sa/en/Research/Pages/DataProtection.aspx | Saudi Personal Data Protection Law (official English text): https://sdaia.gov.sa/en/SDAIA/about/Documents/PersonalDataProtectionLaw.pdf"
+    },
+    {
+      "id": "q044",
+      "criterionId": "c013",
+      "text": "Describe how the solution supports compliance evidence (audit logs, retention, access reviews, regulatory reporting).",
+      "type": "text",
+      "choices": [],
+      "modelAnswer": "A strong answer explains immutable audit logs for configuration, access and automation actions; export to SIEM; configurable retention and verifiable deletion; access review reports; and mapping of features to relevant controls (e.g., NCA ECC event log management and monitoring controls). Example: 'All admin and automation actions are logged, retained 12 months by default, configurable, and streamed to the SIEM via syslog/API.' References: NCA Essential Cybersecurity Controls (ECC-2:2024): https://nca.gov.sa/en/regulatory-documents/controls-list/ecc/"
+    },
+    {
+      "id": "q045",
+      "criterionId": "c014",
+      "text": "What availability SLA is contractually offered for the in-scope deployment?",
+      "type": "single",
+      "choices": [
+        ">= 99.9% with financial service credits",
+        "99.5% - 99.9%",
+        "< 99.5%",
+        "No SLA / self-hosted (customer responsibility)"
+      ],
+      "modelAnswer": "Higher contractual SLAs with service credits are stronger. Check measurement method, exclusions and whether ingestion, analytics and UI are all covered. For self-hosted, assess the HA reference architecture instead. References: Google SRE Book - Service Level Objectives: https://sre.google/sre-book/service-level-objectives/"
+    },
+    {
+      "id": "q046",
+      "criterionId": "c014",
+      "text": "Do collectors buffer data locally during loss of connectivity to the platform?",
+      "type": "single",
+      "choices": [
+        "Yes - disk-backed buffering with replay",
+        "Memory-only buffering",
+        "No buffering"
+      ],
+      "modelAnswer": "Disk-backed buffering with replay prevents data loss during network partitions or platform outages, preserving evidence for RCA. Confirm buffer size limits and behaviour when full."
+    },
+    {
+      "id": "q047",
+      "criterionId": "c014",
+      "text": "Describe the high-availability and disaster-recovery architecture, including RTO/RPO and DR testing frequency.",
+      "type": "text",
+      "choices": [],
+      "modelAnswer": "A strong answer describes redundant components across availability zones, data replication, documented RTO/RPO values, regular DR tests with results available, and the ability to operate independently of the infrastructure it monitors (avoiding shared failure domains). Example: 'Active-active across three zones; cross-region DR with RPO 15 minutes and RTO 4 hours; DR tested twice yearly with reports shared under NDA.'"
+    },
+    {
+      "id": "q048",
+      "criterionId": "c015",
+      "text": "How did PoC users rate the ease of completing defined triage tasks?",
+      "type": "single",
+      "choices": [
+        "Easy - completed without assistance",
+        "Moderate - minor assistance needed",
+        "Difficult - significant training needed",
+        "Not assessed"
+      ],
+      "modelAnswer": "Usability should be assessed with structured tasks (e.g., identify impacted service, find probable cause, open ticket) performed by actual operators. Easy completion indicates lower training cost and faster adoption."
+    },
+    {
+      "id": "q049",
+      "criterionId": "c015",
+      "text": "Which user experience features are available?",
+      "type": "multiple",
+      "choices": [
+        "Unified incident timeline",
+        "Interactive topology map",
+        "Customizable role-based dashboards",
+        "Natural-language or simplified query",
+        "Mobile app",
+        "Arabic language UI",
+        "Accessibility (WCAG) conformance statement"
+      ],
+      "modelAnswer": "Unified timeline and interactive topology directly accelerate triage and are most important. Arabic UI and accessibility matter depending on user population and public-sector obligations. Score by relevance to target user roles."
+    },
+    {
+      "id": "q050",
+      "criterionId": "c015",
+      "text": "Describe the training and enablement required for each user persona to become proficient.",
+      "type": "text",
+      "choices": [],
+      "modelAnswer": "A strong answer specifies persona-based learning paths (NOC operator, SRE, administrator, executive), estimated hours, availability of online academies, certification, in-region or Arabic-language training, and documentation quality. Example: 'Operators: 8 hours self-paced; administrators: 3-day course; certification available; documentation searchable and versioned.'"
+    },
+    {
+      "id": "q051",
+      "criterionId": "c016",
+      "text": "Can all customer data and configuration be exported in open, documented formats?",
+      "type": "single",
+      "choices": [
+        "Yes - full data and configuration export via API in open formats",
+        "Partially - data only or limited configuration",
+        "No"
+      ],
+      "modelAnswer": "Full export of telemetry, incidents, correlation rules, runbooks and dashboards is strongest and supports exit strategy. Verify export at scale is feasible and whether export incurs fees. References: OpenTelemetry Semantic Conventions: https://opentelemetry.io/docs/specs/semconv/"
+    },
+    {
+      "id": "q052",
+      "criterionId": "c016",
+      "text": "Which extensibility mechanisms are available?",
+      "type": "multiple",
+      "choices": [
+        "SDKs / integration framework",
+        "Custom correlation rules / policies as code",
+        "Bring-your-own ML model",
+        "Marketplace of integrations",
+        "Infrastructure-as-code (e.g., Terraform provider)",
+        "Webhooks / event streaming"
+      ],
+      "modelAnswer": "Policies-as-code and IaC providers enable version-controlled, repeatable configuration and are strong indicators of operational maturity. Bring-your-own-model is a differentiator for organisations with data science capability."
+    },
+    {
+      "id": "q053",
+      "criterionId": "c016",
+      "text": "Describe contractual exit provisions, including data return timelines, formats and deletion certification.",
+      "type": "text",
+      "choices": [],
+      "modelAnswer": "A strong answer specifies contractual data return within a defined period, open formats, assistance services, and certified deletion of all customer data including backups and AI-derived artefacts. Absence of exit terms is a commercial risk."
+    },
+    {
+      "id": "q054",
+      "criterionId": "c017",
+      "text": "What is the realistic time to first measurable value (e.g., noise reduction in production for one domain)?",
+      "type": "single",
+      "choices": [
+        "< 1 month",
+        "1-3 months",
+        "3-6 months",
+        "> 6 months"
+      ],
+      "modelAnswer": "Shorter time-to-value is better, but estimates must be grounded in the organisation's data readiness and validated with reference customers of similar scale. Beware of estimates that exclude integration, CMDB clean-up and change management effort. References: Gartner, Solution Criteria for AIOps Platforms (2024) - defines AIOps platforms by cross-domain event ingestion, topology generation, event correlation, incident identification and remediation augmentation: https://www.gartner.com/en/documents/5398763"
+    },
+    {
+      "id": "q055",
+      "criterionId": "c017",
+      "text": "Are certified implementation partners with relevant experience available locally?",
+      "type": "single",
+      "choices": [
+        "Yes - multiple certified local partners with references",
+        "One local partner or vendor-only services",
+        "Remote services only"
+      ],
+      "modelAnswer": "Multiple local certified partners reduce delivery risk and dependency. Verify partner certifications and request references in the same region and sector."
+    },
+    {
+      "id": "q056",
+      "criterionId": "c017",
+      "text": "Describe the recommended implementation phases, prerequisites and organisational changes required.",
+      "type": "text",
+      "choices": [],
+      "modelAnswer": "A strong answer outlines phases (data onboarding, event correlation, topology/service mapping, RCA, automation, GenAI), prerequisites (CMDB accuracy, service ownership tags, consistent naming, instrumentation), roles needed (platform owner, data engineer, automation engineer), process changes (incident workflow, feedback loops) and success criteria for each phase."
+    },
+    {
+      "id": "q057",
+      "criterionId": "c018",
+      "text": "What is the primary licensing metric?",
+      "type": "single",
+      "choices": [
+        "Per monitored entity/host/node",
+        "Per event or alert volume",
+        "Per GB ingested / data volume",
+        "Per user",
+        "Consumption credits",
+        "Enterprise/unlimited agreement"
+      ],
+      "modelAnswer": "No metric is inherently best; prefer the metric that aligns with value and is predictable for the organisation's growth profile. Data-volume and event-volume pricing can grow rapidly with telemetry expansion; per-user pricing may discourage broad adoption. Model several growth scenarios. References: FinOps Foundation Framework: https://www.finops.org/framework/"
+    },
+    {
+      "id": "q058",
+      "criterionId": "c018",
+      "text": "Which capabilities require additional licences or add-ons?",
+      "type": "multiple",
+      "choices": [
+        "Generative AI / assistant",
+        "Runbook automation",
+        "Extended data retention",
+        "Premium connectors",
+        "Topology / service mapping",
+        "Sandbox / non-production environments",
+        "Premium support",
+        "None - all included"
+      ],
+      "modelAnswer": "Fewer add-ons improves cost transparency. Ensure the TCO model includes all add-ons needed to achieve the evaluated capabilities; feature scores should not credit capabilities excluded from the priced bill of materials."
+    },
+    {
+      "id": "q059",
+      "criterionId": "c018",
+      "text": "Provide a 3-5 year TCO breakdown including licences, infrastructure, services, training and internal effort, under baseline and growth scenarios.",
+      "type": "text",
+      "choices": [],
+      "modelAnswer": "A strong answer itemizes all cost components per year, states assumptions (entity count, data growth %, users), includes price escalation caps, and compares baseline vs. high-growth scenarios. It should also include internal FTE effort for operating the platform. Responses quoting licence cost only are incomplete. References: FinOps Foundation Framework: https://www.finops.org/framework/"
+    },
+    {
+      "id": "q060",
+      "criterionId": "c019",
+      "text": "What support model is offered?",
+      "type": "single",
+      "choices": [
+        "24x7 with severity-based SLAs and named technical account manager",
+        "24x7 with severity-based SLAs",
+        "Business hours only",
+        "Community/partner only"
+      ],
+      "modelAnswer": "24x7 support with defined response/restoration SLAs is essential for a platform supporting critical operations. Named technical account management is a stronger option for large deployments. Confirm timezone coverage and language support."
+    },
+    {
+      "id": "q061",
+      "criterionId": "c019",
+      "text": "Does the vendor have local presence (legal entity, support staff, data center or partners) in the region?",
+      "type": "single",
+      "choices": [
+        "Yes - local entity, staff and in-country hosting",
+        "Local partners only",
+        "No local presence"
+      ],
+      "modelAnswer": "Local presence supports procurement requirements, regulatory engagement, faster escalation and in-country delivery. Verify through registered entities and partner listings rather than marketing material."
+    },
+    {
+      "id": "q062",
+      "criterionId": "c019",
+      "text": "Describe the product roadmap for the next 12-24 months and how customers influence it.",
+      "type": "text",
+      "choices": [],
+      "modelAnswer": "A strong answer provides a documented roadmap (under NDA), release cadence, deprecation policy, customer advisory boards or idea portals, and track record of delivering prior roadmap commitments. Roadmap items must not be scored as current capabilities."
+    },
+    {
+      "id": "q063",
+      "criterionId": "c020",
+      "text": "Which operational KPIs can the solution measure and report out of the box?",
+      "type": "multiple",
+      "choices": [
+        "MTTD",
+        "MTTA",
+        "MTTR",
+        "Event-to-incident compression",
+        "Automation / auto-resolution rate",
+        "SLO attainment and error budgets",
+        "Toil or effort saved",
+        "Change failure rate"
+      ],
+      "modelAnswer": "Broad, built-in KPI measurement supports value tracking. MTTR, noise reduction and SLO attainment are core; change failure rate links to DORA software delivery metrics. KPIs should use consistent definitions agreed with ITSM process owners. References: DORA research program (software delivery performance metrics): https://dora.dev/ | Google SRE Book - Service Level Objectives: https://sre.google/sre-book/service-level-objectives/"
+    },
+    {
+      "id": "q064",
+      "criterionId": "c020",
+      "text": "Can the solution establish a pre-implementation baseline for comparison?",
+      "type": "single",
+      "choices": [
+        "Yes - using historical ITSM and event data",
+        "Partially - manual import required",
+        "No"
+      ],
+      "modelAnswer": "Without a baseline, claimed improvements cannot be verified. Importing historical incident and event data provides the most credible comparison."
+    },
+    {
+      "id": "q065",
+      "criterionId": "c020",
+      "text": "Describe how the business value of the AIOps implementation would be measured and reported to leadership.",
+      "type": "text",
+      "choices": [],
+      "modelAnswer": "A strong answer defines target KPIs with baselines, measurement methods, reporting cadence, attribution approach (separating AIOps impact from other changes), and links to business outcomes (availability of revenue-critical services, reduced overtime, SLA penalties avoided). Example: 'Quarterly report comparing MTTR and P1 counts per business service against the 6-month pre-implementation baseline.'"
+    },
+    {
+      "id": "q066",
+      "criterionId": "c021",
+      "text": "Which change-related capabilities are supported?",
+      "type": "multiple",
+      "choices": [
+        "Ingestion of ITSM change records",
+        "Ingestion of CI/CD deployment events",
+        "Incident-to-change correlation",
+        "Predictive change risk scoring",
+        "Automated deployment health verification",
+        "Feedback into change approval workflow"
+      ],
+      "modelAnswer": "Ingesting both ITSM changes and CI/CD deployments with incident correlation is the core capability; risk scoring and deployment verification are differentiators. Feedback into change approval closes the loop with ITIL change enablement and DORA change failure rate. References: DORA research program (software delivery performance metrics): https://dora.dev/"
+    },
+    {
+      "id": "q067",
+      "criterionId": "c021",
+      "text": "Describe how the solution identified change-induced incidents during the PoC replay.",
+      "type": "text",
+      "choices": [],
+      "modelAnswer": "A strong answer reports specific replayed incidents where the causing change was correctly identified, the time window and evidence used, and any false attributions. Evaluators should compare with post-incident review conclusions. Absence of test evidence should lower the score."
+    }
+  ],
+  "solutions": [],
+  "journalEntries": [
+    {
+      "id": "j001",
+      "datetime": "2026-12-03T16:30",
+      "type": "Evaluation Planning / Evaluation Objectives",
+      "notes": "Objective: establish a structured, evidence-based framework to evaluate AIOps solutions for reducing alert noise, accelerating detection and root-cause analysis, enabling safe automation and improving service availability. The framework covers 21 criteria and is vendor-neutral; no options have been added yet.",
+      "relatedTo": [],
+      "relatedCriteria": [
+        "c003",
+        "c004",
+        "c005",
+        "c006",
+        "c020"
+      ]
+    },
+    {
+      "id": "j002",
+      "datetime": "2026-12-03T16:31",
+      "type": "Evaluation Planning / Scope Definition",
+      "notes": "Scope: platforms that ingest cross-domain telemetry and events, build topology, correlate events, identify incidents and augment remediation (aligned with Gartner's 2024 AIOps platform characteristics). Pure monitoring/APM tools without cross-domain correlation are out of scope unless offered with an AIOps layer. Scope covers SaaS, sovereign and self-hosted deployment models. Reference: https://www.gartner.com/en/documents/5398763",
+      "relatedTo": [],
+      "relatedCriteria": [
+        "c001",
+        "c002",
+        "c003",
+        "c011"
+      ]
+    },
+    {
+      "id": "j003",
+      "datetime": "2026-12-03T16:32",
+      "type": "Research / Research Methodology",
+      "notes": "Methodology (planned): (1) document review of official vendor documentation, security and compliance artefacts; (2) structured RFI using the criteria questions; (3) PoC using the organisation's own historical events, incidents and changes, including replay of incidents with known root causes; (4) reference calls; (5) TCO modelling. Scores must be supported by evidence; vendor claims without verification should be marked as unverified.",
+      "relatedTo": [],
+      "relatedCriteria": [
+        "c003",
+        "c005",
+        "c010",
+        "c018"
+      ]
+    },
+    {
+      "id": "j004",
+      "datetime": "2026-12-03T16:33",
+      "type": "Evaluation Planning / Assumptions",
+      "notes": "Assumptions: historical event, incident and change data can be extracted for PoC use; an ITSM platform and CMDB exist (data quality to be assessed); evaluation will be performed by a cross-functional team (operations, SRE, security, architecture, procurement). These assumptions are not yet validated.",
+      "relatedTo": [],
+      "relatedCriteria": [
+        "c008",
+        "c017"
+      ]
+    },
+    {
+      "id": "j005",
+      "datetime": "2026-12-03T16:34",
+      "type": "Evaluation Planning / Constraints",
+      "notes": "Constraints to confirm: data residency and cross-border transfer requirements under Saudi PDPL and applicable NCA controls; restrictions on sending operational data to external LLM services; budget envelope and licensing preferences; PoC duration. References: https://sdaia.gov.sa/en/Research/Pages/DataProtection.aspx | https://nca.gov.sa/en/regulatory-documents/controls-list/ecc/",
+      "relatedTo": [],
+      "relatedCriteria": [
+        "c007",
+        "c011",
+        "c013",
+        "c018"
+      ]
+    },
+    {
+      "id": "j006",
+      "datetime": "2026-12-03T16:35",
+      "type": "Criteria / Criteria & Weighting Decisions",
+      "notes": "Weighting rationale (draft, pending stakeholder review): weight 5 assigned to core AIOps capabilities (ingestion, topology, correlation, anomaly detection, RCA), integration, data residency, security, compliance and TCO; weight 4 to automation, GenAI, AI governance, scalability, resilience, implementation, vendor viability and outcome reporting; weight 3 to usability, openness and change intelligence. Weights should be confirmed with stakeholders before scoring.",
+      "relatedTo": [],
+      "relatedCriteria": [
+        "c001",
+        "c002",
+        "c003",
+        "c004",
+        "c005",
+        "c008",
+        "c011",
+        "c012",
+        "c013",
+        "c018"
+      ]
+    },
+    {
+      "id": "j007",
+      "datetime": "2026-12-03T16:36",
+      "type": "Risk / Risks",
+      "notes": "Key evaluation risks: vendor-quoted noise reduction and MTTR improvements may not transfer to our data; GenAI features may be preview-only or unavailable in in-country deployments; automated remediation without guardrails can cause outages; consumption-based pricing may grow unpredictably with telemetry volume.",
+      "relatedTo": [],
+      "relatedCriteria": [
+        "c003",
+        "c006",
+        "c007",
+        "c011",
+        "c018"
+      ]
+    },
+    {
+      "id": "j008",
+      "datetime": "2026-12-03T16:37",
+      "type": "Risk / Known Limitations",
+      "notes": "Limitations: some analyst research (e.g., Gartner) is subscription-only and cannot be fully cited; AI model internals are often proprietary, limiting explainability verification; PoC duration may be too short to observe seasonal patterns relevant to anomaly detection.",
+      "relatedTo": [],
+      "relatedCriteria": [
+        "c004",
+        "c009"
+      ]
+    },
+    {
+      "id": "j009",
+      "datetime": "2026-12-03T16:38",
+      "type": "Research / Research Gaps",
+      "notes": "Open gaps: current inventory of monitoring tools and event volumes; CMDB data quality baseline; pre-implementation KPI baseline (MTTD/MTTR, P1 counts); list of mandatory integrations; organisational policy on AI usage with operational data. These are needed before options are scored.",
+      "relatedTo": [],
+      "relatedCriteria": [
+        "c001",
+        "c002",
+        "c008",
+        "c020",
+        "c009"
+      ]
+    },
+    {
+      "id": "j010",
+      "datetime": "2026-12-03T16:39",
+      "type": "Follow-up / Action Items",
+      "notes": "Planned follow-up actions: validate criteria and weights with stakeholders; collect event/incident/change samples and agree a PoC replay set of incidents with known root causes; define volume projections for scalability testing; prepare RFI based on criteria questions; confirm regulatory and data residency requirements with security and legal teams.",
+      "relatedTo": [],
+      "relatedCriteria": [
+        "c003",
+        "c005",
+        "c010",
+        "c011",
+        "c013"
+      ]
+    }
+  ],
+  "nextId": 68
+}
