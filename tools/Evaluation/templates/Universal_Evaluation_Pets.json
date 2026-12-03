@@ -1,0 +1,614 @@
+{
+  "format": "universal-evaluation",
+  "version": 3,
+  "title": "Pets Evaluation",
+  "context": "Scope: Comparative evaluation of major companion animal categories for prospective household adoption and long-term stewardship. Objectives: Assess practical care requirements, financial commitment, living space adaptability, human-animal interaction, lifespan commitment, and health/safety considerations. Methodology: Evidence-based synthesis of veterinary guidelines (AVMA, RSPCA, ASPCA) and animal welfare literature using a 0–5 scoring rubric (0=Unsupported/Unsuitable, 1=Very Limited, 2=Partial, 3=Adequate, 4=Strong, 5=Excellent). Assumptions: Standard residential household environment; scores reflect typical species-level characteristics while acknowledging individual breed/temperament variance.",
+  "rankingSummaryNotes": "Research Findings & Recommendations: Domestic Cats (Felis catus) and Domestic Dogs (Canis lupus familiaris) offer the strongest social bonding and veterinary support ecosystems, though dogs require substantially higher daily time and outdoor access. Small mammals (Rabbits, Guinea Pigs) provide strong apartment suitability with moderate costs, provided specialized exotic veterinary care and social pairing needs are met. Freshwater Aquarium Fish and Reptiles (e.g., Leopard Geckos) excel in low noise and hypoallergenic environments, though they offer minimal tactile interaction and require precise habitat parameter management. Prospective owners should align selection primarily with available daily time, living space constraints, and 10–20+ year horizon commitments.",
+  "criteria": [
+    {
+      "id": "c001",
+      "name": "Space & Housing Adaptability",
+      "weight": 4,
+      "comment": "Evaluate suitability for apartments, small homes, and indoor living without requiring large outdoor yards or extensive structural modifications. Higher scores indicate compact footprint and high indoor adaptability."
+    },
+    {
+      "id": "c002",
+      "name": "Daily Time & Maintenance Effort",
+      "weight": 5,
+      "comment": "Assess daily active time required for feeding, exercise, enrichment, grooming, and habitat/waste cleaning. Higher scores indicate lower daily labor burden and greater schedule flexibility."
+    },
+    {
+      "id": "c003",
+      "name": "Lifetime & Annual Financial Affordability",
+      "weight": 4,
+      "comment": "Evaluate recurring costs (food, litter/substrate, utilities, preventive care) and initial setup expenses. Higher scores reflect lower overall financial burden."
+    },
+    {
+      "id": "c004",
+      "name": "Social Interaction & Companionship",
+      "weight": 5,
+      "comment": "Measure capacity for bidirectional bonding, trainability, responsiveness to human presence, and emotional companionship. Higher scores indicate high interactivity and affection."
+    },
+    {
+      "id": "c005",
+      "name": "Noise & Neighbor Compatibility",
+      "weight": 3,
+      "comment": "Assess typical vocalization levels, nighttime activity noise, and odor manageability in multi-unit dwellings. Higher scores indicate quiet, low-disruption coexistence."
+    },
+    {
+      "id": "c006",
+      "name": "Veterinary Infrastructure & Health Predictability",
+      "weight": 4,
+      "comment": "Evaluate availability of qualified general/emergency veterinary care, standardized preventive medicine, and predictability of common health issues. Higher scores indicate accessible care and well-documented husbandry."
+    },
+    {
+      "id": "c007",
+      "name": "Allergy & Household Safety Profile",
+      "weight": 3,
+      "comment": "Assess allergenic potential (dander, saliva, hay/bedding), zoonotic risk profile, and safety around children or vulnerable household members. Higher scores indicate lower allergy triggers and minimal physical injury risk."
+    }
+  ],
+  "questions": [
+    {
+      "id": "q001",
+      "criterionId": "c001",
+      "text": "Can this pet thrive permanently in an indoor apartment without outdoor yard access?",
+      "type": "single",
+      "choices": [
+        "Yes",
+        "No",
+        "Partially"
+      ]
+    },
+    {
+      "id": "q002",
+      "criterionId": "c001",
+      "text": "What primary housing setups are required for humane care?",
+      "type": "multiple",
+      "choices": [
+        "Free-roam indoor access",
+        "Specialized enclosure or terrarium",
+        "Aquarium filtration system",
+        "Outdoor exercise area",
+        "Multi-level climbing/perching structures"
+      ]
+    },
+    {
+      "id": "q003",
+      "criterionId": "c002",
+      "text": "What is the typical daily active care and interaction time commitment?",
+      "type": "single",
+      "choices": [
+        "Under 30 minutes",
+        "30 to 60 minutes",
+        "1 to 2 hours",
+        "Over 2 hours"
+      ]
+    },
+    {
+      "id": "q004",
+      "criterionId": "c002",
+      "text": "Describe key recurring maintenance tasks and schedule sensitivity.",
+      "type": "text"
+    },
+    {
+      "id": "q005",
+      "criterionId": "c003",
+      "text": "Which recurring expense categories represent the largest ongoing costs?",
+      "type": "multiple",
+      "choices": [
+        "Specialized diet/live food",
+        "Routine & emergency veterinary care",
+        "Substrate/litter/water treatments",
+        "Electricity/heating/lighting",
+        "Grooming & boarding"
+      ]
+    },
+    {
+      "id": "q006",
+      "criterionId": "c003",
+      "text": "Does the initial habitat and equipment setup require a high upfront capital outlay?",
+      "type": "single",
+      "choices": [
+        "Yes",
+        "No",
+        "Moderately"
+      ]
+    },
+    {
+      "id": "q007",
+      "criterionId": "c004",
+      "text": "Which forms of human-animal interaction are characteristic of this pet?",
+      "type": "multiple",
+      "choices": [
+        "Tactile handling and petting",
+        "Interactive play and training",
+        "Vocal communication",
+        "Passive visual observation",
+        "Solitary tolerance only"
+      ]
+    },
+    {
+      "id": "q008",
+      "criterionId": "c004",
+      "text": "Summarize bonding behavior and social enrichment requirements.",
+      "type": "text"
+    },
+    {
+      "id": "q009",
+      "criterionId": "c005",
+      "text": "Is vocalization or activity noise likely to disturb adjacent apartment neighbors?",
+      "type": "single",
+      "choices": [
+        "Rarely or Never",
+        "Occasionally",
+        "Frequently"
+      ]
+    },
+    {
+      "id": "q010",
+      "criterionId": "c006",
+      "text": "Is specialized exotic veterinary care required for routine and emergency treatment?",
+      "type": "single",
+      "choices": [
+        "No (Standard small-animal vet)",
+        "Yes (Exotic/Avian/Aquatic specialist required)",
+        "Mixed"
+      ]
+    },
+    {
+      "id": "q011",
+      "criterionId": "c006",
+      "text": "Note typical lifespan expectations and primary preventive health priorities.",
+      "type": "text"
+    },
+    {
+      "id": "q012",
+      "criterionId": "c007",
+      "text": "Which allergen or safety factors must households account for?",
+      "type": "multiple",
+      "choices": [
+        "Animal dander and saliva proteins",
+        "Hay, dust, or substrate allergens",
+        "Zoonotic pathogens (e.g., Salmonella)",
+        "Bite or scratch risk",
+        "Minimal allergen profile"
+      ]
+    }
+  ],
+  "solutions": [
+    {
+      "id": "s001",
+      "name": "Domestic Dog (Canis lupus familiaris)",
+      "comment": "Highly social, trainable mammalian companion renowned for deep human bonding, versatility, and active lifestyle integration. Strengths: Unmatched emotional companionship, obedience/sport trainability, widespread veterinary support. Limitations: High daily exercise/time demands, significant lifetime expense, vocalization/separation anxiety risks. References: https://www.avma.org/resources-tools/pet-owners/petcare ; https://www.aspca.org/pet-care/dog-care",
+      "scores": {
+        "c001": 3,
+        "c002": 1,
+        "c003": 2,
+        "c004": 5,
+        "c005": 2,
+        "c006": 5,
+        "c007": 3
+      },
+      "cellComments": {
+        "c001": "Assessment: Adequate indoor adaptability depending on breed/energy level, though regular outdoor access is mandatory for elimination and exercise. Justification: Small/low-energy breeds adapt well to apartments, but high-drive breeds require substantial space. Limitations: Breed size variance affects score accuracy. Confidence: High. Reference: https://www.aspca.org/pet-care/dog-care/general-dog-care (Verified: 2026-12-03).",
+        "c002": "Assessment: Very limited schedule flexibility; requires intensive daily time commitment. Justification: Needs multiple daily walks, structured training, feeding, grooming, and social engagement; cannot be left alone for extended periods. Limitations: Puppies and working breeds require even higher time investment. Confidence: High. Reference: https://www.avma.org/resources-tools/pet-owners/petcare (Verified: 2026-12-03).",
+        "c003": "Assessment: Partial affordability due to substantial annual and lifetime costs. Justification: Recurring food, heartworm/flea preventives, vaccinations, dental care, grooming, and boarding/dog-walking add up significantly. Limitations: Large breeds and emergency surgeries dramatically increase lifetime expenditure. Confidence: High. Reference: https://www.aspca.org/pet-care/general-pet-care/cutting-pet-care-costs (Verified: 2026-12-03).",
+        "c004": "Assessment: Excellent bidirectional companionship and trainability. Justification: Domesticated specifically for human cooperation; responsive to verbal/nonverbal cues and active play. Limitations: High social need can manifest as separation distress if under-stimulated. Confidence: High. Reference: https://www.avma.org/resources-tools/human-animal-bond (Verified: 2026-12-03).",
+        "c005": "Assessment: Partial neighbor compatibility due to potential barking and floor impact noise. Justification: Alert barking, separation vocalization, and indoor play can create disturbances in multi-unit housing without consistent training. Limitations: Individual temperament varies widely. Confidence: High. Reference: https://www.aspca.org/pet-care/dog-care/common-dog-behavior-issues/barking (Verified: 2026-12-03).",
+        "c006": "Assessment: Excellent veterinary accessibility and standardized preventive protocols. Justification: Core vaccines, diagnostics, specialists, and pet insurance are universally available across urban and rural clinics. Limitations: Brachycephalic and giant breeds face elevated hereditary health risks. Confidence: High. Reference: https://www.aaha.org/resources/2022-aaha-canine-vaccination-guidelines/ (Verified: 2026-12-03).",
+        "c007": "Assessment: Adequate safety with proper socialization, though dander allergens and bite risks exist. Justification: Produces dander/saliva allergens; physical strength requires supervision around young children. Limitations: No truly hypoallergenic dog breed exists per veterinary consensus. Confidence: High. Reference: https://www.aaaai.org/tools-for-the-public/conditions-library/allergies/pet-allergy (Verified: 2026-12-03)."
+      },
+      "questionAnswers": {
+        "q001": "Partially",
+        "q002": [
+          "Free-roam indoor access",
+          "Outdoor exercise area"
+        ],
+        "q003": "Over 2 hours",
+        "q004": "Requires 2–4 daily outdoor walks/potty breaks, active mental/physical play, regular coat brushing, and strict feeding/socialization routines.",
+        "q005": [
+          "Routine & emergency veterinary care",
+          "Grooming & boarding",
+          "Specialized diet/live food"
+        ],
+        "q006": "Moderately",
+        "q007": [
+          "Tactile handling and petting",
+          "Interactive play and training",
+          "Vocal communication"
+        ],
+        "q008": "Forms deep pack-style attachment to household members; thrives on cooperative training, structured exercise, and consistent human companionship.",
+        "q009": "Frequently",
+        "q010": "No (Standard small-animal vet)",
+        "q011": "Typical lifespan 10–15 years (size-dependent); priorities include core vaccinations, parasite prevention, dental hygiene, and weight management.",
+        "q012": [
+          "Animal dander and saliva proteins",
+          "Bite or scratch risk"
+        ]
+      }
+    },
+    {
+      "id": "s002",
+      "name": "Domestic Cat (Felis catus)",
+      "comment": "Adaptable, litter-trained carnivorous companion balancing affectionate social bonding with independent daily routines. Strengths: High apartment suitability, self-grooming/litter habits, lower daily schedule rigidity than dogs. Limitations: Common trigger for human allergies, indoor enrichment needed to prevent boredom, litter box maintenance. References: https://catfriendly.com/ ; https://www.aspca.org/pet-care/cat-care",
+      "scores": {
+        "c001": 5,
+        "c002": 4,
+        "c003": 3,
+        "c004": 4,
+        "c005": 4,
+        "c006": 5,
+        "c007": 2
+      },
+      "cellComments": {
+        "c001": "Assessment: Excellent indoor apartment adaptability. Justification: Fully litter-trainable and thrives indoors when provided vertical climbing spaces, scratching posts, and window perches; indoor-only living maximizes lifespan. Limitations: Multi-cat households require sufficient vertical territory and multiple litter boxes. Confidence: High. Reference: https://catfriendly.com/keep-your-cat-healthy/indoor-vs-outdoor/ (Verified: 2026-12-03).",
+        "c002": "Assessment: Strong daily maintenance balance. Justification: Daily scooping of litter boxes, fresh water/feeding, and 20–30 minutes of interactive wand play suffice for adult cats; tolerates standard workday absences well. Limitations: Long-haired breeds require daily brushing to prevent matting. Confidence: High. Reference: https://www.aspca.org/pet-care/cat-care/general-cat-care (Verified: 2026-12-03).",
+        "c003": "Assessment: Adequate affordability with moderate recurring costs. Justification: Ongoing quality wet/dry nutrition, clumping litter, annual wellness exams, and dental cleanings represent moderate predictable expenses. Limitations: Chronic conditions (renal disease, diabetes, urinary blockages) in senior years raise costs. Confidence: High. Reference: https://www.aspca.org/pet-care/general-pet-care/cutting-pet-care-costs (Verified: 2026-12-03).",
+        "c004": "Assessment: Strong affectionate companionship on the cat's terms. Justification: Forms secure attachments with caregivers, engages in interactive play, and provides calming physical proximity. Limitations: Less responsive to formal obedience commands than dogs; social preferences vary by individual. Confidence: High. Reference: https://catfriendly.com/feline-behavior/ (Verified: 2026-12-03).",
+        "c005": "Assessment: Strong neighbor compatibility in apartments. Justification: Quiet locomotion and infrequent vocalization rarely disturb neighbors, provided litter boxes are cleaned daily to prevent ammonia odor. Limitations: Unneutered cats or nocturnal 'zoomies' can cause temporary noise. Confidence: High. Reference: https://www.aspca.org/pet-care/cat-care/common-cat-behavior-issues (Verified: 2026-12-03).",
+        "c006": "Assessment: Excellent general and feline-specific veterinary care availability. Justification: Widespread clinical expertise, feline-friendly certified practices, and standardized vaccine/parasite guidelines. Limitations: Cats mask clinical signs of pain/illness, requiring vigilant owner observation. Confidence: High. Reference: https://catfriendly.com/veterinary-care/ (Verified: 2026-12-03).",
+        "c007": "Assessment: Partial allergy profile due to potent Fel d 1 protein in saliva/dander. Justification: Cat allergies are roughly twice as common as dog allergies; scratches/bites can also carry bacterial risks (e.g., Bartonella). Limitations: Allergen-reducing diets exist but do not eliminate sensitivity for severe sufferers. Confidence: High. Reference: https://www.aaaai.org/tools-for-the-public/conditions-library/allergies/pet-allergy (Verified: 2026-12-03)."
+      },
+      "questionAnswers": {
+        "q001": "Yes",
+        "q002": [
+          "Free-roam indoor access",
+          "Multi-level climbing/perching structures"
+        ],
+        "q003": "30 to 60 minutes",
+        "q004": "Daily litter box scooping, feeding measured meals, refreshing water fountains, and 15–30 minutes of predatory-style interactive play.",
+        "q005": [
+          "Routine & emergency veterinary care",
+          "Specialized diet/live food",
+          "Substrate/litter/water treatments"
+        ],
+        "q006": "No",
+        "q007": [
+          "Tactile handling and petting",
+          "Interactive play and training",
+          "Vocal communication"
+        ],
+        "q008": "Forms strong selective bonds with primary caregivers; communicates via purring, slow blinking, and body rubbing while retaining independent rest cycles.",
+        "q009": "Rarely or Never",
+        "q010": "No (Standard small-animal vet)",
+        "q011": "Typical lifespan 13–18+ years indoors; priorities include indoor safety, dental care, weight control, kidney health monitoring, and core vaccines.",
+        "q012": [
+          "Animal dander and saliva proteins",
+          "Bite or scratch risk"
+        ]
+      }
+    },
+    {
+      "id": "s003",
+      "name": "Domestic Rabbit (Oryctolagus cuniculus)",
+      "comment": "Quiet, intelligent lagomorph suited to indoor free-roam or large exercise-pen setups with proper rabbit-proofing. Strengths: Silent vocal profile, litter-box trainable, gentle and social personality. Limitations: Fragile skeletal/GI physiology, requires exotic vet care, high chewing potential on wires/baseboards. References: https://rabbit.org/care/ ; https://www.rspca.org.uk/adviceandwelfare/pets/rabbits",
+      "scores": {
+        "c001": 4,
+        "c002": 3,
+        "c003": 3,
+        "c004": 3,
+        "c005": 5,
+        "c006": 2,
+        "c007": 3
+      },
+      "cellComments": {
+        "c001": "Assessment: Strong apartment suitability when housed in large exercise pens or rabbit-proofed rooms. Justification: Quiet and odor-controlled when spayed/neutered and litter-trained; traditional small pet store cages are inadequate. Limitations: Requires thorough protection of electrical cords and wood trim. Confidence: High. Reference: https://rabbit.org/care/housing/ (Verified: 2026-12-03).",
+        "c002": "Assessment: Adequate daily maintenance effort. Justification: Requires unlimited fresh grass hay replenishment, daily leafy greens, water bowl cleaning, and litter box maintenance every 1–2 days. Limitations: Molting seasons require frequent grooming to prevent gastrointestinal hair ingestion. Confidence: High. Reference: https://www.rspca.org.uk/adviceandwelfare/pets/rabbits/diet (Verified: 2026-12-03).",
+        "c003": "Assessment: Adequate affordability with moderate ongoing hay/produce costs and higher exotic vet fees. Justification: Bulk timothy hay and paper litter are economical, though spay/neuter surgery and RHDV2 vaccinations add notable upfront/annual costs. Limitations: Emergency GI stasis treatment can be expensive. Confidence: High. Reference: https://rabbit.org/care/ (Verified: 2026-12-03).",
+        "c004": "Assessment: Adequate social companionship; affectionate once trust is established. Justification: Crepuscular animals that enjoy floor-level interaction, head rubs, and bonded conspecific companionship. Limitations: As prey animals, most rabbits dislike being picked up or held tightly. Confidence: High. Reference: https://www.rspca.org.uk/adviceandwelfare/pets/rabbits/behaviour (Verified: 2026-12-03).",
+        "c005": "Assessment: Excellent neighbor compatibility due to near-silent vocalization. Justification: Rabbits do not bark or vocalize loudly; occasional thumping or chewing is negligible across apartment walls. Limitations: Uncleaned hay/urine litter boxes can generate odor if neglected. Confidence: High. Reference: https://rabbit.org/care/litter-training/ (Verified: 2026-12-03).",
+        "c006": "Assessment: Partial veterinary availability; requires rabbit-savvy exotic veterinarians. Justification: Sensitive gastrointestinal tracts (GI stasis risk) and continuously growing teeth demand specialized clinical experience not offered at all general practices. Limitations: Rural areas may lack 24/7 exotic emergency coverage. Confidence: High. Reference: https://rabbit.org/health/finding-a-vet/ (Verified: 2026-12-03).",
+        "c007": "Assessment: Adequate household safety; low bite aggression, though grass hay allergens are common. Justification: Rarely aggressive when handled respectfully, but ubiquitous timothy hay dust frequently triggers respiratory allergies in sensitive humans. Limitations: Fragile spine makes them unsuitable for unsupervised young children. Confidence: High. Reference: https://www.rspca.org.uk/adviceandwelfare/pets/rabbits/health (Verified: 2026-12-03)."
+      },
+      "questionAnswers": {
+        "q001": "Yes",
+        "q002": [
+          "Free-roam indoor access",
+          "Specialized enclosure or terrarium"
+        ],
+        "q003": "30 to 60 minutes",
+        "q004": "Replenishing unlimited grass hay, serving daily fresh leafy greens, cleaning paper-based litter boxes, and supervised floor-time enrichment.",
+        "q005": [
+          "Specialized diet/live food",
+          "Routine & emergency veterinary care",
+          "Substrate/litter/water treatments"
+        ],
+        "q006": "Moderately",
+        "q007": [
+          "Tactile handling and petting",
+          "Interactive play and training"
+        ],
+        "q008": "Social, crepuscular companions that thrive best in bonded pairs; prefer floor-level petting and gentle routine over being carried.",
+        "q009": "Rarely or Never",
+        "q010": "Yes (Exotic/Avian/Aquatic specialist required)",
+        "q011": "Typical lifespan 8–12+ years; priorities include high-fiber hay diet for dental/GI motility, spay/neuter, and RHDV2 vaccination.",
+        "q012": [
+          "Hay, dust, or substrate allergens",
+          "Animal dander and saliva proteins"
+        ]
+      }
+    },
+    {
+      "id": "s004",
+      "name": "Guinea Pig (Cavia porcellus)",
+      "comment": "Docile, diurnal social rodents best kept in same-sex pairs within spacious indoor C&C (Cubes & Coroplast) habitats. Strengths: Gentle temperament, rarely bites, entertaining soft vocalizations, straightforward handling. Limitations: Must be kept in pairs/groups, high bedding/cage-cleaning frequency, dietary Vitamin C requirement. References: https://www.rspca.org.uk/adviceandwelfare/pets/rodents/guineapigs ; https://www.aspca.org/pet-care/small-pet-care/guinea-pig-care",
+      "scores": {
+        "c001": 4,
+        "c002": 3,
+        "c003": 4,
+        "c004": 3,
+        "c005": 4,
+        "c006": 2,
+        "c007": 3
+      },
+      "cellComments": {
+        "c001": "Assessment: Strong apartment adaptability with a dedicated horizontal enclosure footprint. Justification: Does not climb or jump high; thrives in single-level C&C grids (minimum ~7.5–10.5 sq ft for two). Limitations: Requires sizable floor/table space rather than vertical shelving. Confidence: High. Reference: https://www.rspca.org.uk/adviceandwelfare/pets/rodents/guineapigs/environment (Verified: 2026-12-03).",
+        "c002": "Assessment: Adequate daily maintenance; spot-cleaning is essential. Justification: High metabolic rate leads to frequent fecal pellets; fleece liners or paper bedding require daily spot-sweeping and weekly full washing/replacement. Limitations: Laundry load increases if reusable fleece liners are used. Confidence: High. Reference: https://www.aspca.org/pet-care/small-pet-care/guinea-pig-care (Verified: 2026-12-03).",
+        "c003": "Assessment: Strong affordability for housing, hay, pellets, and vegetables. Justification: Modest food volume and reusable fleece bedding keep recurring supply costs low. Limitations: Exotic veterinary diagnostics for respiratory or bladder stone issues can incur moderate bills. Confidence: High. Reference: https://www.aspca.org/pet-care/small-pet-care/guinea-pig-care (Verified: 2026-12-03).",
+        "c004": "Assessment: Adequate social interaction; vocal and responsive to routine feeding cues. Justification: Greets owners with 'wheeking' whistles and tolerates lap time well once acclimated. Limitations: Primary social bond should be with another guinea pig rather than solely humans. Confidence: High. Reference: https://www.rspca.org.uk/adviceandwelfare/pets/rodents/guineapigs/company (Verified: 2026-12-03).",
+        "c005": "Assessment: Strong neighbor compatibility. Justification: Soft chirps and whistles are audible inside the room but do not penetrate apartment walls. Limitations: Frequent cage cleaning is necessary to control damp bedding odor. Confidence: High. Reference: https://www.rspca.org.uk/adviceandwelfare/pets/rodents/guineapigs/behaviour (Verified: 2026-12-03).",
+        "c006": "Assessment: Partial veterinary accessibility; requires exotic small-mammal veterinarians. Justification: Prone to upper respiratory infections, scurvy (if Vitamin C deficient), and pododermatitis; antibiotics must be carefully selected to avoid gut dysbiosis. Limitations: Limited emergency exotic clinic access in smaller towns. Confidence: High. Reference: https://www.rspca.org.uk/adviceandwelfare/pets/rodents/guineapigs/health (Verified: 2026-12-03).",
+        "c007": "Assessment: Adequate safety profile; exceptionally gentle temperament, though hay/dander allergies apply. Justification: Very low bite risk makes them well-suited for supervised older children, but constant hay and bedding contact can trigger allergies. Limitations: Must be handled seated to prevent accidental falls. Confidence: High. Reference: https://www.aspca.org/pet-care/small-pet-care/guinea-pig-care (Verified: 2026-12-03)."
+      },
+      "questionAnswers": {
+        "q001": "Yes",
+        "q002": [
+          "Specialized enclosure or terrarium"
+        ],
+        "q003": "30 to 60 minutes",
+        "q004": "Daily spot-cleaning of habitat liners, replenishing unlimited hay, providing daily Vitamin C-rich vegetables, and weekly full enclosure cleaning.",
+        "q005": [
+          "Specialized diet/live food",
+          "Substrate/litter/water treatments",
+          "Routine & emergency veterinary care"
+        ],
+        "q006": "No",
+        "q007": [
+          "Tactile handling and petting",
+          "Vocal communication"
+        ],
+        "q008": "Obligate social herd animals requiring same-sex companionship; expressive vocalizers that enjoy gentle lap time and floor-pen foraging.",
+        "q009": "Rarely or Never",
+        "q010": "Yes (Exotic/Avian/Aquatic specialist required)",
+        "q011": "Typical lifespan 5–7 years; priorities include daily dietary Vitamin C, unlimited hay for molar wear, respiratory monitoring, and clean dry bedding.",
+        "q012": [
+          "Hay, dust, or substrate allergens",
+          "Animal dander and saliva proteins"
+        ]
+      }
+    },
+    {
+      "id": "s005",
+      "name": "Freshwater Aquarium Fish (Community & Betta Species)",
+      "comment": "Tranquil aquatic companions ideal for compact spaces, zero-dander households, and visual relaxation. Strengths: Completely silent, hypoallergenic, minimal daily feeding effort, aesthetically calming. Limitations: No tactile interaction, steep initial learning curve for nitrogen cycle/water chemistry, specialized aquatic vet care scarce. References: https://www.rspca.org.uk/adviceandwelfare/pets/fish ; https://www.avma.org/resources-tools/pet-owners/petcare/aquarium-fish",
+      "scores": {
+        "c001": 5,
+        "c002": 4,
+        "c003": 4,
+        "c004": 1,
+        "c005": 5,
+        "c006": 2,
+        "c007": 5
+      },
+      "cellComments": {
+        "c001": "Assessment: Excellent space efficiency across apartments of any size. Justification: Self-contained glass/acrylic tank (e.g., 5–30 gallons) fits on sturdy furniture with zero floor-roam footprint. Limitations: Water weight (~8.3 lbs/gallon) requires weight-rated stands for large tanks. Confidence: High. Reference: https://www.rspca.org.uk/adviceandwelfare/pets/fish/environment (Verified: 2026-12-03).",
+        "c002": "Assessment: Strong daily convenience paired with structured weekly water maintenance. Justification: Daily feeding takes under 5 minutes, while weekly 20–30% partial water changes and filter checks take ~30 minutes. Limitations: Neglecting nitrogen cycle monitoring or water changes rapidly degrades fish health. Confidence: High. Reference: https://www.rspca.org.uk/adviceandwelfare/pets/fish/water (Verified: 2026-12-03).",
+        "c003": "Assessment: Strong long-term affordability after initial tank, filter, and heater purchase. Justification: Fish food, dechlorinator, and replacement filter media are inexpensive; electricity draw for small heaters/LEDs is modest. Limitations: Large planted or high-tech aquariums raise initial equipment expenses. Confidence: High. Reference: https://www.avma.org/resources-tools/pet-owners/petcare/aquarium-fish (Verified: 2026-12-03).",
+        "c004": "Assessment: Very limited bidirectional companionship; primarily observational. Justification: Fish recognize feeding routines and approach glass, but cannot be petted, held, or played with outside water. Limitations: Unsuitable for owners seeking tactile affection. Confidence: High. Reference: https://www.rspca.org.uk/adviceandwelfare/pets/fish/behaviour (Verified: 2026-12-03).",
+        "c005": "Assessment: Excellent neighbor compatibility; completely silent animals. Justification: Zero vocalizations or odor when properly filtered; modern aquarium pumps operate near-silently. Limitations: Air pumps can emit faint vibration hum if placed directly against shared walls. Confidence: High. Reference: https://www.rspca.org.uk/adviceandwelfare/pets/fish (Verified: 2026-12-03).",
+        "c006": "Assessment: Partial formal veterinary access; relies heavily on owner water-quality husbandry. Justification: Certified aquatic veterinarians are rare; most disease prevention depends on quarantine, water testing, and stable parameters. Limitations: Diagnostic options for small ornamental fish are limited. Confidence: High. Reference: https://www.avma.org/resources-tools/pet-owners/petcare/aquarium-fish (Verified: 2026-12-03).",
+        "c007": "Assessment: Excellent allergy and physical safety profile. Justification: Produces zero airborne dander, fur, or dust, and poses no bite/scratch hazards to children. Limitations: Standard handwashing after tank maintenance mitigates rare aquatic mycobacteriosis exposure. Confidence: High. Reference: https://www.cdc.gov/healthy-pets/about/fish.html (Verified: 2026-12-03)."
+      },
+      "questionAnswers": {
+        "q001": "Yes",
+        "q002": [
+          "Aquarium filtration system"
+        ],
+        "q003": "Under 30 minutes",
+        "q004": "Daily measured feeding and temperature/equipment visual check; weekly 20–30% water change with dechlorinator and periodic water parameter testing.",
+        "q005": [
+          "Substrate/litter/water treatments",
+          "Electricity/heating/lighting",
+          "Specialized diet/live food"
+        ],
+        "q006": "Moderately",
+        "q007": [
+          "Passive visual observation"
+        ],
+        "q008": "Provides calming visual enrichment and feeding-time recognition; incompatible with physical handling.",
+        "q009": "Rarely or Never",
+        "q010": "Yes (Exotic/Avian/Aquatic specialist required)",
+        "q011": "Lifespan ranges from 2–5 years (Bettas/tetras) to 10+ years (goldfish/plecos); priorities include nitrogen cycle stability, filtration, and species compatibility.",
+        "q012": [
+          "Minimal allergen profile",
+          "Zoonotic pathogens (e.g., Salmonella)"
+        ]
+      }
+    },
+    {
+      "id": "s006",
+      "name": "Leopard Gecko (Eublepharis macularius)",
+      "comment": "Docile, crepuscular terrestrial reptile well-suited for beginners seeking a quiet, low-odor, dander-free terrarium pet. Strengths: Calm temperament, tolerates gentle handling, quiet, low recurring food cost. Limitations: Requires live insect feeding (crickets/dubia roaches), precise thermal gradient/UVB setup, 15–20+ year lifespan. References: https://www.rspca.org.uk/adviceandwelfare/pets/other/leopardgecko ; https://arav.org/",
+      "scores": {
+        "c001": 5,
+        "c002": 4,
+        "c003": 4,
+        "c004": 2,
+        "c005": 5,
+        "c006": 2,
+        "c007": 4
+      },
+      "cellComments": {
+        "c001": "Assessment: Excellent apartment space adaptability. Justification: Thrives in a front-opening 36x18x18 inch (40-gallon breeder) terrestrial terrarium with zero free-roam space requirements. Limitations: Glass/PVC enclosure requires dedicated shelving or stand. Confidence: High. Reference: https://www.rspca.org.uk/adviceandwelfare/pets/other/leopardgecko (Verified: 2026-12-03).",
+        "c002": "Assessment: Strong daily convenience; adult geckos eat only 2–3 times per week. Justification: Spot-cleaning localized waste corners, refreshing water, and misting humid hides require minimal daily time. Limitations: Gut-loading and dusting live feeder insects adds minor prep effort. Confidence: High. Reference: https://www.rspca.org.uk/adviceandwelfare/pets/other/leopardgecko (Verified: 2026-12-03).",
+        "c003": "Assessment: Strong ongoing affordability following initial terrarium, thermostat, and lighting investment. Justification: Feeder insects and calcium/vitamin supplements are inexpensive; thermostatically controlled heating uses minimal electricity. Limitations: Initial quality enclosure, dimming thermostat, and linear UVB setup cost $250–$450. Confidence: High. Reference: https://reptifiles.com/leopard-gecko-care/ (Verified: 2026-12-03).",
+        "c004": "Assessment: Partial interactivity; calm tolerance of brief handling rather than active affection. Justification: Moves slowly and tolerates gentle hand-walking without aggression, though it does not seek social bonding like mammals. Limitations: Primarily active at dusk/night. Confidence: High. Reference: https://www.rspca.org.uk/adviceandwelfare/pets/other/leopardgecko (Verified: 2026-12-03).",
+        "c005": "Assessment: Excellent neighbor compatibility; silent and virtually odor-free. Justification: No vocalizations beyond rare soft chirps; dry arid/semi-arid setup produces minimal odor. Limitations: Live feeder crickets can chirp if kept uncontained, though dubia roaches are silent. Confidence: High. Reference: https://www.rspca.org.uk/adviceandwelfare/pets/other/leopardgecko (Verified: 2026-12-03).",
+        "c006": "Assessment: Partial veterinary access; requires reptile-experienced exotic veterinarian. Justification: Preventable husbandry conditions (metabolic bone disease, dysecdysis/stuck shed) are well understood, but require ARAV-affiliated clinicians for treatment. Limitations: Local reptile vet availability varies by region. Confidence: High. Reference: https://arav.org/find-a-vet/ (Verified: 2026-12-03).",
+        "c007": "Assessment: Strong allergy profile (zero dander/fur); requires standard reptile hygiene for Salmonella prevention. Justification: Ideal for severe fur/dander allergy sufferers; routine handwashing after enclosure contact manages standard reptile zoonotic risk. Limitations: Tail autotomy (dropping tail) can occur if grabbed roughly by young children. Confidence: High. Reference: https://www.cdc.gov/healthy-pets/about/reptiles-and-amphibians.html (Verified: 2026-12-03)."
+      },
+      "questionAnswers": {
+        "q001": "Yes",
+        "q002": [
+          "Specialized enclosure or terrarium"
+        ],
+        "q003": "Under 30 minutes",
+        "q004": "Checking thermostat thermal gradients, refreshing water dish, misting humid hide, spot-cleaning waste, and feeding calcium-dusted live insects 2–3x weekly.",
+        "q005": [
+          "Specialized diet/live food",
+          "Electricity/heating/lighting",
+          "Routine & emergency veterinary care"
+        ],
+        "q006": "Yes",
+        "q007": [
+          "Tactile handling and petting",
+          "Passive visual observation"
+        ],
+        "q008": "Solitary, crepuscular reptile that tolerates brief calm handling once acclimated; should be housed individually to prevent territorial aggression.",
+        "q009": "Rarely or Never",
+        "q010": "Yes (Exotic/Avian/Aquatic specialist required)",
+        "q011": "Typical lifespan 15–20+ years in captivity; priorities include thermostatically controlled heat gradient, calcium/D3/UVB supplementation, and humid shedding hide.",
+        "q012": [
+          "Minimal allergen profile",
+          "Zoonotic pathogens (e.g., Salmonella)"
+        ]
+      }
+    },
+    {
+      "id": "s007",
+      "name": "Budgerigar / Parakeet (Melopsittacus undulatus)",
+      "comment": "Intelligent, vocal, social small parrot capable of mimicry, trick training, and strong flock bonding. Strengths: High cognitive engagement, compact enclosure footprint, energetic personality, affordable diet. Limitations: Continuous daytime chirping/chatter, sensitive respiratory system (fume hazards), requires avian vet and daily out-of-cage flight time. References: https://www.rspca.org.uk/adviceandwelfare/pets/birds/budgies ; https://www.aav.org/",
+      "scores": {
+        "c001": 4,
+        "c002": 3,
+        "c003": 4,
+        "c004": 4,
+        "c005": 2,
+        "c006": 2,
+        "c007": 3
+      },
+      "cellComments": {
+        "c001": "Assessment: Strong apartment space adaptability with a wide flight cage and bird-proofed room. Justification: Requires horizontal flight space in cage plus supervised daily indoor flight, fitting comfortably in standard apartments. Limitations: Ceiling fans, open windows, and toxic cookware (PTFE/Teflon) must be strictly managed. Confidence: High. Reference: https://www.rspca.org.uk/adviceandwelfare/pets/birds/budgies/environment (Verified: 2026-12-03).",
+        "c002": "Assessment: Adequate daily maintenance; needs daily fresh food/water, cage liner changes, and social interaction. Justification: High metabolic rate requires fresh water and balanced pellets/greens daily, plus 1+ hour of out-of-cage social/flight enrichment. Limitations: Seed hulls and feather dust require frequent vacuuming around the cage. Confidence: High. Reference: https://www.rspca.org.uk/adviceandwelfare/pets/birds/budgies/diet (Verified: 2026-12-03).",
+        "c003": "Assessment: Strong affordability for food, toys, and supplies. Justification: Small portion sizes of formulated pellets, fresh vegetables, and destructible foraging toys keep ongoing costs modest. Limitations: Avian veterinary diagnostics and blood panels can be moderately costly. Confidence: High. Reference: https://www.aav.org/page/birdcare (Verified: 2026-12-03).",
+        "c004": "Assessment: Strong social companionship, vocal mimicry, and trick trainability. Justification: Highly social flock birds that bond closely with caregivers or conspecific mates, learning step-up, target training, and speech mimicry. Limitations: Single budgies require substantial daily human interaction to prevent loneliness. Confidence: High. Reference: https://www.rspca.org.uk/adviceandwelfare/pets/birds/budgies/behaviour (Verified: 2026-12-03).",
+        "c005": "Assessment: Partial neighbor compatibility due to frequent daytime vocalization. Justification: While quieter than large parrots, budgies chatter, sing, and contact-call continuously during daylight hours, which may carry through thin apartment walls. Limitations: Covering the cage at night keeps sleeping hours quiet. Confidence: High. Reference: https://www.rspca.org.uk/adviceandwelfare/pets/birds/budgies (Verified: 2026-12-03).",
+        "c006": "Assessment: Partial veterinary access; requires certified avian veterinarians. Justification: Birds conceal illness until advanced stages and possess delicate avian respiratory anatomy requiring specialized clinicians. Limitations: Emergency avian care is less widely available than dog/cat care. Confidence: High. Reference: https://www.aav.org/search/custom.asp?id=1803 (Verified: 2026-12-03).",
+        "c007": "Assessment: Adequate safety profile; low mammalian dander, though feather dust and household fume restrictions apply. Justification: Better tolerated by many mammal-dander sufferers, but feather dander/seed dust can irritate asthma; household aerosol/Teflon restrictions affect kitchen habits. Limitations: Delicate bones require gentle handling. Confidence: High. Reference: https://www.aav.org/page/birdcare (Verified: 2026-12-03)."
+      },
+      "questionAnswers": {
+        "q001": "Yes",
+        "q002": [
+          "Specialized enclosure or terrarium",
+          "Free-roam indoor access"
+        ],
+        "q003": "1 to 2 hours",
+        "q004": "Daily replacement of cage liner, fresh water and pelleted/vegetable diet, toy rotation, and supervised out-of-cage flight and social interaction.",
+        "q005": [
+          "Routine & emergency veterinary care",
+          "Specialized diet/live food"
+        ],
+        "q006": "Moderately",
+        "q007": [
+          "Tactile handling and petting",
+          "Interactive play and training",
+          "Vocal communication"
+        ],
+        "q008": "Highly social flock parrots that thrive in pairs or with dedicated daily human interaction; capable of positive-reinforcement training and vocal mimicry.",
+        "q009": "Frequently",
+        "q010": "Yes (Exotic/Avian/Aquatic specialist required)",
+        "q011": "Typical lifespan 7–12+ years; priorities include transitioning off all-seed diets to formulated pellets/greens, strict air-quality safety (no PTFE/aerosols), and annual avian exams.",
+        "q012": [
+          "Hay, dust, or substrate allergens"
+        ]
+      }
+    }
+  ],
+  "journalEntries": [
+    {
+      "id": "j001",
+      "datetime": "2026-12-03T03:00",
+      "type": "Scope & Methodology / Architecture Decision",
+      "notes": "Defined 7 core companion animal options spanning mammals (Dog, Cat, Rabbit, Guinea Pig), aquatic (Freshwater Fish), reptiles (Leopard Gecko), and avian (Budgerigar) to ensure representative coverage across lifestyle, space, and interaction archetypes.",
+      "relatedTo": [
+        "s001",
+        "s002",
+        "s003",
+        "s004",
+        "s005",
+        "s006",
+        "s007"
+      ],
+      "relatedCriteria": [
+        "c001",
+        "c002",
+        "c003",
+        "c004",
+        "c005",
+        "c006",
+        "c007"
+      ]
+    },
+    {
+      "id": "j002",
+      "datetime": "2026-12-03T03:05",
+      "type": "Research & Evidence / Research Findings",
+      "notes": "Synthesized veterinary husbandry standards from AVMA, ASPCA, RSPCA, Cat Friendly Practice, House Rabbit Society, ARAV, AAV, and CDC Healthy Pets. Confirmed that indoor housing adaptability and daily time commitment represent the strongest differentiators between mammalian and non-mammalian pets.",
+      "relatedTo": [
+        "s001",
+        "s002",
+        "s003",
+        "s004",
+        "s005",
+        "s006",
+        "s007"
+      ],
+      "relatedCriteria": [
+        "c001",
+        "c002",
+        "c006",
+        "c007"
+      ]
+    },
+    {
+      "id": "j003",
+      "datetime": "2026-12-03T03:10",
+      "type": "Risks & Limitations / Assumption Log",
+      "notes": "Identified key limitation: species-level averages mask substantial intra-species variation (e.g., giant vs. toy dog breeds; goldfish vs. betta tank sizing). Documented breed/species variance explicitly inside cellComments and flagged exotic/avian/aquatic veterinary scarcity as a structural operational risk for s003–s007.",
+      "relatedTo": [
+        "s001",
+        "s003",
+        "s004",
+        "s005",
+        "s006",
+        "s007"
+      ],
+      "relatedCriteria": [
+        "c001",
+        "c003",
+        "c006"
+      ]
+    },
+    {
+      "id": "j004",
+      "datetime": "2026-12-03T03:15",
+      "type": "Recommendations / Follow-Up Actions",
+      "notes": "Recommended follow-up action for prospective adopters: verify local exotic/avian emergency veterinary coverage and lease/HOA pet policies before finalizing selection, and consult allergy specialists if considering dander- or hay-producing species (s001, s002, s003, s004).",
+      "relatedTo": [
+        "s001",
+        "s002",
+        "s003",
+        "s004",
+        "s006",
+        "s007"
+      ],
+      "relatedCriteria": [
+        "c005",
+        "c006",
+        "c007"
+      ]
+    }
+  ],
+  "nextId": 8
+}
