@@ -1,7 +1,7 @@
 # Universal Evaluation Matrix: Research & JSON Generator
 
 ## Configuration
-**SUBJECT_NAME = "Database Technologies"**
+**SUBJECT_NAME = "REPLACE_SubjectName"**
 
 Act as a team of subject matter experts, solution architects, and research analysts.
 

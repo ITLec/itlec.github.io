@@ -4,7 +4,7 @@
 ### 1. CONFIGURATION
 
 ```text
-SUBJECT_NAME = "WriteHereSubjectName"
+SUBJECT_NAME = "REPLACE_SubjectName"
 ```
 
 This is the ONLY user-configurable parameter. Automatically determine all other settings through research and professional judgment.
