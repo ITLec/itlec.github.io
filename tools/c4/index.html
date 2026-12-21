@@ -1,0 +1,652 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>C4 Designer</title>
+<style>
+:root{--bg:#f4f6f9;--pn:#fff;--bd:#d9dee7;--tx:#1e293b;--mu:#64748b;--pr:#2563eb;--hd:#0f2942}
+*{box-sizing:border-box}html,body{margin:0;height:100%;font:13px/1.4 "Segoe UI",system-ui,Arial,sans-serif;color:var(--tx);background:var(--bg)}
+#app{display:grid;grid-template-rows:44px 1fr;height:100%}
+header{display:flex;align-items:center;gap:4px;background:var(--hd);color:#fff;padding:0 10px}
+header .brand{font-weight:800;font-size:15px;margin-inline-end:12px;white-space:nowrap}
+.menu{position:relative}.menu>button{background:none;border:0;color:#e2e8f0;font:inherit;padding:8px 10px;border-radius:4px;cursor:pointer}.menu>button:hover,.menu.open>button{background:#ffffff1f}
+.dd{display:none;position:absolute;top:100%;left:0;min-width:260px;background:#fff;color:var(--tx);border:1px solid var(--bd);border-radius:6px;box-shadow:0 8px 24px #0003;padding:4px;z-index:50}
+.menu.open .dd{display:block}.dd button{display:flex;justify-content:space-between;width:100%;text-align:start;background:none;border:0;padding:6px 10px;font:inherit;border-radius:4px;cursor:pointer;color:inherit}.dd button:hover{background:#eef2ff}.dd hr{border:0;border-top:1px solid var(--bd);margin:4px 0}.dd kbd{color:var(--mu);font-size:11px}
+#conn{margin-inline-start:auto;font-size:12px;padding:3px 10px;border-radius:12px;background:#ffffff1a;white-space:nowrap}#conn.on{background:#16a34a}
+.hbtn{background:#f59e0b;color:#111;border:0;border-radius:5px;padding:5px 10px;font:inherit;font-weight:700;cursor:pointer;margin-inline-start:6px;white-space:nowrap}
+main{display:grid;grid-template-columns:200px 1fr 350px;min-height:0}main.nopal{grid-template-columns:0 1fr 350px}main.nopal #pal{display:none}
+#pal{background:#f8fafc;border-inline-end:1px solid var(--bd);overflow:auto;font-size:12.5px}#pal .palh{position:sticky;top:0;background:#f8fafc;padding:8px;border-bottom:1px solid var(--bd);z-index:1}#pal .palh input{width:100%;padding:5px 7px;border:1px solid var(--bd);border-radius:4px;font:inherit}
+#pal details.ps{border-bottom:1px solid var(--bd);padding:2px 6px 6px}#pal summary{cursor:pointer;font-weight:700;padding:6px 2px;color:#334155;font-size:12px;text-transform:uppercase;letter-spacing:.03em}
+.pit{display:flex;align-items:center;gap:6px;padding:3px 4px;border-radius:5px;cursor:grab;user-select:none}.pit:hover{background:#e0e7ff}.pit svg{flex:none}.prl{display:flex;align-items:center;gap:5px;padding:2px 4px;border-radius:4px;cursor:pointer;font-size:12px}.prl:hover{background:#eef2ff}.prl svg{flex:none}
+#stage{position:relative;overflow:hidden;background:#fff;background-image:radial-gradient(#e2e8f0 1px,transparent 1px);background-size:20px 20px}
+#cv{width:100%;height:100%;display:block;touch-action:none;user-select:none}
+#zoom{position:absolute;right:10px;bottom:10px;display:flex;gap:4px}#zoom button{width:30px;height:30px;border:1px solid var(--bd);background:#fff;border-radius:5px;cursor:pointer;font-size:14px}
+#crumb{position:absolute;left:12px;top:8px;font-weight:700;font-size:14px;color:#334155;display:flex;gap:6px;align-items:center;flex-wrap:wrap;max-width:75%}
+#crumb .lvl{font-size:11px;font-weight:700;background:#1168BD;color:#fff;border-radius:10px;padding:1px 8px}
+#crumb button{border:1px solid var(--bd);background:#fff;border-radius:5px;padding:2px 8px;font:inherit;font-size:12px;cursor:pointer}
+aside{background:var(--pn);border-inline-start:1px solid var(--bd);overflow:auto}
+aside h2{margin:0;padding:10px 12px 2px;font-size:15px}aside .sub{padding:0 12px 8px;color:var(--mu);font-size:11px;border-bottom:1px solid var(--bd)}
+details.s{border-bottom:1px solid var(--bd);padding:2px 12px 10px}details.s>summary{cursor:pointer;font-weight:700;padding:8px 0 6px;list-style-position:inside}
+label.f{display:block;margin:6px 0}label.f>span{display:block;font-size:11.5px;color:var(--mu);margin-bottom:2px}
+label.f input:not([type=checkbox]):not([type=radio]):not([type=range]),label.f select,label.f textarea{width:100%;padding:5px 7px;border:1px solid var(--bd);border-radius:4px;font:inherit;background:#fff;color:inherit}
+label.f textarea{min-height:56px;resize:vertical}label.fb{display:flex;gap:6px;align-items:center}.row2{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.btn{border:1px solid var(--bd);background:#fff;border-radius:5px;padding:4px 9px;font:inherit;cursor:pointer;color:inherit}.btn:hover{background:#f1f5f9}.btn.pr{background:var(--pr);border-color:var(--pr);color:#fff}.btn.dg{color:#b91c1c;border-color:#fecaca}.btn.sm{padding:1px 7px;font-size:12px}
+.btns{display:flex;flex-wrap:wrap;gap:5px;margin:6px 0}.muted{color:var(--mu)}.tiny{font-size:11px}
+a.rl{display:block;padding:3px 6px;border-radius:4px;cursor:pointer;color:inherit;text-decoration:none;font-size:12.5px}a.rl:hover{background:#eef2ff}a.rl.on{background:#dbeafe}
+.kv{display:grid;grid-template-columns:96px 1fr;gap:2px 8px;font-size:12.5px}.kv b{color:var(--mu);font-weight:600}
+.issue{border-radius:5px;padding:6px 8px;margin:6px 0;font-size:12px}.issue.W{background:#fff7ed;border:1px solid #fed7aa;color:#9a3412}.issue.I{background:#eff6ff;border:1px solid #bfdbfe;color:#1e3a8a}.issue.E{background:#fef2f2;border:1px solid #fecaca;color:#991b1b}
+.badge{font-size:10px;border-radius:8px;padding:0 6px;margin-inline-start:4px;white-space:nowrap}.b-repo{background:#dbeafe;color:#1e40af}.b-loc{background:#f1f5f9;color:#475569}.b-bad{background:#fee2e2;color:#991b1b}.b-warn{background:#ffedd5;color:#9a3412}.b-cache{background:#ede9fe;color:#5b21b6}
+#modal{display:none;position:fixed;inset:0;background:#0f172a66;z-index:100;align-items:center;justify-content:center;padding:20px}#modal.on{display:flex}
+#mbox{background:#fff;border-radius:10px;width:min(780px,100%);max-height:90vh;display:flex;flex-direction:column;box-shadow:0 20px 50px #0005}
+#mhd{display:flex;justify-content:space-between;align-items:center;padding:10px 14px;border-bottom:1px solid var(--bd);font-weight:700}#mhd button{border:0;background:none;font-size:20px;cursor:pointer}
+#mbd{padding:12px 14px;overflow:auto}#mft{padding:10px 14px;border-top:1px solid var(--bd);display:flex;gap:6px;justify-content:flex-end;align-items:center}
+#mbd textarea.code{width:100%;min-height:360px;font:12.5px/1.45 Consolas,monospace;border:1px solid var(--bd);border-radius:6px;padding:8px}
+#toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:#0f172a;color:#fff;padding:8px 14px;border-radius:6px;opacity:0;pointer-events:none;transition:opacity .2s;z-index:200;max-width:80%}#toast.on{opacity:1}
+.hosted-only{display:none}html.hosted .hosted-only{display:revert}html.hosted .standalone-only{display:none}
+@media (max-width:820px){main,main.nopal{grid-template-columns:1fr}#pal{max-height:30vh}aside{max-height:45vh}}
+</style></head><body>
+<div id="app">
+<header><span class="brand">▣ C4 Designer</span><button type="button" class="menu-btn" data-a="togglePal" title="Show / hide palette" style="background:none;border:1px solid #ffffff44;color:#e2e8f0;border-radius:4px;padding:3px 8px;font:inherit;cursor:pointer;margin-inline-end:6px">◧ Palette</button>
+ <div class="menu"><button type="button">File</button><div class="dd">
+  <button type="button" data-a="newWs" class="standalone-only"><span>New C4 workspace</span></button>
+  <button type="button" data-a="open"><span>Open JSON…</span><kbd>Ctrl+O</kbd></button>
+  <button type="button" data-a="save"><span>Save as JSON</span><kbd>Ctrl+S</kbd></button><hr>
+  <button type="button" data-a="puml"><span>Export C4-PlantUML (.puml)</span></button>
+  <button type="button" data-a="mmd"><span>Export Mermaid C4 (.mmd)</span></button>
+  <button type="button" data-a="showCode"><span>View PlantUML / Mermaid…</span></button><hr>
+  <button type="button" data-a="svg"><span>Export SVG</span></button>
+  <button type="button" data-a="png"><span>Export PNG</span></button>
+  <button type="button" data-a="md"><span>Export Markdown</span></button><hr>
+  <button type="button" data-a="sample" class="standalone-only"><span>Load sample: Internet Banking</span></button>
+ </div></div>
+ <div class="menu"><button type="button">Edit</button><div class="dd">
+  <button type="button" data-a="undo"><span>Undo</span><kbd>Ctrl+Z</kbd></button><button type="button" data-a="redo"><span>Redo</span><kbd>Ctrl+Y</kbd></button><hr>
+  <button type="button" data-a="pickRepo" class="hosted-only"><span>＋ Add from Repository…</span></button>
+  <button type="button" data-a="newEl:person"><span>＋ New person…</span></button><button type="button" data-a="newEl:system"><span>＋ New software system…</span></button>
+  <button type="button" data-a="newEl:container"><span>＋ New container…</span></button><button type="button" data-a="newEl:component"><span>＋ New component…</span></button>
+  <button type="button" data-a="addNote"><span>＋ Note</span></button><hr>
+  <button type="button" data-a="syncRels"><span>Show all relationships between elements</span></button>
+  <button type="button" data-a="delSel"><span>Remove selected from view</span><kbd>Del</kbd></button>
+ </div></div>
+ <div class="menu"><button type="button">View</button><div class="dd">
+  <button type="button" data-a="layout"><span>Auto-layout</span></button>
+  <button type="button" data-a="fit"><span>Fit to screen</span><kbd>F</kbd></button><button type="button" data-a="z100"><span>Zoom 100%</span></button>
+  <button type="button" data-a="legend"><span>Show / hide legend</span></button>
+  <button type="button" data-a="up"><span>Up one level</span></button>
+ </div></div>
+ <div class="menu"><button type="button">Help</button><div class="dd">
+  <button type="button" data-a="guide"><span>User guide</span></button><button type="button" data-a="about"><span>About</span></button>
+ </div></div>
+ <span id="conn" title="Standalone: saved in this browser">Standalone</span>
+ <button type="button" class="hbtn hosted-only" data-a="refresh" title="Refresh names, descriptions and relationships from Architecture Studio">↻ Refresh from Repository</button>
+</header>
+<main><nav id="pal" aria-label="Palette"></nav><div id="stage"><div id="crumb"></div><svg id="cv" xmlns="http://www.w3.org/2000/svg"></svg><div id="zoom"><button type="button" data-a="zin" title="Zoom in">+</button><button type="button" data-a="zout" title="Zoom out">−</button><button type="button" data-a="fit" title="Fit">⤢</button></div></div>
+<aside id="side"></aside></main></div>
+<div id="modal"><div id="mbox"><div id="mhd"><span id="mTitle"></span><button type="button" id="mClose" aria-label="Close">×</button></div><div id="mbd"></div><div id="mft"></div></div></div>
+<div id="toast" role="status" aria-live="polite"></div>
+<input type="file" id="fileIn" hidden>
+<script>
+(()=>{'use strict';
+/* ================= C4 Designer — standalone, connects to Architecture Studio =================
+   A view uses the Architecture Studio view model: nodes {elementId,x,y,w,h,parentNodeId,style},
+   edges {relationshipId,waypoints,labelPos,routing,style}, notes. Elements/relationships come from the
+   repository when hosted, or from the local C4 model when standalone. */
+const C4_VERSION='1.1',PROTO=1,CH='as-c4',STORE='c4-designer.ws.v1';
+const LEVELS=[['landscape','System Landscape'],['context','System Context'],['container','Container'],['component','Component']];
+const KIND={person:{label:'Person',fill:'#08427B',stroke:'#073B6F'},system:{label:'Software System',fill:'#1168BD',stroke:'#0B4884'},container:{label:'Container',fill:'#438DD5',stroke:'#3C7FC0'},component:{label:'Component',fill:'#85BBF0',stroke:'#78A8D8'},element:{label:'Element',fill:'#ffffff',stroke:'#64748b'}};
+const EXT={fill:'#999999',stroke:'#8A8A8A'},PEXT={fill:'#686868',stroke:'#5B5B5B'};
+const SHAPES=[['','Box (default)'],['database','Database (cylinder)'],['queue','Queue / topic'],['web','Web browser'],['mobile','Mobile app']];
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const esc=x=>String(x??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const clone=o=>JSON.parse(JSON.stringify(o));
+function nextId(prefix,arr){let m=0;arr.forEach(x=>{const r=new RegExp('^'+prefix+'-(\\d+)$').exec((x&&x.id)||x||'');if(r)m=Math.max(m,+r[1])});return prefix+'-'+String(m+1).padStart(4,'0')}
+function toast(m){const e=$('#toast');e.textContent=m;e.classList.add('on');clearTimeout(toast.t);toast.t=setTimeout(()=>e.classList.remove('on'),2400)}
+function wrap(s,max,lines){const w=String(s||'').split(/\s+/);const out=[];let cur='';for(const x of w){if((cur+' '+x).trim().length>max&&cur){out.push(cur);cur=x}else cur=(cur+' '+x).trim()}if(cur)out.push(cur);if(out.length>lines){out.length=lines;out[lines-1]=out[lines-1].slice(0,Math.max(1,max-1))+'…'}return out.map(l=>l.length>max+2?l.slice(0,max)+'…':l)}
+function txtColor(hex){const m=/^#?([0-9a-f]{6})$/i.exec(hex||'');if(!m)return'#1e293b';const v=parseInt(m[1],16),r=v>>16,g=(v>>8)&255,b=v&255;return(0.299*r+0.587*g+0.114*b)<150?'#ffffff':'#1e293b'}
+const isLocalEl=id=>/^LE-\d+$/.test(id||''),isLocalRel=id=>/^LR-\d+$/.test(id||'');
+
+/* ================= state ================= */
+let WSP=blankWs(),undoS=[],redoS=[],sel=null,showLegend=true;
+let HOSTED=false,ORIGIN='*',VID=null,RID=0;const CB={};
+let IDX={els:{},rels:[]},RELBY={};
+function blankView(name,level){return{id:'VW-0001',name:name||'System Context',description:'',viewType:level||'context',scopeElementId:null,nodes:[],edges:[],notes:[]}}
+function blankWs(){return{format:'c4-designer',version:1,name:'C4 workspace',elements:[],relationships:[],views:[blankView()],cur:'VW-0001',cache:{els:{},rels:{}}}}
+const V=()=>WSP.views.find(v=>v.id===WSP.cur)||WSP.views[0];
+function normView(v,i){v=v||{};return{id:String(v.id||'VW-'+String(i+1).padStart(4,'0')),name:String(v.name&&v.name.en!=null?v.name.en:v.name||'View'),description:String(v.description&&v.description.en!=null?v.description.en:v.description||''),
+ viewType:LEVELS.some(l=>l[0]===v.viewType)?v.viewType:'context',scopeElementId:v.scopeElementId||null,presetId:v.presetId||undefined,
+ nodes:(v.nodes||[]).filter(n=>n&&n.elementId).map(n=>Object.assign({},n,{x:+n.x||0,y:+n.y||0,w:Math.max(60,+n.w||200),h:Math.max(40,+n.h||110),parentNodeId:n.parentNodeId||null,style:n.style||{}})),
+ edges:(v.edges||[]).filter(e=>e&&e.relationshipId).map(e=>Object.assign({},e,{waypoints:Array.isArray(e.waypoints)?e.waypoints:[],labelPos:e.labelPos!=null?+e.labelPos:.5,routing:e.routing||'straight',style:e.style||{}})),
+ notes:(v.notes||[]).filter(n=>n&&n.id).map(n=>Object.assign({w:180,h:80,color:'#FFF9C4',text:''},n))}}
+function normWs(o){if(!o||typeof o!=='object')throw new Error('Not a C4 document');
+ if(o.model&&Array.isArray(o.views))return fromStudioWorkspace(o);
+ if(!Array.isArray(o.views))throw new Error('No views found');
+ const w=blankWs();w.name=String(o.name||w.name);
+ w.elements=(o.elements||[]).filter(e=>e&&e.id).map(e=>({id:String(e.id),name:String(e.name||e.id),kind:KIND[e.kind]?e.kind:'system',description:String(e.description||''),technology:String(e.technology||''),external:!!e.external,parentId:e.parentId||null,shape:String(e.shape||''),attributes:memberLines(e.attributes),operations:memberLines(e.operations)}));
+ w.relationships=(o.relationships||[]).filter(r=>r&&r.id&&r.sourceId&&r.targetId).map(r=>({id:String(r.id),sourceId:String(r.sourceId),targetId:String(r.targetId),description:String(r.description||''),technology:String(r.technology||''),kind:REL_IDS.includes(r.kind)?r.kind:'uses',srcMult:String(r.srcMult||''),tgtMult:String(r.tgtMult||'')}));
+ w.views=o.views.map(normView);if(!w.views.length)w.views=[blankView()];w.cur=w.views.some(v=>v.id===o.cur)?o.cur:w.views[0].id;
+ w.cache=o.cache&&typeof o.cache==='object'?{els:o.cache.els||{},rels:o.cache.rels||{}}:{els:{},rels:{}};return w}
+function fromStudioWorkspace(o){/* an Architecture Studio workspace JSON: C4 views + read-only cached repository data */
+ const L=x=>x&&typeof x==='object'?(x.en||''):String(x||'');const ty={};((o.catalog||{}).elementTypes||[]).forEach(t=>ty[t.id]=t);
+ const w=blankWs();w.name=L(o.workspace&&o.workspace.name)||'Imported workspace';
+ o.model.elements.forEach(e=>{const t=ty[e.typeId]||{};w.cache.els[e.id]={id:e.id,name:L(e.name)||e.id,kind:kindOfType(e.typeId,t.shape),type:L(t.label)||e.typeId,description:L(e.description),technology:[].concat(e.technology||[]).join(', '),external:!!e.external,parentId:e.parentId||null,shape:shapeOfType(t.shape,e),fill:(t.defaultStyle||{}).fill||'',status:e.status||'',attributes:(e.props&&e.props.codeAttributes)||[],operations:(e.props&&e.props.codeOperations)||[]}});
+ o.model.relationships.forEach(r=>{w.cache.rels[r.id]={id:r.id,sourceId:r.sourceId,targetId:r.targetId,description:L(r.name),technology:(r.interface&&r.interface.protocol)||(r.props&&r.props.technology)||'',kind:/^code\./.test(r.typeId||'')?r.typeId.slice(5):'uses',srcMult:(r.props&&r.props.srcMult)||'',tgtMult:(r.props&&r.props.tgtMult)||''}});
+ const C4P=['vp06','vp07','vp08'];w.views=o.views.filter(v=>v.presetId?C4P.includes(v.presetId):['context','container','component','code'].includes(v.viewType)).map(normView);
+ if(!w.views.length)throw new Error('The workspace contains no C4 views');w.cur=w.views[0].id;return w}
+function kindOfType(typeId,shape){if(/^code\./.test(typeId||''))return typeId.slice(5);return typeId==='c4.person'?'person':typeId==='c4.system'?'system':typeId==='c4.container'?'container':typeId==='c4.component'?'component':shape==='person'?'person':'element'}
+function shapeOfType(shape,e){if(shape==='cylinder')return'database';if(shape==='cylinder-h')return'queue';const t=[].concat((e&&e.technology)||[]).join(' ')+' '+((e&&e.name&&e.name.en)||'');if(/\b(db|database|postgres|oracle|sql|mongo|cosmos|dynamo|hana)\b/i.test(t))return'database';if(/\b(queue|topic|kafka|rabbit|service bus|mq)\b/i.test(t))return'queue';return''}
+
+/* ================= model adapter ================= */
+function E(id){if(!id)return null;
+ if(HOSTED&&IDX.els[id]){const r=IDX.els[id];return Object.assign({src:'repo',exists:true},r)}
+ const l=WSP.elements.find(e=>e.id===id);if(l)return Object.assign({src:'local',exists:true,type:KIND[l.kind].label},l);
+ if(!HOSTED&&WSP.cache.els[id])return Object.assign({src:'cache',exists:true},WSP.cache.els[id]);
+ return{id,name:id,kind:'element',type:'unresolved',src:'missing',exists:false,parentId:null,description:'',technology:''}}
+function R(id){if(!id)return null;if(HOSTED&&RELBY[id])return Object.assign({src:'repo'},RELBY[id]);const l=WSP.relationships.find(r=>r.id===id);if(l)return Object.assign({src:'local'},l);if(!HOSTED&&WSP.cache.rels[id])return Object.assign({src:'cache'},WSP.cache.rels[id]);return null}
+function allRels(){return HOSTED?[...IDX.rels.map(r=>Object.assign({src:'repo'},r)),...WSP.relationships.map(r=>Object.assign({src:'local'},r))]:[...WSP.relationships.map(r=>Object.assign({src:'local'},r)),...Object.values(WSP.cache.rels).map(r=>Object.assign({src:'cache'},r))]}
+function allEls(){return HOSTED?[...Object.values(IDX.els).map(e=>Object.assign({src:'repo',exists:true},e)),...WSP.elements.map(e=>Object.assign({src:'local',exists:true},e))]:[...WSP.elements.map(e=>Object.assign({src:'local',exists:true},e)),...Object.values(WSP.cache.els).map(e=>Object.assign({src:'cache',exists:true},e))]}
+const elName=id=>(E(id)||{}).name||id;
+const nodeOf=(v,id)=>v.nodes.find(n=>n.elementId===id);
+function endNode(v,id){let e=E(id),g=0,cur=id;while(cur&&g++<20){const n=nodeOf(v,cur);if(n)return n;const x=E(cur);cur=x&&x.parentId}return null}
+function isAnc(v,a,b){let p=a.parentNodeId,g=0;while(p&&g++<30){if(p===b.elementId)return true;const n=nodeOf(v,p);p=n&&n.parentNodeId}return false}
+function descendants(v,id){const out=[];const walk=p=>v.nodes.forEach(n=>{if(n.parentNodeId===p&&!out.includes(n)){out.push(n);walk(n.elementId)}});walk(id);return out}
+const hasKids=(v,id)=>v.nodes.some(n=>n.parentNodeId===id);
+function colorsOf(e,n){const k=KIND[e.kind]||KIND.element;let fill=e.kind==='element'?(e.fill||k.fill):k.fill,stroke=k.stroke;if(e.external){const x=e.kind==='person'?PEXT:EXT;fill=x.fill;stroke=x.stroke}if(n&&n.style&&n.style.fill){fill=n.style.fill}return{fill,stroke}}
+function typeLine(e){if(isCode(e.kind))return STEREO[e.kind]||'«'+KIND[e.kind].label.toLowerCase()+'»';if(!e.exists)return'[Unresolved: '+e.id+']';const t=e.technology?': '+e.technology:'';if(e.kind==='person')return'['+(e.external?'External ':'')+'Person]';if(e.kind==='system')return'['+(e.external?'External ':'')+'Software System]';if(e.kind==='container')return'[Container'+t+']';if(e.kind==='component')return'[Component'+t+']';return'['+(e.type||'Element')+t+']'}
+
+/* ================= geometry ================= */
+const center=n=>({x:n.x+n.w/2,y:n.y+n.h/2});
+function clip(n,p){const c=center(n),dx=p.x-c.x,dy=p.y-c.y;if(!dx&&!dy)return c;const sx=(n.w/2)/Math.abs(dx||1e-9),sy=(n.h/2)/Math.abs(dy||1e-9),s=Math.min(sx,sy);return{x:c.x+dx*s,y:c.y+dy*s}}
+function orthoPts(a,b){const ca=center(a),cb=center(b),dx=cb.x-ca.x,dy=cb.y-ca.y;
+ if(Math.abs(dx)>=Math.abs(dy)){const s=dx>=0?1:-1,x0=ca.x+s*a.w/2,x1=cb.x-s*b.w/2,mx=(x0+x1)/2;return[{x:x0,y:ca.y},{x:mx,y:ca.y},{x:mx,y:cb.y},{x:x1,y:cb.y}]}
+ const s=dy>=0?1:-1,y0=ca.y+s*a.h/2,y1=cb.y-s*b.h/2,my=(y0+y1)/2;return[{x:ca.x,y:y0},{x:ca.x,y:my},{x:cb.x,y:my},{x:cb.x,y:y1}]}
+function exitT(n,s,d){let t=Infinity;if(d.x>0)t=Math.min(t,(n.x+n.w-s.x)/d.x);if(d.x<0)t=Math.min(t,(n.x-s.x)/d.x);if(d.y>0)t=Math.min(t,(n.y+n.h-s.y)/d.y);if(d.y<0)t=Math.min(t,(n.y-s.y)/d.y);return isFinite(t)?Math.max(0,t):0}
+function parOffset(v,e,a,b){const key=[a.elementId,b.elementId].sort().join('|');const g=v.edges.filter(x=>{if(x.waypoints&&x.waypoints.length||x.routing==='orthogonal')return false;const r=R(x.relationshipId);if(!r)return false;const p=endNode(v,r.sourceId),q=endNode(v,r.targetId);return p&&q&&[p.elementId,q.elementId].sort().join('|')===key});if(g.length<2)return 0;const i=g.indexOf(e);return(i-(g.length-1)/2)*30*(a.elementId<b.elementId?1:-1)}
+function edgeGeom(v,e){const r=R(e.relationshipId);if(!r)return null;const a=endNode(v,r.sourceId),b=endNode(v,r.targetId);if(!a||!b||a===b||isAnc(v,a,b)||isAnc(v,b,a)||hasKids(v,a.elementId)||hasKids(v,b.elementId))return null;
+ const wp=e.waypoints||[];let pts;if(!wp.length&&e.routing==='orthogonal')pts=orthoPts(a,b);
+ else if(!wp.length){const off=parOffset(v,e,a,b),ca=center(a),cb=center(b);if(off){const L=Math.hypot(cb.x-ca.x,cb.y-ca.y)||1,nx=-(cb.y-ca.y)/L*off,ny=(cb.x-ca.x)/L*off,sa={x:ca.x+nx,y:ca.y+ny},sb={x:cb.x+nx,y:cb.y+ny},d={x:sb.x-sa.x,y:sb.y-sa.y},t0=exitT(a,sa,d),t1=exitT(b,sb,{x:-d.x,y:-d.y});pts=[{x:sa.x+d.x*t0,y:sa.y+d.y*t0},{x:sb.x-d.x*t1,y:sb.y-d.y*t1}]}else pts=[clip(a,cb),clip(b,ca)]}
+ else pts=[clip(a,wp[0]),...wp,clip(b,wp[wp.length-1])];return{r,a,b,pts}}
+function pointAt(pts,t){let L=0;const seg=[];for(let i=1;i<pts.length;i++){const d=Math.hypot(pts[i].x-pts[i-1].x,pts[i].y-pts[i-1].y);seg.push(d);L+=d}let s=L*Math.max(0,Math.min(1,t));for(let i=0;i<seg.length;i++){if(s<=seg[i]||i===seg.length-1){const f=seg[i]?s/seg[i]:0;return{x:pts[i].x+(pts[i+1].x-pts[i].x)*f,y:pts[i].y+(pts[i+1].y-pts[i].y)*f}}s-=seg[i]}return pts[0]}
+function depth(v,n){let d=0,p=n.parentNodeId,g=0;while(p&&g++<30){d++;const q=nodeOf(v,p);p=q&&q.parentNodeId}return d}
+function bbox(v){const xs=[],ys=[];v.nodes.forEach(n=>{xs.push(n.x,n.x+n.w);ys.push(n.y,n.y+n.h)});v.notes.forEach(n=>{xs.push(n.x,n.x+n.w);ys.push(n.y,n.y+n.h)});v.edges.forEach(e=>(e.waypoints||[]).forEach(p=>{xs.push(p.x);ys.push(p.y)}));
+ if(!xs.length)return{x:0,y:0,w:600,h:400};const x=Math.min(...xs)-40,y=Math.min(...ys)-40;return{x,y,w:Math.max(...xs)-x+40+(showLegend?230:0),h:Math.max(...ys)-y+40}}
+
+/* ================= rendering ================= */
+function personSVG(x,y,w,h,f,s,dash){const r=Math.min(h*0.17,26);return`<circle cx="${x+w/2}" cy="${y+r}" r="${r}" fill="${f}" stroke="${s}" stroke-width="1.6"${dash}/><rect x="${x}" y="${y+r*1.6}" width="${w}" height="${h-r*1.6}" rx="18" fill="${f}" stroke="${s}" stroke-width="1.6"${dash}/>`}
+function shapeSVG(e,x,y,w,h,f,s,dash){const A=`fill="${f}" stroke="${s}" stroke-width="1.6"${dash}`;
+ if(e.kind==='person')return personSVG(x,y,w,h,f,s,dash);
+ if(e.shape==='database'){const k=Math.min(12,h/6);return`<path d="M${x},${y+k} L${x},${y+h-k} A${w/2},${k} 0 0 0 ${x+w},${y+h-k} L${x+w},${y+k} A${w/2},${k} 0 0 0 ${x},${y+k} Z" ${A}/><ellipse cx="${x+w/2}" cy="${y+k}" rx="${w/2}" ry="${k}" ${A}/>`}
+ if(e.shape==='queue'){const k=Math.min(14,w/8);return`<path d="M${x+k},${y} L${x+w-k},${y} A${k},${h/2} 0 0 1 ${x+w-k},${y+h} L${x+k},${y+h} A${k},${h/2} 0 0 1 ${x+k},${y} Z" ${A}/><ellipse cx="${x+w-k}" cy="${y+h/2}" rx="${k}" ry="${h/2}" ${A}/>`}
+ if(e.shape==='web')return`<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="6" ${A}/><line x1="${x}" y1="${y+14}" x2="${x+w}" y2="${y+14}" stroke="${s}" stroke-width="1.2"/>${[10,20,30].map(d=>`<circle cx="${x+d}" cy="${y+7}" r="2.6" fill="${s}"/>`).join('')}`;
+ if(e.shape==='mobile')return`<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="16" ${A}/><line x1="${x+w/2-12}" y1="${y+h-8}" x2="${x+w/2+12}" y2="${y+h-8}" stroke="${s}" stroke-width="2"/>`;
+ return`<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="${e.kind==='element'?6:10}" ${A}/>`}
+function c4NodeSVG(v,n,live){const e=E(n.elementId),{fill,stroke}=colorsOf(e,n),tc=txtColor(fill),s=live&&sel&&sel.k==='node'&&sel.id===n.elementId;
+ const flag=HOSTED&&(e.src==='local'||!e.exists)?(e.exists?'#d97706':'#dc2626'):null,dash=flag||e.status==='Planned'?' stroke-dasharray="7 4"':'';
+ let o=`<g data-node="${esc(n.elementId)}" style="cursor:move"${e.status==='Retired'?' opacity=".55"':''}>`;
+ if(hasKids(v,n.elementId)){const c=e.external?'#8A8A8A':KIND[e.kind]&&e.kind!=='element'?KIND[e.kind].stroke:'#64748b';
+  o+=`<rect x="${n.x}" y="${n.y}" width="${n.w}" height="${n.h}" rx="8" fill="${n.style&&n.style.fill?n.style.fill:'#ffffff'}" fill-opacity="${n.style&&n.style.fill?.25:.0}" stroke="${flag||c}" stroke-width="1.6" stroke-dasharray="8 5"/>`;
+  o+=`<text x="${n.x+10}" y="${n.y+n.h-24}" font-size="13" font-weight="700" fill="#1e293b">${esc(e.name)}</text><text x="${n.x+10}" y="${n.y+n.h-9}" font-size="10.5" fill="#475569">${esc(typeLine(e))}</text>`;
+ }else{o+=shapeSVG(e,n.x,n.y,n.w,n.h,fill,flag||stroke,dash);
+  const top=e.kind==='person'?Math.min(n.h*0.17,26)*1.6:(e.shape==='database'?Math.min(12,n.h/6)*2:0),cx=n.x+n.w/2,cw=Math.max(8,Math.floor((n.w-16)/7.2));
+  const nl=wrap(e.name,Math.max(6,Math.floor((n.w-16)/8)),2),tl=typeLine(e),room=n.h-top-(nl.length*16+15)-8,dl=e.description?wrap(e.description,cw,Math.max(0,Math.floor(room/13))):[];
+  let y=n.y+top+(n.h-top-(nl.length*16+15+dl.length*13+(dl.length?4:0)))/2+13;
+  nl.forEach(l=>{o+=`<text x="${cx}" y="${y}" text-anchor="middle" font-size="14" font-weight="700" fill="${tc}">${esc(l)}</text>`;y+=16});
+  o+=`<text x="${cx}" y="${y-1}" text-anchor="middle" font-size="10.5" fill="${tc}" opacity=".9">${esc(tl.length>cw+4?tl.slice(0,cw+2)+'…]':tl)}</text>`;y+=15;
+  dl.forEach(l=>{o+=`<text x="${cx}" y="${y}" text-anchor="middle" font-size="11" fill="${tc}" opacity=".95">${esc(l)}</text>`;y+=13})}
+ if(s)o+=`<rect x="${n.x-4}" y="${n.y-4}" width="${n.w+8}" height="${n.h+8}" rx="8" fill="none" stroke="#2563eb" stroke-width="1.6" stroke-dasharray="5 3"/>`;
+ return o+'</g>'}
+function handlesSVG(v){if(!sel||sel.k!=='node')return'';const n=nodeOf(v,sel.id);if(!n)return'';return`<g><rect data-rs="${esc(n.elementId)}" x="${n.x+n.w-6}" y="${n.y+n.h-6}" width="12" height="12" fill="#fff" stroke="#2563eb" style="cursor:nwse-resize"><title>Drag to resize</title></rect><circle data-cn="${esc(n.elementId)}" cx="${n.x+n.w}" cy="${n.y+n.h/2}" r="8" fill="#2563eb" stroke="#fff" stroke-width="2" style="cursor:crosshair"><title>Drag to another element to connect</title></circle></g>`}
+function noteSVG(n,live){const s=live&&sel&&sel.k==='note'&&sel.id===n.id,t=wrap(n.text,Math.max(6,Math.floor((n.w-14)/6.4)),Math.max(1,Math.floor((n.h-10)/14)));
+ return`<g data-note="${esc(n.id)}" style="cursor:move"><rect x="${n.x}" y="${n.y}" width="${n.w}" height="${n.h}" rx="3" fill="${esc(n.color||'#FFF9C4')}" stroke="${s?'#2563eb':'#e0c200'}" stroke-width="${s?1.8:1}"/>${t.map((l,k)=>`<text x="${n.x+8}" y="${n.y+18+k*14}" font-size="11.5" fill="#3f3f00">${esc(l)}</text>`).join('')}${live?`<rect data-nrs="${esc(n.id)}" x="${n.x+n.w-6}" y="${n.y+n.h-6}" width="12" height="12" fill="#fff" stroke="#2563eb" style="cursor:nwse-resize"${s?'':' opacity="0"'}/>`:''}</g>`}
+const MARKERS=`<defs>${[['def','#707070'],['sel','#2563eb'],['warn','#d97706']].map(([k,c])=>`<marker id="ar-${k}" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="${c}"/></marker><marker id="tri-${k}" viewBox="0 0 12 12" refX="11" refY="6" markerWidth="13" markerHeight="13" markerUnits="userSpaceOnUse" orient="auto"><path d="M0.5,0.5 L11.5,6 L0.5,11.5 z" fill="#ffffff" stroke="${c}" stroke-width="1.3"/></marker><marker id="op-${k}" viewBox="0 0 10 10" refX="9.5" refY="5" markerWidth="10" markerHeight="10" markerUnits="userSpaceOnUse" orient="auto"><path d="M0,0 L10,5 L0,10" fill="none" stroke="${c}" stroke-width="1.5"/></marker><marker id="dh-${k}" viewBox="0 0 18 10" refX="0.5" refY="5" markerWidth="18" markerHeight="10" markerUnits="userSpaceOnUse" orient="auto"><path d="M0.5,5 L9,0.7 L17.5,5 L9,9.3 z" fill="#ffffff" stroke="${c}" stroke-width="1.3"/></marker><marker id="df-${k}" viewBox="0 0 18 10" refX="0.5" refY="5" markerWidth="18" markerHeight="10" markerUnits="userSpaceOnUse" orient="auto"><path d="M0.5,5 L9,0.7 L17.5,5 L9,9.3 z" fill="${c}" stroke="${c}" stroke-width="1.3"/></marker>`).join('')}</defs>`;
+function viewSVG(v,live){if(!v.nodes.length&&!v.notes.length)return`<text x="40" y="80" font-size="14" fill="#94a3b8">${HOSTED?'Add elements with “＋ Add from Repository”, or create new ones from the side panel.':'Add elements from the side panel (＋ Person / System / Container / Component) or load File › sample.'}</text>`;
+ const ns=v.nodes.slice().sort((a,b)=>depth(v,a)-depth(v,b));const bnd=ns.filter(n=>hasKids(v,n.elementId)),leaf=ns.filter(n=>!hasKids(v,n.elementId));
+ let o=bnd.map(n=>nodeSVG(v,n,live)).join('')+leaf.map(n=>nodeSVG(v,n,live)).join('')+v.edges.map((e,i)=>edgeSVG(v,e,i,live)).join('')+v.notes.map(n=>noteSVG(n,live)).join('');
+ if(live)o+=handlesSVG(v);if(showLegend)o+=legendSVG(v,bbox(v));return o}
+let VW={x:-40,y:-60,k:1},autoFit=true;
+function levelLabel(v){return(LEVELS.find(l=>l[0]===v.viewType)||LEVELS[1])[1]}
+function renderCanvas(){const v=V();$('#cv').innerHTML=MARKERS+`<g id="vp" transform="translate(${-VW.x*VW.k},${-VW.y*VW.k}) scale(${VW.k})">${viewSVG(v,true)}</g>`;
+ $('#crumb').innerHTML=`<span class="lvl">${esc(levelLabel(v))}</span><span>${esc(v.name)}</span>${v.scopeElementId?`<span class="muted" style="font-weight:400">· scope: ${esc(elName(v.scopeElementId))}</span>`:''}${['container','component','code'].includes(v.viewType)?'<button type="button" data-a="up" title="Up one C4 level">↑ Up</button>':''}`}
+function fit(){const b=bbox(V()),r=$('#stage').getBoundingClientRect();if(!r.width)return;const k=Math.max(.15,Math.min(1.3,Math.min(r.width/(b.w+20),(r.height-30)/(b.h+20))));VW={k,x:b.x-((r.width/k)-b.w)/2,y:b.y-40/k};autoFit=true;renderCanvas()}
+function world(e){const r=$('#cv').getBoundingClientRect();return{x:(e.clientX-r.left)/VW.k+VW.x,y:(e.clientY-r.top)/VW.k+VW.y}}
+function zoomAt(f,cx,cy){const r=$('#cv').getBoundingClientRect();cx=cx??r.width/2;cy=cy??r.height/2;const wx=cx/VW.k+VW.x,wy=cy/VW.k+VW.y;autoFit=false;VW.k=Math.max(.15,Math.min(3,VW.k*f));VW.x=wx-cx/VW.k;VW.y=wy-cy/VW.k;renderCanvas()}
+
+/* ================= inspector ================= */
+const S=(t,body,open=true)=>`<details class="s"${open?' open':''}><summary>${t}</summary>${body}</details>`;
+function getRef(ref){const v=V();if(ref==='view')return v;if(ref==='ws')return WSP;const i=ref.indexOf(':'),k=ref.slice(0,i),id=ref.slice(i+1);if(k==='el')return WSP.elements.find(e=>e.id===id);if(k==='rel')return WSP.relationships.find(r=>r.id===id);if(k==='note')return v.notes.find(n=>n.id===id);if(k==='edge')return v.edges.find(e=>e.relationshipId===id);if(k==='node')return nodeOf(v,id);return null}
+function F(ref,label,key,type,opts){const o=getRef(ref)||{},val=key.includes('.')?key.split('.').reduce((a,k)=>a&&a[k],o)??'':o[key]??'',b=`data-b="${esc(ref)}|${esc(key)}"`;
+ if(type==='area')return`<label class="f"><span>${label}</span><textarea ${b}>${esc(val)}</textarea></label>`;
+ if(type==='sel')return`<label class="f"><span>${label}</span><select ${b}>${(opts||[]).map(([k,l])=>`<option value="${esc(k)}"${String(k)===String(val??'')?' selected':''}>${esc(l)}</option>`).join('')}</select></label>`;
+ if(type==='chk')return`<label class="f fb"><input type="checkbox" ${b}${val?' checked':''}><span style="display:inline;margin:0">${label}</span></label>`;
+ if(type==='color')return`<label class="f"><span>${label}</span><input type="color" ${b} value="${esc(/^#[0-9a-f]{6}$/i.test(val)?val:'#ffffff')}"></label>`;
+ if(type==='range')return`<label class="f"><span>${label}</span><input type="range" min="0.05" max="0.95" step="0.05" ${b} value="${esc(val)}" style="width:100%"></label>`;
+ return`<label class="f"><span>${label}</span><input ${b} value="${esc(val)}"></label>`}
+function badge(e){return e.src==='repo'?'<span class="badge b-repo">repository</span>':e.src==='local'?(HOSTED?'<span class="badge b-warn">local — not in repository</span>':'<span class="badge b-loc">local</span>'):e.src==='cache'?'<span class="badge b-cache">from Studio (read-only)</span>':'<span class="badge b-bad">unresolved</span>'}
+function viewPanel(){const v=V(),loc=v.nodes.filter(n=>E(n.elementId).src==='local').length,un=v.nodes.filter(n=>!E(n.elementId).exists).length;
+ const scopes=[['','—'],...allEls().filter(e=>e.kind==='system'||e.kind==='container'||e.kind==='component').map(e=>[e.id,e.name+' ('+e.id+')'])];
+ let h='';
+ if(!HOSTED)h+=S('Views ('+WSP.views.length+')',WSP.views.map(x=>`<a class="rl${x.id===v.id?' on':''}" data-view="${esc(x.id)}">${esc(levelLabel(x))} · ${esc(x.name)}</a>`).join('')+`<div class="btns"><button type="button" class="btn sm" data-act="newView">＋ New view</button><button type="button" class="btn sm dg" data-act="delView"${WSP.views.length<2?' disabled':''}>Delete this view</button></div>`);
+ h+=S('View',F('view','Name','name')+F('view','Description','description','area')+`<div class="row2">${F('view','C4 level','viewType','sel',LEVELS)+F('view','Scope (system / container)','scopeElementId','sel',scopes)}</div>`+
+  `<div class="btns"><button type="button" class="btn" data-act="layout">Auto-layout</button><button type="button" class="btn" data-act="syncRels" title="Add every known relationship between elements on this view">Show all relationships</button><button type="button" class="btn" data-act="addNote">＋ Note</button>${v.viewType!=='landscape'&&v.viewType!=='context'?'<button type="button" class="btn" data-act="up">↑ Up one level</button>':''}</div>`);
+ h+=S('Add elements',`<div class="btns"><button type="button" class="btn pr hosted-only" data-act="pickRepo">＋ Add from Repository</button></div><div class="btns">${(v.viewType==='code'?CODE_KINDS:['person','system','container','component']).map(k=>`<button type="button" class="btn sm" data-act="newEl" data-arg="${k}">＋ ${KIND[k].label}</button>`).join('')}</div><div class="muted tiny">${HOSTED?'New elements are created in the Architecture Studio repository after you confirm there; existing objects are offered first.':'Standalone: elements live in this C4 workspace and can be reused on every view.'}</div>`);
+ if(!HOSTED){const unused=allEls().filter(e=>!nodeOf(v,e.id));if(unused.length)h+=S('Model elements not on this view ('+unused.length+')',unused.map(e=>`<div style="display:flex;gap:4px;align-items:center"><a class="rl" style="flex:1" data-addel="${esc(e.id)}" title="Add to view">＋ ${esc(e.name)} <span class="muted">${esc(KIND[e.kind]?KIND[e.kind].label:e.type||'')}</span></a></div>`).join(''),false)}
+ h+=S('On this view ('+v.nodes.length+' elements · '+v.edges.filter(e=>edgeGeom(v,e)).length+' relationships)',(v.nodes.map(n=>{const e=E(n.elementId);return`<a class="rl" data-nsel="${esc(n.elementId)}">${'&nbsp;&nbsp;'.repeat(depth(v,n))}${esc(e.name)} <span class="muted">${esc(KIND[e.kind]?KIND[e.kind].label:'')}</span>${e.src!=='repo'?badge(e):''}</a>`}).join('')||'<span class="muted">Empty view.</span>')+
+  (HOSTED&&(loc||un)?`<div class="issue W">${loc?loc+' local element(s) are not in the repository. ':''}${un?un+' unresolved reference(s). ':''}Select one › “Link to repository object…” or “Create in repository…”.</div>`:''),true);
+ h+=`<div class="muted tiny" style="padding:8px 12px">Drag elements to move (children move with their boundary); drop an element inside another to nest it. Select an element and drag its blue dot to another element to connect. Double-click a relationship to add a bend point. Double-click a system or container to drill down.</div>`;
+ return h}
+function nodePanel(id){const v=V(),n=nodeOf(v,id),e=E(id);if(!n)return viewPanel();if(isCode(e.kind))return codeNodePanel(id);const ref='el:'+id;let h='';
+ if(e.src==='local')h+=S('Element',F(ref,'Name','name')+`<div class="row2">${F(ref,'Kind','kind','sel',['person','system','container','component'].map(k=>[k,KIND[k].label]))+F(ref,'Shape','shape','sel',SHAPES)}</div>`+F(ref,'Description','description','area')+F(ref,'Technology','technology')+F(ref,'External (outside the organisation / scope)','external','chk')+F(ref,'Parent (system / container)','parentId','sel',[['','—'],...allEls().filter(x=>x.id!==id&&(x.kind==='system'||x.kind==='container')).map(x=>[x.id,x.name])])+badge(e));
+ else h+=S('Element',`<div style="font-size:15px;font-weight:700">${esc(e.name)}</div><div class="muted">${esc(id)} ${badge(e)}</div><div class="kv" style="margin-top:6px"><b>Type</b><span>${esc(typeLine(e))}</span><b>Description</b><span>${esc(e.description||'—')}</span><b>Technology</b><span>${esc(e.technology||'—')}</span><b>Parent</b><span>${e.parentId?esc(elName(e.parentId)):'—'}</span>${e.status?`<b>Status</b><span>${esc(e.status)}</span>`:''}</div>`+
+  (HOSTED&&!e.exists?'<div class="issue E">This repository object was not found (deleted or not loaded). The reference is kept — relink it.</div>':'')+(e.src==='cache'?'<div class="issue I">Repository element cached from Architecture Studio — edit it there.</div>':''));
+ const kids=allEls().filter(x=>x.parentId===id);
+ h+=S('Actions',`<div class="btns">${HOSTED&&e.src==='repo'?'<button type="button" class="btn" data-act="openRec">↗ Open / edit in Studio</button>':''}${HOSTED&&(e.src==='local'||!e.exists)?'<button type="button" class="btn pr" data-act="relink">🔗 Link to repository object…</button>':''}${HOSTED&&e.src==='local'?'<button type="button" class="btn" data-act="promote">Create in repository…</button>':''}</div>
+  <div class="btns">${(e.kind==='system'||e.kind==='container'||e.kind==='component')?`<button type="button" class="btn" data-act="drill" title="${kids.length} child element(s)">⤓ Drill down (${e.kind==='system'?'containers':e.kind==='container'?'components':'code'})</button>`:''}<button type="button" class="btn" data-act="related">Add related</button>${kids.length?`<button type="button" class="btn" data-act="addKids">Show children (${kids.length})</button>`:''}</div>
+  <div class="btns"><button type="button" class="btn dg" data-act="delSel">Remove from view</button>${!HOSTED&&e.src==='local'?'<button type="button" class="btn dg" data-act="delEl">Delete from model…</button>':''}</div><div class="muted tiny">Removing from the view never deletes ${HOSTED?'a repository object':'the model element'}.</div>`);
+ h+=S('Appearance',`<div class="row2">${F('node:'+id,'Width','w')+F('node:'+id,'Height','h')}</div>`+F('node:'+id,'Fill override','style.fill','color')+`<button type="button" class="btn sm" data-act="resetFill">Reset fill</button>`,false);
+ const rels=allRels().filter(r=>r.sourceId===id||r.targetId===id);
+ h+=S('Relationships ('+rels.length+')',rels.map(r=>`<div class="tiny">${r.sourceId===id?'→ '+esc(elName(r.targetId)):'← '+esc(elName(r.sourceId))} <span class="muted">${esc(r.description||'')}${r.technology?' ['+esc(r.technology)+']':''}</span>${v.edges.some(x=>x.relationshipId===r.id)?'':' <span class="badge b-loc">hidden</span>'}</div>`).join('')||'<span class="muted">None.</span>',false);
+ return h}
+function edgePanel(id){const v=V(),e=v.edges.find(x=>x.relationshipId===id),r=R(id);if(!e)return viewPanel();let h='';
+ if(r&&r.src==='local')h+=S('Relationship',`<div class="muted">${esc(elName(r.sourceId))} → ${esc(elName(r.targetId))}</div>`+F('rel:'+id,'Type','kind','sel',REL_KINDS)+F('rel:'+id,'Description / label','description')+(relKindOf(r)==='uses'?F('rel:'+id,'Technology / protocol','technology'):`<div class="row2">${F('rel:'+id,'Source multiplicity','srcMult')+F('rel:'+id,'Target multiplicity','tgtMult')}</div>`)+badge({src:'local'}));
+ else h+=S('Relationship',r?`<div><b>${esc(r.description||'(no description)')}</b></div><div class="muted">${esc(id)} ${badge(r)}</div><div class="kv" style="margin-top:6px"><b>From</b><span>${esc(elName(r.sourceId))}</span><b>To</b><span>${esc(elName(r.targetId))}</span><b>Type</b><span>${esc(REL_SHORT[relKindOf(r)])}</span>${relKindOf(r)==='uses'?`<b>Technology</b><span>${esc(r.technology||'—')}</span>`:`<b>Multiplicity</b><span>${esc((r.srcMult||'·')+' → '+(r.tgtMult||'·'))}</span>`}</div>`:'<div class="issue E">Relationship not found.</div>');
+ h+=S('Line',F('edge:'+id,'Routing','routing','sel',[['straight','Straight (with bend points)'],['orthogonal','Orthogonal']])+F('edge:'+id,'Label position','labelPos','range')+`<div class="btns"><button type="button" class="btn sm" data-act="clearWp">Clear bend points (${(e.waypoints||[]).length})</button></div>`);
+ h+=S('Actions',`<div class="btns">${HOSTED&&r&&r.src==='repo'?'<button type="button" class="btn" data-act="openRel">↗ Open / edit in Studio</button>':''}${HOSTED&&r&&r.src==='local'?'<button type="button" class="btn pr" data-act="promoteRel">Create in repository…</button>':''}<button type="button" class="btn dg" data-act="delSel">Remove from view</button>${!HOSTED&&r&&r.src==='local'?'<button type="button" class="btn dg" data-act="delRel">Delete from model</button>':''}</div>`);
+ return h}
+function notePanel(id){return S('Note',F('note:'+id,'Text','text','area')+F('note:'+id,'Colour','color','color')+`<div class="btns"><button type="button" class="btn dg" data-act="delSel">Delete note</button></div>`)}
+function renderSide(){const a=$('#side'),v=V();let t='C4 view',sub=HOSTED?'Connected to Architecture Studio · '+(VID||''):'Standalone · '+WSP.views.length+' view(s) · saved in this browser',h;
+ if(sel&&sel.k==='node'&&nodeOf(v,sel.id)){t=elName(sel.id);sub=sel.id;h=nodePanel(sel.id)}
+ else if(sel&&sel.k==='edge'&&v.edges.some(e=>e.relationshipId===sel.id)){t='Relationship';sub=sel.id;h=edgePanel(sel.id)}
+ else if(sel&&sel.k==='note'&&v.notes.some(n=>n.id===sel.id)){t='Note';sub=sel.id;h=notePanel(sel.id)}
+ else{sel=null;h=viewPanel()}
+ const st=a.scrollTop;a.innerHTML=`<h2>${esc(t)}</h2><div class="sub">${esc(sub)}${sel?' · <a href="#" data-desel="1">back to view</a>':''}</div>`+h;a.scrollTop=st}
+function renderAll(){renderCanvas();renderSide();palSync()}
+
+/* ================= persistence / undo ================= */
+function snap(){undoS.push(JSON.stringify(WSP));if(undoS.length>100)undoS.shift();redoS=[]}
+function hostedView(){const v=clone(V());return{name:v.name,description:v.description,viewType:v.viewType,scopeElementId:v.scopeElementId,nodes:v.nodes,edges:v.edges,notes:v.notes,local:{elements:clone(WSP.elements),relationships:clone(WSP.relationships)}}}
+function persist(){if(HOSTED){if(VID)post({t:'docChanged',viewId:VID,view:hostedView()});return}try{localStorage.setItem(STORE,JSON.stringify(WSP))}catch(e){}}
+function commit(){persist();renderAll()}
+function undo(){if(!undoS.length)return toast('Nothing to undo');redoS.push(JSON.stringify(WSP));WSP=JSON.parse(undoS.pop());sel=null;commit()}
+function redo(){if(!redoS.length)return toast('Nothing to redo');undoS.push(JSON.stringify(WSP));WSP=JSON.parse(redoS.pop());sel=null;commit()}
+
+/* ================= view operations ================= */
+function defSize(e){if(isCode(e.kind))return codeSize(e);return e.kind==='person'?{w:200,h:170}:{w:220,h:130}}
+function addEdgesFor(v,only){/* direct relationships are shown; implied ones (between children) roll up to one line per pair */
+ const pairOf=e=>{const r=R(e.relationshipId);if(!r)return null;const a=endNode(v,r.sourceId),b=endNode(v,r.targetId);return a&&b?a.elementId+'>'+b.elementId:null};
+ const shown=new Set(v.edges.map(pairOf).filter(Boolean)),groups={};
+ allRels().forEach(r=>{if(v.edges.some(e=>e.relationshipId===r.id))return;const a=endNode(v,r.sourceId),b=endNode(v,r.targetId);if(!a||!b||a===b||isAnc(v,a,b)||isAnc(v,b,a)||hasKids(v,a.elementId)||hasKids(v,b.elementId))return;if(only&&!(only.includes(a.elementId)||only.includes(b.elementId)))return;
+  const k=a.elementId+'>'+b.elementId;(groups[k]=groups[k]||{a,b,direct:[],implied:[]})[r.sourceId===a.elementId&&r.targetId===b.elementId?'direct':'implied'].push(r)});
+ let n=0;Object.entries(groups).forEach(([k,g])=>{const add=g.direct.length?g.direct:(shown.has(k)?[]:g.implied.slice(0,1));add.forEach(r=>{v.edges.push({relationshipId:r.id,waypoints:[],labelPos:.5,routing:'straight',style:{}});n++})});return n}
+function placeFree(v,w,h){const b=v.nodes.length?bbox(v):{x:0,y:0,w:0,h:0};return{x:v.nodes.length?b.x+40:60,y:v.nodes.length?b.y+b.h+10:60}}
+function addToView(ids,at){const v=V();const added=[];ids.forEach((id,i)=>{if(nodeOf(v,id))return;const e=E(id),s=defSize(e);let p=at?{x:at.x+(i%4)*(s.w+40),y:at.y+Math.floor(i/4)*(s.h+60)}:null;
+  if(!p){const b=v.nodes.length?bbox(v):null;p=b?{x:b.x+40+(i%4)*(s.w+40),y:b.y+b.h+20+Math.floor(i/4)*(s.h+60)}:{x:60+(i%4)*(s.w+40),y:60+Math.floor(i/4)*(s.h+60)}}
+  const n={elementId:id,x:Math.round(p.x),y:Math.round(p.y),w:s.w,h:s.h,parentNodeId:null,style:{},collapsed:false};v.nodes.push(n);added.push(id)});
+ v.nodes.forEach(n=>{if(added.includes(n.elementId))reparentByModel(v,n)});addEdgesFor(v);return added.length}
+function reparentByModel(v,n){/* if the model parent is on the view as a boundary, nest the node inside it */const e=E(n.elementId);if(e&&e.parentId){const p=nodeOf(v,e.parentId);if(p&&!n.parentNodeId){n.parentNodeId=p.elementId;growToFit(v,p)}}}
+function growToFit(v,p){const kids=v.nodes.filter(n=>n.parentNodeId===p.elementId);if(!kids.length)return;
+ const minx=Math.min(...kids.map(k=>k.x))-30,miny=Math.min(...kids.map(k=>k.y))-40,maxx=Math.max(...kids.map(k=>k.x+k.w))+30,maxy=Math.max(...kids.map(k=>k.y+k.h))+50;
+ const nx=Math.min(p.x,minx),ny=Math.min(p.y,miny);p.w=Math.max(p.x+p.w,maxx)-nx;p.h=Math.max(p.y+p.h,maxy)-ny;p.x=nx;p.y=ny;if(p.parentNodeId){const q=nodeOf(v,p.parentNodeId);if(q)growToFit(v,q)}}
+function reparentByGeometry(v,n){const desc=descendants(v,n.elementId);let best=null;
+ v.nodes.forEach(p=>{if(p===n||desc.includes(p))return;if(n.x>=p.x&&n.y>=p.y&&n.x+n.w<=p.x+p.w&&n.y+n.h<=p.y+p.h&&p.w*p.h>n.w*n.h*1.4&&(!best||p.w*p.h<best.w*best.h))best=p});
+ n.parentNodeId=best?best.elementId:null;
+ const e=E(n.elementId);if(best&&e.src==='local'){const pe=E(best.elementId);if((pe.kind==='system'&&e.kind==='container')||(pe.kind==='container'&&e.kind==='component')||(['component','package'].includes(pe.kind)&&isCode(e.kind))){const le=WSP.elements.find(x=>x.id===e.id);if(le&&le.parentId!==pe.id){le.parentId=pe.id;toast(e.name+' is now part of '+pe.name)}}}}
+function autoLayout(v){if(v.viewType==='code')return codeLayout(v);const tops=v.nodes.filter(n=>!n.parentNodeId);
+ const layoutKids=p=>{const kids=v.nodes.filter(n=>n.parentNodeId===p.elementId);if(!kids.length)return;kids.forEach(layoutKids);const cols=Math.ceil(Math.sqrt(kids.length));let x=p.x+30,y=p.y+40,rowH=0;
+  kids.forEach((k,i)=>{if(i&&i%cols===0){x=p.x+30;y+=rowH+100;rowH=0}const dx=x-k.x,dy=y-k.y;moveTree(v,k,dx,dy);x+=k.w+120;rowH=Math.max(rowH,k.h)});
+  p.w=Math.max(...kids.map(k=>k.x+k.w))-p.x+30;p.h=Math.max(...kids.map(k=>k.y+k.h))-p.y+60};
+ const rows=[tops.filter(n=>E(n.elementId).kind==='person'&&!E(n.elementId).external),tops.filter(n=>{const e=E(n.elementId);return!(e.kind==='person'&&!e.external)&&!e.external}),tops.filter(n=>E(n.elementId).external)];
+ tops.forEach(t=>{if(hasKids(v,t.elementId)){moveTree(v,t,-t.x,-t.y);layoutKids(t)}});
+ const widths=rows.map(r=>r.reduce((s,n)=>s+n.w,0)+Math.max(0,r.length-1)*90),W=Math.max(...widths,300);let y=40;
+ rows.forEach((r,i)=>{if(!r.length)return;let x=40+(W-widths[i])/2;const h=Math.max(...r.map(n=>n.h));r.forEach(n=>{moveTree(v,n,x-n.x,y+(h-n.h)/2-n.y);x+=n.w+90});y+=h+110});
+ v.edges.forEach(e=>e.waypoints=[])}
+function moveTree(v,n,dx,dy){n.x=Math.round(n.x+dx);n.y=Math.round(n.y+dy);descendants(v,n.elementId).forEach(c=>{c.x=Math.round(c.x+dx);c.y=Math.round(c.y+dy)})}
+function replaceRef(oldId,newId){/* local / unresolved element → repository object, across all views and local relationships */
+ snap();WSP.views.forEach(v=>{const ex=nodeOf(v,newId);v.nodes.forEach(n=>{if(n.elementId===oldId)n.elementId=newId;if(n.parentNodeId===oldId)n.parentNodeId=newId});if(ex)v.nodes=v.nodes.filter((n,i,a)=>a.findIndex(m=>m.elementId===n.elementId)===i);if(v.scopeElementId===oldId)v.scopeElementId=newId});
+ WSP.relationships.forEach(r=>{if(r.sourceId===oldId)r.sourceId=newId;if(r.targetId===oldId)r.targetId=newId});WSP.elements.forEach(e=>{if(e.parentId===oldId)e.parentId=newId});
+ WSP.elements=WSP.elements.filter(e=>e.id!==oldId);addEdgesFor(V());sel={k:'node',id:newId};commit()}
+function drillC4(id){const e=E(id);if(!e||!(e.kind==='system'||e.kind==='container'))return toast('Drill down works on software systems and containers');
+ if(HOSTED)return post({t:'drill',elementId:id});
+ const lvl=e.kind==='system'?'container':'component';let v=WSP.views.find(x=>x.viewType===lvl&&x.scopeElementId===id);
+ if(!v){const kids=allEls().filter(x=>x.parentId===id);snap();v=blankView(e.name+' – '+(lvl==='container'?'Containers':'Components'),lvl);v.id=nextId('VW',WSP.views);v.scopeElementId=id;WSP.views.push(v);WSP.cur=v.id;
+  const cur=V();addToView([id],{x:40,y:200});kids.forEach(k=>{if(!nodeOf(cur,k.id)){const s=defSize(k);cur.nodes.push({elementId:k.id,x:0,y:0,w:s.w,h:s.h,parentNodeId:id,style:{},collapsed:false})}});
+  const ext=new Set();allRels().forEach(r=>{const ins=x=>x===id||kids.some(k=>k.id===x)||allEls().some(q=>q.id===x&&kids.some(k=>k.id===q.parentId));const a=ins(r.sourceId),b=ins(r.targetId);if(a&&!b)ext.add(topOf(r.targetId,lvl));if(b&&!a)ext.add(topOf(r.sourceId,lvl))});
+  addToView([...ext].filter(Boolean));autoLayout(cur);addEdgesFor(cur);sel=null;commit();fit();return toast(kids.length?'Created '+v.name:'No '+(lvl==='container'?'containers':'components')+' yet — add them to this view')}
+ WSP.cur=v.id;sel=null;commit();fit()}
+function topOf(id,lvl){/* map an external endpoint to the element shown at this level (its system for container views) */let e=E(id),g=0;if(lvl==='container'){while(e&&e.parentId&&g++<10){const p=E(e.parentId);if(!p||!p.exists)break;e=p}}return e&&e.exists?e.id:null}
+function upLevelC4(){const v=V();if(HOSTED)return post({t:'up'});const sc=v.scopeElementId&&E(v.scopeElementId);if(!sc)return toast('This view has no scope');const target=v.viewType==='component'?WSP.views.find(x=>x.viewType==='container'&&(x.scopeElementId===sc.parentId||nodeOf(x,sc.id))):WSP.views.find(x=>(x.viewType==='context'||x.viewType==='landscape')&&nodeOf(x,sc.id));if(!target)return toast('No higher-level view contains '+sc.name);WSP.cur=target.id;sel=null;renderAll();fit()}
+
+/* ================= actions ================= */
+function act(a,arg){const v=V();
+ if(a.startsWith('newEl:'))return act('newEl',a.slice(6));
+ switch(a){
+ case 'newWs':if(!confirm('Start a new, empty C4 workspace?'))return;snap();WSP=blankWs();sel=null;commit();return fit();
+ case 'open':return openFile('.json,application/json',txt=>{let o;try{o=JSON.parse(txt)}catch(e){return toast('Invalid JSON')}
+   if(HOSTED){try{const w=normWs(o.views?o:{views:[o]});const iv=w.views[0];snap();Object.assign(V(),{nodes:iv.nodes,edges:iv.edges,notes:iv.notes,name:iv.name,description:iv.description,viewType:iv.viewType,scopeElementId:iv.scopeElementId});WSP.elements=w.elements;WSP.relationships=w.relationships;sel=null;commit();fit();toast('View imported — references are matched to the repository by ID; anything else is flagged')}catch(e){toast('Cannot open: '+e.message)}return}
+   try{const w=normWs(o);snap();WSP=w;sel=null;commit();fit();toast('Opened '+w.name+' · '+w.views.length+' view(s)')}catch(e){toast('Cannot open: '+e.message)}});
+ case 'save':{const out=HOSTED?Object.assign(clone(WSP),{name:V().name,cache:cacheForExport()}):clone(WSP);out.exportedFrom='C4 Designer '+C4_VERSION;return download(fname('.json'),JSON.stringify(out,null,2),'application/json')}
+ case 'puml':return download(fname('.puml'),toPlantUML(v),'text/plain');
+ case 'mmd':return download(fname('.mmd'),toMermaid(v),'text/plain');
+ case 'showCode':return openModal('Diagram as code',`<div class="btns"><button type="button" class="btn sm" id="cdP">C4-PlantUML</button><button type="button" class="btn sm" id="cdM">Mermaid C4</button><button type="button" class="btn sm" id="cdC">Copy</button></div><textarea class="code" id="cdT" readonly>${esc(toPlantUML(v))}</textarea>`),$('#cdP').onclick=()=>$('#cdT').value=toPlantUML(v),$('#cdM').onclick=()=>$('#cdT').value=toMermaid(v),$('#cdC').onclick=()=>{$('#cdT').select();navigator.clipboard&&navigator.clipboard.writeText($('#cdT').value).then(()=>toast('Copied'),()=>{})},void 0;
+ case 'svg':return download(fname('.svg'),exportSVG(),'image/svg+xml');
+ case 'png':return exportPNG();
+ case 'md':return download(fname('.md'),exportMD(),'text/markdown');
+ case 'sample':if((WSP.elements.length||v.nodes.length)&&!confirm('Replace the current workspace with the sample?'))return;snap();WSP=normWs(SAMPLE());WSP.views.forEach(x=>addEdgesFor(x));sel=null;commit();return fit();
+ case 'undo':return undo();case 'redo':return redo();
+ case 'fit':return fit();case 'z100':autoFit=false;VW.k=1;return renderCanvas();case 'zin':return zoomAt(1.2);case 'zout':return zoomAt(1/1.2);
+ case 'legend':showLegend=!showLegend;return renderCanvas();
+ case 'guide':return showGuide();case 'about':return showAbout();
+ case 'refresh':if(HOSTED)post({t:'refresh'});return;
+ case 'newView':{snap();const nv=blankView('New view','context');nv.id=nextId('VW',WSP.views);WSP.views.push(nv);WSP.cur=nv.id;sel=null;return commit()}
+ case 'delView':if(WSP.views.length<2)return;if(!confirm('Delete view “'+v.name+'”? Model elements are kept.'))return;snap();WSP.views=WSP.views.filter(x=>x!==v);WSP.cur=WSP.views[0].id;sel=null;commit();return fit();
+ case 'pickRepo':if(!HOSTED)return toast('Open this view in Architecture Studio to pick repository objects');return request('pick',{multi:true},list=>{list.forEach(it=>{if(it&&it.id)IDX.els[it.id]=Object.assign({},IDX.els[it.id]||{},it)});snap();const n=addToView(list.map(x=>x.id));commit();toast(n?n+' element(s) added (repository references — no copies)':'Already on this view')});
+ case 'newEl':return newLocalEl(arg,id=>{snap();addToView([id]);sel={k:'node',id};commit()});
+ case 'addNote':{snap();const b=bbox(v),id=nextId('NT',v.notes);v.notes.push({id,x:Math.round(b.x+40),y:Math.round(b.y+b.h),w:200,h:80,text:'Note',color:'#FFF9C4'});sel={k:'note',id};return commit()}
+ case 'syncRels':{snap();const n=addEdgesFor(v);commit();return toast(n?n+' relationship(s) added':'All known relationships are already shown')}
+ case 'layout':snap();autoLayout(v);commit();return fit();
+ case 'up':return upLevel();
+ case 'drill':if(sel&&sel.k==='node')drill(sel.id);return;
+ case 'related':{if(!sel||sel.k!=='node')return;const id=sel.id,ids=[];allRels().forEach(r=>{const o=r.sourceId===id?r.targetId:r.targetId===id?r.sourceId:null;if(o&&E(o).exists&&!endNode(v,o))ids.push(o)});if(!ids.length)return toast('All related elements are already shown');snap();const n=nodeOf(v,id);addToView([...new Set(ids)],{x:n.x+n.w+120,y:n.y});commit();return toast(ids.length+' related element(s) added')}
+ case 'addKids':{if(!sel||sel.k!=='node')return;const p=nodeOf(v,sel.id),kids=allEls().filter(x=>x.parentId===sel.id&&!nodeOf(v,x.id));if(!kids.length)return;snap();kids.forEach((k,i)=>{const s=defSize(k);v.nodes.push({elementId:k.id,x:p.x+30+(i%3)*(s.w+40),y:p.y+40+Math.floor(i/3)*(s.h+50),w:s.w,h:s.h,parentNodeId:p.elementId,style:{},collapsed:false})});growToFit(v,p);addEdgesFor(v);return commit()}
+ case 'openRec':if(sel)post({t:'open',ref:sel.id});return;
+ case 'openRel':if(sel)post({t:'open',ref:sel.id});return;
+ case 'relink':{const old=sel&&sel.id;if(!old)return;return request('pick',{multi:false,title:'Link “'+elName(old)+'” to a repository object'},list=>{const it=list[0];if(!it)return;IDX.els[it.id]=Object.assign({},IDX.els[it.id]||{},it);replaceRef(old,it.id);toast('Linked to '+it.id)})}
+ case 'promote':{const le=WSP.elements.find(e=>e.id===(sel&&sel.id));if(!le)return;const par=le.parentId&&E(le.parentId).src==='repo'?le.parentId:null;return request('createElement',{kind:le.kind,name:le.name,description:le.description,technology:le.technology,parentId:par,external:le.external,shape:le.shape,attributes:le.attributes||[],operations:le.operations||[]},res=>{if(res.index)setIndex(res.index);if(res.id)replaceRef(le.id,res.id)})}
+ case 'promoteRel':{const lr=WSP.relationships.find(r=>r.id===(sel&&sel.id));if(!lr)return;if(E(lr.sourceId).src!=='repo'||E(lr.targetId).src!=='repo')return toast('Both ends must be repository objects — link them first');return request('createRel',{sourceId:lr.sourceId,targetId:lr.targetId,description:lr.description,technology:lr.technology,kind:lr.kind||'uses',srcMult:lr.srcMult||'',tgtMult:lr.tgtMult||''},res=>{if(res.index)setIndex(res.index);if(!res.relId)return;snap();V().edges.forEach(e=>{if(e.relationshipId===lr.id)e.relationshipId=res.relId});WSP.relationships=WSP.relationships.filter(r=>r!==lr);const vv=V();vv.edges=vv.edges.filter((e,i,a)=>a.findIndex(x=>x.relationshipId===e.relationshipId)===i);sel={k:'edge',id:res.relId};commit()})}
+ case 'fitNode':{const n=sel&&nodeOf(v,sel.id);if(!n)return;snap();const s=codeSize(E(sel.id));n.w=s.w;n.h=s.h;return commit()}
+ case 'togglePal':document.querySelector('main').classList.toggle('nopal');return setTimeout(()=>autoFit?fit():renderCanvas(),30);
+ case 'resetFill':{const n=sel&&nodeOf(v,sel.id);if(!n)return;snap();n.style=Object.assign({},n.style);delete n.style.fill;return commit()}
+ case 'clearWp':{const e=sel&&v.edges.find(x=>x.relationshipId===sel.id);if(!e)return;snap();e.waypoints=[];return commit()}
+ case 'delEl':{const id=sel&&sel.id;if(!id||!confirm('Delete '+elName(id)+' from the model, all views and its relationships?'))return;snap();WSP.views.forEach(x=>{x.nodes=x.nodes.filter(n=>n.elementId!==id);x.nodes.forEach(n=>{if(n.parentNodeId===id)n.parentNodeId=null})});const rr=WSP.relationships.filter(r=>r.sourceId===id||r.targetId===id).map(r=>r.id);WSP.relationships=WSP.relationships.filter(r=>!rr.includes(r.id));WSP.views.forEach(x=>x.edges=x.edges.filter(e=>!rr.includes(e.relationshipId)));WSP.elements=WSP.elements.filter(e=>e.id!==id);WSP.elements.forEach(e=>{if(e.parentId===id)e.parentId=null});sel=null;return commit()}
+ case 'delRel':{const id=sel&&sel.id;if(!id)return;snap();WSP.relationships=WSP.relationships.filter(r=>r.id!==id);WSP.views.forEach(x=>x.edges=x.edges.filter(e=>e.relationshipId!==id));sel=null;return commit()}
+ case 'delSel':{if(!sel)return;snap();if(sel.k==='node'){const id=sel.id;v.nodes.forEach(n=>{if(n.parentNodeId===id)n.parentNodeId=nodeOf(v,id).parentNodeId||null});v.nodes=v.nodes.filter(n=>n.elementId!==id);v.edges=v.edges.filter(e=>edgeGeom(v,e))}
+  else if(sel.k==='edge')v.edges=v.edges.filter(e=>e.relationshipId!==sel.id);else if(sel.k==='note')v.notes=v.notes.filter(n=>n.id!==sel.id);sel=null;return commit()}
+ }}
+function cacheForExport(){const v=V(),els={},rels={};v.nodes.forEach(n=>{const e=E(n.elementId);if(e.src==='repo')els[e.id]={id:e.id,name:e.name,kind:e.kind,type:e.type,description:e.description,technology:e.technology,external:e.external,parentId:e.parentId,shape:e.shape,fill:e.fill,status:e.status}});v.edges.forEach(x=>{const r=R(x.relationshipId);if(r&&r.src==='repo')rels[r.id]={id:r.id,sourceId:r.sourceId,targetId:r.targetId,description:r.description,technology:r.technology}});return{els,rels}}
+
+/* ================= export: code ================= */
+const pid=id=>String(id).replace(/[^A-Za-z0-9_]/g,'_');
+const pq=s=>String(s??'').replace(/"/g,"'").replace(/\n/g,' ');
+function macro(e,boundary){const x=e.external?'_Ext':'';if(boundary)return e.kind==='system'?'System_Boundary':e.kind==='container'?'Container_Boundary':'Boundary';
+ if(e.kind==='person')return'Person'+x;if(e.kind==='system')return(e.shape==='database'?'SystemDb':e.shape==='queue'?'SystemQueue':'System')+x;
+ if(e.kind==='container')return(e.shape==='database'?'ContainerDb':e.shape==='queue'?'ContainerQueue':'Container')+x;if(e.kind==='component')return(e.shape==='database'?'ComponentDb':e.shape==='queue'?'ComponentQueue':'Component')+x;return'System'+x}
+function codeBody(v,ind0){const o=[];const emit=(n,d)=>{const e=E(n.elementId),ind='    '.repeat(d),kids=v.nodes.filter(k=>k.parentNodeId===n.elementId);
+  if(kids.length){o.push(`${ind}${macro(e,true)}(${pid(e.id)}, "${pq(e.name)}") {`);kids.forEach(k=>emit(k,d+1));o.push(ind+'}');return}
+  const m=macro(e),tech=(e.kind==='container'||e.kind==='component')?`, "${pq(e.technology)}"`:'';o.push(`${ind}${m}(${pid(e.id)}, "${pq(e.name)}"${tech}, "${pq(e.description)}")`)};
+ v.nodes.filter(n=>!n.parentNodeId||!nodeOf(v,n.parentNodeId)).forEach(n=>emit(n,ind0));o.push('');
+ v.edges.forEach(x=>{const g=edgeGeom(v,x);if(!g)return;o.push(`${'    '.repeat(ind0)}Rel(${pid(g.a.elementId)}, ${pid(g.b.elementId)}, "${pq(g.r.description||'Uses')}"${g.r.technology?`, "${pq(g.r.technology)}"`:''})`)});return o}
+function toPlantUML(v){if(v.viewType==='code')return codePlantUML(v);const inc={landscape:'C4_Context',context:'C4_Context',container:'C4_Container',component:'C4_Component'}[v.viewType];
+ return['@startuml',`!include https://raw.githubusercontent.com/plantuml-stdlib/C4-PlantUML/master/${inc}.puml`,'',`title ${pq(v.name)}`,'',...codeBody(v,0),'',showLegend?'SHOW_LEGEND()':'','@enduml'].join('\n')}
+function toMermaid(v){if(v.viewType==='code')return codeMermaid(v);const kw={landscape:'C4Context',context:'C4Context',container:'C4Container',component:'C4Component'}[v.viewType];return[kw,`    title ${pq(v.name)}`,...codeBody(v,1)].join('\n')}
+const fname=ext=>(V().name||'c4').replace(/[^\w\- ]+/g,'').trim().replace(/\s+/g,'-').toLowerCase()+ext;
+function download(name,content,type){const b=content instanceof Blob?content:new Blob([content],{type});const a=document.createElement('a');a.href=URL.createObjectURL(b);a.download=name;document.body.append(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},500)}
+function exportSVG(){const v=V(),b=bbox(v),t=34;return`<svg xmlns="http://www.w3.org/2000/svg" width="${b.w}" height="${b.h+t}" viewBox="${b.x} ${b.y-t} ${b.w} ${b.h+t}" font-family="Segoe UI,Arial,sans-serif"><rect x="${b.x}" y="${b.y-t}" width="${b.w}" height="${b.h+t}" fill="#fff"/>${MARKERS}<text x="${b.x+12}" y="${b.y-10}" font-size="16" font-weight="700" fill="#0f172a">[${esc(levelLabel(v))}] ${esc(v.name)}</text>${viewSVG(v,false)}</svg>`}
+function exportPNG(){const s=exportSVG(),img=new Image(),u=URL.createObjectURL(new Blob([s],{type:'image/svg+xml'}));img.onload=()=>{const c=document.createElement('canvas'),k=2;c.width=img.width*k;c.height=img.height*k;const g=c.getContext('2d');g.scale(k,k);g.drawImage(img,0,0);URL.revokeObjectURL(u);c.toBlob(b=>download(fname('.png'),b),'image/png')};img.onerror=()=>toast('PNG export failed in this browser — use SVG');img.src=u}
+function exportMD(){const v=V();const rows=v.nodes.map(n=>{const e=E(n.elementId);return`| ${e.name} | ${typeLine(e)} | ${(e.description||'').replace(/\|/g,'\\|')} | ${e.src==='repo'||e.src==='cache'?e.id:'local'} |`});
+ const rels=v.edges.map(x=>{const g=edgeGeom(v,x);return g?`| ${elName(g.a.elementId)} | ${elName(g.b.elementId)} | ${g.r.description||''} | ${g.r.technology||''} |`:null}).filter(Boolean);
+ return`# ${v.name}\n\n_${levelLabel(v)} diagram_${v.scopeElementId?' · scope: '+elName(v.scopeElementId):''}\n\n${v.description||''}\n\n## Elements\n\n| Name | Type | Description | Repository ID |\n|---|---|---|---|\n${rows.join('\n')}\n\n## Relationships\n\n| From | To | Description | Technology |\n|---|---|---|---|\n${rels.join('\n')}\n\n## Diagram (Mermaid C4)\n\n\`\`\`mermaid\n${toMermaid(v)}\n\`\`\`\n`}
+function openFile(accept,cb){const f=$('#fileIn');f.accept=accept;f.value='';f.onchange=()=>{const x=f.files[0];if(!x)return;const r=new FileReader();r.onload=()=>cb(String(r.result||''));r.readAsText(x)};f.click()}
+function openModal(t,body,foot){$('#mTitle').textContent=t;$('#mbd').innerHTML=body;$('#mft').innerHTML=foot||'<button type="button" class="btn pr" data-close="1">Close</button>';$('#modal').classList.add('on')}
+function closeModal(){$('#modal').classList.remove('on')}
+$('#mClose').onclick=closeModal;$('#modal').addEventListener('click',e=>{if(e.target.id==='modal'||e.target.closest('[data-close]'))closeModal()});
+function showGuide(){openModal('C4 Designer — user guide',`<h4>C4 levels</h4><ul><li><b>System Landscape / System Context</b> — people and software systems.</li><li><b>Container</b> — the applications and data stores inside one system (scope). Drill down from a system.</li><li><b>Component</b> — the components inside one container. Drill down from a container.</li><li><b>Code</b> — packages, classes, abstract classes, interfaces, enums, structs, records and traits inside one component, with fields, methods and UML relationships (inheritance, realization, association, aggregation, composition, dependency). Drill down from a component.</li></ul>
+<h4>Two ways to use it</h4><ul><li><b>Standalone</b> — open <code>c4-designer.html</code> directly. One C4 workspace with a shared model and any number of views is saved in this browser. Elements are reused across views (model once, show many times).</li><li><b>Inside Architecture Studio</b> — C4 views open here automatically. Elements and relationships are repository references (no copies); new ones are created in the repository only after you confirm in Studio; drill-down and “Up” navigate Studio views.</li></ul>
+<h4>Editing</h4><ul><li>Drag to move; children move with their boundary. Drop an element inside another to nest it (a box with children is drawn as a dashed boundary).</li><li>Select an element and drag its blue dot onto another element to connect — existing relationships are reused first.</li><li>Double-click a relationship to add a bend point; drag bend points; double-click one to remove it. Change routing and label position in the panel.</li><li>Double-click a system or container to drill down. Auto-layout arranges people on top, your systems in the middle and external systems below.</li><li>Use the <b>palette</b> on the left: click or drag C4 and Code items onto the diagram (drop inside a package or boundary to nest it); choose the relationship type before connecting.</li><li>Export C4-PlantUML / PlantUML class diagrams, Mermaid C4 / class diagrams, SVG, PNG and Markdown from the File menu.</li></ul>`)}
+function showAbout(){openModal('About',`<div style="font-size:16px;font-weight:800">▣ C4 Designer ${C4_VERSION}</div><div class="muted">Standalone C4 model diagram tool · Architecture Studio connector protocol ${PROTO} (channel “${CH}”)</div><p>Works offline as a single HTML file. When hosted by Architecture Studio it exchanges views, repository picks and create requests through browser messages only.</p><p class="muted">Status: ${HOSTED?'connected to Architecture Studio':'standalone'}</p>`)}
+function SAMPLE(){const E2=(id,name,kind,description,o)=>Object.assign({id,name,kind,description,technology:'',external:false,parentId:null,shape:''},o||{});
+ const els=[E2('LE-0001','Personal Banking Customer','person','A customer of the bank, with personal bank accounts.'),E2('LE-0002','Internet Banking System','system','Allows customers to view information about their bank accounts and make payments.'),E2('LE-0003','Mainframe Banking System','system','Stores all of the core banking information about customers, accounts and transactions.',{external:true}),E2('LE-0004','E-mail System','system','The internal Microsoft Exchange e-mail system.',{external:true}),
+  E2('LE-0005','Web Application','container','Delivers the static content and the single-page application.',{technology:'Java, Spring MVC',parentId:'LE-0002'}),E2('LE-0006','Single-Page Application','container','Provides all internet banking functionality in the browser.',{technology:'JavaScript, Angular',parentId:'LE-0002',shape:'web'}),E2('LE-0007','API Application','container','Provides internet banking functionality via a JSON/HTTPS API.',{technology:'Java, Spring MVC',parentId:'LE-0002'}),E2('LE-0008','Database','container','Stores user registration information, hashed credentials, access logs.',{technology:'Oracle Database Schema',parentId:'LE-0002',shape:'database'}),
+  E2('LE-0009','Sign In Controller','component','Allows users to sign in to the Internet Banking System.',{technology:'Spring MVC Rest Controller',parentId:'LE-0007'}),E2('LE-0010','Accounts Summary Controller','component','Provides customers with a summary of their bank accounts.',{technology:'Spring MVC Rest Controller',parentId:'LE-0007'}),E2('LE-0011','Security Component','component','Provides functionality related to signing in, changing passwords.',{technology:'Spring Bean',parentId:'LE-0007'}),E2('LE-0012','Mainframe Banking System Facade','component','A facade onto the mainframe banking system.',{technology:'Spring Bean',parentId:'LE-0007'}),
+  E2('LE-0013','com.bigbank.security','package','Security component implementation',{parentId:'LE-0011'}),E2('LE-0014','SecurityComponent','interface','',{parentId:'LE-0013',operations:['+ authenticate(username: String, password: String): User','+ changePassword(user: User, newPassword: String): void']}),
+  E2('LE-0015','SecurityComponentImpl','class','',{parentId:'LE-0013',attributes:['- users: UserRepository','- encoder: PasswordEncoder'],operations:['+ authenticate(username: String, password: String): User','+ changePassword(user: User, newPassword: String): void']}),
+  E2('LE-0016','AbstractAuthProvider','abstract','',{parentId:'LE-0013',attributes:['# realm: String'],operations:['+ {abstract} verify(user: User, secret: String): bool']}),E2('LE-0017','JdbcAuthProvider','class','',{parentId:'LE-0013',attributes:['- dataSource: DataSource'],operations:['+ verify(user: User, secret: String): bool']}),
+  E2('LE-0018','User','record','',{parentId:'LE-0013',attributes:['+ id: UUID','+ username: String','+ role: Role']}),E2('LE-0019','Role','enum','',{parentId:'LE-0013',attributes:['CUSTOMER','ADMIN','AUDITOR']})];
+ const R2=(id,s,t,d,tech)=>({id,sourceId:s,targetId:t,description:d,technology:tech||''});
+ const rels=[R2('LR-0001','LE-0001','LE-0002','Views account balances, and makes payments using'),R2('LR-0002','LE-0002','LE-0003','Gets account information from, and makes payments using'),R2('LR-0003','LE-0002','LE-0004','Sends e-mail using'),R2('LR-0004','LE-0004','LE-0001','Sends e-mails to'),R2('LR-0005','LE-0001','LE-0005','Visits bigbank.com/ib using','HTTPS'),R2('LR-0006','LE-0001','LE-0006','Views account balances, and makes payments using'),R2('LR-0007','LE-0005','LE-0006',"Delivers to the customer's web browser"),R2('LR-0008','LE-0006','LE-0009','Makes API calls to','JSON/HTTPS'),R2('LR-0009','LE-0006','LE-0010','Makes API calls to','JSON/HTTPS'),R2('LR-0010','LE-0009','LE-0011','Uses'),R2('LR-0011','LE-0010','LE-0012','Uses'),R2('LR-0012','LE-0011','LE-0008','Reads from and writes to','JDBC'),R2('LR-0013','LE-0012','LE-0003','Makes API calls to','XML/HTTPS'),R2('LR-0014','LE-0007','LE-0004','Sends e-mail using','SMTP'),
+  Object.assign(R2('LR-0015','LE-0015','LE-0014',''),{kind:'implements'}),Object.assign(R2('LR-0016','LE-0017','LE-0016',''),{kind:'extends'}),Object.assign(R2('LR-0017','LE-0015','LE-0016','providers'),{kind:'aggregation',srcMult:'1',tgtMult:'1..*'}),
+  Object.assign(R2('LR-0018','LE-0018','LE-0019','role'),{kind:'composition',srcMult:'1',tgtMult:'1'}),Object.assign(R2('LR-0019','LE-0014','LE-0018','returns'),{kind:'dependency'})];
+ return{name:'Big Bank plc (sample)',elements:els,relationships:rels,views:[{id:'VW-0001',name:'Internet Banking – System Context',viewType:'context',nodes:[{elementId:'LE-0001',x:360,y:20,w:220,h:180},{elementId:'LE-0002',x:340,y:300,w:260,h:140},{elementId:'LE-0003',x:340,y:560,w:260,h:140},{elementId:'LE-0004',x:760,y:300,w:240,h:140}],edges:[]}],cur:'VW-0001'}}
+
+/* ================= v1.1 — Code level (UML), palette ================= */
+const CODE_KINDS=['package','class','abstract','interface','enum','struct','record','trait'];
+const isCode=k=>CODE_KINDS.includes(k);
+Object.assign(KIND,{package:{label:'Package',fill:'#FFF8E1',stroke:'#B7791F'},class:{label:'Class',fill:'#FEF9C3',stroke:'#A16207'},abstract:{label:'Abstract class',fill:'#FEF3C7',stroke:'#B45309'},interface:{label:'Interface',fill:'#E0F2FE',stroke:'#0369A1'},enum:{label:'Enum',fill:'#F3E8FF',stroke:'#7E22CE'},struct:{label:'Struct',fill:'#DCFCE7',stroke:'#15803D'},record:{label:'Record',fill:'#FCE7F3',stroke:'#BE185D'},trait:{label:'Trait / mixin',fill:'#E0E7FF',stroke:'#4338CA'}});
+LEVELS.push(['code','Code']);
+const STEREO={abstract:'«abstract»',interface:'«interface»',enum:'«enumeration»',struct:'«struct»',record:'«record»',trait:'«trait»'};
+const REL_KINDS=[['uses','Uses (C4 relationship)'],['extends','Inheritance (extends)'],['implements','Realization (implements)'],['association','Association'],['aggregation','Aggregation (has)'],['composition','Composition (owns)'],['dependency','Dependency (uses)']];
+const REL_IDS=REL_KINDS.map(r=>r[0]);
+const REL_SHORT={uses:'Relationship',extends:'Inheritance',implements:'Realization',association:'Association',aggregation:'Aggregation',composition:'Composition',dependency:'Dependency'};
+const REL_STYLE={uses:{dash:'7 5',end:'ar'},extends:{dash:'',end:'tri'},implements:{dash:'6 4',end:'tri'},association:{dash:'',end:'op'},aggregation:{dash:'',start:'dh'},composition:{dash:'',start:'df'},dependency:{dash:'6 4',end:'op'}};
+const relKindOf=r=>r&&REL_STYLE[r.kind]?r.kind:'uses';
+const memberLines=arr=>(Array.isArray(arr)?arr:String(arr||'').split('\n')).map(s=>String(s)).filter(s=>s.trim());
+function memFmt(s){let t=String(s).trim(),st=false,ab=false;t=t.replace(/\{static\}\s*|\bstatic\s+/i,()=>{st=true;return''}).replace(/\{abstract\}\s*|\babstract\s+/i,()=>{ab=true;return''});return{t:t.replace(/^−/,'-'),st,ab}}
+function codeSize(e){const a=memberLines(e.attributes),o=memberLines(e.operations),st=STEREO[e.kind];
+ const w=Math.max(190,Math.min(460,Math.max(String(e.name||'').length*8.6+36,...a.concat(o).map(x=>memFmt(x).t.length*6.7+22))));
+ if(e.kind==='package')return{w:Math.round(Math.max(240,w)),h:150};
+ return{w:Math.round(w),h:Math.round((st?44:30)+12+Math.max(1,a.length)*15+(e.kind==='enum'&&!o.length?6:12+Math.max(1,o.length)*15+8))}}
+function codeNodeSVG(v,n,live,e){const k=KIND[e.kind],s=live&&sel&&sel.k==='node'&&sel.id===n.elementId,flag=HOSTED&&(e.src==='local'||!e.exists)?(e.exists?'#d97706':'#dc2626'):null,stroke=flag||k.stroke,fill=(n.style&&n.style.fill)||k.fill,dash=flag?' stroke-dasharray="7 4"':'';
+ let o=`<g data-node="${esc(n.elementId)}" style="cursor:move">`;
+ if(e.kind==='package'){const kids=hasKids(v,n.elementId),tw=Math.min(n.w*0.6,Math.max(90,String(e.name).length*7.6+20));
+  o+=`<path d="M${n.x},${n.y+22} L${n.x},${n.y} L${n.x+tw},${n.y} L${n.x+tw+10},${n.y+22} Z" fill="${fill}" stroke="${stroke}" stroke-width="1.5"${dash}/><rect x="${n.x}" y="${n.y+22}" width="${n.w}" height="${Math.max(10,n.h-22)}" fill="${fill}" fill-opacity="${kids?.3:1}" stroke="${stroke}" stroke-width="1.5"${dash}/>`;
+  o+=`<text x="${n.x+8}" y="${n.y+15}" font-size="12" font-weight="700" fill="#1e293b">${esc(e.name)}</text>`;
+  if(!kids){o+=`<text x="${n.x+n.w/2}" y="${n.y+22+(n.h-22)/2}" text-anchor="middle" font-size="11" fill="#64748b">«package»</text>`;if(e.description)wrap(e.description,Math.max(8,Math.floor(n.w/7)),2).forEach((l,i)=>{o+=`<text x="${n.x+n.w/2}" y="${n.y+40+(n.h-22)/2+i*13}" text-anchor="middle" font-size="10.5" fill="#475569">${esc(l)}</text>`})}
+ }else{const st=STEREO[e.kind],a=memberLines(e.attributes),op=memberLines(e.operations),hh=st?44:30,cx=n.x+n.w/2;
+  o+=`<rect x="${n.x}" y="${n.y}" width="${n.w}" height="${n.h}" fill="#ffffff" stroke="${stroke}" stroke-width="1.5"${dash}/><rect x="${n.x}" y="${n.y}" width="${n.w}" height="${hh}" fill="${fill}" stroke="${stroke}" stroke-width="1.5"${dash}/>`;
+  if(st)o+=`<text x="${cx}" y="${n.y+15}" text-anchor="middle" font-size="10.5" font-style="italic" fill="#475569">${esc(st)}</text>`;
+  o+=`<text x="${cx}" y="${n.y+(st?33:20)}" text-anchor="middle" font-size="13" font-weight="700"${e.kind==='abstract'||e.kind==='interface'?' font-style="italic"':''} fill="#0f172a">${esc(e.name)}</text>`;
+  let y=n.y+hh+4;const maxY=n.y+n.h-2,cw=Math.max(6,Math.floor((n.w-14)/6.6));
+  const line=m=>{const f=memFmt(m);if(y+14>maxY)return;y+=14;o+=`<text x="${n.x+7}" y="${y-2}" font-size="11" font-family="Consolas,Menlo,monospace" fill="#1e293b"${f.st?' text-decoration="underline"':''}${f.ab?' font-style="italic"':''}>${esc(f.t.length>cw?f.t.slice(0,cw-1)+'…':f.t)}</text>`};
+  a.forEach(line);const sep=Math.max(y+6,n.y+hh+14);
+  if(!(e.kind==='enum'&&!op.length)&&sep<n.y+n.h-4){o+=`<line x1="${n.x}" y1="${sep}" x2="${n.x+n.w}" y2="${sep}" stroke="${stroke}" stroke-width="1.2"/>`;y=sep+2;op.forEach(line)}}
+ if(s)o+=`<rect x="${n.x-4}" y="${n.y-4}" width="${n.w+8}" height="${n.h+8}" rx="6" fill="none" stroke="#2563eb" stroke-width="1.6" stroke-dasharray="5 3"/>`;
+ return o+'</g>'}
+function nodeSVG(v,n,live){const e=E(n.elementId);return isCode(e.kind)?codeNodeSVG(v,n,live,e):c4NodeSVG(v,n,live)}
+function edgeSVG(v,e,i,live){const g=edgeGeom(v,e);if(!g)return'';const s=live&&sel&&sel.k==='edge'&&sel.id===e.relationshipId,flag=HOSTED&&g.r.src==='local',col=s?'#2563eb':flag?'#d97706':'#707070',mk=s?'sel':flag?'warn':'def';
+ const kind=relKindOf(g.r),st=REL_STYLE[kind],d='M'+g.pts.map(p=>p.x+','+p.y).join(' L'),lp=pointAt(g.pts,e.labelPos??.5);
+ const desc=g.r.description||'',tech=kind==='uses'&&g.r.technology?'['+g.r.technology+']':'',dl=wrap(desc,26,2),tw=Math.max(...[...dl,tech].map(x=>x.length),4)*6.2+12,th=dl.length*13+(tech?12:0)+6;
+ let o=`<g data-edge="${esc(e.relationshipId)}" style="cursor:pointer"><path d="${d}" fill="none" stroke="${col}" stroke-width="${s?2.4:1.5}"${st.dash?` stroke-dasharray="${st.dash}"`:''}${st.end?` marker-end="url(#${st.end}-${mk})"`:''}${st.start?` marker-start="url(#${st.start}-${mk})"`:''}/>`;
+ if(live)o+=`<path d="${d}" fill="none" stroke="transparent" stroke-width="14"/>`;
+ if(desc||tech){o+=`<rect x="${lp.x-tw/2}" y="${lp.y-th/2}" width="${tw}" height="${th}" rx="3" fill="#ffffff" fill-opacity=".92"/>`;let y=lp.y-th/2+12;dl.forEach(l=>{o+=`<text x="${lp.x}" y="${y}" text-anchor="middle" font-size="11" font-weight="600" fill="${col==='#707070'?'#334155':col}">${esc(l)}</text>`;y+=13});if(tech)o+=`<text x="${lp.x}" y="${y-1}" text-anchor="middle" font-size="9.5" fill="#64748b">${esc(tech)}</text>`}
+ const mult=(t,p,q)=>{if(!t)return'';const L=Math.hypot(q.x-p.x,q.y-p.y)||1,ux=(q.x-p.x)/L,uy=(q.y-p.y)/L;return`<text x="${p.x+ux*18-uy*10}" y="${p.y+uy*18+ux*10+4}" text-anchor="middle" font-size="11" font-weight="600" fill="#334155">${esc(t)}</text>`};
+ const P=g.pts;o+=mult(g.r.srcMult,P[0],P[1])+mult(g.r.tgtMult,P[P.length-1],P[P.length-2]);
+ o+='</g>';if(s&&live)(e.waypoints||[]).forEach((p,k)=>{o+=`<circle data-wp="${esc(e.relationshipId)}|${k}" cx="${p.x}" cy="${p.y}" r="6" fill="#fff" stroke="#2563eb" stroke-width="2" style="cursor:move"><title>Drag to move · double-click to remove</title></circle>`});
+ return o}
+function legendSVG(v,bb){const kinds=[],rk=[];v.nodes.forEach(n=>{const e=E(n.elementId);if(hasKids(v,n.elementId)&&!isCode(e.kind)){if(!kinds.includes('boundary'))kinds.push('boundary');return}const k=(e.external?'ext-':'')+e.kind;if(!kinds.includes(k))kinds.push(k)});
+ v.edges.forEach(x=>{const g=edgeGeom(v,x);if(g){const k=relKindOf(g.r);if(!rk.includes(k))rk.push(k)}});if(!rk.length)rk.push('uses');
+ if(!kinds.length)return'';const x=bb.x+bb.w-220,y=bb.y+10;let o=`<g><rect x="${x}" y="${y}" width="200" height="${36+kinds.length*28+rk.length*24}" rx="6" fill="#fff" stroke="#cbd5e1"/><text x="${x+10}" y="${y+20}" font-size="12" font-weight="700" fill="#334155">Legend</text>`;
+ kinds.forEach((k,i)=>{const yy=y+32+i*28,ext=k.startsWith('ext-'),kk=k.replace('ext-',''),c=k==='boundary'?{fill:'#fff',stroke:'#64748b'}:ext?(kk==='person'?PEXT:EXT):KIND[kk]||KIND.element;
+  o+=k==='boundary'?`<rect x="${x+10}" y="${yy}" width="36" height="20" rx="4" fill="#fff" stroke="#64748b" stroke-dasharray="5 3"/>`:isCode(kk)?`<rect x="${x+10}" y="${yy}" width="36" height="20" fill="#fff" stroke="${c.stroke}"/><rect x="${x+10}" y="${yy}" width="36" height="8" fill="${c.fill}" stroke="${c.stroke}"/>`:`<rect x="${x+10}" y="${yy}" width="36" height="20" rx="${kk==='person'?9:4}" fill="${c.fill}" stroke="${c.stroke}"/>`;
+  o+=`<text x="${x+54}" y="${yy+14}" font-size="11.5" fill="#334155">${k==='boundary'?'Boundary':(ext?'External ':'')+(KIND[kk]||KIND.element).label}</text>`});
+ rk.forEach((k,i)=>{const yy=y+32+kinds.length*28+i*24,st=REL_STYLE[k];o+=`<line x1="${x+12}" y1="${yy+10}" x2="${x+46}" y2="${yy+10}" stroke="#707070" stroke-width="1.5"${st.dash?` stroke-dasharray="${st.dash}"`:''}${st.end?` marker-end="url(#${st.end}-def)"`:''}${st.start?` marker-start="url(#${st.start}-def)"`:''}/><text x="${x+54}" y="${yy+14}" font-size="11.5" fill="#334155">${esc(REL_SHORT[k])}</text>`});return o+'</g>'}
+function codeNodePanel(id){const v=V(),n=nodeOf(v,id),e=E(id),ref='el:'+id,loc=e.src==='local',repo=e.src==='repo';let h='';
+ if(loc)h+=S('Code element',F(ref,'Name','name')+F(ref,'Kind','kind','sel',CODE_KINDS.map(k=>[k,KIND[k].label]))+F(ref,'Description','description','area')+F(ref,'Part of (component / package)','parentId','sel',[['','—'],...allEls().filter(x=>x.id!==id&&['component','package','container'].includes(x.kind)).map(x=>[x.id,x.name+' ('+(KIND[x.kind]||KIND.element).label+')'])])+badge(e));
+ else h+=S('Code element',`<div style="font-size:15px;font-weight:700">${esc(e.name)}</div><div class="muted">${esc(id)} · ${esc(KIND[e.kind].label)} ${badge(e)}</div>${e.description?`<div class="tiny" style="margin-top:4px">${esc(e.description)}</div>`:''}<div class="kv" style="margin-top:6px"><b>Part of</b><span>${e.parentId?esc(elName(e.parentId)):'—'}</span></div>`+(HOSTED&&!e.exists?'<div class="issue E">This repository object was not found. The reference is kept — relink it.</div>':''));
+ if(e.kind!=='package'){const ed=loc||(repo&&e.exists),dis=ed?'':' disabled';
+  h+=S(e.kind==='enum'?'Values & members':'Members',`<label class="f"><span>${e.kind==='enum'?'Values':'Fields'} — one per line, e.g. <code>- id: UUID</code> · <code>+ {static} MAX: int</code></span><textarea data-mem="attributes" rows="5" style="font-family:Consolas,monospace;font-size:12px"${dis}>${esc(memberLines(e.attributes).join('\n'))}</textarea></label><label class="f"><span>Methods — e.g. <code>+ total(): Money</code> · <code>+ {abstract} validate(): bool</code></span><textarea data-mem="operations" rows="5" style="font-family:Consolas,monospace;font-size:12px"${dis}>${esc(memberLines(e.operations).join('\n'))}</textarea></label><div class="muted tiny">Visibility: + public · - private · # protected · ~ package. ${repo?'Saved on the repository element in Architecture Studio, so every view shows the same definition.':loc?'':'Read-only (cached from Architecture Studio).'}</div><div class="btns"><button type="button" class="btn sm" data-act="fitNode">Fit box to content</button></div>`)}
+ const kids=allEls().filter(x=>x.parentId===id&&!nodeOf(v,x.id)).length;
+ h+=S('Actions',`<div class="btns">${HOSTED&&repo?'<button type="button" class="btn" data-act="openRec">↗ Open / edit in Studio</button>':''}${HOSTED&&(loc||!e.exists)?'<button type="button" class="btn pr" data-act="relink">🔗 Link to repository object…</button>':''}${HOSTED&&loc?'<button type="button" class="btn" data-act="promote">Create in repository…</button>':''}</div><div class="btns"><button type="button" class="btn" data-act="related">Add related</button>${kids?`<button type="button" class="btn" data-act="addKids">Show contents (${kids})</button>`:''}</div><div class="btns"><button type="button" class="btn dg" data-act="delSel">Remove from view</button>${!HOSTED&&loc?'<button type="button" class="btn dg" data-act="delEl">Delete from model…</button>':''}</div><div class="muted tiny">Removing from the view never deletes ${HOSTED?'a repository object':'the model element'}.</div>`);
+ h+=S('Appearance',`<div class="row2">${F('node:'+id,'Width','w')+F('node:'+id,'Height','h')}</div>`+F('node:'+id,'Header fill override','style.fill','color')+`<button type="button" class="btn sm" data-act="resetFill">Reset fill</button>`,false);
+ const rels=allRels().filter(r=>r.sourceId===id||r.targetId===id);
+ h+=S('Relationships ('+rels.length+')',rels.map(r=>`<div class="tiny"><b>${esc(REL_SHORT[relKindOf(r)])}</b> ${r.sourceId===id?'→ '+esc(elName(r.targetId)):'← '+esc(elName(r.sourceId))} <span class="muted">${esc(r.description||'')}</span>${v.edges.some(x=>x.relationshipId===r.id)?'':' <span class="badge b-loc">hidden</span>'}</div>`).join('')||'<span class="muted">None.</span>',false);
+ return h}
+function fitCodeNodes(v){let ch=false;if(!v)return ch;v.nodes.forEach(n=>{const e=E(n.elementId);if(!e||!isCode(e.kind)||e.kind==='package')return;const s=codeSize(e);if(n.h<s.h){n.h=s.h;ch=true}if(n.w<s.w){n.w=s.w;ch=true}});return ch}
+function setMembers(id,key,lines){const e=E(id),v=V(),n=nodeOf(v,id);if(!e)return;snap();
+ if(e.src==='local'){const le=WSP.elements.find(x=>x.id===id);le[key]=lines}
+ else if(e.src==='repo'&&HOSTED){IDX.els[id]=Object.assign({},IDX.els[id],{[key]:lines});post({t:'updateElement',id,[key]:lines})}else return;
+ if(n){const s=codeSize(E(id));n.h=Math.max(n.h,s.h);n.w=Math.max(n.w,s.w)}commit()}
+/* ---------- new element (C4 + code) ---------- */
+function newLocalEl(kind,cb,preset){preset=preset||{};const v=V(),code=isCode(kind);
+ const parents=allEls().filter(x=>code?['component','package','container'].includes(x.kind):(kind==='container'&&x.kind==='system')||(kind==='component'&&x.kind==='container'));
+ const defP=preset.parentId||(v.scopeElementId&&parents.some(p=>p.id===v.scopeElementId)?v.scopeElementId:'');
+ openModal('New '+KIND[kind].label+(preset.shape?' ('+(SHAPES.find(s=>s[0]===preset.shape)||['',''])[1]+')':''),`${HOSTED?'<div class="issue I">The element will be created in the <b>Architecture Studio repository</b>. Studio shows existing objects with the same name first so you can reuse one instead.</div>':''}<label class="f"><span>Name *</span><input id="neN"></label><label class="f"><span>Description</span><textarea id="neD"></textarea></label>
+ ${kind==='container'||kind==='component'?'<label class="f"><span>Technology</span><input id="neT" placeholder="e.g. Java, Spring Boot"></label>':''}
+ ${code&&kind!=='package'?`<label class="f"><span>${kind==='enum'?'Values':'Fields'} (one per line, optional)</span><textarea id="neA" style="font-family:Consolas,monospace" placeholder="${kind==='enum'?'ACTIVE\nSUSPENDED':'- id: UUID\n- total: Money'}"></textarea></label>${kind==='enum'?'':`<label class="f"><span>Methods (one per line, optional)</span><textarea id="neO" style="font-family:Consolas,monospace" placeholder="+ place(): void"></textarea></label>`}`:''}
+ ${parents.length?`<label class="f"><span>Part of</span><select id="neP"><option value="">—</option>${parents.map(p=>`<option value="${esc(p.id)}"${p.id===defP?' selected':''}>${esc(p.name)} (${esc((KIND[p.kind]||KIND.element).label)})</option>`).join('')}</select></label>`:''}
+ ${kind==='person'||kind==='system'?`<label class="f fb"><input type="checkbox" id="neX"${preset.external?' checked':''}><span style="display:inline;margin:0">External</span></label>`:''}
+ ${kind==='container'||kind==='component'?`<label class="f"><span>Shape</span><select id="neS">${SHAPES.map(s=>`<option value="${s[0]}"${s[0]===(preset.shape||'')?' selected':''}>${s[1]}</option>`).join('')}</select></label>`:''}`,
+ `<button type="button" class="btn" data-close="1">Cancel</button><button type="button" class="btn pr" id="neOk">${HOSTED?'Continue in Studio…':'Create'}</button>`);setTimeout(()=>$('#neN').focus(),30);
+ $('#neOk').onclick=()=>{const name=$('#neN').value.trim();if(!name)return toast('Enter a name');const ml=id=>memberLines((($(id)||{}).value||'').split('\n'));
+  const d={kind,name,description:$('#neD').value.trim(),technology:($('#neT')||{}).value||'',parentId:($('#neP')||{}).value||null,external:!!($('#neX')||{}).checked,shape:($('#neS')||{}).value||'',attributes:ml('#neA'),operations:ml('#neO')};closeModal();
+  if(HOSTED){request('createElement',d,res=>{if(res.index)setIndex(res.index);if(!res.id)return toast('Nothing created');cb&&cb(res.id)})}
+  else{snap();const id=nextId('LE',WSP.elements);WSP.elements.push(Object.assign({id},d));cb&&cb(id)}}}
+/* ---------- connect (C4 + UML kinds) ---------- */
+function connect(a,b){const v=V();if(a===b)return;const ea=E(a),eb=E(b),k=connKind==='auto'?(isCode(ea.kind)&&isCode(eb.kind)?'association':'uses'):connKind;
+ let ex=allRels().filter(r=>{const x=endNode(v,r.sourceId),y=endNode(v,r.targetId);return x&&y&&x.elementId===a&&y.elementId===b});if(connKind!=='auto')ex=ex.filter(r=>relKindOf(r)===k);
+ const onV=r=>v.edges.some(e=>e.relationshipId===r.id),direct=ex.filter(r=>r.sourceId===a&&r.targetId===b),implied=ex.filter(r=>!direct.includes(r)),dh=direct.filter(r=>!onV(r));
+ const hidden=dh.length?dh:(!ex.some(onV)&&implied.length?[implied[0]]:[]);
+ if(hidden.length){snap();hidden.forEach(r=>v.edges.push({relationshipId:r.id,waypoints:[],labelPos:.5,routing:'straight',style:{}}));sel={k:'edge',id:hidden[0].id};commit();return toast(hidden.length+' existing relationship(s) shown — nothing new created')}
+ const repoBoth=HOSTED&&ea.src==='repo'&&eb.src==='repo';
+ openModal('New relationship',`<div class="muted">${esc(ea.name)} → ${esc(eb.name)}</div>${ex.length?`<div class="issue W">${ex.length} relationship(s) of this kind between these elements are already on the view. Create another only if it has a different meaning.</div>`:''}${repoBoth?'<div class="issue I">The relationship will be created in the <b>Architecture Studio repository</b> after you confirm there.</div>':HOSTED?'<div class="issue W">One end is not a repository object — the relationship stays local to this view.</div>':''}
+ <label class="f"><span>Type</span><select id="nrK">${REL_KINDS.map(([id,l])=>`<option value="${id}"${id===k?' selected':''}>${l}</option>`).join('')}</select></label>
+ <label class="f"><span>Description / label <span class="muted">(${k==='uses'?'required':'optional'})</span></span><input id="nrD" placeholder="${k==='uses'?'e.g. Makes API calls to':'e.g. owns, manages'}"></label>
+ <div id="nrUses"><label class="f"><span>Technology</span><input id="nrT" placeholder="e.g. JSON/HTTPS"></label></div><div id="nrCode" class="row2"><label class="f"><span>Source multiplicity</span><input id="nrS" placeholder="e.g. 1"></label><label class="f"><span>Target multiplicity</span><input id="nrM" placeholder="e.g. 0..*"></label></div>`,
+  `<button type="button" class="btn" data-close="1">Cancel</button><button type="button" class="btn pr" id="nrOk">${repoBoth?'Continue in Studio…':'Create'}</button>`);
+ const sync=()=>{const u=$('#nrK').value==='uses';$('#nrUses').style.display=u?'':'none';$('#nrCode').style.display=u||$('#nrK').value==='extends'||$('#nrK').value==='implements'?'none':''};sync();$('#nrK').onchange=sync;setTimeout(()=>$('#nrD').focus(),30);
+ $('#nrOk').onclick=()=>{const kind=$('#nrK').value,description=$('#nrD').value.trim()||(kind==='uses'?'Uses':''),technology=kind==='uses'?$('#nrT').value.trim():'',srcMult=kind==='uses'?'':$('#nrS').value.trim(),tgtMult=kind==='uses'?'':$('#nrM').value.trim();closeModal();
+  if(repoBoth)return request('createRel',{sourceId:a,targetId:b,description,technology,kind,srcMult,tgtMult},res=>{if(res.index)setIndex(res.index);if(!res.relId)return toast('No relationship created');const v2=V();if(!v2.edges.some(e=>e.relationshipId===res.relId)){snap();v2.edges.push({relationshipId:res.relId,waypoints:[],labelPos:.5,routing:'straight',style:{}})}sel={k:'edge',id:res.relId};commit()});
+  snap();const id=nextId('LR',WSP.relationships);WSP.relationships.push({id,sourceId:a,targetId:b,description,technology,kind,srcMult,tgtMult});v.edges.push({relationshipId:id,waypoints:[],labelPos:.5,routing:'straight',style:{}});sel={k:'edge',id};commit()}}
+/* ---------- code level navigation & layout ---------- */
+function drill(id){const e=E(id);if(e&&e.kind==='component'){if(HOSTED)return post({t:'drill',elementId:id});
+  let v=WSP.views.find(x=>x.viewType==='code'&&x.scopeElementId===id);if(v){WSP.cur=v.id;sel=null;commit();return fit()}
+  snap();v=blankView(e.name+' – Code','code');v.id=nextId('VW',WSP.views);v.scopeElementId=id;WSP.views.push(v);WSP.cur=v.id;
+  const desc=[];const walk=p=>allEls().filter(x=>x.parentId===p&&!desc.includes(x)).forEach(x=>{desc.push(x);walk(x.id)});walk(id);
+  desc.forEach(x=>{const s=defSize(x);v.nodes.push({elementId:x.id,x:0,y:0,w:s.w,h:s.h,parentNodeId:x.parentId!==id&&desc.some(d=>d.id===x.parentId)?x.parentId:null,style:{},collapsed:false})});
+  addEdgesFor(v);autoLayout(v);sel=null;commit();fit();return toast(desc.length?'Created '+v.name+' · '+desc.length+' code element(s)':'No code elements yet — add them from the palette (Code section)')}
+ return drillC4(id)}
+function upLevel(){const v=V();if(v.viewType!=='code'||HOSTED)return upLevelC4();const sc=v.scopeElementId&&E(v.scopeElementId);if(!sc)return toast('This view has no scope');
+ const t=WSP.views.find(x=>x.viewType==='component'&&(x.scopeElementId===sc.parentId||nodeOf(x,sc.id)));if(!t)return toast('No Component view contains '+sc.name);WSP.cur=t.id;sel=null;renderAll();fit()}
+function codeLayout(v){const gen=allRels().filter(r=>r.kind==='extends'||r.kind==='implements'),rank={};
+ const rk=(id,seen)=>{if(rank[id]!=null)return rank[id];seen=seen||new Set();if(seen.has(id))return 0;seen.add(id);const ups=gen.filter(r=>r.sourceId===id&&nodeOf(v,r.targetId)).map(r=>r.targetId);rank[id]=ups.length?1+Math.max(...ups.map(t=>rk(t,seen))):0;return rank[id]};
+ const place=(list,x0,y0)=>{const rows={};list.forEach(n=>{(rows[rk(n.elementId)]=rows[rk(n.elementId)]||[]).push(n)});let y=y0,W=0;
+  Object.keys(rows).sort((a,b)=>a-b).forEach(r=>{let x=x0,h=0;rows[r].forEach(n=>{const kids=v.nodes.filter(k=>k.parentNodeId===n.elementId);n.x=x;n.y=y;if(kids.length){const s=place(kids,x+24,y+44);n.w=Math.max(240,s.w+48);n.h=s.h+70}x+=n.w+70;h=Math.max(h,n.h)});W=Math.max(W,x-x0-70);y+=h+90});return{w:W,h:Math.max(0,y-y0-90)}};
+ place(v.nodes.filter(n=>!n.parentNodeId||!nodeOf(v,n.parentNodeId)),40,40);v.edges.forEach(e=>e.waypoints=[])}
+/* ---------- code export: PlantUML / Mermaid class diagrams ---------- */
+const UML_ARROW={extends:'--|>',implements:'..|>',association:'-->',aggregation:'o--',composition:'*--',dependency:'..>',uses:'..>'};
+const codeDecl=e=>e.kind==='interface'?'interface':e.kind==='enum'?'enum':e.kind==='abstract'?'abstract class':e.kind==='struct'?'struct':'class';
+function codeRels(v,fmt){const o=[];v.edges.forEach(x=>{const g=edgeGeom(v,x);if(!g)return;const k=relKindOf(g.r),sm=g.r.srcMult?` "${pq(g.r.srcMult)}"`:'',tm=g.r.tgtMult?` "${pq(g.r.tgtMult)}"`:'',lab=g.r.description?' : '+pq(g.r.description):'';o.push(`${fmt}${pid(g.a.elementId)}${sm} ${UML_ARROW[k]}${tm} ${pid(g.b.elementId)}${lab}`)});return o}
+function codePlantUML(v){const o=['@startuml',`title ${pq(v.name)}`,'skinparam classAttributeIconSize 0',''];
+ const emit=(n,d)=>{const e=E(n.elementId),ind='  '.repeat(d),kids=v.nodes.filter(k=>k.parentNodeId===n.elementId);
+  if(kids.length||e.kind==='package'){o.push(`${ind}package "${pq(e.name)}" as ${pid(e.id)} {`);kids.forEach(k=>emit(k,d+1));o.push(ind+'}');return}
+  if(!isCode(e.kind)){o.push(`${ind}class "${pq(e.name)}" as ${pid(e.id)} <<${(KIND[e.kind]||KIND.element).label}>>`);return}
+  const st=e.kind==='record'?' <<record>>':e.kind==='trait'?' <<trait>>':'',mem=[...memberLines(e.attributes),...memberLines(e.operations)].map(m=>m.replace(/^−/,'-'));
+  o.push(`${ind}${codeDecl(e)} "${pq(e.name)}" as ${pid(e.id)}${st}${mem.length?' {':''}`);mem.forEach(m=>o.push(ind+'  '+m));if(mem.length)o.push(ind+'}')};
+ v.nodes.filter(n=>!n.parentNodeId||!nodeOf(v,n.parentNodeId)).forEach(n=>emit(n,0));o.push('',...codeRels(v,''),'','@enduml');return o.join('\n')}
+function codeMermaid(v){const o=['classDiagram',`    %% ${pq(v.name)}`],decl=[],mem=[];
+ const cls=(e,ind)=>{o.push(`${ind}class ${pid(e.id)}["${pq(e.name).replace(/[\[\]]/g,'')}"]`);const ann={interface:'interface',abstract:'abstract',enum:'enumeration',struct:'struct',record:'record',trait:'trait'}[e.kind]||(isCode(e.kind)?'':(KIND[e.kind]||KIND.element).label.toLowerCase());if(ann)mem.push(`    <<${ann}>> ${pid(e.id)}`);
+  [...memberLines(e.attributes),...memberLines(e.operations)].forEach(m=>{const f=memFmt(m);mem.push(`    ${pid(e.id)} : ${f.t.replace(/^−/,'-')}${f.st?'$':f.ab?'*':''}`)})};
+ const emit=(n,ind)=>{const e=E(n.elementId),kids=v.nodes.filter(k=>k.parentNodeId===n.elementId);if(kids.length||e.kind==='package'){if(kids.length){o.push(`${ind}namespace ${pid(e.id)} {`);kids.forEach(k=>emit(k,ind+'    '));o.push(ind+'}')}return}cls(e,ind)};
+ v.nodes.filter(n=>!n.parentNodeId||!nodeOf(v,n.parentNodeId)).forEach(n=>emit(n,'    '));return[...o,...mem,...codeRels(v,'    ')].join('\n')}
+/* ---------- palette (shared with Architecture Studio) ---------- */
+const PALETTE={version:'1.1',sections:[
+ {id:'c4',label:'C4 model',items:[{id:'person',kind:'person',label:'Person'},{id:'person-ext',kind:'person',external:true,label:'External person'},{id:'system',kind:'system',label:'Software system'},{id:'system-ext',kind:'system',external:true,label:'External system'},{id:'container',kind:'container',label:'Container'},{id:'container-db',kind:'container',shape:'database',label:'Database container'},{id:'container-queue',kind:'container',shape:'queue',label:'Queue / topic'},{id:'container-web',kind:'container',shape:'web',label:'Web application'},{id:'container-mobile',kind:'container',shape:'mobile',label:'Mobile app'},{id:'component',kind:'component',label:'Component'}]},
+ {id:'code',label:'Code (UML)',items:CODE_KINDS.map(k=>({id:k,kind:k,label:KIND[k].label}))}],
+ relationships:[{kind:'auto',label:'Auto (by element type)'},...REL_KINDS.map(([k,l])=>({kind:k,label:l}))]};
+function paletteForStudio(){const typ=k=>isCode(k)?'code.'+k:'c4.'+k;
+ return{version:PALETTE.version,types:['person','system','container','component',...CODE_KINDS].map(k=>({typeId:typ(k),kind:k,label:k==='system'?'Software System':KIND[k].label,shape:k==='person'?'person':k==='package'?'folder':'rect',fill:KIND[k].fill,stroke:KIND[k].stroke,layer:k==='person'?'Business':'Application'})),
+  relTypes:REL_KINDS.filter(r=>r[0]!=='uses').map(([k,l])=>({id:'code.'+k,kind:k,label:l,lineStyle:REL_STYLE[k].dash?'dashed':'solid'}))}}
+let connKind='auto',palQ='',palLvl=null;
+function palIcon(i){const k=KIND[i.kind]||KIND.element,c=i.external?(i.kind==='person'?PEXT:EXT):k;let s='';
+ if(i.kind==='person')s=`<circle cx="14" cy="5" r="4" fill="${c.fill}"/><rect x="5" y="9" width="18" height="10" rx="4" fill="${c.fill}"/>`;
+ else if(i.shape==='database')s=`<path d="M5,5 L5,16 A9,3 0 0 0 23,16 L23,5" fill="${c.fill}" stroke="${c.stroke}"/><ellipse cx="14" cy="5" rx="9" ry="3" fill="${c.fill}" stroke="${c.stroke}"/>`;
+ else if(i.shape==='queue')s=`<rect x="4" y="5" width="20" height="11" rx="5" fill="${c.fill}" stroke="${c.stroke}"/>`;
+ else if(i.kind==='package')s=`<path d="M3,7 L3,3 L12,3 L14,7 Z" fill="${c.fill}" stroke="${c.stroke}"/><rect x="3" y="7" width="22" height="11" fill="${c.fill}" stroke="${c.stroke}"/>`;
+ else if(isCode(i.kind))s=`<rect x="4" y="2" width="20" height="17" fill="#fff" stroke="${c.stroke}"/><rect x="4" y="2" width="20" height="6" fill="${c.fill}" stroke="${c.stroke}"/><line x1="4" y1="13" x2="24" y2="13" stroke="${c.stroke}"/>`;
+ else s=`<rect x="3" y="4" width="22" height="13" rx="3" fill="${c.fill}" stroke="${c.stroke}"/>`;
+ return`<svg width="28" height="21" viewBox="0 0 28 21" aria-hidden="true">${s}</svg>`}
+function relIcon(k){if(k==='auto')return`<svg width="34" height="12" aria-hidden="true"><text x="2" y="10" font-size="10" fill="#64748b">auto</text></svg>`;const st=REL_STYLE[k];return`<svg width="34" height="12" viewBox="0 0 34 12" aria-hidden="true"><line x1="${st.start?11:2}" y1="6" x2="${st.end?24:32}" y2="6" stroke="#475569" stroke-width="1.4"${st.dash?' stroke-dasharray="4 3"':''}/>${st.end==='tri'?'<path d="M24,1 L33,6 L24,11 Z" fill="#fff" stroke="#475569"/>':st.end==='op'?'<path d="M25,1 L33,6 L25,11" fill="none" stroke="#475569"/>':st.end==='ar'?'<path d="M25,2 L33,6 L25,10 Z" fill="#475569"/>':''}${st.start?`<path d="M1,6 L6,2 L11,6 L6,10 Z" fill="${st.start==='df'?'#475569':'#fff'}" stroke="#475569"/>`:''}</svg>`}
+function renderPalette(){const p=$('#pal');if(!p)return;const lvl=V().viewType;palLvl=lvl;const q=palQ.toLowerCase();
+ const secs=PALETTE.sections.slice().sort((a,b)=>lvl==='code'?(a.id==='code'?-1:b.id==='code'?1:0):0);
+ const body=secs.map(s=>{const its=s.items.filter(i=>!q||i.label.toLowerCase().includes(q)||i.kind.includes(q));if(!its.length)return'';return`<details class="ps" open><summary>${esc(s.label)}</summary>${its.map(i=>`<div class="pit" draggable="true" data-pal="${esc(s.id)}:${esc(i.id)}" title="Click to add, or drag onto the diagram">${palIcon(i)}<span>${esc(i.label)}</span></div>`).join('')}</details>`}).join('');
+ const ae=document.activeElement&&document.activeElement.id==='palQ';
+ p.innerHTML=`<div class="palh"><input id="palQ" placeholder="Search palette…" value="${esc(palQ)}" autocomplete="off"></div>`+body+`<details class="ps" open><summary>Relationship type</summary>${PALETTE.relationships.filter(r=>!q||r.label.toLowerCase().includes(q)).map(r=>`<label class="prl"><input type="radio" name="ck" value="${r.kind}"${r.kind===connKind?' checked':''}>${relIcon(r.kind)}<span>${esc(r.label)}</span></label>`).join('')}<div class="muted tiny" style="padding:2px 6px">Used when you drag the blue dot of a selected element onto another.</div></details><details class="ps" open><summary>Annotations</summary><div class="pit" draggable="true" data-pal="note:note"><svg width="28" height="21" aria-hidden="true"><rect x="4" y="3" width="20" height="15" fill="#FFF9C4" stroke="#e0c200"/></svg><span>Note</span></div></details>`;
+ if(ae){const i=$('#palQ');i.focus();i.setSelectionRange(i.value.length,i.value.length)}}
+function palItem(key){const[s,i]=key.split(':');if(s==='note')return{note:true};const sec=PALETTE.sections.find(x=>x.id===s);return sec&&sec.items.find(x=>x.id===i)}
+function palAdd(key,at){const it=palItem(key);if(!it)return;const v=V();
+ if(it.note){snap();const b=bbox(v),id=nextId('NT',v.notes);v.notes.push({id,x:Math.round(at?at.x-100:b.x+40),y:Math.round(at?at.y-40:b.y+b.h),w:200,h:80,text:'Note',color:'#FFF9C4'});sel={k:'note',id};return commit()}
+ newLocalEl(it.kind,id=>{snap();const e=E(id),s=defSize(e);addToView([id],at?{x:at.x-s.w/2,y:at.y-s.h/2}:null);const n=nodeOf(v,id);if(n&&at){reparentByGeometry(v,n);if(n.parentNodeId){const pn=nodeOf(v,n.parentNodeId);if(pn)growToFit(v,pn)}}sel={k:'node',id};commit()},{shape:it.shape,external:it.external,parentId:at?dropParent(v,at):null})}
+function dropParent(v,at){let best=null;v.nodes.forEach(n=>{if(at.x>=n.x&&at.y>=n.y&&at.x<=n.x+n.w&&at.y<=n.y+n.h&&(!best||n.w*n.h<best.w*best.h))best=n});return best?best.elementId:null}
+function palSync(){if(V().viewType!==palLvl)renderPalette()}
+$('#pal').addEventListener('click',e=>{const it=e.target.closest('[data-pal]');if(it)palAdd(it.dataset.pal,null)});
+$('#pal').addEventListener('input',e=>{if(e.target.id==='palQ'){palQ=e.target.value;renderPalette()}});
+$('#pal').addEventListener('change',e=>{if(e.target.name==='ck'){connKind=e.target.value;toast('New connections: '+(PALETTE.relationships.find(r=>r.kind===connKind)||{}).label)}});
+$('#pal').addEventListener('dragstart',e=>{const it=e.target.closest('[data-pal]');if(it){e.dataTransfer.setData('text/plain','pal:'+it.dataset.pal);e.dataTransfer.effectAllowed='copy'}});
+$('#stage').addEventListener('dragover',e=>{e.preventDefault();e.dataTransfer.dropEffect='copy'});
+$('#stage').addEventListener('drop',e=>{e.preventDefault();const d=e.dataTransfer.getData('text/plain')||'';if(d.startsWith('pal:'))palAdd(d.slice(4),world(e))});
+
+/* ================= pointer events ================= */
+let drag=null;
+let lastDown={t:0,key:''};
+function dblAt(T,w){const v=V();const wp=T.closest('[data-wp]');
+ if(wp){const[id,k]=wp.dataset.wp.split('|'),ed=v.edges.find(x=>x.relationshipId===id);if(!ed)return;snap();ed.waypoints.splice(+k,1);return commit()}
+ const ed=T.closest('[data-edge]');if(ed){const x=v.edges.find(q=>q.relationshipId===ed.dataset.edge),g=x&&edgeGeom(v,x);if(!g)return;snap();
+  if(!x.waypoints.length&&(x.routing==='orthogonal'||g.pts.length>2)){x.waypoints=x.routing==='orthogonal'?g.pts.slice(1,-1).map(p=>({x:Math.round(p.x),y:Math.round(p.y)})):[];x.routing='straight'}
+  const pts=x.waypoints.length?[center(g.a),...x.waypoints,center(g.b)]:g.pts;let best=0,bd=Infinity;for(let i=1;i<pts.length;i++){const a=pts[i-1],b=pts[i],L2=(b.x-a.x)**2+(b.y-a.y)**2||1,t=Math.max(0,Math.min(1,((w.x-a.x)*(b.x-a.x)+(w.y-a.y)*(b.y-a.y))/L2)),d=Math.hypot(w.x-(a.x+t*(b.x-a.x)),w.y-(a.y+t*(b.y-a.y)));if(d<bd){bd=d;best=i-1}}
+  x.waypoints.splice(best,0,{x:Math.round(w.x),y:Math.round(w.y)});sel={k:'edge',id:x.relationshipId};return commit()}
+ const nd=T.closest('[data-node]');if(nd){const e2=E(nd.dataset.node);if(e2.kind==='system'||e2.kind==='container'||e2.kind==='component')drill(nd.dataset.node)}}
+$('#cv').addEventListener('pointerdown',e=>{if(e.button!==0)return;const T=e.target,w=world(e),v=V();
+ {const el=T.closest('[data-cn],[data-rs],[data-nrs]')?null:T.closest('[data-wp],[data-edge],[data-node]'),key=el?(el.dataset.wp||el.dataset.edge&&'e'+el.dataset.edge||'n'+el.dataset.node):'',now=Date.now();if(key&&key===lastDown.key&&now-lastDown.t<400){lastDown={t:0,key:''};drag=null;return dblAt(T,w)}lastDown={t:now,key}}
+ $('#cv').setPointerCapture(e.pointerId);
+ const wp=T.closest('[data-wp]'),rs=T.closest('[data-rs]'),cn=T.closest('[data-cn]'),nd=T.closest('[data-node]'),ed=T.closest('[data-edge]'),nt=T.closest('[data-note]'),nrs=T.closest('[data-nrs]');
+ const s0=JSON.stringify(WSP);
+ if(wp){const[id,k]=wp.dataset.wp.split('|');drag={mode:'wp',id,k:+k,s0,moved:false};return}
+ if(cn){drag={mode:'connect',src:cn.dataset.cn,start:w};return}
+ if(rs){const n=nodeOf(v,rs.dataset.rs);drag={mode:'resize',n,w0:n.w,h0:n.h,start:w,s0,moved:false};return}
+ if(nrs){const n=v.notes.find(x=>x.id===nrs.dataset.nrs);drag={mode:'resize',n,w0:n.w,h0:n.h,start:w,s0,moved:false};return}
+ if(nt){const n=v.notes.find(x=>x.id===nt.dataset.note);sel={k:'note',id:n.id};renderAll();drag={mode:'note',n,x0:n.x,y0:n.y,start:w,s0,moved:false};return}
+ if(ed){sel={k:'edge',id:ed.dataset.edge};renderAll();return}
+ if(nd){const n=nodeOf(v,nd.dataset.node);if(!(sel&&sel.k==='node'&&sel.id===n.elementId)){sel={k:'node',id:n.elementId};renderAll()}drag={mode:'node',n,start:w,last:w,s0,moved:false};return}
+ if(sel){sel=null;renderAll()}drag={mode:'pan',sx:e.clientX,sy:e.clientY,vx:VW.x,vy:VW.y}});
+$('#cv').addEventListener('pointermove',e=>{if(!drag)return;const w=world(e),v=V();
+ if(drag.mode==='pan'){autoFit=false;VW.x=drag.vx-(e.clientX-drag.sx)/VW.k;VW.y=drag.vy-(e.clientY-drag.sy)/VW.k;return renderCanvas()}
+ if(drag.mode==='node'){if(!drag.moved&&Math.hypot(w.x-drag.start.x,w.y-drag.start.y)<4)return;drag.moved=true;moveTree(v,drag.n,w.x-drag.last.x,w.y-drag.last.y);drag.n.x=drag.n.x;drag.last=w;return renderCanvas()}
+ if(drag.mode==='note'){drag.moved=true;drag.n.x=Math.round(drag.x0+w.x-drag.start.x);drag.n.y=Math.round(drag.y0+w.y-drag.start.y);return renderCanvas()}
+ if(drag.mode==='resize'){drag.moved=true;drag.n.w=Math.max(80,Math.round(drag.w0+w.x-drag.start.x));drag.n.h=Math.max(50,Math.round(drag.h0+w.y-drag.start.y));return renderCanvas()}
+ if(drag.mode==='wp'){const ed=v.edges.find(x=>x.relationshipId===drag.id);if(!ed)return;drag.moved=true;ed.waypoints[drag.k]={x:Math.round(w.x),y:Math.round(w.y)};return renderCanvas()}
+ if(drag.mode==='connect'){const a=nodeOf(v,drag.src);let l=$('#tmpl');if(!l){$('#vp').insertAdjacentHTML('beforeend','<line id="tmpl" stroke="#2563eb" stroke-width="2" stroke-dasharray="5 4" marker-end="url(#ar-sel)" pointer-events="none"/>');l=$('#tmpl')}const c=center(a);l.setAttribute('x1',c.x);l.setAttribute('y1',c.y);l.setAttribute('x2',w.x);l.setAttribute('y2',w.y)}});
+$('#cv').addEventListener('pointerup',e=>{const d=drag;drag=null;if(!d)return;const v=V();
+ if(d.mode==='node'){if(d.moved){undoS.push(d.s0);redoS=[];reparentByGeometry(v,d.n);if(d.n.parentNodeId){const p=nodeOf(v,d.n.parentNodeId);if(p)growToFit(v,p)}commit()}return}
+ if(['note','resize','wp'].includes(d.mode)){if(d.moved){undoS.push(d.s0);redoS=[];commit()}return}
+ if(d.mode==='connect'){const tl=$('#tmpl');if(tl)tl.remove();const hit=document.elementFromPoint(e.clientX,e.clientY),t=hit&&hit.closest&&hit.closest('[data-node]');if(!t||t.dataset.node===d.src)return;connect(d.src,t.dataset.node)}});
+$('#cv').addEventListener('wheel',e=>{e.preventDefault();const r=$('#cv').getBoundingClientRect();zoomAt(e.deltaY<0?1.1:1/1.1,e.clientX-r.left,e.clientY-r.top)},{passive:false});
+document.addEventListener('click',e=>{const b=e.target.closest('[data-a]');const mm=e.target.closest('.menu>button');
+ if(mm){const m=mm.parentElement,o=m.classList.contains('open');$$('.menu').forEach(x=>x.classList.remove('open'));if(!o)m.classList.add('open');return}
+ $$('.menu').forEach(x=>x.classList.remove('open'));if(b)act(b.dataset.a)});
+$('#side').addEventListener('click',e=>{const b=e.target.closest('[data-act]');if(b){e.preventDefault();return act(b.dataset.act,b.dataset.arg)}
+ const vw=e.target.closest('[data-view]');if(vw){WSP.cur=vw.dataset.view;sel=null;persist();renderAll();return fit()}
+ const ns=e.target.closest('[data-nsel]');if(ns){sel={k:'node',id:ns.dataset.nsel};return renderAll()}
+ const ae=e.target.closest('[data-addel]');if(ae){snap();addToView([ae.dataset.addel]);sel={k:'node',id:ae.dataset.addel};return commit()}
+ if(e.target.closest('[data-desel]')){e.preventDefault();sel=null;renderAll()}});
+$('#side').addEventListener('change',e=>{const t=e.target;if(t.dataset.mem&&sel&&sel.k==='node')return setMembers(sel.id,t.dataset.mem,memberLines(t.value.split('\n')));if(!t.dataset.b)return;const[ref,key]=t.dataset.b.split('|'),o=getRef(ref);if(!o)return;snap();
+ let val=t.type==='checkbox'?t.checked:t.value;if(['w','h'].includes(key))val=Math.max(40,+val||0);if(key==='labelPos')val=+val;if((key==='parentId'||key==='scopeElementId')&&!val)val=null;
+ if(key.includes('.')){const[k1,k2]=key.split('.');o[k1]=Object.assign({},o[k1]||{});o[k1][k2]=val}else o[key]=val;
+ if(ref.startsWith('el:')&&key==='parentId'){const v=V(),n=nodeOf(v,o.id);if(n){n.parentNodeId=null;reparentByModel(v,n)}}
+ commit()});
+document.addEventListener('keydown',e=>{const inField=/^(INPUT|TEXTAREA|SELECT)$/.test(document.activeElement&&document.activeElement.tagName);
+ if(e.key==='Escape'){if($('#modal').classList.contains('on'))closeModal();else{sel=null;renderAll()}return}
+ if((e.ctrlKey||e.metaKey)&&!e.shiftKey&&e.key.toLowerCase()==='z'&&!inField){e.preventDefault();return undo()}
+ if((e.ctrlKey||e.metaKey)&&(e.key.toLowerCase()==='y'||(e.shiftKey&&e.key.toLowerCase()==='z'))&&!inField){e.preventDefault();return redo()}
+ if((e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==='s'){e.preventDefault();return act('save')}
+ if((e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==='o'){e.preventDefault();return act('open')}
+ if(inField||$('#modal').classList.contains('on'))return;
+ if((e.key==='Delete'||e.key==='Backspace')&&sel){e.preventDefault();act('delSel')}
+ if(e.key==='f'||e.key==='F')fit()});
+window.addEventListener('resize',()=>autoFit?fit():renderCanvas());
+
+/* ================= Architecture Studio connection ================= */
+const inFrame=(()=>{try{return window.parent&&window.parent!==window}catch(e){return true}})();
+const post=m=>{try{window.parent.postMessage(Object.assign({ch:CH},m),ORIGIN)}catch(e){}};
+const request=(t,payload,cb)=>{const rid=++RID;CB[rid]=cb;post(Object.assign({t,rid},payload))};
+const reveal=()=>{document.documentElement.style.visibility=''};
+function setIndex(ix){IDX={els:(ix&&ix.els)||{},rels:(ix&&ix.rels)||[]};RELBY={};IDX.rels.forEach(r=>RELBY[r.id]=r)}
+function setHosted(){HOSTED=true;document.documentElement.classList.add('hosted');const c=$('#conn');c.textContent='● Connected to Architecture Studio';c.classList.add('on');c.title='This view is saved in the Architecture Studio workspace'}
+window.addEventListener('message',e=>{if(e.source!==window.parent)return;const m=e.data;if(!m||typeof m!=='object'||m.ch!==CH)return;
+ switch(m.t){
+  case 'hello':ORIGIN=(e.origin&&e.origin!=='null'&&/^https?:/.test(e.origin))?e.origin:'*';setHosted();post({t:'ready',proto:PROTO,version:C4_VERSION,app:'C4 Designer',palette:paletteForStudio()});break;
+  case 'loadDoc':{if(!HOSTED)return;setIndex(m.index);VID=null;const d=m.view||{};const w=blankWs();w.name=d.name||'C4 view';const v=normView(Object.assign({},d,{id:m.viewId}));w.views=[v];w.cur=v.id;
+   w.elements=((d.local||{}).elements||[]).map(x=>Object.assign({},x));w.relationships=((d.local||{}).relationships||[]).map(x=>Object.assign({},x));WSP=w;undoS=[];redoS=[];sel=null;VID=m.viewId;if(d.layout==='auto'&&v.nodes.length){autoLayout(v);persist()}else if(fitCodeNodes(v))persist();renderAll();reveal();requestAnimationFrame(fit);break}
+  case 'repoIndex':setIndex(m.index);if(fitCodeNodes(V()))persist();renderAll();if(m.sync)toast('Names, descriptions and relationships refreshed from the repository');break;
+  case 'pickResult':case 'createElementResult':case 'createRelResult':{const f=CB[m.rid];delete CB[m.rid];if(f)f(m.t==='pickResult'?(m.items||[]):m);break}
+ }});
+if(inFrame){document.documentElement.style.visibility='hidden';setTimeout(reveal,2500)}
+try{const s=localStorage.getItem(STORE);if(s)WSP=normWs(JSON.parse(s))}catch(e){}
+if(!WSP.elements.length&&!WSP.views.some(v=>v.nodes.length)&&!inFrame){WSP=normWs(SAMPLE());WSP.views.forEach(x=>addEdgesFor(x))}
+renderAll();requestAnimationFrame(fit);
+window.__c4Connector={version:C4_VERSION,proto:PROTO,hosted:()=>HOSTED,ws:()=>WSP,view:()=>V()};
+})();
+</script>
+</body></html>
