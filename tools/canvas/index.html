@@ -569,4 +569,58 @@ document.querySelectorAll('#sortDialog [data-sort]').forEach(btn=>btn.addEventLi
  reorderBox(b,idx);document.getElementById('sortDialog').close();notice('Items sorted')}));
 document.getElementById('sortCancel').onclick=()=>document.getElementById('sortDialog').close();
 render();
-</script></body></html>
+</script>
+<script id="asBridge">
+/* ===== Architecture Studio connector =====
+   Dormant when this file is opened on its own. Activates only after an Architecture Studio
+   window that hosts this page in a frame sends a 'hello' message (postMessage, works on file://). */
+(function(){
+ const CH='as-cd',PROTO=1,CD_VERSION='1.1';
+ const inFrame=(()=>{try{return window.parent&&window.parent!==window}catch(e){return true}})();
+ let HOSTED=false,ORIGIN='*',VID=null,IDX={},RID=0;const CB={};
+ const parse=t=>{const m=String(t).match(/^([\s\S]*?)\s*⟦((?:EL|RL|ZN|EN|SH|DO)-\d{4,}|TECH:[^⟧]+)⟧\s*(?:—\s*([\s\S]*))?$/);return m?{name:m[1].trim(),ref:m[2],comment:(m[3]||'').trim()}:null};
+ const fmt=(name,ref,comment)=>name+' ⟦'+ref+'⟧'+(comment?' — '+comment:'');
+ const info=ref=>IDX[ref]?Object.assign({exists:true,id:ref},IDX[ref]):{exists:false,id:ref,name:ref};
+ const esc=x=>String(x??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+ const post=m=>{try{window.parent.postMessage(Object.assign({ch:CH},m),ORIGIN)}catch(e){}};
+ const request=(t,payload,cb)=>{const rid=++RID;CB[rid]=cb;post(Object.assign({t,rid},payload))};
+ const reveal=()=>{document.documentElement.style.visibility=''};
+ if(inFrame){document.documentElement.style.visibility='hidden';setTimeout(reveal,2500)}
+ function sync(){let ch=0;(data.boxes||[]).forEach(b=>b.entries.forEach((t,i)=>{const p=parse(t);if(!p)return;const inf=info(p.ref);if(inf.exists&&inf.name!==p.name){b.entries[i]=fmt(inf.name,p.ref,p.comment);ch++}}));return ch}
+ const plural=n=>n+' entr'+(n>1?'ies':'y');
+ /* persistence: standalone → this browser's storage (unchanged); hosted → the Architecture Studio workspace only */
+ const _persist=persist;persist=function(){if(HOSTED){if(VID)post({t:'docChanged',viewId:VID,doc:JSON.parse(JSON.stringify(data))});return}try{_persist()}catch(e){}};
+ const _render=render;render=function(){_render();decorate()};
+ window.addEventListener('message',e=>{if(e.source!==window.parent)return;const m=e.data;if(!m||typeof m!=='object'||m.ch!==CH)return;
+  switch(m.t){
+   case 'hello':HOSTED=true;ORIGIN=(e.origin&&e.origin!=='null'&&/^https?:/.test(e.origin))?e.origin:'*';document.documentElement.classList.add('as-hosted');post({t:'ready',proto:PROTO,version:CD_VERSION,app:'Canvas Designer'});break;
+   case 'loadDoc':{if(!HOSTED)return;IDX=m.index||{};VID=null;try{if(m.doc)data=normalize(m.doc);else if(m.sample&&m.sample!=='blank'&&SAMPLES[m.sample])data=normalize(SAMPLES[m.sample]());else{data=blank();data.canvasTitle=m.name||data.canvasTitle}}catch(err){data=blank()}
+    VID=m.viewId;const n=sync();persist();render();reveal();if(n)notice(plural(n)+' refreshed from repository');break}
+   case 'repoIndex':{IDX=m.index||{};if(m.sync){const n=sync();if(n)persist();render();notice(n?plural(n)+' updated from repository':'All repository-linked entries are up to date')}else render();break}
+   case 'pickResult':case 'factsResult':{const f=CB[m.rid];delete CB[m.rid];if(f)f(m.t==='pickResult'?(m.items||[]):(m.facts||[]));break}
+  }});
+ function addItems(list){list.forEach(i=>{if(i&&i.id)IDX[i.id]=Object.assign({},i)})}
+ function decorate(){const panels=[...document.querySelectorAll('#canvas .panel')];
+  data.boxes.forEach((b,bi)=>{const p=panels[bi];if(!p)return;const acts=p.querySelector('header .actions');
+   if(HOSTED&&acts&&!acts.querySelector('.rp-add')){const btn=document.createElement('button');btn.type='button';btn.className='rp-add';btn.textContent='⊕';btn.title='Add from Repository';
+    btn.onclick=()=>request('pick',{multi:true,boxTitle:b.title},list=>{addItems(list);list.forEach(inf=>{if(b.entries.some(t=>{const q=parse(t);return q&&q.ref===inf.id})){notice(inf.name+' is already in this box');return}b.entries.push(fmt(inf.name,inf.id,''));(b.entryAnswers??=[]).push({});(b.relations??=[]).push([])});persist();render()});acts.prepend(btn)}
+   [...p.querySelectorAll('.entry')].forEach((row,i)=>{const t=b.entries[i];if(row.querySelector('.rp-chip'))return;const pr=parse(t);const chip=document.createElement('span');chip.className='rp-chip';
+    if(!HOSTED){if(!pr)return;row.classList.add('rp-linked');const s=document.createElement('span');s.className='rp-off';s.textContent='\uD83D\uDD17';s.title='Linked to Architecture Studio object '+pr.ref+'. Open this canvas in Architecture Studio to navigate or refresh it.';chip.append(s)}
+    else if(pr){const inf=info(pr.ref);row.classList.add(inf.exists?'rp-linked':'rp-broken');const o=document.createElement('button');o.type='button';o.textContent=inf.exists?'↗':'⚠';o.title=inf.exists?'Open repository record ('+pr.ref+(inf.type?' · '+inf.type:'')+')':'Unresolved repository reference '+pr.ref+' — click \uD83D\uDD17 to relink';o.onclick=()=>{if(inf.exists)post({t:'open',ref:pr.ref})};chip.append(o);
+     const re=document.createElement('button');re.type='button';re.textContent='\uD83D\uDD17';re.title='Relink / replace repository reference';re.onclick=()=>request('pick',{multi:false},list=>{const x=list[0];if(!x)return;addItems(list);b.entries[i]=fmt(x.name,x.id,pr.comment);persist();render()});chip.append(re)}
+    else{const l=document.createElement('button');l.type='button';l.textContent='\uD83D\uDD17';l.title='Link this free-text entry to a repository object (keeps your text as a comment)';l.onclick=()=>request('pick',{multi:false},list=>{const x=list[0];if(!x)return;addItems(list);b.entries[i]=fmt(x.name,x.id,String(t||'').trim());persist();render()});chip.append(l)}
+    const ta=row.querySelector('textarea');(ta||row.firstChild).after(chip)})});
+  const tb=document.querySelector('.toolbar');if(HOSTED&&tb&&!tb.querySelector('.rp-tb')){const w=document.createElement('span');w.className='rp-tb';w.innerHTML='<button type="button" class="gp-btn rp-refresh" title="Connected to Architecture Studio — refresh repository-linked entries">↻ Refresh from Repository</button>';w.querySelector('button').onclick=()=>post({t:'refresh'});tb.append(w)}}
+ /* repository facts inside the question wizard (hosted only, fetched asynchronously) */
+ const _rqw=renderQuestionWizard;renderQuestionWizard=function(){_rqw();if(!HOSTED)return;try{const b=wizardBox,t=b&&b.entries[wizardEntry],pr=t&&parse(t);if(!pr)return;const c=document.getElementById('wizardContent');const box=document.createElement('div');box.className='rp-facts';box.innerHTML='<b>Repository facts for '+esc(pr.name)+'</b><div class="rp-note">Loading from Architecture Studio…</div>';c.prepend(box);
+  request('facts',{ref:pr.ref},facts=>{if(!box.isConnected)return;
+   box.innerHTML='<b>Repository facts for '+esc(pr.name)+'</b><div class="rp-note">Insert adds the answer with its source label. Inferred or AI text must be marked; repository facts are labelled with their source.</div>'+facts.map((f,k)=>'<div class="rp-f"><span class="rp-src">'+esc(f.src)+'</span> <i>'+esc(f.q)+'</i> '+esc(f.a)+' <button type="button" data-f="'+k+'">Insert</button></div>').join('')+(facts.length?'':'<div class="rp-note">No repository data recorded for this object.</div>')+'<div class="rp-f"><button type="button" data-ai="1">Mark current answer as AI-generated suggestion (unverified)</button></div>';
+   box.onclick=e=>{const ta=[...c.querySelectorAll('textarea')].find(x=>x.offsetParent);if(!ta)return;const f=e.target.dataset.f;const fire=()=>{ta.dispatchEvent(new Event('input',{bubbles:true}));ta.dispatchEvent(new Event('change',{bubbles:true}))};
+    if(f!==undefined){const x=facts[+f];ta.value=(ta.value?ta.value+'\n':'')+'['+x.src+'] '+x.a;fire()}
+    if(e.target.dataset.ai){if(!/^\[AI-generated suggestion/.test(ta.value))ta.value='[AI-generated suggestion – unverified] '+ta.value;fire()}}})}catch(e){}};
+ const st=document.createElement('style');st.textContent='.rp-chip{display:inline-flex;gap:1px;flex:none}.rp-chip button{border:0;background:transparent;cursor:pointer;padding:1px 3px;font-size:12px;border-radius:3px}.rp-chip button:hover{background:#e6efff}.rp-off{font-size:11px;padding:1px 3px;opacity:.7;cursor:help}.entry.rp-linked textarea{border-left:3px solid #2563eb;background:#eff6ff88}.entry.rp-broken textarea{border-left:3px solid #dc2626;background:#fef2f2}.rp-add{font-weight:700}.rp-tb{margin-inline-start:6px}.rp-facts{border:1px solid #bfdbfe;background:#eff6ff;border-radius:6px;padding:8px;margin-bottom:10px;font-size:12px}.rp-f{margin:3px 0}.rp-src{background:#1d4ed8;color:#fff;border-radius:8px;padding:0 6px;font-size:10px}.rp-note{color:#475569;font-size:11px;margin:2px 0 6px}.rp-f button{font-size:11px;margin-inline-start:4px}';document.head.append(st);
+ window.__cdConnector={version:CD_VERSION,proto:PROTO,hosted:()=>HOSTED};
+ render();
+})();
+</script>
+</body></html>
