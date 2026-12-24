@@ -575,18 +575,21 @@ render();
    Dormant when this file is opened on its own. Activates only after an Architecture Studio
    window that hosts this page in a frame sends a 'hello' message (postMessage, works on file://). */
 (function(){
- const CH='as-cd',PROTO=1,CD_VERSION='1.1';
+ const CH='as-cd',PROTO=1,CD_VERSION='1.2';
  const inFrame=(()=>{try{return window.parent&&window.parent!==window}catch(e){return true}})();
  let HOSTED=false,ORIGIN='*',VID=null,IDX={},RID=0;const CB={};
- const parse=t=>{const m=String(t).match(/^([\s\S]*?)\s*⟦((?:EL|RL|ZN|EN|SH|DO)-\d{4,}|TECH:[^⟧]+)⟧\s*(?:—\s*([\s\S]*))?$/);return m?{name:m[1].trim(),ref:m[2],comment:(m[3]||'').trim()}:null};
- const fmt=(name,ref,comment)=>name+' ⟦'+ref+'⟧'+(comment?' — '+comment:'');
+ /* An entry can link one or more repository objects:  Label ⟦EL-0001⟧ ⟦EL-0002⟧ — comment
+    One link: the label follows the repository name (refreshed on sync). Several links: the label is yours. */
+ const REF_ONE='⟦((?:EL|RL|ZN|EN|SH|DO)-\\d{4,}|TECH:[^⟧]+)⟧';
+ const parse=t=>{const m=String(t).match(new RegExp('^([\\s\\S]*?)\\s*((?:'+REF_ONE+'\\s*)+)(?:—\\s*([\\s\\S]*))?$'));if(!m)return null;const refs=[];for(const x of m[2].matchAll(new RegExp(REF_ONE,'g')))if(!refs.includes(x[1]))refs.push(x[1]);return{name:m[1].trim(),refs,ref:refs[0],comment:(m[m.length-1]||'').trim()}};
+ const fmt=(name,refs,comment)=>{refs=[].concat(refs).filter(Boolean);return(name||'').trim()+(refs.length?' '+refs.map(r=>'⟦'+r+'⟧').join(' '):'')+(comment?' — '+comment:'')};
  const info=ref=>IDX[ref]?Object.assign({exists:true,id:ref},IDX[ref]):{exists:false,id:ref,name:ref};
  const esc=x=>String(x??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
  const post=m=>{try{window.parent.postMessage(Object.assign({ch:CH},m),ORIGIN)}catch(e){}};
  const request=(t,payload,cb)=>{const rid=++RID;CB[rid]=cb;post(Object.assign({t,rid},payload))};
  const reveal=()=>{document.documentElement.style.visibility=''};
  if(inFrame){document.documentElement.style.visibility='hidden';setTimeout(reveal,2500)}
- function sync(){let ch=0;(data.boxes||[]).forEach(b=>b.entries.forEach((t,i)=>{const p=parse(t);if(!p)return;const inf=info(p.ref);if(inf.exists&&inf.name!==p.name){b.entries[i]=fmt(inf.name,p.ref,p.comment);ch++}}));return ch}
+ function sync(){let ch=0;(data.boxes||[]).forEach(b=>b.entries.forEach((t,i)=>{const p=parse(t);if(!p||p.refs.length!==1)return;const inf=info(p.ref);if(inf.exists&&inf.name!==p.name){b.entries[i]=fmt(inf.name,p.refs,p.comment);ch++}}));return ch}
  const plural=n=>n+' entr'+(n>1?'ies':'y');
  /* persistence: standalone → this browser's storage (unchanged); hosted → the Architecture Studio workspace only */
  const _persist=persist;persist=function(){if(HOSTED){if(VID)post({t:'docChanged',viewId:VID,doc:JSON.parse(JSON.stringify(data))});return}try{_persist()}catch(e){}};
@@ -600,25 +603,43 @@ render();
    case 'pickResult':case 'factsResult':{const f=CB[m.rid];delete CB[m.rid];if(f)f(m.t==='pickResult'?(m.items||[]):(m.facts||[]));break}
   }});
  function addItems(list){list.forEach(i=>{if(i&&i.id)IDX[i.id]=Object.assign({},i)})}
+ function linkMany(b,i,list){/* add objects to entry i (free text or already linked) */const t=b.entries[i],pr=parse(t);list=list.filter(x=>x&&x.id);if(!list.length)return;addItems(list);
+  if(!pr){const text=String(t||'').trim();b.entries[i]=list.length===1?fmt(list[0].name,[list[0].id],text):fmt(text||list.map(x=>x.name).join(' + '),list.map(x=>x.id),'')}
+  else{const add=list.map(x=>x.id).filter(id=>!pr.refs.includes(id));if(!add.length){notice('Already linked');return}b.entries[i]=fmt(pr.name,pr.refs.concat(add),pr.comment)}
+  persist();render();const n=parse(b.entries[i]).refs.length;notice(n>1?'Entry linked to '+n+' repository objects':'Entry linked to the repository')}
+ function unlinkOne(b,i,ref){const pr=parse(b.entries[i]);if(!pr)return;const left=pr.refs.filter(r=>r!==ref);
+  if(!left.length)b.entries[i]=pr.refs.length===1?(pr.comment||pr.name):[pr.name,pr.comment].filter(Boolean).join(' — ');
+  else if(left.length===1){const nm=info(left[0]).name||pr.name;const keep=pr.name&&pr.name!==nm?pr.name:'';b.entries[i]=fmt(nm,left,[keep,pr.comment].filter(Boolean).join(' — '))}
+  else b.entries[i]=fmt(pr.name,left,pr.comment);
+  persist();render();notice('Link to '+ref+' removed — the repository object is unchanged')}
+ function replaceOne(b,i,ref){request('pick',{multi:false,title:'Replace repository link '+ref},list=>{const x=list[0];if(!x)return;addItems(list);const pr=parse(b.entries[i]);if(!pr)return;if(pr.refs.includes(x.id)&&x.id!==ref){notice(x.name+' is already linked');return}const refs=pr.refs.map(r=>r===ref?x.id:r);b.entries[i]=fmt(refs.length===1?x.name:pr.name,refs,pr.comment);persist();render()})}
  function decorate(){const panels=[...document.querySelectorAll('#canvas .panel')];
   data.boxes.forEach((b,bi)=>{const p=panels[bi];if(!p)return;const acts=p.querySelector('header .actions');
-   if(HOSTED&&acts&&!acts.querySelector('.rp-add')){const btn=document.createElement('button');btn.type='button';btn.className='rp-add';btn.textContent='⊕';btn.title='Add from Repository';
-    btn.onclick=()=>request('pick',{multi:true,boxTitle:b.title},list=>{addItems(list);list.forEach(inf=>{if(b.entries.some(t=>{const q=parse(t);return q&&q.ref===inf.id})){notice(inf.name+' is already in this box');return}b.entries.push(fmt(inf.name,inf.id,''));(b.entryAnswers??=[]).push({});(b.relations??=[]).push([])});persist();render()});acts.prepend(btn)}
+   if(HOSTED&&acts&&!acts.querySelector('.rp-add')){const btn=document.createElement('button');btn.type='button';btn.className='rp-add';btn.textContent='⊕';btn.title='Add from Repository (one entry per object)';
+    btn.onclick=()=>request('pick',{multi:true,boxTitle:b.title},list=>{addItems(list);list.forEach(inf=>{if(b.entries.some(t=>{const q=parse(t);return q&&q.refs.length===1&&q.ref===inf.id})){notice(inf.name+' is already in this box');return}b.entries.push(fmt(inf.name,[inf.id],''));(b.entryAnswers??=[]).push({});(b.relations??=[]).push([])});persist();render()});acts.prepend(btn)}
    [...p.querySelectorAll('.entry')].forEach((row,i)=>{const t=b.entries[i];if(row.querySelector('.rp-chip'))return;const pr=parse(t);const chip=document.createElement('span');chip.className='rp-chip';
-    if(!HOSTED){if(!pr)return;row.classList.add('rp-linked');const s=document.createElement('span');s.className='rp-off';s.textContent='\uD83D\uDD17';s.title='Linked to Architecture Studio object '+pr.ref+'. Open this canvas in Architecture Studio to navigate or refresh it.';chip.append(s)}
-    else if(pr){const inf=info(pr.ref);row.classList.add(inf.exists?'rp-linked':'rp-broken');const o=document.createElement('button');o.type='button';o.textContent=inf.exists?'↗':'⚠';o.title=inf.exists?'Open repository record ('+pr.ref+(inf.type?' · '+inf.type:'')+')':'Unresolved repository reference '+pr.ref+' — click \uD83D\uDD17 to relink';o.onclick=()=>{if(inf.exists)post({t:'open',ref:pr.ref})};chip.append(o);
-     const re=document.createElement('button');re.type='button';re.textContent='\uD83D\uDD17';re.title='Relink / replace repository reference';re.onclick=()=>request('pick',{multi:false},list=>{const x=list[0];if(!x)return;addItems(list);b.entries[i]=fmt(x.name,x.id,pr.comment);persist();render()});chip.append(re)}
-    else{const l=document.createElement('button');l.type='button';l.textContent='\uD83D\uDD17';l.title='Link this free-text entry to a repository object (keeps your text as a comment)';l.onclick=()=>request('pick',{multi:false},list=>{const x=list[0];if(!x)return;addItems(list);b.entries[i]=fmt(x.name,x.id,String(t||'').trim());persist();render()});chip.append(l)}
-    const ta=row.querySelector('textarea');(ta||row.firstChild).after(chip)})});
+    if(!HOSTED){if(!pr)return;row.classList.add('rp-linked');const s=document.createElement('span');s.className='rp-off';s.textContent='\uD83D\uDD17'+(pr.refs.length>1?pr.refs.length:'');s.title='Linked to Architecture Studio object(s) '+pr.refs.join(', ')+'. Open this canvas in Architecture Studio to navigate or refresh.';chip.append(s)}
+    else if(pr){const infs=pr.refs.map(info),bad=infs.some(x=>!x.exists);row.classList.add(bad?'rp-broken':'rp-linked');
+     const add=document.createElement('button');add.type='button';add.className='rp-more';add.textContent='\uD83D\uDD17+';add.title='Link this entry to more repository objects (select one or more)';
+     add.onclick=()=>request('pick',{multi:true,title:'Link entry to repository objects',exclude:pr.refs},list=>linkMany(b,i,list));chip.append(add);
+     const pills=document.createElement('div');pills.className='rp-pills';
+     infs.forEach(inf=>{const pl=document.createElement('span');pl.className='rp-pill'+(inf.exists?'':' bad');
+      const o=document.createElement('button');o.type='button';o.className='rp-pn';o.textContent=(inf.exists?'↗ ':'⚠ ')+(inf.name||inf.id);o.title=inf.exists?'Open repository record ('+inf.id+(inf.type?' · '+inf.type:'')+')':'Unresolved repository reference '+inf.id+' — click to replace it';o.onclick=()=>{if(inf.exists)post({t:'open',ref:inf.id});else replaceOne(b,i,inf.id)};
+      const x=document.createElement('button');x.type='button';x.className='rp-px';x.textContent='×';x.title='Remove the link to '+(inf.name||inf.id)+' (the repository object is not changed)';x.onclick=()=>unlinkOne(b,i,inf.id);
+      pl.append(o,x);pills.append(pl)});
+     const ta=row.querySelector('textarea');if(ta){const col=document.createElement('span');col.className='rp-col';ta.before(col);col.append(ta,pills)}}
+    else{const l=document.createElement('button');l.type='button';l.textContent='\uD83D\uDD17';l.title='Link this entry to one or more repository objects (your text is kept)';l.onclick=()=>request('pick',{multi:true,title:'Link entry to repository objects'},list=>linkMany(b,i,list));chip.append(l)}
+    const anchor=row.querySelector('.rp-col')||row.querySelector('textarea')||row.firstChild;if(chip.childNodes.length)anchor.after(chip)})});
   const tb=document.querySelector('.toolbar');if(HOSTED&&tb&&!tb.querySelector('.rp-tb')){const w=document.createElement('span');w.className='rp-tb';w.innerHTML='<button type="button" class="gp-btn rp-refresh" title="Connected to Architecture Studio — refresh repository-linked entries">↻ Refresh from Repository</button>';w.querySelector('button').onclick=()=>post({t:'refresh'});tb.append(w)}}
  /* repository facts inside the question wizard (hosted only, fetched asynchronously) */
- const _rqw=renderQuestionWizard;renderQuestionWizard=function(){_rqw();if(!HOSTED)return;try{const b=wizardBox,t=b&&b.entries[wizardEntry],pr=t&&parse(t);if(!pr)return;const c=document.getElementById('wizardContent');const box=document.createElement('div');box.className='rp-facts';box.innerHTML='<b>Repository facts for '+esc(pr.name)+'</b><div class="rp-note">Loading from Architecture Studio…</div>';c.prepend(box);
-  request('facts',{ref:pr.ref},facts=>{if(!box.isConnected)return;
-   box.innerHTML='<b>Repository facts for '+esc(pr.name)+'</b><div class="rp-note">Insert adds the answer with its source label. Inferred or AI text must be marked; repository facts are labelled with their source.</div>'+facts.map((f,k)=>'<div class="rp-f"><span class="rp-src">'+esc(f.src)+'</span> <i>'+esc(f.q)+'</i> '+esc(f.a)+' <button type="button" data-f="'+k+'">Insert</button></div>').join('')+(facts.length?'':'<div class="rp-note">No repository data recorded for this object.</div>')+'<div class="rp-f"><button type="button" data-ai="1">Mark current answer as AI-generated suggestion (unverified)</button></div>';
+ const _rqw=renderQuestionWizard;renderQuestionWizard=function(){_rqw();if(!HOSTED)return;try{const b=wizardBox,t=b&&b.entries[wizardEntry],pr=t&&parse(t);if(!pr)return;const c=document.getElementById('wizardContent');const wrap=document.createElement('div');c.prepend(wrap);
+  pr.refs.forEach(ref=>{const nm=info(ref).name||ref;const box=document.createElement('div');box.className='rp-facts';box.innerHTML='<b>Repository facts for '+esc(nm)+'</b><div class="rp-note">Loading from Architecture Studio…</div>';wrap.append(box);
+  request('facts',{ref},facts=>{if(!box.isConnected)return;
+   box.innerHTML='<b>Repository facts for '+esc(nm)+'</b> <span class="rp-note">'+esc(ref)+'</span><div class="rp-note">Insert adds the answer with its source label. Inferred or AI text must be marked; repository facts are labelled with their source.</div>'+facts.map((f,k)=>'<div class="rp-f"><span class="rp-src">'+esc(f.src)+'</span> <i>'+esc(f.q)+'</i> '+esc(f.a)+' <button type="button" data-f="'+k+'">Insert</button></div>').join('')+(facts.length?'':'<div class="rp-note">No repository data recorded for this object.</div>')+'<div class="rp-f"><button type="button" data-ai="1">Mark current answer as AI-generated suggestion (unverified)</button></div>';
    box.onclick=e=>{const ta=[...c.querySelectorAll('textarea')].find(x=>x.offsetParent);if(!ta)return;const f=e.target.dataset.f;const fire=()=>{ta.dispatchEvent(new Event('input',{bubbles:true}));ta.dispatchEvent(new Event('change',{bubbles:true}))};
-    if(f!==undefined){const x=facts[+f];ta.value=(ta.value?ta.value+'\n':'')+'['+x.src+'] '+x.a;fire()}
-    if(e.target.dataset.ai){if(!/^\[AI-generated suggestion/.test(ta.value))ta.value='[AI-generated suggestion – unverified] '+ta.value;fire()}}})}catch(e){}};
- const st=document.createElement('style');st.textContent='.rp-chip{display:inline-flex;gap:1px;flex:none}.rp-chip button{border:0;background:transparent;cursor:pointer;padding:1px 3px;font-size:12px;border-radius:3px}.rp-chip button:hover{background:#e6efff}.rp-off{font-size:11px;padding:1px 3px;opacity:.7;cursor:help}.entry.rp-linked textarea{border-left:3px solid #2563eb;background:#eff6ff88}.entry.rp-broken textarea{border-left:3px solid #dc2626;background:#fef2f2}.rp-add{font-weight:700}.rp-tb{margin-inline-start:6px}.rp-facts{border:1px solid #bfdbfe;background:#eff6ff;border-radius:6px;padding:8px;margin-bottom:10px;font-size:12px}.rp-f{margin:3px 0}.rp-src{background:#1d4ed8;color:#fff;border-radius:8px;padding:0 6px;font-size:10px}.rp-note{color:#475569;font-size:11px;margin:2px 0 6px}.rp-f button{font-size:11px;margin-inline-start:4px}';document.head.append(st);
+    if(f!==undefined){const x=facts[+f];ta.value=(ta.value?ta.value+'\n':'')+'['+x.src+(pr.refs.length>1?' · '+nm:'')+'] '+x.a;fire()}
+    if(e.target.dataset.ai){if(!/^\[AI-generated suggestion/.test(ta.value))ta.value='[AI-generated suggestion – unverified] '+ta.value;fire()}}})})}catch(e){}};
+ const st=document.createElement('style');st.textContent='.rp-col{display:flex;flex-direction:column;flex:1 1 auto;min-width:0}.rp-col textarea{width:100%}.rp-pills{display:flex;flex-wrap:wrap;gap:3px;margin:2px 0 2px 3px}.rp-pill{display:inline-flex;align-items:center;background:#dbeafe;border:1px solid #93c5fd;border-radius:10px;font-size:11px;line-height:1.3;max-width:100%}.rp-pill.bad{background:#fee2e2;border-color:#fca5a5}.rp-pill button{border:0;background:transparent;cursor:pointer;font-size:11px;padding:1px 5px;color:#1e3a8a;border-radius:10px}.rp-pill.bad button{color:#991b1b}.rp-pn{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;max-width:220px}.rp-pill button:hover{background:#bfdbfe}.rp-px{font-weight:700;padding:1px 6px 1px 2px!important}.rp-more{font-size:11px!important;white-space:nowrap}.rp-chip{display:inline-flex;gap:1px;flex:none}.rp-chip button{border:0;background:transparent;cursor:pointer;padding:1px 3px;font-size:12px;border-radius:3px}.rp-chip button:hover{background:#e6efff}.rp-off{font-size:11px;padding:1px 3px;opacity:.7;cursor:help}.entry.rp-linked textarea{border-left:3px solid #2563eb;background:#eff6ff88}.entry.rp-broken textarea{border-left:3px solid #dc2626;background:#fef2f2}.rp-add{font-weight:700}.rp-tb{margin-inline-start:6px}.rp-facts{border:1px solid #bfdbfe;background:#eff6ff;border-radius:6px;padding:8px;margin-bottom:10px;font-size:12px}.rp-f{margin:3px 0}.rp-src{background:#1d4ed8;color:#fff;border-radius:8px;padding:0 6px;font-size:10px}.rp-note{color:#475569;font-size:11px;margin:2px 0 6px}.rp-f button{font-size:11px;margin-inline-start:4px}';document.head.append(st);
  window.__cdConnector={version:CD_VERSION,proto:PROTO,hosted:()=>HOSTED};
  render();
 })();
