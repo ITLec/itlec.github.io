@@ -214,6 +214,42 @@ label.f.bad input,label.f.bad select,label.f.bad textarea{border-color:var(--er)
 #dfStage.dfconn,#dfStage.dfconn [data-dfn]{cursor:crosshair!important}.dfrn{width:150px;font:inherit;padding:2px 5px;border:1px solid var(--bd);border-radius:4px}
 .dfcn{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:8px;font-size:14px}.dfwarn{background:#fffbeb;border:1px solid #fcd34d;border-radius:6px;padding:6px 8px;font-size:12px;margin:4px 0}
 .dfcex{display:flex;justify-content:space-between;align-items:center;gap:8px;font-size:12px;padding:3px 0;border-bottom:1px solid #f1f5f9}
+/* ---- Window layout: show/hide panels, splitters, full screen ---- */
+#app{grid-template-rows:var(--th,38px) minmax(0,1fr) var(--bh,230px);grid-template-columns:var(--lw,260px) minmax(0,1fr) var(--rw,330px);position:relative}
+#app.hL #left,#app.hR #right,#app.hB #bottom{display:none}
+.spl{position:absolute;z-index:40;background:transparent;transition:background .12s}
+.spl:hover,.spl.drag{background:#2563eb66}
+#splL{top:var(--th,38px);bottom:0;left:calc(var(--lw,260px) - 3px);width:6px;cursor:col-resize}
+#splR{top:var(--th,38px);bottom:0;right:calc(var(--rw,330px) - 3px);width:6px;cursor:col-resize}
+#splB{left:var(--lw,260px);right:var(--rw,330px);bottom:calc(var(--bh,230px) - 3px);height:6px;cursor:row-resize}
+#app.hL #splL,#app.hR #splR,#app.hB #splB,#app.wfs .spl{display:none}
+body.spdrag,body.spdrag *{user-select:none!important}body.spdrag iframe{pointer-events:none}
+body.spdrag.col,body.spdrag.col *{cursor:col-resize!important}body.spdrag.row,body.spdrag.row *{cursor:row-resize!important}
+.lay{display:flex;gap:1px;margin-inline-end:8px;background:#1e3a5f;border-radius:5px;padding:1px}
+.lay button{background:none;border:0;color:#cbd5e1;padding:4px 6px;border-radius:4px;display:flex;align-items:center}
+.lay button:hover{background:#2b4c75;color:#fff}.lay button.on{color:#7dd3fc}
+.lay svg{width:16px;height:16px;display:block}
+.rev{position:absolute;z-index:41;display:none;background:#0f2942;color:#e2e8f0;border:0;font-size:11px;padding:6px 3px;writing-mode:vertical-rl;border-radius:0 6px 6px 0;opacity:.75}
+.rev:hover{opacity:1}
+#revL{left:0;top:calc(var(--th,38px) + 70px)}#revR{right:0;top:calc(var(--th,38px) + 70px);border-radius:6px 0 0 6px}
+#revB{writing-mode:horizontal-tb;bottom:0;left:50%;transform:translateX(-50%);border-radius:6px 6px 0 0;padding:3px 12px}
+#app.hL:not(.wfs) #revL,#app.hR:not(.wfs) #revR,#app.hB:not(.wfs) #revB{display:block}
+#app.wfs{--th:0px!important;grid-template-columns:0 minmax(0,1fr) 0!important;grid-template-rows:0 minmax(0,1fr) 0!important}
+#app.wfs #bar,#app.wfs #left,#app.wfs #right,#app.wfs #bottom{display:none}
+#fsExit{position:fixed;top:8px;right:12px;z-index:95;display:none;background:#0f2942e6;color:#fff;border:0;border-radius:6px;padding:5px 10px;font-size:12px;box-shadow:0 4px 14px #0004}
+#fsExit:hover{background:#1d4ed8}
+#app.wfs~#fsExit{display:block}
+.bhide{border:0;background:none;color:var(--mu);padding:2px 6px}.bhide:hover{color:var(--tx)}
+#right h2 .phide{border:0;background:none;color:var(--mu);font-size:15px;padding:0 4px;margin-inline-start:4px}#right h2 .phide:hover{color:var(--tx)}
+.lhide{border:1px solid var(--bd);background:#fff;border-radius:4px;padding:0 6px;font-size:12px}
+/* built-in data-first side panel */
+#dfWrap{grid-template-columns:var(--dfw,280px) 1fr}
+#dfWrap.dfhs{grid-template-columns:0 1fr}#dfWrap.dfhs #dfSide{display:none}
+#dfSpl{position:absolute;top:0;bottom:0;left:calc(var(--dfw,280px) - 3px);width:6px;cursor:col-resize;z-index:9}
+#dfWrap.dfhs #dfSpl{display:none}
+#dfWrap>#dfMain{grid-column:2;min-width:0}
+.menu[data-m=window] .dd{min-width:340px}.menu[data-m=window] .dd button span{white-space:nowrap}
+.dd button.on>span::after{content:" ✓";color:var(--ac)}
 </style>
 </head>
 <body>
@@ -275,6 +311,14 @@ label.f.bad input,label.f.bad select,label.f.bad textarea{border-color:var(--er)
    <hr>
    <button type="button" data-a="newSeq"><span>New sequence diagram</span></button>
    <button type="button" data-a="newDF"><span>New Auto Data-First view (Logical Network Designer)</span></button>
+  </div></div>
+  <div class="menu" data-m="window"><button type="button">Window</button><div class="dd">
+   <button type="button" data-a="winL" data-wa="L"><span>Views &amp; palette panel</span><kbd>Alt+1</kbd></button>
+   <button type="button" data-a="winB" data-wa="B"><span>Bottom panel (interfaces, validation)</span><kbd>Alt+2</kbd></button>
+   <button type="button" data-a="winR" data-wa="R"><span>Properties panel</span><kbd>Alt+3</kbd></button>
+   <hr><button type="button" data-a="winAll"><span>Show all panels</span></button><button type="button" data-a="winNone"><span>Hide all panels</span><kbd>Alt+0</kbd></button>
+   <hr><button type="button" data-a="winFs" data-wa="fs"><span>Full screen (diagram / connected tool)</span><kbd>Ctrl+Shift+F</kbd></button>
+   <hr><button type="button" data-a="winReset"><span>Reset window layout</span></button>
   </div></div>
   <div class="sp"></div>
   <input id="findApp" list="appList" placeholder="Find application…  (Ctrl+K)" autocomplete="off"><datalist id="appList"></datalist>
@@ -776,7 +820,7 @@ $('#expQ').addEventListener('input',e=>{clearTimeout(refreshExplorer.t);refreshE
 $('#palette').addEventListener('toggle',e=>{const d=e.target.closest('[data-pg]');if(d){d.open?renderPalette.open.add(d.dataset.pg):renderPalette.open.delete(d.dataset.pg)}},true);
 $('#treeQ').addEventListener('input',renderTree);$('#bQ').addEventListener('input',renderBottom);
 $('#bTabs').addEventListener('click',e=>{const b=e.target.closest('[data-tab]');if(b){bTab=b.dataset.tab;renderBottom()}});
-$('#bToggle').addEventListener('click',()=>{const a=$('#app'),c=a.style.getPropertyValue('--bh')==='34px';a.style.setProperty('--bh',c?'230px':'34px');$('#bToggle').textContent=c?'▾':'▴'});
+$('#bToggle').addEventListener('click',()=>{LAY.hB=false;if(LAY.bh<=LAY_MIN.bh+2)LAY.bh=Math.max(LAY._lastBh||LAY_DEF.bh,120);else{LAY._lastBh=LAY.bh;LAY.bh=LAY_MIN.bh}layApply()});
 $('#bBody').addEventListener('click',e=>{const r=e.target.closest('[data-sel]');if(r){const i=r.dataset.sel.indexOf(':');if(r.dataset.sel.slice(0,i)==='seq'){curView=r.dataset.sel.slice(i+1);sel=null;renderAll();setTimeout(fit,0);return}selectTarget(r.dataset.sel.slice(0,i),r.dataset.sel.slice(i+1))}});
 $('#colorBy').addEventListener('change',e=>{colorBy=e.target.value;renderCanvas()});
 $('#zonesChk').addEventListener('change',e=>{showZones=e.target.checked;renderCanvas()});
@@ -814,7 +858,7 @@ function menuAct(a){if(eaMenu(a))return;
  else if(a==='saveJson'){WS.workspace.updatedAt=now();download(new Blob([JSON.stringify(WS,null,2)],{type:'application/json'}),fname('.json'));toast(t('Saved'))}
  else if(a==='xlsx')exportXlsx();else if(a==='xlsxData')xlExport();else if(a==='xlsxImport')xlImportPick();else if(a==='newDF')dfCreate();else if(a==='md')exportMd();else if(a==='png')exportPng();else if(a==='svg')download(new Blob([buildSvg(view())],{type:'image/svg+xml'}),fname('-'+(L(view().name)||'view')+'.svg'));
  else if(a==='undo')undo();else if(a==='redo')redo();else if(a==='rmView')rmFromView();else if(a==='delModel')delModel();
- else if(a==='validate'){runVal();bTab='validation';$('#app').style.setProperty('--bh','230px');renderAll();const n=ISS.filter(i=>!i.waived);toast(`${n.filter(i=>i.sev==='Error').length} errors · ${n.filter(i=>i.sev==='Warning').length} warnings · ${n.filter(i=>i.sev==='Info').length} info`)}
+ else if(a==='validate'){runVal();bTab='validation';layShowBottom();renderAll();const n=ISS.filter(i=>!i.waived);toast(`${n.filter(i=>i.sev==='Error').length} errors · ${n.filter(i=>i.sev==='Warning').length} warnings · ${n.filter(i=>i.sev==='Info').length} info`)}
  else if(a==='explorer')openExplorer(EXF.focus);else if(a==='exploreSel'){if(sel&&sel.k==='el')openExplorer(sel.id);else toast('Select an application first')}else if(a==='csv')showCsv();else if(a==='newSeq')newSeq(sel&&sel.k==='el'?[sel.id]:[],[],'New sequence diagram');else if(a==='mermaid')showMermaid();else if(a==='manual')showManual();else if(a==='about')showAbout();
 }
 /* ---------- modal & grid editor ---------- */
@@ -2454,7 +2498,7 @@ function cdTargetOrigin(){if(cdMode()==='cached')return'*';try{const o=new URL(c
 function cdPost(m){const f=$('#cdFrame');if(f&&f.contentWindow)try{f.contentWindow.postMessage(Object.assign({ch:CD_CH},m),cdTargetOrigin())}catch(e){}}
 function cdHandshake(){clearInterval(cdState.timer);let n=0;cdState.failed=false;
  cdState.timer=setInterval(()=>{if(cdState.ready){clearInterval(cdState.timer);return}cdPost({t:'hello',proto:CD_PROTO});if(++n>24){clearInterval(cdState.timer);cdState.failed=true;const v=view();if(isCanvas(v))cdOverlay(true);if(sel&&sel.k==='view')renderProps()}},250)}
-function ensureCdFrame(){let f=$('#cdFrame');if(f)return f;f=document.createElement('iframe');f.id='cdFrame';f.title='Canvas Designer';
+function ensureCdFrame(){let f=$('#cdFrame');if(f)return f;f=document.createElement('iframe');f.allow='fullscreen';f.setAttribute('allowfullscreen','');f.id='cdFrame';f.title='Canvas Designer';
  f.addEventListener('load',()=>{cdState.ready=false;cdCur=null;cdHandshake()});$('#center').appendChild(f);
  if(cdMode()==='cached')f.srcdoc=cdCached();else f.src=cdLocation();cdHandshake();return f}
 function cdReconnect(){const f=$('#cdFrame');if(f)f.remove();clearInterval(cdState.timer);Object.assign(cdState,{ready:false,version:'',proto:0,failed:false});cdCur=null;cdOverlay(false);const v=view();if(isCanvas(v))showCanvasFrame(v);if(sel&&sel.k==='view')renderProps()}
@@ -2690,7 +2734,7 @@ function sdTargetOrigin(){if(sdMode()==='cached')return'*';try{const o=new URL(s
 function sdPost(m){const f=$('#sdFrame');if(f&&f.contentWindow)try{f.contentWindow.postMessage(Object.assign({ch:SD_CH},m),sdTargetOrigin())}catch(e){}}
 function sdHandshake(){clearInterval(sdState.timer);let n=0;sdState.failed=false;
  sdState.timer=setInterval(()=>{if(sdState.ready){clearInterval(sdState.timer);return}sdPost({t:'hello',proto:SD_PROTO});if(++n>24){clearInterval(sdState.timer);sdState.failed=true;const v=view();if(isSeq(v)&&sdUse()){sdOverlay(true);renderProps()}}},250)}
-function ensureSdFrame(){let f=$('#sdFrame');if(f)return f;f=document.createElement('iframe');f.id='sdFrame';f.title='Sequence Designer';
+function ensureSdFrame(){let f=$('#sdFrame');if(f)return f;f=document.createElement('iframe');f.allow='fullscreen';f.setAttribute('allowfullscreen','');f.id='sdFrame';f.title='Sequence Designer';
  f.addEventListener('load',()=>{sdState.ready=false;sdCur=null;sdHandshake()});$('#center').appendChild(f);
  if(sdMode()==='cached')f.srcdoc=sdCached();else f.src=sdLocation();sdHandshake();return f}
 function sdReconnect(){const f=$('#sdFrame');if(f)f.remove();clearInterval(sdState.timer);Object.assign(sdState,{ready:false,version:'',proto:0,failed:false});sdCur=null;sdOverlay(false);renderAll()}
@@ -2788,7 +2832,7 @@ function c4TargetOrigin(){if(c4Mode()==='cached')return'*';try{const o=new URL(c
 function c4Post(m){const f=$('#c4Frame');if(f&&f.contentWindow)try{f.contentWindow.postMessage(Object.assign({ch:C4_CH},m),c4TargetOrigin())}catch(e){}}
 function c4Handshake(){clearInterval(c4State.timer);let n=0;c4State.failed=false;
  c4State.timer=setInterval(()=>{if(c4State.ready){clearInterval(c4State.timer);return}c4Post({t:'hello',proto:C4_PROTO});if(++n>24){clearInterval(c4State.timer);c4State.failed=true;const v=view();if(isC4V(v)&&c4Use()){c4Overlay(true);renderProps()}}},250)}
-function ensureC4Frame(){let f=$('#c4Frame');if(f)return f;f=document.createElement('iframe');f.id='c4Frame';f.title='C4 Designer';
+function ensureC4Frame(){let f=$('#c4Frame');if(f)return f;f=document.createElement('iframe');f.allow='fullscreen';f.setAttribute('allowfullscreen','');f.id='c4Frame';f.title='C4 Designer';
  f.addEventListener('load',()=>{c4State.ready=false;c4Cur=null;c4Handshake()});$('#center').appendChild(f);
  if(c4Mode()==='cached')f.srcdoc=c4Cached();else f.src=c4Location();c4Handshake();return f}
 function c4Reconnect(){const f=$('#c4Frame');if(f)f.remove();clearInterval(c4State.timer);Object.assign(c4State,{ready:false,version:'',proto:0,failed:false});c4Cur=null;c4Overlay(false);renderAll()}
@@ -3286,7 +3330,7 @@ function dfBuildShell(){if($('#dfWrap'))return;const w=document.createElement('d
   <button type="button" class="btn sm" data-dfa="svg">⇩ SVG</button><button type="button" class="btn sm" data-dfa="png">⇩ PNG</button></div>
   <div id="dfSel" class="dfbar dfselbar"></div>
   <div id="dfStage"><svg id="diagram" xmlns="${DF_NS}" role="img" aria-label="Auto data-first diagram"></svg><div id="dfEmpty"></div></div></section>`;
- $('#center').appendChild(w);dfWire()}
+ $('#center').appendChild(w);dfWire();layDfInit(w)}
 function dfShow(v){dfBuildShell();const w=$('#dfWrap');w.style.display='grid';$('#cv').style.visibility='hidden';$('#tools').style.visibility='hidden';const lg=$('#legend');if(lg)lg.style.visibility='hidden';dfRender(v)}
 function dfHide(){dfConn=null;dfCD=null;const w=$('#dfWrap');if(!w||w.style.display==='none')return;w.style.display='none';$('#cv').style.visibility='';$('#tools').style.visibility='';const lg=$('#legend');if(lg)lg.style.visibility='';dfLast=null}
 function dfSig(v){const ids=dfFlat(v).map(i=>i.elementId),set=new Set(ids);const itm={};dfFlat(v).forEach(i=>itm[i.elementId]=i);return JSON.stringify([v.dfTree,v.dfOpts,colorBy,ids.map(id=>{const e=getEl(id);return e?[L(e.name),e.typeId,e.status,colorFor(e),dfInfo(e,itm[id])]:0}),M().relationships.filter(r=>set.has(r.sourceId)&&set.has(r.targetId)).map(r=>[r.id,r.sourceId,r.targetId,r.typeId,L(r.name),r.direction,r.interface&&r.interface.protocol])])}
@@ -3946,7 +3990,7 @@ function lndTargetOrigin(){if(lndMode()==='cached')return'*';try{const o=new URL
 function lndPost(m){const f=$('#lndFrame');if(f&&f.contentWindow)try{f.contentWindow.postMessage(Object.assign({ch:LND_CH},m),lndTargetOrigin())}catch(e){}}
 function lndHandshake(){clearInterval(lndState.timer);let n=0;lndState.failed=false;
  lndState.timer=setInterval(()=>{if(lndState.ready){clearInterval(lndState.timer);return}lndPost({t:'hello',proto:LND_PROTO});if(++n>24){clearInterval(lndState.timer);lndState.failed=true;const v=view();if(isDF(v)&&lndUse()){lndOverlay(true);renderProps()}}},250)}
-function ensureLndFrame(){let f=$('#lndFrame');if(f)return f;f=document.createElement('iframe');f.id='lndFrame';f.title='Logical Network Designer';
+function ensureLndFrame(){let f=$('#lndFrame');if(f)return f;f=document.createElement('iframe');f.allow='fullscreen';f.setAttribute('allowfullscreen','');f.id='lndFrame';f.title='Logical Network Designer';
  f.addEventListener('load',()=>{lndState.ready=false;lndCur=null;lndHandshake()});$('#center').appendChild(f);
  if(lndMode()==='cached')f.srcdoc=lndCached();else f.src=lndLocation();lndHandshake();return f}
 function lndReconnect(){const f=$('#lndFrame');if(f)f.remove();clearInterval(lndState.timer);Object.assign(lndState,{ready:false,version:'',proto:0,failed:false});lndCur=null;lndOverlay(false);renderAll()}
@@ -4041,6 +4085,75 @@ const _rcLND=renderCanvas;renderCanvas=function(){const v=view();if(isDF(v)&&lnd
 const _saveLND=save;save=function(){_saveLND();lndQueue()};
 const _eaMenuLND=eaMenu;eaMenu=function(a){if(a==='lndSettings'){openLndSettings();return true}return _eaMenuLND(a)};
 
+
+
+/* ===================================================================
+   Window layout (v2.9.2): every side panel can be shown / hidden and
+   resized with a splitter; the main window (diagram or connected tool)
+   has a full-screen mode. Layout is remembered in this browser.
+   =================================================================== */
+const LAY_KEY='archStudio.layout',LAY_DEF={lw:260,rw:330,bh:230,dfw:280,hL:false,hR:false,hB:false,dfH:false};
+const LAY_MIN={lw:170,rw:240,bh:34,dfw:180};
+let LAY=(()=>{try{return Object.assign({},LAY_DEF,JSON.parse(localStorage.getItem(LAY_KEY)||'{}'))}catch(e){return Object.assign({},LAY_DEF)}})();
+const layIco={L:'<svg viewBox="0 0 16 16"><rect x="1.5" y="2.5" width="13" height="11" rx="1.5" fill="none" stroke="currentColor"/><rect x="2" y="3" width="4.5" height="10" fill="currentColor"/></svg>',
+ B:'<svg viewBox="0 0 16 16"><rect x="1.5" y="2.5" width="13" height="11" rx="1.5" fill="none" stroke="currentColor"/><rect x="2" y="9" width="12" height="4" fill="currentColor"/></svg>',
+ R:'<svg viewBox="0 0 16 16"><rect x="1.5" y="2.5" width="13" height="11" rx="1.5" fill="none" stroke="currentColor"/><rect x="9.5" y="3" width="4.5" height="10" fill="currentColor"/></svg>',
+ F:'<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M2 6V2h4M10 2h4v4M14 10v4h-4M6 14H2v-4"/></svg>'};
+function laySave(){try{localStorage.setItem(LAY_KEY,JSON.stringify(LAY))}catch(e){}}
+function layMaxW(){return Math.max(200,window.innerWidth-(LAY.hL?0:LAY.lw)-(LAY.hR?0:LAY.rw)-320)}
+function layClamp(){const W=window.innerWidth,H=window.innerHeight;LAY.lw=Math.round(Math.max(LAY_MIN.lw,Math.min(LAY.lw,W*.45)));LAY.rw=Math.round(Math.max(LAY_MIN.rw,Math.min(LAY.rw,W*.5)));LAY.bh=Math.round(Math.max(LAY_MIN.bh,Math.min(LAY.bh,H-38-120)));LAY.dfw=Math.round(Math.max(LAY_MIN.dfw,Math.min(LAY.dfw,600)))}
+let layRaf=0;function layNotify(){cancelAnimationFrame(layRaf);layRaf=requestAnimationFrame(()=>window.dispatchEvent(new Event('resize')))}
+function layApply(silent){layClamp();const a=$('#app');a.style.setProperty('--lw',(LAY.hL?0:LAY.lw)+'px');a.style.setProperty('--rw',(LAY.hR?0:LAY.rw)+'px');a.style.setProperty('--bh',(LAY.hB?0:LAY.bh)+'px');
+ a.classList.toggle('hL',!!LAY.hL);a.classList.toggle('hR',!!LAY.hR);a.classList.toggle('hB',!!LAY.hB);
+ const bt=$('#bToggle');if(bt)bt.textContent=LAY.bh<=LAY_MIN.bh+2?'▴':'▾';
+ const w=$('#dfWrap');if(w){w.style.setProperty('--dfw',LAY.dfw+'px');w.classList.toggle('dfhs',!!LAY.dfH);const b=w.querySelector('[data-dfa=sidePanel]');if(b)b.classList.toggle('on',!LAY.dfH)}
+ $$('.lay [data-lay]').forEach(b=>{const k=b.dataset.lay;b.classList.toggle('on',k==='L'?!LAY.hL:k==='R'?!LAY.hR:k==='B'?!LAY.hB:a.classList.contains('wfs'))});
+ $$('[data-wa]').forEach(b=>{const k=b.dataset.wa,m={L:!LAY.hL,B:!LAY.hB,R:!LAY.hR,fs:a.classList.contains('wfs')};if(k in m)b.classList.toggle('on',m[k])});
+ if(!silent){laySave();layNotify()}}
+function layToggle(k,force){const p={L:'hL',R:'hR',B:'hB'}[k];if(!p)return;if($('#app').classList.contains('wfs'))layFull(false);LAY[p]=force!=null?!force:!LAY[p];if(k==='B'&&!LAY.hB&&LAY.bh<=LAY_MIN.bh+2)LAY.bh=LAY_DEF.bh;layApply()}
+function layShowBottom(){LAY.hB=false;if(LAY.bh<120)LAY.bh=LAY_DEF.bh;layApply()}
+function layAll(show){if($('#app').classList.contains('wfs'))layFull(false);LAY.hL=LAY.hR=LAY.hB=!show;layApply()}
+function layReset(){const fs=$('#app').classList.contains('wfs');if(fs)layFull(false);LAY=Object.assign({},LAY_DEF);layApply();toast('Window layout reset')}
+/* full screen: the whole browser window shows only the main area (diagram or connected tool); Studio dialogs still work */
+function layFull(on){const a=$('#app'),cur=a.classList.contains('wfs');if(on==null)on=!cur;if(on===cur)return;
+ if(on){a.classList.add('wfs');const de=document.documentElement;if(!document.fullscreenElement&&de.requestFullscreen)de.requestFullscreen().catch(()=>{});toast(document.fullscreenEnabled?'Full screen — Esc or Ctrl+Shift+F to exit':'Full window — Ctrl+Shift+F or the button at the top right to exit')}
+ else{a.classList.remove('wfs');if(document.fullscreenElement&&document.exitFullscreen)document.exitFullscreen().catch(()=>{})}
+ layApply(true);layNotify()}
+document.addEventListener('fullscreenchange',()=>{if(!document.fullscreenElement&&$('#app').classList.contains('wfs')){$('#app').classList.remove('wfs');layApply(true);layNotify()}});
+/* splitters */
+function layDrag(el,kind,onMove){el.addEventListener('pointerdown',e=>{if(e.button!==0)return;e.preventDefault();el.setPointerCapture(e.pointerId);layDrag.start=Object.assign({},LAY);el.classList.add('drag');document.body.classList.add('spdrag',kind==='row'?'row':'col');
+ const mv=ev=>{onMove(ev);layApply(true);layNotify()},up=()=>{el.classList.remove('drag');document.body.classList.remove('spdrag','row','col');el.removeEventListener('pointermove',mv);el.removeEventListener('pointerup',up);el.removeEventListener('pointercancel',up);layApply()};
+ el.addEventListener('pointermove',mv);el.addEventListener('pointerup',up);el.addEventListener('pointercancel',up)})}
+function layInit(){const a=$('#app');
+ a.insertAdjacentHTML('beforeend',`<div class="spl" id="splL" role="separator" aria-orientation="vertical" aria-label="Resize Views panel" title="Drag to resize · double-click to reset · drag to the edge to hide"></div><div class="spl" id="splR" role="separator" aria-orientation="vertical" aria-label="Resize Properties panel" title="Drag to resize · double-click to reset · drag to the edge to hide"></div><div class="spl" id="splB" role="separator" aria-orientation="horizontal" aria-label="Resize bottom panel" title="Drag to resize · double-click to reset · drag to the bottom to hide"></div>
+  <button type="button" class="rev" id="revL" title="Show Views panel (Alt+1)">▸ Views &amp; palette</button><button type="button" class="rev" id="revR" title="Show Properties panel (Alt+3)">◂ Properties</button><button type="button" class="rev" id="revB" title="Show bottom panel (Alt+2)">▴ Interface catalog · Validation</button>`);
+ a.insertAdjacentHTML('afterend','<button type="button" id="fsExit" title="Exit full screen (Esc / Ctrl+Shift+F)">⤡ Exit full screen</button>');
+ const r=()=>a.getBoundingClientRect();
+ layDrag($('#splL'),'col',e=>{const x=e.clientX-r().left;if(x<70){LAY.hL=true;LAY.lw=layDrag.start.lw}else{LAY.hL=false;LAY.lw=Math.min(x,LAY.lw+layMaxW())}});
+ layDrag($('#splR'),'col',e=>{const x=r().right-e.clientX;if(x<70){LAY.hR=true;LAY.rw=layDrag.start.rw}else{LAY.hR=false;LAY.rw=Math.min(x,LAY.rw+layMaxW())}});
+ layDrag($('#splB'),'row',e=>{const y=r().bottom-e.clientY;if(y<20){LAY.hB=true;LAY.bh=layDrag.start.bh}else{LAY.hB=false;LAY.bh=y}});
+ $('#splL').ondblclick=()=>{LAY.lw=LAY_DEF.lw;layApply()};$('#splR').ondblclick=()=>{LAY.rw=LAY_DEF.rw;layApply()};$('#splB').ondblclick=()=>{LAY.bh=LAY_DEF.bh;layApply()};
+ $('#revL').onclick=()=>layToggle('L',true);$('#revR').onclick=()=>layToggle('R',true);$('#revB').onclick=()=>layShowBottom();$('#fsExit').onclick=()=>layFull(false);
+ const lay=document.createElement('div');lay.className='lay';lay.setAttribute('role','group');lay.setAttribute('aria-label','Window layout');
+ lay.innerHTML=`<button type="button" data-lay="L" title="Show / hide Views &amp; palette (Alt+1)" aria-label="Toggle Views panel">${layIco.L}</button><button type="button" data-lay="B" title="Show / hide bottom panel (Alt+2)" aria-label="Toggle bottom panel">${layIco.B}</button><button type="button" data-lay="R" title="Show / hide Properties (Alt+3)" aria-label="Toggle Properties panel">${layIco.R}</button><button type="button" data-lay="F" title="Full screen — diagram or connected tool (Ctrl+Shift+F)" aria-label="Full screen">${layIco.F}</button>`;
+ $('#findApp').before(lay);lay.addEventListener('click',e=>{const b=e.target.closest('[data-lay]');if(!b)return;const k=b.dataset.lay;if(k==='F')layFull();else layToggle(k)});
+ /* hide buttons inside the panels */
+ const vh=$('#left .sec h3 span:last-child');if(vh)vh.insertAdjacentHTML('beforeend',' <button type="button" class="lhide" data-wa-hide="L" title="Hide this panel (Alt+1)">«</button>');
+ $('#right h2').insertAdjacentHTML('beforeend','<button type="button" class="phide" data-wa-hide="R" title="Hide this panel (Alt+3)">»</button>');
+ $('#bToggle').insertAdjacentHTML('afterend','<button type="button" class="bhide" data-wa-hide="B" title="Hide this panel (Alt+2)">✕</button>');
+ document.addEventListener('click',e=>{const h=e.target.closest('[data-wa-hide]');if(h){e.stopPropagation();layToggle(h.dataset.waHide,false)}},true);
+ document.addEventListener('keydown',e=>{if($('#modal').classList.contains('on'))return;const k=e.key.toLowerCase();
+  if((e.ctrlKey||e.metaKey)&&e.shiftKey&&k==='f'){e.preventDefault();layFull();return}
+  if(e.altKey&&!e.ctrlKey&&!e.metaKey&&['1','2','3','0'].includes(e.key)){e.preventDefault();if(e.key==='0')layAll(LAY.hL&&LAY.hR&&LAY.hB);else layToggle({'1':'L','2':'B','3':'R'}[e.key]);return}},true);
+ window.addEventListener('resize',()=>{if(!document.body.classList.contains('spdrag'))layApply(true)});
+ layApply(true)}
+/* built-in data-first editor: its element side panel gets the same show / hide + splitter */
+function layDfInit(w){w.insertAdjacentHTML('beforeend','<div id="dfSpl" class="spl" role="separator" aria-orientation="vertical" title="Drag to resize · double-click to reset"></div>');
+ const sp=$('#dfSpl');layDrag(sp,'col',e=>{const x=e.clientX-w.getBoundingClientRect().left;if(x<60){LAY.dfH=true;LAY.dfw=layDrag.start.dfw}else{LAY.dfH=false;LAY.dfw=x}});sp.ondblclick=()=>{LAY.dfw=LAY_DEF.dfw;layApply()};
+ const bar=$('#dfBar');if(bar){bar.insertAdjacentHTML('afterbegin',`<button type="button" class="btn sm" data-dfa="sidePanel" title="Show / hide the element panel">${layIco.L}</button>`);const b=bar.firstElementChild;b.style.cssText='display:inline-flex;align-items:center;padding:2px 5px';b.addEventListener('click',e=>{e.stopPropagation();LAY.dfH=!LAY.dfH;layApply()},true)}
+ layApply(true)}
+const _eaMenuLAY=eaMenu;eaMenu=function(a){const m={winL:()=>layToggle('L'),winB:()=>layToggle('B'),winR:()=>layToggle('R'),winAll:()=>layAll(true),winNone:()=>layAll(false),winFs:()=>layFull(),winReset:layReset};if(m[a]){m[a]();return true}return _eaMenuLAY(a)};
+layInit();
 
 /* ---------- init ---------- */
 renderDefs();
