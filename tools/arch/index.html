@@ -250,6 +250,23 @@ body.spdrag.col,body.spdrag.col *{cursor:col-resize!important}body.spdrag.row,bo
 #dfWrap>#dfMain{grid-column:2;min-width:0}
 .menu[data-m=window] .dd{min-width:340px}.menu[data-m=window] .dd button span{white-space:nowrap}
 .dd button.on>span::after{content:" ✓";color:var(--ac)}
+/* ---- view folders ---- */
+#views{max-height:min(48vh,560px)}
+.vitem{position:relative}.vitem .vic{flex:none;width:16px;text-align:center}.vitem .vnm{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.vitem .vpath{font-size:10px;color:var(--mu);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:90px}
+.vacts{display:none;gap:1px;margin-inline-start:4px;flex:none}.vitem:hover .vacts,.vgrp:hover .vacts,.vitem.on .vacts{display:inline-flex}
+.vitem:hover .tag,.vitem.on .tag{display:none}
+.vacts button{border:0;background:none;color:var(--mu);padding:0 4px;border-radius:3px;font-size:12px;line-height:18px}.vacts button:hover{background:#dbeafe;color:var(--tx)}
+.vgrp{display:flex;align-items:center;gap:4px;padding:4px 10px;cursor:pointer;font-weight:600;font-size:12.5px;user-select:none}
+.vgrp:hover{background:#f1f5f9}.vgrp .vnm{flex:1}.vgrp .vcnt{font-size:10px;color:var(--mu);border:1px solid var(--bd);border-radius:8px;padding:0 6px;font-weight:400}.vgrp:hover .vcnt{display:none}
+.vtw{border:0;background:none;color:var(--mu);width:16px;padding:0;font-size:11px}
+.vempty{font-size:11px;color:var(--mu);font-style:italic;padding:2px 10px}
+.vroot{margin:4px 8px 6px;padding:4px;border:1px dashed var(--bd);border-radius:5px;text-align:center;font-size:11px;color:var(--mu)}
+#views .vdrop{background:#dbeafe!important;outline:2px dashed #2563eb;outline-offset:-2px}#views .vdb{box-shadow:inset 0 2px 0 #2563eb}
+#vgMenu{position:fixed;z-index:120;display:none;background:#fff;border:1px solid var(--bd);border-radius:6px;box-shadow:0 8px 24px #0003;padding:4px;min-width:210px}
+#vgMenu button{display:block;width:100%;text-align:start;border:0;background:none;padding:6px 10px;border-radius:4px;color:var(--tx)}#vgMenu button:hover{background:var(--ac2)}#vgMenu button.dg{color:var(--er)}#vgMenu hr{border:0;border-top:1px solid var(--bd);margin:4px 0}
+.rfo{align-items:flex-start}.rfprev{background:#f0f9ff;border:1px solid #bae6fd;border-radius:6px;padding:8px;font-size:12.5px}
+.mgopts .f{margin-bottom:4px}.mgt td,.mgt th{text-align:center}.mgt td:first-child,.mgt th:first-child{text-align:start}.mgren{margin-top:6px}.mgren table{max-height:260px;display:block;overflow:auto}
 </style>
 </head>
 <body>
@@ -259,6 +276,7 @@ body.spdrag.col,body.spdrag.col *{cursor:col-resize!important}body.spdrag.row,bo
   <div class="menu" data-m="file"><button type="button" data-i="File">File</button><div class="dd">
    <button type="button" data-a="new"><span data-i="New workspace">New workspace</span></button>
    <button type="button" data-a="open"><span data-i="Open JSON…">Open JSON…</span><kbd>Ctrl+O</kbd></button>
+   <button type="button" data-a="appendModel"><span>Append model (merge JSON)…</span><kbd>Ctrl+Shift+O</kbd></button>
    <button type="button" data-a="sample"><span data-i="Load sample workspace">Load sample workspace</span></button>
    <hr>
    <button type="button" data-a="saveJson"><span data-i="Save as JSON">Save as JSON</span><kbd>Ctrl+S</kbd></button>
@@ -589,10 +607,7 @@ function runVal(){ISS=validate();issMap={};ISS.forEach(i=>{if(i.waived)return;co
 /* ---------- render ---------- */
 function renderAll(){runVal();applyI18n();$('#appList').innerHTML=M().elements.map(e=>`<option value="${esc((L(e.name)||e.id)+' — '+e.id)}"></option>`).join('');syncExpBar();renderViews();renderPalette();renderTree();renderCanvas();renderBottom();renderProps();$('#wsTitle').textContent=L(WS.workspace.name)}
 function applyI18n(){document.documentElement.lang='en';document.documentElement.dir='ltr'}
-function renderViews(){
- const q=($('#viewQ').value||'').toLowerCase(),vs=WS.views.filter(v=>!q||(L(v.name)+' '+v.id+' '+(v.viewType||'')).toLowerCase().includes(q));
- $('#views').innerHTML=`<div class="vitem exp${curView===EXPID?' on':''}" data-view="${EXPID}">🔎 <span>Dependency Explorer</span><span class="tag">auto</span></div>`+(q?`<div class="muted" style="padding:2px 10px;font-size:11px">${vs.length} of ${WS.views.length} views</div>`:'')+vs.map(v=>`<div class="vitem${v.id===curView?' on':''}" data-view="${esc(v.id)}">▦ <span>${esc(L(v.name)||v.id)}</span><span class="tag">${esc(v.viewType||'free')}</span><button type="button" class="x" data-delview="${esc(v.id)}" title="Delete view">✕</button></div>`).join('');
-}
+/* renderViews: see "View folders" block */
 function renderTree(){
  const q=($('#treeQ').value||'').toLowerCase(),v=view(),els=M().elements;
  $('#elCount').textContent=els.length;
@@ -806,8 +821,7 @@ document.addEventListener('dragstart',e=>{const p=e.target.closest&&e.target.clo
 /* ---------- panel events ---------- */
 $('#props').addEventListener('change',onPropChange);
 $('#props').addEventListener('click',e=>{const b=e.target.closest('button[data-act]');if(b)return onAct(b.dataset.act,b.dataset.arg);const ss=e.target.closest('[data-seqsel]');if(ss)return setSel({k:'msg',id:ss.dataset.seqsel});const gv=e.target.closest('[data-goview]');if(gv){curView=gv.dataset.goview;renderAll();setTimeout(fit,0);return}const g=e.target.closest('[data-go]');if(g){const[k,id]=g.dataset.go.split(':');selectTarget(k,id)}});
-$('#views').addEventListener('click',e=>{const d=e.target.closest('[data-delview]');if(d){if(WS.views.length<2)return toast('Keep at least one view');if(!confirm('Delete this view? (model elements are kept)'))return;snap();WS.views=WS.views.filter(v=>v.id!==d.dataset.delview);fixView();commit();return}
- const it=e.target.closest('[data-view]');if(it&&it.dataset.view===EXPID)return openExplorer(EXF.focus);if(it&&it.dataset.view!==curView){curView=it.dataset.view;sel=null;renderAll();setTimeout(fit,0)}});
+/* #views click handling: see "View folders" block */
 $('#addSeq').addEventListener('click',()=>{const P=sel&&sel.k==='el'?[sel.id]:[];newSeq(P,[],'New sequence diagram')});
 $('#addView').addEventListener('click',()=>{snap();const v={id:nextId('VW',WS.views),name:{en:'New view '+(WS.views.length+1)},description:{en:''},viewType:'free',scopeElementId:null,environmentId:null,plateauId:null,nodes:[],edges:[],notes:[],canvas:{zoom:1,panX:0,panY:0,grid:20,snap:true}};WS.views.push(v);curView=v.id;sel=null;commit()});
 $('#tree').addEventListener('click',e=>{const it=e.target.closest('[data-tel]');if(!it)return;if(curView===EXPID)openExplorer(it.dataset.tel);else selectTarget('el',it.dataset.tel)});
@@ -4154,6 +4168,238 @@ function layDfInit(w){w.insertAdjacentHTML('beforeend','<div id="dfSpl" class="s
  layApply(true)}
 const _eaMenuLAY=eaMenu;eaMenu=function(a){const m={winL:()=>layToggle('L'),winB:()=>layToggle('B'),winR:()=>layToggle('R'),winAll:()=>layAll(true),winNone:()=>layAll(false),winFs:()=>layFull(),winReset:layReset};if(m[a]){m[a]();return true}return _eaMenuLAY(a)};
 layInit();
+
+/* ===================================================================
+   View folders, duplicate and refresh-from-model (v2.9.5)
+   - Folders: WS.viewGroups [{id,name,parentId,collapsed}], view.groupId
+   - Every view: ⧉ duplicate, ↻ refresh from model, move to folder
+   =================================================================== */
+function vg(){if(!Array.isArray(WS.viewGroups))WS.viewGroups=[];return WS.viewGroups}
+const getVG=id=>vg().find(g=>g.id===id);
+function vgOf(v){return v.groupId&&getVG(v.groupId)?v.groupId:null}
+function vgPath(id){const out=[];let g=getVG(id),n=0;while(g&&n++<30){out.unshift(L(g.name)||g.id);g=g.parentId?getVG(g.parentId):null}return out.join(' / ')}
+function vgDesc(id){const out=new Set([id]);let grow=true;while(grow){grow=false;vg().forEach(g=>{if(g.parentId&&out.has(g.parentId)&&!out.has(g.id)){out.add(g.id);grow=true}})}return out}
+function vgCount(id){const d=vgDesc(id);return WS.views.filter(v=>d.has(vgOf(v))).length}
+const VT_ICON=v=>v.viewType==='canvas'?'▤':v.viewType==='sequence'?'⇅':v.viewType==='datafirst'?'⛓':(typeof isC4V==='function'&&isC4V(v))?'◫':'▦';
+let vgDrag=null;
+function renderViews(){const q=($('#viewQ').value||'').toLowerCase().trim(),G=vg();
+ const row=(v,d,path)=>`<div class="vitem${v.id===curView?' on':''}" data-view="${esc(v.id)}" draggable="true" style="padding-inline-start:${10+d*14}px" title="${esc(L(v.name)||v.id)} · ${esc(v.id)}${path?' · in '+esc(path):''}"><span class="vic">${VT_ICON(v)}</span><span class="vnm">${esc(L(v.name)||v.id)}</span>${path?`<span class="vpath">${esc(path)}</span>`:''}<span class="tag">${esc(v.viewType||'free')}</span><span class="vacts"><button type="button" data-vact="refresh" title="Refresh from model">↻</button><button type="button" data-vact="dup" title="Duplicate view">⧉</button><button type="button" data-vact="menu" title="More: move to folder, rename, delete">⋯</button></span></div>`;
+ let h=`<div class="vitem exp${curView===EXPID?' on':''}" data-view="${EXPID}">\uD83D\uDD0E <span>Dependency Explorer</span><span class="tag">auto</span></div>`;
+ if(q){const vs=WS.views.filter(v=>(L(v.name)+' '+v.id+' '+(v.viewType||'')+' '+(vgOf(v)?vgPath(v.groupId):'')).toLowerCase().includes(q));
+  h+=`<div class="muted" style="padding:2px 10px;font-size:11px">${vs.length} of ${WS.views.length} views</div>`+vs.map(v=>row(v,0,vgOf(v)?vgPath(v.groupId):'')).join('');$('#views').innerHTML=h;return}
+ const folder=(g,d)=>{if(d>20)return'';const kids=G.filter(x=>x.parentId===g.id),vs=WS.views.filter(v=>vgOf(v)===g.id),open=!g.collapsed;
+  return`<div class="vgrp" data-vg="${esc(g.id)}" draggable="true" style="padding-inline-start:${6+d*14}px"><button type="button" class="vtw" data-vgt="${esc(g.id)}" aria-label="${open?'Collapse':'Expand'} folder">${open?'▾':'▸'}</button><span class="vic">${open?'\uD83D\uDCC2':'\uD83D\uDCC1'}</span><span class="vnm">${esc(L(g.name)||g.id)}</span><span class="vcnt">${vgCount(g.id)}</span><span class="vacts"><button type="button" data-vga="newView" title="New view in this folder">＋</button><button type="button" data-vga="sub" title="New sub-folder">\uD83D\uDCC1＋</button><button type="button" data-vga="menu" title="More: rename, refresh all, delete">⋯</button></span></div>`+
+   (open?kids.map(k=>folder(k,d+1)).join('')+vs.map(v=>row(v,d+1,'')).join('')+(kids.length||vs.length?'':`<div class="vempty" style="padding-inline-start:${30+d*14}px">Empty — drag views here</div>`):'')};
+ h+=G.filter(g=>!g.parentId||g.parentId===g.id||!getVG(g.parentId)).map(g=>folder(g,0)).join('');
+ const root=WS.views.filter(v=>!vgOf(v));h+=root.map(v=>row(v,0,'')).join('');
+ if(G.length)h+=`<div class="vroot" data-vroot="1">Drop here to move out of folders</div>`;
+ $('#views').innerHTML=h}
+/* ---------- folders ---------- */
+function vgNew(parentId,after){const n=prompt('Folder name',parentId?'New sub-folder':'New folder');if(n==null||!n.trim())return;snap();const g={id:nextId('VG',vg()),name:{en:n.trim()},parentId:parentId||null,collapsed:false};vg().push(g);if(parentId){const p=getVG(parentId);if(p)p.collapsed=false}after&&after(g);commit();toast('Folder “'+n.trim()+'” created — drag views into it')}
+function vgRename(id){const g=getVG(id);if(!g)return;const n=prompt('Rename folder',L(g.name));if(n==null||!n.trim())return;snap();g.name={en:n.trim()};commit()}
+function vgDelete(id){const g=getVG(id);if(!g)return;const d=vgDesc(id),n=WS.views.filter(v=>d.has(vgOf(v))).length;
+ openModal('Delete folder',`<div>Delete the folder <b>${esc(L(g.name))}</b>${d.size>1?' and its '+(d.size-1)+' sub-folder(s)':''}?</div><div class="muted sm" style="margin-top:6px">${n} view(s) inside.</div>`,
+  `<button type="button" class="btn" id="mOk">Cancel</button>${n?`<button type="button" class="btn dg" id="vgDelAll">Delete folder and its ${n} view(s)</button>`:''}<button type="button" class="btn pr" id="vgDelKeep">${n?'Delete folder, keep views':'Delete folder'}</button>`,true);
+ $('#vgDelKeep').onclick=()=>{snap();WS.views.forEach(v=>{if(d.has(vgOf(v)))v.groupId=g.parentId||null});WS.viewGroups=vg().filter(x=>!d.has(x.id));closeModal();commit();toast(n?n+' view(s) moved '+(g.parentId?'up one level':'to the top level'):'Folder deleted')};
+ const all=$('#vgDelAll');if(all)all.onclick=()=>{if(WS.views.length-n<1)return toast('Keep at least one view');snap();WS.views=WS.views.filter(v=>!d.has(vgOf(v)));WS.viewGroups=vg().filter(x=>!d.has(x.id));fixView();closeModal();commit();toast('Folder and '+n+' view(s) deleted (model elements are kept)')}}
+function vgMoveView(id,gid,beforeId){const v=WS.views.find(x=>x.id===id);if(!v)return;snap();v.groupId=gid||null;if(beforeId&&beforeId!==id){const i=WS.views.indexOf(v);WS.views.splice(i,1);const j=WS.views.findIndex(x=>x.id===beforeId);WS.views.splice(j<0?WS.views.length:j,0,v)}if(gid){const g=getVG(gid);if(g)g.collapsed=false}commit()}
+function vgMoveGroup(id,pid){const g=getVG(id);if(!g||id===pid)return;if(pid&&vgDesc(id).has(pid))return toast('A folder cannot be moved into its own sub-folder');snap();g.parentId=pid||null;commit()}
+function vgFolderOptions(cur){const out=[['','— Top level (no folder) —']];const walk=(pid,d)=>vg().filter(g=>(g.parentId||null)===pid).forEach(g=>{out.push([g.id,'\u00a0\u00a0'.repeat(d)+'\uD83D\uDCC1 '+(L(g.name)||g.id)]);walk(g.id,d+1)});walk(null,0);return out.map(([k,l])=>`<option value="${esc(k)}"${k===(cur||'')?' selected':''}>${esc(l)}</option>`).join('')}
+function vgMoveDialog(ids){const vs=ids.map(id=>WS.views.find(v=>v.id===id)).filter(Boolean);if(!vs.length)return;
+ openModal('Move to folder',`<div class="muted sm" style="margin-bottom:6px">${vs.length===1?esc(L(vs[0].name)):vs.length+' views'}</div><label class="f"><span>Folder</span><select id="vgSel">${vgFolderOptions(vs[0].groupId)}</select></label><button type="button" class="btn sm" id="vgNewHere">\uD83D\uDCC1＋ New folder…</button>`,
+  `<button type="button" class="btn" id="mOk">Cancel</button><button type="button" class="btn pr" id="vgMoveOk">Move</button>`,true);
+ $('#vgNewHere').onclick=()=>{closeModal();vgNew(null,g=>{vs.forEach(v=>v.groupId=g.id)})};
+ $('#vgMoveOk').onclick=()=>{const gid=$('#vgSel').value||null;snap();vs.forEach(v=>v.groupId=gid);if(gid){const g=getVG(gid);if(g)g.collapsed=false}closeModal();commit();toast('Moved to '+(gid?vgPath(gid):'top level'))}}
+/* ---------- duplicate ---------- */
+function dupView(id){const v=WS.views.find(x=>x.id===id);if(!v)return;snap();const c=JSON.parse(JSON.stringify(v));Object.keys(c).forEach(k=>{if(k.startsWith('_'))delete c[k]});
+ c.id=nextId('VW',WS.views);const base=(L(v.name)||v.id).replace(/ \(copy( \d+)?\)$/,'');let nm=base+' (copy)',k=2;while(WS.views.some(x=>L(x.name)===nm))nm=base+' (copy '+(k++)+')';c.name=Object.assign({},v.name,{en:nm});c.createdAt=c.updatedAt=now();
+ WS.views.splice(WS.views.indexOf(v)+1,0,c);curView=c.id;sel=null;commit();setTimeout(fit,40);toast('Duplicated as '+c.id+' — layout and content are independent; elements still reference the same repository objects')}
+/* ---------- refresh from model ---------- */
+const RF_REF=/^(EL|RL|ZN|EN|SH|DO)-\d{4,}$/;
+function rfKind(v){return isCanvas(v)?'canvas':isSeq(v)?'seq':isDF(v)?'df':'diagram'}
+function rfDefaults(v){const k=rfKind(v);return{prune:true,edges:k==='diagram',nest:false,kids:false,related:false,relink:k==='seq',layout:false,preset:false}}
+function rfNodeSize(id){const el=getEl(id),t=getType(el.typeId),ds=t.defaultSize||{w:t.shape==='rect-dashed'?320:170,h:t.shape==='rect-dashed'?200:(t.shape==='person'?100:80)};return{w:ds.w,h:ds.h}}
+function rfApply(v,o){const k=rfKind(v),st={nodesRemoved:0,edgesRemoved:0,edgesAdded:0,nodesAdded:0,renested:0,msgsRemoved:0,msgsRelinked:0,relsCleared:0,itemsRemoved:0,itemsAdded:0,unresolved:0};
+ if(k==='canvas'){((v.canvasDoc||{}).boxes||[]).forEach(b=>(b.entries||[]).forEach(t=>{for(const m of String(t).matchAll(REF_RXG))if(!window.__CDH.info(m[1]).exists)st.unresolved++}));return st}
+ if(k==='df'){dfEnsure(v);
+  if(o.prune)dfFlat(v).filter(i=>!getEl(i.elementId)).map(i=>i.elementId).forEach(id=>{dfRemove(v,id,true);st.itemsRemoved++});
+  if(o.kids){dfFlat(v).map(i=>i.elementId).forEach(pid=>M().elements.filter(e=>e.parentId===pid).forEach(e=>{if(dfAdd(v,e.id,pid))st.itemsAdded++}))}
+  if(o.related){const ids=new Set(dfFlat(v).map(i=>i.elementId));M().relationships.forEach(r=>{[[r.sourceId,r.targetId],[r.targetId,r.sourceId]].forEach(([a,b])=>{if(ids.has(a)&&!ids.has(b)&&getEl(b)&&dfAdd(v,b)){ids.add(b);st.itemsAdded++}})})}
+  if(o.nest){const before=JSON.stringify(dfFlat(v).map(i=>i.elementId+'>'+(dfFind(v,i.elementId).parent||{}).elementId));const ids=dfFlat(v).map(i=>i.elementId),set=new Set(ids);dfBuild(v,ids,id=>dfModelAnc(v,id,set),true);const after=dfFlat(v).map(i=>i.elementId+'>'+(dfFind(v,i.elementId).parent||{}).elementId);const b=JSON.parse(before);st.renested=after.filter(x=>!b.includes(x)).length}
+  return st}
+ if(k==='seq'){if(o.prune){const gone=new Set(v.nodes.filter(n=>!getEl(n.elementId)).map(n=>n.elementId));st.nodesRemoved=gone.size;v.nodes=v.nodes.filter(n=>!gone.has(n.elementId));
+   const bad=m=>[m.from,m.to].some(x=>x&&RF_REF.test(x)&&!getEl(x));const n0=v.messages.length;v.messages=v.messages.filter(m=>!bad(m));st.msgsRemoved=n0-v.messages.length;
+   v.messages.forEach(m=>{if(m.relationshipId&&!getRel(m.relationshipId)){m.relationshipId=null;st.relsCleared++}})}
+  if(o.relink)v.messages.forEach(m=>{if(m.relationshipId||!m.from||!m.to)return;const r=M().relationships.find(r=>(r.sourceId===m.from&&r.targetId===m.to)||(r.direction==='bi'&&r.sourceId===m.to&&r.targetId===m.from));if(r){m.relationshipId=r.id;st.msgsRelinked++}});
+  return st}
+ /* diagram views (free, integration, deployment, C4 …) */
+ const p=PRESET_BY[v.presetId];
+ if(o.preset&&p&&p.f){const keep={};v.nodes.forEach(n=>keep[n.elementId]=n);const n0=new Set(v.nodes.map(n=>n.elementId)),e0=v.edges.length;const ids=p.f(v.scopeElementId||'');v.nodes=[];v.edges=[];fillView(v,ids);
+  const mode=(v.layout&&v.layout.mode)||p.layout;if(mode==='manual')v.nodes.forEach(n=>{const kk=keep[n.elementId];if(kk)Object.assign(n,{x:kk.x,y:kk.y,w:kk.w,h:kk.h,style:kk.style,locked:kk.locked})});else layoutView(v,mode);
+  st.nodesAdded=v.nodes.filter(n=>!n0.has(n.elementId)).length;st.nodesRemoved=[...n0].filter(id=>!v.nodes.some(n=>n.elementId===id)).length;st.edgesAdded=Math.max(0,v.edges.length-e0);st.regenerated=true;return st}
+ if(o.prune){const n0=v.nodes.length;v.nodes=v.nodes.filter(n=>getEl(n.elementId));st.nodesRemoved=n0-v.nodes.length;v.nodes.forEach(n=>{if(n.parentNodeId&&!nodeOf(v,n.parentNodeId))n.parentNodeId=null});
+  const e0=v.edges.length;v.edges=v.edges.filter(e=>!!getRel(e.relationshipId));st.edgesRemoved=e0-v.edges.length}
+ const added=[];const addNode=id=>{if(nodeOf(v,id)||!getEl(id))return;const s=rfNodeSize(id);const n={elementId:id,x:0,y:0,w:s.w,h:s.h,parentNodeId:null,style:{},collapsed:false};v.nodes.push(n);added.push(n);st.nodesAdded++};
+ const base=v.nodes.map(n=>n.elementId);
+ if(o.kids)base.forEach(pid=>M().elements.filter(e=>e.parentId===pid).forEach(e=>addNode(e.id)));
+ if(o.related){const set=new Set(base);M().relationships.forEach(r=>{if(set.has(r.sourceId))addNode(r.targetId);if(set.has(r.targetId))addNode(r.sourceId)})}
+ if(o.nest||added.length){const ids=new Set(v.nodes.map(n=>n.elementId));v.nodes.forEach(n=>{if(!o.nest&&!added.includes(n))return;let e=getEl(n.elementId),g=0,np=null;while(e&&e.parentId&&g++<30){if(ids.has(e.parentId)){np=e.parentId;break}e=getEl(e.parentId)}if((n.parentNodeId||null)!==np){n.parentNodeId=np;if(!added.includes(n))st.renested++}})}
+ if(o.edges){const e0=v.edges.length;syncViewEdges(v);st.edgesAdded=v.edges.length-e0}
+ if(added.length){if(o.layout){const mode=(v.layout&&v.layout.mode&&v.layout.mode!=='manual')?v.layout.mode:'ns';layoutView(v,mode)}else rfPlace(v,added)}
+ return st}
+function rfPlace(v,added){/* put new nodes inside their parent node, otherwise in a row below the diagram */
+ const top=v.nodes.filter(n=>!added.includes(n));const by=top.length?Math.max(...top.map(n=>n.y+n.h)):40,bx=top.length?Math.min(...top.map(n=>n.x)):40;let x=bx,y=by+60,rowH=0;const inParent={};
+ added.forEach(n=>{const p=n.parentNodeId&&nodeOf(v,n.parentNodeId);if(p&&!added.includes(p)){const k=inParent[p.elementId]=(inParent[p.elementId]||0)+1;const cols=Math.max(1,Math.floor((p.w-20)/(n.w+20)));const i=k-1;n.x=p.x+20+(i%cols)*(n.w+20);n.y=p.y+40+Math.floor(i/cols)*(n.h+20);const need=n.y+n.h+20-(p.y+p.h);if(need>0)p.h+=need;return}
+  n.x=x;n.y=y;x+=n.w+40;rowH=Math.max(rowH,n.h);if(x-bx>1400){x=bx;y+=rowH+50;rowH=0}})}
+function rfSummary(st,k){const a=[];const add=(n,t)=>{if(n)a.push(n+' '+t)};
+ if(st.regenerated)a.push('regenerated from its preset');add(st.nodesRemoved,'deleted element(s) removed');add(st.edgesRemoved,'stale connection(s) removed');add(st.nodesAdded,'element(s) added');add(st.edgesAdded,'connection(s) added');add(st.renested,'element(s) re-nested');
+ add(st.msgsRemoved,'message(s) removed');add(st.relsCleared,'missing relationship link(s) cleared');add(st.msgsRelinked,'message(s) linked to relationships');add(st.itemsRemoved,'view element(s) removed');add(st.itemsAdded,'view element(s) added');
+ if(k==='canvas')a.push(st.unresolved?st.unresolved+' unresolved reference(s)':'all references resolve');return a.length?a.join(' · '):'Already up to date — nothing to change'}
+function refreshViewDialog(id){const v=WS.views.find(x=>x.id===id);if(!v)return;const k=rfKind(v),o=rfDefaults(v),p=PRESET_BY[v.presetId],hasPreset=k==='diagram'&&p&&p.f;
+ const opt=(key,label,hint)=>`<label class="f fb rfo"><input type="checkbox" data-rf="${key}"${o[key]?' checked':''}><span>${label}${hint?`<span class="muted sm"> — ${hint}</span>`:''}</span></label>`;
+ let body='';
+ if(k==='canvas')body=`<div class="muted">Canvas entries are refreshed in Canvas Designer: linked entries take the current repository names, and broken references are flagged.</div>`;
+ else if(k==='seq')body=opt('prune','Remove participants and messages of deleted elements')+opt('relink','Link messages to existing relationships','for messages without one');
+ else if(k==='df')body=opt('prune','Remove view elements whose model element was deleted')+opt('nest','Re-nest by model parent / child','rebuilds the tree, keeps layout settings')+opt('kids','Add model children of elements in the view')+opt('related','Add directly related elements','one hop');
+ else body=(hasPreset?opt('preset','Regenerate from preset “'+esc(p.name)+'”','re-runs the preset query; other options are skipped'):'')+opt('prune','Remove deleted elements and connections whose relationship was deleted')+opt('edges','Add relationships between elements in the view')+opt('nest','Update nesting from model parent / child')+opt('kids','Add model children of containers in the view')+opt('related','Add directly related elements','one hop')+opt('layout','Apply auto-layout after adding elements','otherwise new elements are placed below the diagram or inside their parent');
+ openModal('Refresh from model · '+(L(v.name)||v.id),`<div class="muted sm" style="margin-bottom:8px">Brings this view in line with the current repository. Only this view changes; repository objects are not modified. Undo with Ctrl+Z.</div>${body}<div class="sh">Preview</div><div id="rfPrev" class="rfprev"></div>`,
+  `<button type="button" class="btn" id="mOk">Cancel</button><button type="button" class="btn pr" id="rfGo">${k==='canvas'?'Refresh':'Apply'}</button>`);
+ const read=()=>{$$('[data-rf]').forEach(c=>o[c.dataset.rf]=c.checked);if(o.preset)$$('[data-rf]').forEach(c=>{if(c.dataset.rf!=='preset')c.disabled=true});else $$('[data-rf]').forEach(c=>c.disabled=false)};
+ const prev=()=>{read();const c=JSON.parse(JSON.stringify(v));let s;try{s=rfApply(c,o)}catch(e){s=null}$('#rfPrev').textContent=s?rfSummary(s,k):'Preview not available'};
+ prev();$('#mbd').onchange=prev;
+ $('#rfGo').onclick=()=>{read();if(k==='canvas'){closeModal();const s=rfApply(v,o);if(typeof cdState!=='undefined'&&cdState.ready&&curView===v.id){cdPost({t:'repoIndex',index:cdIndex(),sync:true})}else if(curView!==v.id){curView=v.id;sel=null;renderAll();setTimeout(fit,40)}toast(rfSummary(s,k)+(curView===v.id?'':' — open the canvas to update entry names'));return}
+  snap();const s=rfApply(v,o);v.updatedAt=now();closeModal();if(curView!==v.id){curView=v.id;sel=null}fixView();commit();setTimeout(fit,40);toast('Refreshed: '+rfSummary(s,k))}}
+function refreshFolder(gid){const d=vgDesc(gid),vs=WS.views.filter(v=>d.has(vgOf(v)));if(!vs.length)return toast('No views in this folder');
+ if(!confirm('Refresh '+vs.length+' view(s) in “'+vgPath(gid)+'” with the safe defaults (remove deleted items, add missing connections)?'))return;snap();const tot=[];vs.forEach(v=>{const s=rfApply(v,rfDefaults(v));const t=rfSummary(s,rfKind(v));if(!/up to date/.test(t))tot.push(L(v.name))});commit();toast(tot.length?tot.length+' view(s) updated':'All views already up to date')}
+/* ---------- context menu ---------- */
+function vgMenu(x,y,items){let m=$('#vgMenu');if(!m){m=document.createElement('div');m.id='vgMenu';m.setAttribute('role','menu');document.body.appendChild(m)}
+ m.innerHTML=items.map(it=>it==='-'?'<hr>':`<button type="button" role="menuitem" data-mi="${it[0]}"${it[2]?' class="dg"':''}>${it[1]}</button>`).join('');m.style.display='block';const r=m.getBoundingClientRect();m.style.left=Math.min(x,innerWidth-r.width-8)+'px';m.style.top=Math.min(y,innerHeight-r.height-8)+'px';
+ return new Promise(res=>{const close=a=>{m.style.display='none';document.removeEventListener('mousedown',out,true);document.removeEventListener('keydown',esc_,true);res(a)};const out=e=>{if(!m.contains(e.target))close(null)};const esc_=e=>{if(e.key==='Escape'){e.stopPropagation();close(null)}};
+  m.onclick=e=>{const b=e.target.closest('[data-mi]');if(b)close(b.dataset.mi)};setTimeout(()=>{document.addEventListener('mousedown',out,true);document.addEventListener('keydown',esc_,true)},0)})}
+async function viewMenu(id,x,y){const v=WS.views.find(z=>z.id===id);if(!v)return;
+ const a=await vgMenu(x,y,[['open','Open'],['refresh','↻ Refresh from model…'],['dup','⧉ Duplicate'],'-',['move','\uD83D\uDCC1 Move to folder…'],['rename','✎ Rename…'],'-',['del','✕ Delete view',1]]);
+ if(a==='open'){curView=id;sel=null;renderAll();setTimeout(fit,40)}if(a==='refresh')refreshViewDialog(id);if(a==='dup')dupView(id);if(a==='move')vgMoveDialog([id]);
+ if(a==='rename'){const n=prompt('Rename view',L(v.name));if(n!=null&&n.trim()){snap();v.name=Object.assign({},v.name,{en:n.trim()});commit()}}
+ if(a==='del'){if(WS.views.length<2)return toast('Keep at least one view');if(!confirm('Delete this view? (model elements are kept)'))return;snap();WS.views=WS.views.filter(z=>z.id!==id);fixView();commit()}}
+async function folderMenu(gid,x,y){const a=await vgMenu(x,y,[['newView','＋ New view here'],['sub','\uD83D\uDCC1＋ New sub-folder…'],['rename','✎ Rename…'],['refresh','↻ Refresh all views in folder'],['move','Move folder to…'],'-',['del','✕ Delete folder…',1]]);
+ if(a==='newView')vgNewView(gid);if(a==='sub')vgNew(gid);if(a==='rename')vgRename(gid);if(a==='refresh')refreshFolder(gid);if(a==='del')vgDelete(gid);
+ if(a==='move'){const d=vgDesc(gid);openModal('Move folder',`<label class="f"><span>Parent folder</span><select id="vgSel">${vgFolderOptions(getVG(gid).parentId)}</select></label>`,`<button type="button" class="btn" id="mOk">Cancel</button><button type="button" class="btn pr" id="vgMoveOk">Move</button>`,true);[...$('#vgSel').options].forEach(op=>{if(op.value&&d.has(op.value))op.disabled=true});$('#vgMoveOk').onclick=()=>{const pid=$('#vgSel').value||null;closeModal();vgMoveGroup(gid,pid)}}}
+function vgNewView(gid){snap();const v={id:nextId('VW',WS.views),name:{en:'New view '+(WS.views.length+1)},description:{en:''},viewType:'free',scopeElementId:null,environmentId:null,plateauId:null,nodes:[],edges:[],notes:[],canvas:{zoom:1,panX:0,panY:0,grid:20,snap:true},groupId:gid||null};WS.views.push(v);const g=getVG(gid);if(g)g.collapsed=false;curView=v.id;sel=null;commit()}
+/* ---------- events ---------- */
+(function(){const V=$('#views');
+ V.addEventListener('click',e=>{const t=e.target;
+  const tw=t.closest('[data-vgt]');if(tw){const g=getVG(tw.dataset.vgt);if(g){g.collapsed=!g.collapsed;save();renderViews()}return}
+  const ga=t.closest('[data-vga]');if(ga){const gid=ga.closest('[data-vg]').dataset.vg,k=ga.dataset.vga;if(k==='newView')return vgNewView(gid);if(k==='sub')return vgNew(gid);if(k==='menu'){const r=ga.getBoundingClientRect();return folderMenu(gid,r.left,r.bottom+2)}}
+  const va=t.closest('[data-vact]');if(va){const id=va.closest('[data-view]').dataset.view,k=va.dataset.vact;if(k==='refresh')return refreshViewDialog(id);if(k==='dup')return dupView(id);if(k==='menu'){const r=va.getBoundingClientRect();return viewMenu(id,r.left,r.bottom+2)}}
+  const gr=t.closest('[data-vg]');if(gr){const g=getVG(gr.dataset.vg);if(g){g.collapsed=!g.collapsed;save();renderViews()}return}
+  const it=t.closest('[data-view]');if(it&&it.dataset.view===EXPID)return openExplorer(EXF.focus);if(it&&it.dataset.view!==curView){curView=it.dataset.view;sel=null;renderAll();setTimeout(fit,0)}},true);
+ V.addEventListener('dblclick',e=>{const gr=e.target.closest('.vgrp .vnm');if(gr){e.stopPropagation();vgRename(gr.closest('[data-vg]').dataset.vg)}});
+ V.addEventListener('contextmenu',e=>{const it=e.target.closest('[data-view]'),gr=e.target.closest('[data-vg]');if(it&&it.dataset.view!==EXPID){e.preventDefault();viewMenu(it.dataset.view,e.clientX,e.clientY)}else if(gr){e.preventDefault();folderMenu(gr.dataset.vg,e.clientX,e.clientY)}});
+ const clr=()=>$$('#views .vdrop,#views .vdb').forEach(x=>x.classList.remove('vdrop','vdb'));
+ V.addEventListener('dragstart',e=>{const it=e.target.closest('[data-view]'),gr=e.target.closest('[data-vg]');if(it&&it.dataset.view!==EXPID)vgDrag={k:'view',id:it.dataset.view};else if(gr)vgDrag={k:'grp',id:gr.dataset.vg};else return;e.dataTransfer.effectAllowed='move';e.dataTransfer.setData('text/plain','vg:'+vgDrag.id);e.stopPropagation()},true);
+ V.addEventListener('dragend',()=>{vgDrag=null;clr()});
+ V.addEventListener('dragover',e=>{if(!vgDrag)return;const gr=e.target.closest('[data-vg]'),it=e.target.closest('[data-view]'),rt=e.target.closest('[data-vroot]');if(!gr&&!rt&&!(it&&vgDrag.k==='view'&&it.dataset.view!==EXPID))return;e.preventDefault();clr();(gr||rt)?((gr||rt).classList.add('vdrop')):it.classList.add('vdb')});
+ V.addEventListener('drop',e=>{if(!vgDrag)return;e.preventDefault();const d=vgDrag;vgDrag=null;clr();const gr=e.target.closest('[data-vg]'),it=e.target.closest('[data-view]'),rt=e.target.closest('[data-vroot]');
+  if(d.k==='view'){if(gr)return vgMoveView(d.id,gr.dataset.vg);if(rt)return vgMoveView(d.id,null);if(it&&it.dataset.view!==EXPID&&it.dataset.view!==d.id){const tv=WS.views.find(x=>x.id===it.dataset.view);return vgMoveView(d.id,tv?vgOf(tv):null,it.dataset.view)}}
+  if(d.k==='grp'){if(gr)return vgMoveGroup(d.id,gr.dataset.vg);if(rt)return vgMoveGroup(d.id,null)}});
+ const h3=$('#addView');if(h3)h3.insertAdjacentHTML('beforebegin','<button type="button" id="addVG" title="New folder for views">\uD83D\uDCC1＋</button> ');$('#addVG').addEventListener('click',()=>vgNew(null));
+ window.addEventListener('keydown',e=>{if($('#modal').classList.contains('on')||/INPUT|TEXTAREA|SELECT/.test(document.activeElement.tagName))return;if((e.ctrlKey||e.metaKey)&&e.shiftKey&&e.key.toLowerCase()==='d'){const v=view();if(v&&v.id!==EXPID){e.preventDefault();dupView(v.id)}}},true)})();
+
+/* ===================================================================
+   Append model (v2.9.5): merge another workspace JSON into the open
+   one. Matching objects are reused, clashing IDs are renumbered and
+   every reference in the appended content is rewritten to match.
+   =================================================================== */
+const MG_COLS=[['model','zones','Zones'],['model','environments','Environments'],['model','stakeholders','Stakeholders'],['model','dataObjects','Data objects'],['model','elements','Elements'],['model','relationships','Relationships'],['model','deployments','Deployments'],
+ ['governance','decisions','Decisions (ADR)'],['governance','requirements','Requirements'],['governance','risks','Risks'],['governance','plateaus','Plateaus'],['governance','comments','Comments'],['governance','standards','Standards'],['governance','controls','Controls'],['governance','patterns','Patterns'],['governance','documents','Documents'],
+ [null,'viewGroups','View folders'],[null,'views','Views']];
+const MG_GOV=new Set(['decisions','requirements','risks','plateaus','comments','standards','controls','patterns','documents']);
+const mgArr=(ws,sec,k)=>{const o=sec?ws[sec]:ws;if(!o)return[];if(!Array.isArray(o[k]))o[k]=[];return o[k]};
+const mgName=x=>String(L(x&&x.name)||(x&&x.title)||'').trim().toLowerCase();
+const mgStrip=x=>JSON.stringify(x,(k,v)=>/^(createdAt|updatedAt|createdBy|updatedBy|_.*)$/.test(k)?undefined:v);
+const mgEmpty=v=>v==null||v===''||(Array.isArray(v)&&!v.length)||(typeof v==='object'&&!Array.isArray(v)&&(Object.keys(v).length===0||(Object.keys(v).length===1&&'en'in v&&!v.en)));
+function mgPrefix(id){const m=/^([A-Za-z]+)-(\d+)$/.exec(String(id||''));return m?m[1]:null}
+function mgAlloc(){const used=new Set(),max={};const see=id=>{if(id==null)return;id=String(id);used.add(id);const m=/^([A-Za-z]+)-(\d+)$/.exec(id);if(m)max[m[1]]=Math.max(max[m[1]]||0,+m[2])};
+ return{see,take(prefix,width){let n=(max[prefix]||0)+1,id;do{id=prefix+'-'+String(n++).padStart(width||4,'0')}while(used.has(id));see(id);return id},has:id=>used.has(String(id))}}
+/* rewrite every string that is exactly a mapped ID, and ⟦ID⟧ markers inside text */
+function mgRewrite(o,map){if(!map.size)return o;const rx=/⟦([^⟧]+)⟧/g;const fix=s=>{if(map.has(s))return map.get(s);return s.indexOf('⟦')>=0?s.replace(rx,(a,id)=>map.has(id)?'⟦'+map.get(id)+'⟧':a):s};
+ const walk=x=>{if(typeof x==='string')return fix(x);if(Array.isArray(x))return x.map(walk);if(x&&typeof x==='object'){const r={};Object.keys(x).forEach(k=>r[k]=walk(x[k]));return r}return x};return walk(o)}
+function mgFill(dst,src){let n=0;const go=(d,s)=>{Object.keys(s).forEach(k=>{if(/^(id|createdAt|updatedAt|createdBy)$/.test(k))return;const sv=s[k],dv=d[k];
+  if(mgEmpty(sv))return;if(mgEmpty(dv)){d[k]=JSON.parse(JSON.stringify(sv));n++;return}
+  if((k==='tags'||k==='technology')&&Array.isArray(dv)&&Array.isArray(sv)){const add=sv.filter(x=>!dv.includes(x));if(add.length){d[k]=dv.concat(add);n++}return}
+  if(dv&&sv&&typeof dv==='object'&&typeof sv==='object'&&!Array.isArray(dv)&&!Array.isArray(sv)&&!('en'in sv))go(dv,sv)})};go(dst,src);return n}
+function mgPlan(incRaw,o){const inc=normalize(JSON.parse(JSON.stringify(incRaw)));if(!Array.isArray(inc.viewGroups))inc.viewGroups=[];
+ const A=mgAlloc();MG_COLS.forEach(([s,k])=>mgArr(WS,s,k).forEach(x=>A.see(x.id)));MG_COLS.forEach(([s,k])=>mgArr(inc,s,k).forEach(x=>A.see(x.id)));
+ const map=new Map(),stats={},actions=[],renum=[];
+ MG_COLS.forEach(([sec,k,label])=>{const st=stats[k]={label,incoming:0,added:0,same:0,matched:0,conflict:0,overwritten:0,skipped:0};
+  if((MG_GOV.has(k)&&!o.gov)||((k==='views'||k==='viewGroups')&&!o.views)){st.incoming=mgArr(inc,sec,k).length;st.skipped=st.incoming;return}
+  const ex=mgArr(WS,sec,k),byId=new Map(ex.map(x=>[String(x.id),x]));
+  const nat=x=>{const r=mgRewrite(x,map);if(k==='elements')return mgName(r)&&('el|'+r.typeId+'|'+mgName(r));if(k==='relationships')return'rl|'+r.sourceId+'|'+r.targetId+'|'+r.typeId;if(k==='deployments')return'dp|'+r.elementId+'|'+r.environmentId+'|'+(r.nodeId||'');if(k==='views'||k==='viewGroups')return null;return mgName(r)&&(k+'|'+mgName(r))};
+  const natEx=new Map();if(o.match)ex.forEach(x=>{const n=nat(x);if(n&&!natEx.has(n))natEx.set(n,x)});
+  mgArr(inc,sec,k).forEach(x=>{st.incoming++;const id=String(x.id);const same=byId.get(id);
+   if(same&&mgStrip(same)===mgStrip(mgRewrite(x,map))){st.same++;actions.push({k,sec,kind:'same',dst:same,src:x});return}
+   const nk=o.match?nat(x):null,hit=nk&&natEx.get(nk);
+   if(hit&&(!same||same===hit)){if(String(hit.id)!==id)map.set(id,String(hit.id));st.matched++;actions.push({k,sec,kind:'match',dst:hit,src:x});return}
+   if(same){st.conflict++;const pol=(k==='views'||k==='viewGroups')?'renumber':o.conflict;if(pol==='keep'){st.skipped++;actions.push({k,sec,kind:'keep',dst:same,src:x});return}if(pol==='overwrite'){st.overwritten++;actions.push({k,sec,kind:'overwrite',dst:same,src:x});return}
+    const nid=A.take(mgPrefix(id)||'X',(/-(\d+)$/.exec(id)||[0,'0000'])[1].length);map.set(id,nid);renum.push([label,id,nid,mgName(x)]);st.added++;actions.push({k,sec,kind:'add',src:x});return}
+   st.added++;actions.push({k,sec,kind:'add',src:x})})});
+ const cat={types:0,relTypes:0,lookups:0,rules:0};
+ if(o.catalog){const ic=inc.catalog||{},wc=WS.catalog;['elementTypes','relationshipTypes','customRules'].forEach(k=>(ic[k]||[]).forEach(t=>{if(!(wc[k]||[]).some(x=>x.id===t.id))cat[k==='elementTypes'?'types':k==='relationshipTypes'?'relTypes':'rules']++}));
+  Object.keys(ic.lookups||{}).forEach(k=>(ic.lookups[k]||[]).forEach(v=>{if(!((wc.lookups||{})[k]||[]).some(x=>(x.key||x)===(v.key||v)))cat.lookups++}));
+  ((inc.registry||{}).customTypes||[]).forEach(t=>{if(!customTypes().some(x=>x.id===t.id))cat.types++})}
+ const folderId=A.take('VG',4);
+ return{inc,map,stats,actions,renum,cat,o,folderId}}
+function mgApply(P){const o=P.o,map=P.map,R=x=>mgRewrite(x,map);let filled=0;const now_=now();
+ let folder=null;if(o.views&&o.folder&&P.actions.some(a=>a.k==='views'&&a.kind==='add')){folder={id:P.folderId,name:{en:(o.folderName||'Appended').trim()||'Appended'},parentId:null,collapsed:false}}
+ const appendedGroups=new Set(P.actions.filter(a=>a.k==='viewGroups'&&a.kind==='add').map(a=>String(map.get(String(a.src.id))||a.src.id)));
+ P.actions.forEach(a=>{const arr=mgArr(WS,a.sec,a.k);
+  if(a.kind==='add'){const x=R(a.src);if(a.k==='views'){const own=x.groupId&&appendedGroups.has(x.groupId);if(!own)x.groupId=folder?folder.id:(x.groupId&&mgArr(WS,null,'viewGroups').some(g=>g.id===x.groupId)?x.groupId:null)}
+   if(a.k==='viewGroups'){if(x.parentId===x.id||(x.parentId&&!appendedGroups.has(x.parentId)&&!mgArr(WS,null,'viewGroups').some(g=>g.id===x.parentId)))x.parentId=null;if(folder&&!x.parentId)x.parentId=folder.id}
+   if(a.k==='decisions'&&typeof x.number==='number'&&arr.some(d=>d.number===x.number))x.number=Math.max(0,...arr.map(d=>+d.number||0))+1;
+   x.updatedAt=x.updatedAt||now_;arr.push(x)}
+  else if(a.kind==='overwrite'){const i=arr.indexOf(a.dst);if(i>=0)arr[i]=R(a.src)}
+  else if(a.kind==='match'&&o.fill)filled+=mgFill(a.dst,R(a.src))});
+ if(folder)vg().push(folder);
+ if(o.catalog){const ic=P.inc.catalog||{},wc=WS.catalog;['elementTypes','relationshipTypes','customRules'].forEach(k=>{wc[k]=wc[k]||[];(ic[k]||[]).forEach(t=>{if(!wc[k].some(x=>x.id===t.id))wc[k].push(t)})});
+  wc.lookups=wc.lookups||{};Object.keys(ic.lookups||{}).forEach(k=>{wc.lookups[k]=wc.lookups[k]||[];(ic.lookups[k]||[]).forEach(v=>{if(!wc.lookups[k].some(x=>(x.key||x)===(v.key||v)))wc.lookups[k].push(v)})});
+  const ir=P.inc.registry||{};WS.registry=WS.registry||{};WS.registry.customTypes=WS.registry.customTypes||[];(ir.customTypes||[]).forEach(t=>{if(!WS.registry.customTypes.some(x=>x.id===t.id))WS.registry.customTypes.push(t)});
+  ['customSchemas','overrides','customIcons'].forEach(k=>{if(ir[k]&&typeof ir[k]==='object'){WS.registry[k]=WS.registry[k]||{};Object.keys(ir[k]).forEach(id=>{if(!(id in WS.registry[k]))WS.registry[k][id]=ir[k][id]})}})}
+ return{filled,folder}}
+function mgSummary(P){const s=P.stats,t=k=>s[k]||{};const parts=[];
+ const tot=Object.values(s).reduce((a,x)=>(a.add+=x.added,a.match+=x.matched+x.same,a.conf+=x.conflict,a),{add:0,match:0,conf:0});
+ parts.push(`<b>${tot.add}</b> object(s) added`,`<b>${tot.match}</b> matched to existing`);if(tot.conf)parts.push(`<b>${tot.conf}</b> ID conflict(s) — ${P.o.conflict==='renumber'?'renumbered':P.o.conflict==='overwrite'?'existing replaced':'existing kept'}`);
+ if(P.map.size)parts.push(`<b>${P.map.size}</b> reference(s) rewritten`);return parts.join(' · ')}
+function appendModelDialog(raw,fname){let inc;try{if(!raw||!raw.model||!Array.isArray(raw.model.elements))throw new Error('Not an Architecture Studio workspace (no model.elements)');inc=raw}catch(e){return alert('Cannot append: '+e.message)}
+ const iname=L(raw.workspace&&raw.workspace.name)||fname.replace(/\.json$/i,'');
+ const o={match:true,fill:true,conflict:'renumber',views:true,gov:true,catalog:true,folder:true,folderName:'Appended – '+iname};
+ openModal('Append model · '+fname,`<div class="muted sm" style="margin-bottom:8px">Merges <b>${esc(iname)}</b> into the open workspace <b>${esc(L(WS.workspace.name))}</b>. The result is one model containing both. Nothing changes until you click Append; undo with Ctrl+Z.</div>
+  <div class="mgopts"><label class="f fb"><input type="checkbox" data-mg="match"${o.match?' checked':''}><span>Reuse existing objects with the same name and type <span class="muted sm">(elements: name + type; relationships: same ends + type; zones, stakeholders… : same name)</span></span></label>
+  <label class="f fb"><input type="checkbox" data-mg="fill"${o.fill?' checked':''}><span>Fill empty fields of reused objects from the appended model <span class="muted sm">(never overwrites existing values; adds missing tags / technologies)</span></span></label>
+  <label class="f"><span>When the same ID is used for a different object</span><select data-mg="conflict"><option value="renumber">Keep both — give the appended object a new ID (recommended)</option><option value="overwrite">Replace the existing object with the appended one</option><option value="keep">Keep the existing object, ignore the appended one</option></select></label>
+  <div class="row2"><label class="f fb"><input type="checkbox" data-mg="views"${o.views?' checked':''}><span>Append views and view folders</span></label><label class="f fb"><input type="checkbox" data-mg="gov"${o.gov?' checked':''}><span>Append governance (ADRs, requirements, risks, plateaus…)</span></label></div>
+  <div class="row2"><label class="f fb"><input type="checkbox" data-mg="catalog"${o.catalog?' checked':''}><span>Add missing custom types, relationship types and lookups</span></label><label class="f fb"><input type="checkbox" data-mg="folder"${o.folder?' checked':''}><span>Put appended views in a folder</span></label></div>
+  <label class="f"><span>Folder name</span><input data-mg="folderName" value="${esc(o.folderName)}"></label></div>
+  <div class="sh">Preview</div><div id="mgSum" class="rfprev"></div><div id="mgTbl"></div>`,
+  `<button type="button" class="btn" id="mOk">Cancel</button><button type="button" class="btn pr" id="mgGo">Append</button>`);
+ $('#mbox').classList.add('wide');let P=null;
+ const read=()=>{$$('[data-mg]').forEach(c=>{const k=c.dataset.mg;o[k]=c.type==='checkbox'?c.checked:c.value});$('[data-mg=folderName]').disabled=!o.folder||!o.views;$('[data-mg=fill]').disabled=!o.match};
+ const draw=()=>{read();try{P=mgPlan(inc,o)}catch(e){$('#mgSum').textContent='Cannot analyse: '+e.message;P=null;return}
+  $('#mgSum').innerHTML=mgSummary(P);
+  const rows=Object.values(P.stats).filter(s=>s.incoming);const c=P.cat;
+  $('#mgTbl').innerHTML=`<table class="g mgt"><tr><th>Collection</th><th>In appended model</th><th>Added</th><th>Matched (same / by name)</th><th>ID conflicts</th><th>Not appended</th></tr>${rows.map(s=>`<tr><td>${esc(s.label)}</td><td>${s.incoming}</td><td>${s.added}</td><td>${s.same} / ${s.matched}</td><td>${s.conflict?`<b style="color:#b45309">${s.conflict}</b>`:'0'}</td><td>${s.skipped}</td></tr>`).join('')}</table>`+
+   (o.catalog&&(c.types+c.relTypes+c.lookups+c.rules)?`<div class="muted sm" style="margin-top:4px">Catalog: ${c.types} type(s), ${c.relTypes} relationship type(s), ${c.lookups} lookup value(s), ${c.rules} rule(s) added.</div>`:'')+
+   (P.renum.length?`<details class="mgren"><summary>${P.renum.length} renumbered ID(s)</summary><table class="g"><tr><th>Collection</th><th>Appended ID</th><th>New ID</th><th>Name</th></tr>${P.renum.slice(0,300).map(r=>`<tr><td>${esc(r[0])}</td><td class="mono">${esc(r[1])}</td><td class="mono">${esc(r[2])}</td><td>${esc(r[3])}</td></tr>`).join('')}</table></details>`:'')};
+ draw();$('#mbd').onchange=draw;$('#mbd').oninput=e=>{if(e.target.dataset.mg==='folderName')read()};
+ $('#mgGo').onclick=()=>{if(!P)return;read();P=mgPlan(inc,o);snap();const r=mgApply(P);WS.workspace.updatedAt=now();
+  const mapRows=P.renum.slice();closeModal();sel=null;fixView();if(r.folder){curView=(WS.views.find(v=>v.groupId===r.folder.id)||view()||{}).id||curView}commit();setTimeout(fit,40);
+  const added=Object.values(P.stats).reduce((a,s)=>a+s.added,0),matched=Object.values(P.stats).reduce((a,s)=>a+s.matched+s.same,0);
+  openModal('Model appended',`<div>${mgSummary(P)}${r.filled?' · <b>'+r.filled+'</b> empty field(s) filled':''}.</div><div class="muted sm" style="margin-top:6px">The workspace now has ${M().elements.length} elements, ${M().relationships.length} relationships and ${WS.views.length} views. Validation has been re-run — check the Validation tab. Undo with Ctrl+Z.</div>${mapRows.length?`<div class="btns"><button type="button" class="btn" id="mgCsv">⇩ Download ID mapping (CSV)</button></div>`:''}`,null,true);
+  const cb=$('#mgCsv');if(cb)cb.onclick=()=>{const q=s=>'"'+String(s).replace(/"/g,'""')+'"';download(new Blob(['\ufeffCollection,Appended ID,New ID,Name\n'+mapRows.map(r=>r.map(q).join(',')).join('\n')],{type:'text/csv;charset=utf-8'}),fname.replace(/\.json$/i,'')+'-id-mapping.csv')};
+  toast(added+' added · '+matched+' matched — model appended')}}
+(function(){const inp=document.createElement('input');inp.type='file';inp.accept='.json,application/json';inp.hidden=true;inp.id='mgIn';document.body.appendChild(inp);
+ inp.addEventListener('change',()=>{const f=inp.files[0];inp.value='';if(!f)return;const rd=new FileReader();rd.onload=()=>{let j;try{j=JSON.parse(rd.result)}catch(e){return alert('Not valid JSON: '+e.message)}appendModelDialog(j,f.name)};rd.readAsText(f)});
+ const _ea=eaMenu;eaMenu=function(a){if(a==='appendModel'){$('#mgIn').click();return true}return _ea(a)};
+ window.addEventListener('keydown',e=>{if((e.ctrlKey||e.metaKey)&&e.shiftKey&&e.key.toLowerCase()==='o'&&!$('#modal').classList.contains('on')){e.preventDefault();e.stopPropagation();$('#mgIn').click()}},true)})();
 
 /* ---------- init ---------- */
 renderDefs();
