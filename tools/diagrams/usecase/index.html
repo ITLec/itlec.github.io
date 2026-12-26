@@ -1,0 +1,854 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Use Case Designer</title>
+<style>
+:root{--bg:#f1f5f9;--pn:#ffffff;--ln:#e2e8f0;--tx:#0f172a;--mu:#64748b;--ac:#2563eb;--acs:#dbeafe;--dg:#dc2626;--wn:#d97706;--lw:250px;--rw:310px}
+[hidden]{display:none!important}
+*{box-sizing:border-box}html,body{margin:0;height:100%;font:13px/1.4 "Segoe UI",system-ui,-apple-system,Roboto,Arial,sans-serif;color:var(--tx);background:var(--bg);overflow:hidden}
+button,input,select,textarea{font:inherit;color:inherit}
+#app{display:grid;grid-template-rows:auto minmax(0,1fr);height:100vh}
+#top{display:flex;align-items:center;gap:8px;padding:4px 8px;background:#0f172a;color:#e2e8f0;flex-wrap:wrap;min-height:40px}
+#top .brand{font-weight:700;letter-spacing:.2px;white-space:nowrap;margin-inline-end:4px}
+#top .brand b{color:#93c5fd}
+.menus{display:flex;gap:2px}
+.menu{position:relative}
+.menu>button{background:none;border:0;color:#e2e8f0;padding:5px 9px;border-radius:5px;cursor:pointer}
+.menu>button:hover,.menu.open>button{background:#1e293b}
+.dd{display:none;position:absolute;top:100%;left:0;z-index:50;min-width:270px;background:#fff;color:var(--tx);border:1px solid var(--ln);border-radius:8px;box-shadow:0 10px 30px rgba(15,23,42,.18);padding:4px}
+.menu.open .dd{display:block}
+.dd button{display:flex;justify-content:space-between;gap:16px;width:100%;text-align:left;background:none;border:0;padding:6px 10px;border-radius:5px;cursor:pointer}
+.dd button:hover{background:var(--acs)}.dd button[disabled]{opacity:.4;cursor:default;background:none}
+.dd kbd{color:var(--mu);font:11px Consolas,monospace}.dd hr{border:0;border-top:1px solid var(--ln);margin:4px 2px}
+.dd .hd{font-size:11px;color:var(--mu);padding:4px 10px 2px;text-transform:uppercase;letter-spacing:.4px}
+.dd [data-only=host],.dd [data-only=solo]{}
+body.host [data-only=solo],body:not(.host) [data-only=host]{display:none!important}
+.tb{display:flex;align-items:center;gap:3px;margin-inline-start:auto;flex-wrap:wrap}
+.tb button{background:#1e293b;border:1px solid #334155;color:#e2e8f0;border-radius:5px;padding:3px 8px;cursor:pointer;min-width:28px}
+.tb button:hover{background:#334155}.tb .sep{width:1px;height:20px;background:#334155;margin:0 3px}
+.tb #zoomTxt{min-width:48px;text-align:center;font-variant-numeric:tabular-nums;color:#cbd5e1}
+#conn{font-size:11px;padding:2px 8px;border-radius:10px;background:#334155;color:#e2e8f0;white-space:nowrap}
+#conn.on{background:#166534;color:#dcfce7}
+#main{display:grid;grid-template-columns:var(--lw) 5px minmax(0,1fr) 5px var(--rw);min-height:0}
+#app.noleft #main{grid-template-columns:minmax(0,1fr) 5px var(--rw)}
+#app.noright #main{grid-template-columns:var(--lw) 5px minmax(0,1fr)}
+#app.noleft.noright #main{grid-template-columns:minmax(0,1fr)}
+#app.noleft #left,#app.noleft .split[data-s=left],#app.noright #right,#app.noright .split[data-s=right]{display:none}
+aside{background:var(--pn);overflow:auto;min-width:0}
+#left{border-inline-end:1px solid var(--ln)}#right{border-inline-start:1px solid var(--ln)}
+.split{cursor:col-resize;background:var(--bg)}.split:hover,.split.on{background:var(--acs)}
+.sec{border-bottom:1px solid var(--ln);padding:8px 10px}
+.sec h3{margin:0 0 6px;font-size:11px;text-transform:uppercase;letter-spacing:.5px;color:var(--mu);display:flex;justify-content:space-between;align-items:center}
+.sec h3 button{background:none;border:1px solid var(--ln);border-radius:4px;cursor:pointer;padding:0 6px;color:var(--tx)}
+.pal{display:grid;grid-template-columns:1fr 1fr;gap:6px}
+.pal button{display:flex;flex-direction:column;align-items:center;gap:2px;padding:6px 4px;border:1px solid var(--ln);border-radius:7px;background:#f8fafc;cursor:grab;font-size:12px}
+.pal button:hover{border-color:var(--ac);background:var(--acs)}
+.pal svg{width:44px;height:30px}
+.btn{border:1px solid #cbd5e1;background:#fff;border-radius:6px;padding:4px 10px;cursor:pointer}
+.btn:hover{border-color:var(--ac)}.btn.pr{background:var(--ac);border-color:var(--ac);color:#fff}.btn.dg{color:var(--dg);border-color:#fecaca}.btn.sm{padding:2px 7px;font-size:12px}
+.btn[disabled]{opacity:.5;cursor:default}
+.btns{display:flex;flex-wrap:wrap;gap:5px;margin:6px 0}
+.wide{width:100%}
+.dl{list-style:none;margin:0;padding:0}
+.dl li{display:flex;align-items:center;gap:6px;padding:4px 6px;border-radius:5px;cursor:pointer}
+.dl li:hover{background:#f1f5f9}.dl li.cur{background:var(--acs);font-weight:600}
+.dl li .nm{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.dl li .n{color:var(--mu);font-size:11px}
+.dl li .x{visibility:hidden;border:0;background:none;cursor:pointer;color:var(--mu);padding:0 3px}.dl li:hover .x{visibility:visible}
+.ol .grp{font-size:11px;color:var(--mu);margin:6px 0 2px;font-weight:600}
+.ol .it{display:flex;gap:6px;align-items:center;padding:2px 6px;border-radius:4px;cursor:pointer;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ol .it:hover{background:#f1f5f9}.ol .it.on{background:var(--acs)}
+.ol .it .rf{font-size:10px;color:var(--mu)}
+.srch{width:100%;padding:4px 7px;border:1px solid var(--ln);border-radius:5px;margin-bottom:4px}
+#center{position:relative;overflow:hidden;background:#fff;min-width:0}
+#cv{position:absolute;inset:0;width:100%;height:100%;display:block;touch-action:none;user-select:none;-webkit-user-select:none;cursor:default}
+#cv.pan{cursor:grab}#cv.panning{cursor:grabbing}
+#cv text{font-family:"Segoe UI",system-ui,Arial,sans-serif}
+.empty{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;pointer-events:none;color:var(--mu);text-align:center;padding:30px}
+.empty div{max-width:420px;background:rgba(255,255,255,.92);border:1px dashed #cbd5e1;border-radius:10px;padding:16px 18px}
+#inl{position:absolute;z-index:20;border:2px solid var(--ac);border-radius:6px;padding:4px 6px;resize:none;text-align:center;background:#fff;font-size:13px;box-shadow:0 4px 18px rgba(37,99,235,.25)}
+.tabs{display:flex;border-bottom:1px solid var(--ln);position:sticky;top:0;background:var(--pn);z-index:2}
+.tabs button{flex:1;border:0;background:none;padding:8px;cursor:pointer;border-bottom:2px solid transparent;color:var(--mu);font-weight:600}
+.tabs button.on{color:var(--ac);border-bottom-color:var(--ac)}
+.badge{display:inline-block;min-width:18px;padding:0 5px;border-radius:9px;background:#e2e8f0;color:var(--tx);font-size:11px;text-align:center;margin-inline-start:4px}
+.badge.w{background:#fef3c7;color:#92400e}.badge.e{background:#fee2e2;color:#991b1b}
+.pane{padding:8px 10px}
+.f{display:block;margin:6px 0}.f>span{display:block;font-size:11px;color:var(--mu);margin-bottom:2px;font-weight:600}
+.f input:not([type=checkbox]):not([type=radio]):not([type=color]),.f select,.f textarea{width:100%;border:1px solid #cbd5e1;border-radius:5px;padding:4px 6px;background:#fff}
+.f textarea{min-height:54px;resize:vertical}
+.f input[readonly]{background:#f8fafc;color:var(--mu)}
+.fc{display:flex;gap:6px;align-items:center;margin:6px 0;cursor:pointer}
+.row2{display:grid;grid-template-columns:1fr 1fr;gap:6px}
+.sh{font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.4px;color:var(--mu);margin:12px 0 4px;border-top:1px solid var(--ln);padding-top:8px}
+.muted{color:var(--mu)}.sm{font-size:11.5px}.mono{font-family:Consolas,monospace}
+.ref{display:flex;align-items:center;gap:6px;flex-wrap:wrap;background:#f0fdf4;border:1px solid #bbf7d0;border-radius:6px;padding:5px 7px}
+.ref.bad{background:#fef2f2;border-color:#fecaca}.ref.loc{background:#fffbeb;border-color:#fde68a}
+.ref b{font-family:Consolas,monospace;font-size:12px}
+details.spec{border:1px solid var(--ln);border-radius:6px;padding:4px 8px;margin-top:8px}
+details.spec summary{cursor:pointer;font-weight:600;padding:3px 0}
+.lk{display:flex;gap:5px;align-items:center;padding:3px 5px;border-radius:4px;cursor:pointer;font-size:12px}
+.lk:hover{background:#f1f5f9}
+.iss{display:flex;gap:7px;padding:6px 7px;border-radius:6px;margin-bottom:5px;cursor:pointer;border:1px solid var(--ln);font-size:12px}
+.iss:hover{border-color:var(--ac)}
+.iss .ic{font-weight:700}.iss.Error .ic{color:var(--dg)}.iss.Warning .ic{color:var(--wn)}.iss.Info .ic{color:var(--ac)}
+.iss .cd{font-family:Consolas,monospace;color:var(--mu);font-size:11px}
+#modal{position:fixed;inset:0;background:rgba(15,23,42,.45);display:none;align-items:center;justify-content:center;z-index:100;padding:16px}
+#modal.on{display:flex}
+#mbox{background:#fff;border-radius:10px;width:min(640px,100%);max-height:calc(100vh - 32px);display:flex;flex-direction:column;box-shadow:0 20px 60px rgba(0,0,0,.3)}
+#mbox.wide{width:min(980px,100%)}
+#mhd{display:flex;justify-content:space-between;align-items:center;padding:10px 14px;border-bottom:1px solid var(--ln);font-weight:700}
+#mhd button{border:0;background:none;font-size:18px;cursor:pointer;color:var(--mu)}
+#mbd{padding:12px 14px;overflow:auto}
+#mft{padding:10px 14px;border-top:1px solid var(--ln);display:flex;justify-content:flex-end;gap:6px;flex-wrap:wrap}
+#mft:empty{display:none}
+#mbd pre,#mbd textarea.code{width:100%;min-height:300px;font:12px/1.45 Consolas,monospace;background:#0f172a;color:#e2e8f0;border-radius:6px;padding:10px;overflow:auto;white-space:pre;border:0}
+#mbd h4{margin:14px 0 4px}#mbd table{border-collapse:collapse;width:100%;font-size:12px}#mbd td,#mbd th{border:1px solid var(--ln);padding:4px 6px;text-align:left;vertical-align:top}
+#mbd kbd{font:11px Consolas,monospace;background:#f1f5f9;border:1px solid #cbd5e1;border-radius:3px;padding:0 4px}
+#toast{position:fixed;bottom:16px;left:50%;transform:translateX(-50%);background:#0f172a;color:#fff;padding:7px 14px;border-radius:7px;opacity:0;pointer-events:none;transition:opacity .2s;z-index:200;max-width:80vw}
+#toast.on{opacity:.95}
+@media (max-width:760px){:root{--lw:200px;--rw:240px}}
+</style>
+</head>
+<body>
+<div id="app">
+<header id="top">
+ <div class="brand">⬭ Use Case <b>Designer</b></div>
+ <div class="menus">
+  <div class="menu" data-m="file"><button type="button">File</button><div class="dd">
+   <button type="button" data-a="newDiagram" data-only="solo"><span>New diagram</span><kbd>Alt+N</kbd></button>
+   <button type="button" data-a="sample" data-only="solo"><span>New sample diagram</span></button>
+   <button type="button" data-a="openWs" data-only="solo"><span>Open workspace / diagram JSON…</span><kbd>Ctrl+O</kbd></button>
+   <button type="button" data-a="saveWs" data-only="solo"><span>Save workspace JSON</span><kbd>Ctrl+S</kbd></button>
+   <button type="button" data-a="saveDoc"><span>Export this diagram (JSON)</span></button>
+   <hr>
+   <button type="button" data-a="importPuml"><span>Import PlantUML into this diagram…</span></button>
+   <hr><div class="hd">Export</div>
+   <button type="button" data-a="svg"><span>SVG image</span></button>
+   <button type="button" data-a="png"><span>PNG image</span></button>
+   <button type="button" data-a="puml"><span>PlantUML</span></button>
+   <button type="button" data-a="mermaid"><span>Mermaid (flowchart)</span></button>
+   <button type="button" data-a="md"><span>Use case specification (Markdown)</span></button>
+  </div></div>
+  <div class="menu" data-m="edit"><button type="button">Edit</button><div class="dd">
+   <button type="button" data-a="undo"><span>Undo</span><kbd>Ctrl+Z</kbd></button>
+   <button type="button" data-a="redo"><span>Redo</span><kbd>Ctrl+Y</kbd></button>
+   <hr>
+   <button type="button" data-a="copy"><span>Copy</span><kbd>Ctrl+C</kbd></button>
+   <button type="button" data-a="paste"><span>Paste</span><kbd>Ctrl+V</kbd></button>
+   <button type="button" data-a="dup"><span>Duplicate</span><kbd>Ctrl+D</kbd></button>
+   <button type="button" data-a="del"><span>Delete</span><kbd>Del</kbd></button>
+   <button type="button" data-a="selAll"><span>Select all</span><kbd>Ctrl+A</kbd></button>
+   <hr>
+   <button type="button" data-a="rename"><span>Rename</span><kbd>F2</kbd></button>
+  </div></div>
+  <div class="menu" data-m="arrange"><button type="button">Arrange</button><div class="dd">
+   <button type="button" data-a="layout"><span>Auto layout</span><kbd>Ctrl+Shift+L</kbd></button>
+   <button type="button" data-a="fitSys"><span>Fit system boundaries to content</span></button>
+   <hr><div class="hd">Selection (2 or more)</div>
+   <button type="button" data-a="al:l"><span>Align left</span></button>
+   <button type="button" data-a="al:c"><span>Align centers (vertical axis)</span></button>
+   <button type="button" data-a="al:t"><span>Align top</span></button>
+   <button type="button" data-a="al:m"><span>Align middles (horizontal axis)</span></button>
+   <button type="button" data-a="dist:h"><span>Distribute horizontally</span></button>
+   <button type="button" data-a="dist:v"><span>Distribute vertically</span></button>
+   <button type="button" data-a="same"><span>Same size as first selected</span></button>
+   <hr>
+   <button type="button" data-a="snap"><span>Snap to grid</span><kbd id="snapK">on</kbd></button>
+   <button type="button" data-a="grid"><span>Show grid</span><kbd id="gridK">on</kbd></button>
+  </div></div>
+  <div class="menu" data-m="repo" data-only="host"><button type="button">Repository</button><div class="dd">
+   <button type="button" data-a="pick"><span>Add from repository…</span><kbd>Ctrl+Shift+A</kbd></button>
+   <button type="button" data-a="createAll"><span>Create local items in repository…</span></button>
+   <button type="button" data-a="relinkAll"><span>Link links to repository relationships…</span></button>
+   <hr>
+   <button type="button" data-a="refresh"><span>Refresh repository names</span></button>
+  </div></div>
+  <div class="menu" data-m="view"><button type="button">View</button><div class="dd">
+   <button type="button" data-a="zin"><span>Zoom in</span><kbd>Ctrl++</kbd></button>
+   <button type="button" data-a="zout"><span>Zoom out</span><kbd>Ctrl+-</kbd></button>
+   <button type="button" data-a="fit"><span>Fit to window</span><kbd>Shift+1</kbd></button>
+   <button type="button" data-a="z100"><span>Actual size (100%)</span><kbd>Ctrl+0</kbd></button>
+   <hr>
+   <button type="button" data-a="tLeft"><span>Show / hide left panel</span><kbd>Ctrl+[</kbd></button>
+   <button type="button" data-a="tRight"><span>Show / hide right panel</span><kbd>Ctrl+]</kbd></button>
+   <button type="button" data-a="full"><span>Full screen</span><kbd>F11 / Ctrl+Shift+F</kbd></button>
+   <hr>
+   <button type="button" data-a="ids"><span>Show repository IDs on shapes</span><kbd id="idsK">off</kbd></button>
+  </div></div>
+  <div class="menu" data-m="help"><button type="button">Help</button><div class="dd">
+   <button type="button" data-a="manual"><span>User manual</span><kbd>F1</kbd></button>
+   <button type="button" data-a="keys"><span>Keyboard shortcuts</span></button>
+   <hr>
+   <button type="button" data-a="about"><span>About</span></button>
+  </div></div>
+ </div>
+ <span id="conn">Standalone</span>
+ <div class="tb">
+  <button type="button" data-a="undo" title="Undo (Ctrl+Z)">↶</button><button type="button" data-a="redo" title="Redo (Ctrl+Y)">↷</button><span class="sep"></span>
+  <button type="button" data-a="zout" title="Zoom out">−</button><span id="zoomTxt">100%</span><button type="button" data-a="zin" title="Zoom in">＋</button><button type="button" data-a="fit" title="Fit (Shift+1)">⤢</button><span class="sep"></span>
+  <button type="button" data-a="layout" title="Auto layout (Ctrl+Shift+L)">⊞ Layout</button><span class="sep"></span>
+  <button type="button" data-a="tLeft" title="Show / hide left panel (Ctrl+[)">◧</button><button type="button" data-a="tRight" title="Show / hide right panel (Ctrl+])">◨</button><button type="button" data-a="full" title="Full screen (Ctrl+Shift+F)">⛶</button>
+ </div>
+</header>
+<div id="main">
+ <aside id="left">
+  <div class="sec" id="secDiag" data-only="solo"><h3><span>Diagrams</span><button type="button" data-a="newDiagram" title="New diagram">＋</button></h3><ul class="dl" id="diags"></ul></div>
+  <div class="sec" id="secHost" data-only="host"><h3><span>Architecture Studio</span></h3>
+   <div class="sm muted" id="hostInfo"></div>
+   <div class="btns"><button type="button" class="btn pr sm" data-a="pick">＋ Add from repository…</button><button type="button" class="btn sm" data-a="createAll">Create local items…</button><button type="button" class="btn sm" data-a="relinkAll">Link relationships…</button></div>
+  </div>
+  <div class="sec"><h3><span>Palette</span><span class="muted" style="text-transform:none;letter-spacing:0">click or drag</span></h3><div class="pal" id="pal"></div></div>
+  <div class="sec"><h3><span>Outline</span><span id="olCnt" class="muted"></span></h3><input class="srch" id="olQ" placeholder="Find in diagram…"><div class="ol" id="outline"></div></div>
+ </aside>
+ <div class="split" data-s="left" title="Drag to resize · double-click to hide"></div>
+ <section id="center">
+  <svg id="cv" xmlns="http://www.w3.org/2000/svg"></svg>
+  <div class="empty" id="empty" hidden><div><b>Empty diagram</b><br>Drag an <b>Actor</b>, <b>Use case</b> or <b>System boundary</b> from the palette<span data-only="host">, or use <b>＋ Add from repository</b></span>.<br><span class="sm">Double-click the canvas to add a use case · drag the blue ● handle of a shape to connect it.</span></div></div>
+  <textarea id="inl" hidden></textarea>
+ </section>
+ <div class="split" data-s="right" title="Drag to resize · double-click to hide"></div>
+ <aside id="right">
+  <div class="tabs"><button type="button" data-tab="ins" class="on">Inspector</button><button type="button" data-tab="iss">Issues<span class="badge" id="issN">0</span></button></div>
+  <div class="pane" id="ins"></div><div class="pane" id="iss" hidden></div>
+ </aside>
+</div>
+</div>
+<div id="modal"><div id="mbox"><div id="mhd"><span id="mTitle"></span><button type="button" id="mX" title="Close">×</button></div><div id="mbd"></div><div id="mft"></div></div></div>
+<div id="toast"></div>
+<input type="file" id="fileIn" accept=".json,application/json" hidden>
+<input type="file" id="pumlIn" accept=".puml,.plantuml,.txt,.wsd" hidden>
+<script>
+/* =====================================================================
+   Use Case Designer — standalone UML use case diagram tool.
+   Works on its own (workspace with many diagrams kept in this browser)
+   or inside Architecture Studio (__ucConnector · channel "as-uc").
+   Author: Rasheed Gomaa
+   ===================================================================== */
+'use strict';
+const VERSION='1.0.0',UC_PROTO=1,UC_CH='as-uc',__ucConnector=true;
+const LS_KEY='ucd.workspace.v1',LS_UI='ucd.ui.v1';
+const $=(s,r=document)=>r.querySelector(s),$$=(s,r=document)=>[...r.querySelectorAll(s)];
+const esc=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const clone=o=>JSON.parse(JSON.stringify(o));
+const nowIso=()=>new Date().toISOString();
+const KINDS={actor:{w:70,h:104,label:'Actor',pre:'A'},usecase:{w:170,h:76,label:'Use case',pre:'U'},system:{w:380,h:440,label:'System boundary',pre:'S'},note:{w:180,h:80,label:'Note',pre:'N'}};
+const LINKS={association:'Association',include:'Include «include»',extend:'Extend «extend»',generalization:'Generalization',dependency:'Dependency',anchor:'Note anchor'};
+const LEVELS=['','Summary','User goal','Subfunction'],PRIOS=['','Must','Should','Could','Won\'t'],STATUSES=['','Draft','In review','Approved','Implemented'];
+const GRID=10;
+/* ---------- state ---------- */
+let WSD=null;            // standalone workspace {format,diagrams[],current}
+let D=null;              // current diagram document
+const HOST={on:false,viewId:null,index:{els:{},rels:[]},src:null,origin:'*'};
+let sel=new Set(),selLink=null,clip=null;
+const HIST={};           // per diagram id: {u:[],r:[],last}
+const UI=Object.assign({lw:250,rw:310,noleft:false,noright:false,snap:true,grid:true,ids:false,vp:{}},(()=>{try{return JSON.parse(localStorage.getItem(LS_UI)||'{}')}catch(e){return{}}})());
+var VP={x:40,y:30,z:1};
+const saveUI=()=>{try{localStorage.setItem(LS_UI,JSON.stringify(UI))}catch(e){}};
+function toast(t,ms){const el=$('#toast');el.textContent=t;el.classList.add('on');clearTimeout(toast.t);toast.t=setTimeout(()=>el.classList.remove('on'),ms||2600)}
+/* ---------- documents ---------- */
+function emptyDoc(name){return{format:'usecase-designer',version:1,id:'D-'+Date.now().toString(36)+Math.random().toString(36).slice(2,5),name:name||'New use case diagram',description:'',items:[],links:[],opts:{}}}
+function normDoc(d){d=d&&typeof d==='object'?d:{};const o=emptyDoc(d.name);o.id=typeof d.id==='string'&&d.id?d.id:o.id;o.name=String(d.name||o.name);o.description=String(d.description||'');o.opts=d.opts&&typeof d.opts==='object'?d.opts:{};
+ const ids=new Set();
+ o.items=(Array.isArray(d.items)?d.items:[]).filter(x=>x&&typeof x.id==='string'&&KINDS[x.kind]&&!ids.has(x.id)&&ids.add(x.id)).map(x=>{const k=KINDS[x.kind],n=v=>Number.isFinite(+v)?+v:0;
+  const it=Object.assign({},x,{x:n(x.x),y:n(x.y),w:Math.max(30,n(x.w)||k.w),h:Math.max(24,n(x.h)||k.h),name:String(x.name==null?'':x.name),ref:typeof x.ref==='string'&&x.ref?x.ref:null,parent:typeof x.parent==='string'?x.parent:null});
+  if(it.kind==='usecase'&&(!it.spec||typeof it.spec!=='object'))it.spec={};if(!Array.isArray(it.ext))it.ext=it.ext?String(it.ext).split('\n').filter(Boolean):[];return it});
+ o.items.forEach(it=>{if(it.parent&&!o.items.some(p=>p.id===it.parent&&p.kind==='system'&&p!==it))it.parent=null});
+ const lids=new Set();
+ o.links=(Array.isArray(d.links)?d.links:[]).filter(l=>l&&typeof l.id==='string'&&LINKS[l.kind]&&ids.has(l.from)&&ids.has(l.to)&&l.from!==l.to&&!lids.has(l.id)&&lids.add(l.id)).map(l=>Object.assign({},l,{label:String(l.label||''),relationshipId:typeof l.relationshipId==='string'&&l.relationshipId?l.relationshipId:null,bend:l.bend&&Number.isFinite(+l.bend.x)&&Number.isFinite(+l.bend.y)?{x:+l.bend.x,y:+l.bend.y}:null}));
+ return o}
+const getIt=id=>D&&D.items.find(i=>i.id===id);
+const getLink=id=>D&&D.links.find(l=>l.id===id);
+function nextId(pre){let m=0;const rx=new RegExp('^'+pre+'(\\d+)$');(pre==='L'?D.links:D.items).forEach(x=>{const r=rx.exec(x.id);if(r)m=Math.max(m,+r[1])});return pre+(m+1)}
+function nextCode(){let m=0;D.items.forEach(i=>{const r=/^UC-(\d+)$/.exec((i.spec||{}).code||'');if(r)m=Math.max(m,+r[1])});return'UC-'+String(m+1).padStart(2,'0')}
+function repoInfo(it){return it&&it.ref&&HOST.on?HOST.index.els[it.ref]||null:null}
+function nameOf(it){if(!it)return'';const r=repoInfo(it);return r?r.name:it.name}
+function refState(it){if(!it||!it.ref)return'local';if(!HOST.on)return'ref';return HOST.index.els[it.ref]?'ok':'broken'}
+/* ---------- history ---------- */
+function hist(){const id=D.id;if(!HIST[id])HIST[id]={u:[],r:[],last:JSON.stringify(D)};return HIST[id]}
+function commit(quiet){const h=hist(),j=JSON.stringify(D);if(j===h.last){if(!quiet)renderAll();return false}h.u.push(h.last);if(h.u.length>120)h.u.shift();h.r=[];h.last=j;persist();if(!quiet)renderAll();return true}
+function replaceDoc(nd){if(HOST.on){D=nd}else{const i=WSD.diagrams.findIndex(x=>x.id===D.id);D=nd;if(i>=0)WSD.diagrams[i]=nd}}
+function undo(){const h=hist();if(!h.u.length)return toast('Nothing to undo');h.r.push(h.last);h.last=h.u.pop();replaceDoc(JSON.parse(h.last));pruneSel();persist();renderAll()}
+function redo(){const h=hist();if(!h.r.length)return toast('Nothing to redo');h.u.push(h.last);h.last=h.r.pop();replaceDoc(JSON.parse(h.last));pruneSel();persist();renderAll()}
+function pruneSel(){sel=new Set([...sel].filter(getIt));if(selLink&&!getLink(selLink))selLink=null}
+let postT=null;
+function persist(){if(HOST.on){clearTimeout(postT);postT=setTimeout(()=>hostPost({t:'docChanged',viewId:HOST.viewId,doc:exportDoc()}),120);return}
+ WSD.current=D.id;D.updatedAt=nowIso();try{localStorage.setItem(LS_KEY,JSON.stringify(WSD))}catch(e){toast('Browser storage is full — use File › Save workspace JSON')}}
+function exportDoc(){const d=clone(D);d.format='usecase-designer';d.version=1;d.items.forEach(i=>{if(i.ref&&HOST.on&&HOST.index.els[i.ref])i.name=HOST.index.els[i.ref].name});return d}
+/* ---------- geometry ---------- */
+const ctr=it=>({x:it.x+it.w/2,y:it.y+it.h/2});
+function figBox(it){return it.kind==='actor'&&it.actorStyle!=='box'?{x:it.x,y:it.y,w:it.w,h:Math.min(it.h,78)}:it}
+function clipPt(it,p){const b=figBox(it),c={x:b.x+b.w/2,y:b.y+b.h/2},dx=p.x-c.x,dy=p.y-c.y;if(!dx&&!dy)return c;
+ if(it.kind==='usecase'){const a=b.w/2,bb=b.h/2,t=1/Math.sqrt((dx*dx)/(a*a)+(dy*dy)/(bb*bb));return{x:c.x+dx*t,y:c.y+dy*t}}
+ const s=Math.min(dx?(b.w/2)/Math.abs(dx):1e9,dy?(b.h/2)/Math.abs(dy):1e9);return{x:c.x+dx*s,y:c.y+dy*s}}
+function inside(it,sys){const c=ctr(it);return sys!==it&&c.x>sys.x&&c.x<sys.x+sys.w&&c.y>sys.y&&c.y<sys.y+sys.h}
+function descendants(id){const out=new Set(),st=[id];while(st.length){const p=st.pop();D.items.forEach(i=>{if(i.parent===p&&!out.has(i.id)){out.add(i.id);st.push(i.id)}})}return out}
+function reparent(ids){const sys=D.items.filter(i=>i.kind==='system').sort((a,b)=>a.w*a.h-b.w*b.h);
+ ids.forEach(id=>{const it=getIt(id);if(!it)return;const desc=it.kind==='system'?descendants(it.id):new Set();const p=sys.find(s=>s!==it&&!desc.has(s.id)&&inside(it,s)&&(it.kind!=='system'||s.w*s.h>it.w*it.h));it.parent=p?p.id:null})}
+function bbox(items){items=items||D.items;if(!items.length)return{x:0,y:0,w:0,h:0};let x1=1e9,y1=1e9,x2=-1e9,y2=-1e9;items.forEach(i=>{x1=Math.min(x1,i.x);y1=Math.min(y1,i.y);x2=Math.max(x2,i.x+i.w);y2=Math.max(y2,i.y+i.h+(i.kind==='actor'&&i.actorStyle!=='box'?14:0))});
+ D.links.forEach(l=>{if(l.bend){x1=Math.min(x1,l.bend.x);y1=Math.min(y1,l.bend.y);x2=Math.max(x2,l.bend.x);y2=Math.max(y2,l.bend.y)}});return{x:x1,y:y1,w:x2-x1,h:y2-y1}}
+const snapv=v=>UI.snap?Math.round(v/GRID)*GRID:Math.round(v);
+/* ---------- text ---------- */
+function wrap(text,maxCh,maxLines){const out=[];String(text||'').split('\n').forEach(par=>{let line='';par.split(/\s+/).filter(Boolean).forEach(w=>{while(w.length>maxCh){if(line){out.push(line);line=''}out.push(w.slice(0,maxCh));w=w.slice(maxCh)}if(!line)line=w;else if((line+' '+w).length<=maxCh)line+=' '+w;else{out.push(line);line=w}});out.push(line)});
+ while(out.length>1&&out[out.length-1]==='')out.pop();if(maxLines&&out.length>maxLines){const o=out.slice(0,maxLines);o[maxLines-1]=o[maxLines-1].replace(/.{0,2}$/,'')+'…';return o}return out}
+function tspans(lines,x,y,lh){return lines.map((l,i)=>`<tspan x="${x}" y="${(y+i*lh).toFixed(1)}">${esc(l)}</tspan>`).join('')}
+/* ---------- rendering ---------- */
+const COL={line:'#334155',sel:'#2563eb',sysFill:'#f8fafc',sysStroke:'#475569',ucFill:'#eef2ff',ucStroke:'#4f46e5',actor:'#1e293b',noteFill:'#fef9c3',noteStroke:'#ca8a04'};
+function defs(){return`<defs>
+<marker id="mOpen" viewBox="0 0 12 12" refX="11" refY="6" markerWidth="12" markerHeight="12" markerUnits="userSpaceOnUse" orient="auto"><path d="M1,1 L11,6 L1,11" fill="none" stroke="${COL.line}" stroke-width="1.4"/></marker>
+<marker id="mOpenS" viewBox="0 0 12 12" refX="11" refY="6" markerWidth="12" markerHeight="12" markerUnits="userSpaceOnUse" orient="auto"><path d="M1,1 L11,6 L1,11" fill="none" stroke="${COL.sel}" stroke-width="1.6"/></marker>
+<marker id="mTri" viewBox="0 0 16 16" refX="15" refY="8" markerWidth="16" markerHeight="16" markerUnits="userSpaceOnUse" orient="auto"><path d="M1,1 L15,8 L1,15 Z" fill="#fff" stroke="${COL.line}" stroke-width="1.4"/></marker>
+<marker id="mTriS" viewBox="0 0 16 16" refX="15" refY="8" markerWidth="16" markerHeight="16" markerUnits="userSpaceOnUse" orient="auto"><path d="M1,1 L15,8 L1,15 Z" fill="#fff" stroke="${COL.sel}" stroke-width="1.6"/></marker>
+<pattern id="gridP" width="20" height="20" patternUnits="userSpaceOnUse"><path d="M20 0H0V20" fill="none" stroke="#eef2f7" stroke-width="1"/></pattern>
+</defs>`}
+function refBadge(it,x,y){const st=refState(it);if(st==='local')return'';const bad=st==='broken';const info=repoInfo(it);
+ const tip=bad?`Broken repository reference ${it.ref} — the object no longer exists in the repository`:`Repository object ${it.ref}${info?' · '+info.type:''}`;
+ return`<g class="rb"><title>${esc(tip)}</title><circle cx="${x}" cy="${y}" r="7" fill="${bad?'#fee2e2':'#dcfce7'}" stroke="${bad?'#dc2626':'#16a34a'}"/><text x="${x}" y="${y+3.5}" text-anchor="middle" font-size="9" font-weight="700" fill="${bad?'#dc2626':'#15803d'}">${bad?'!':'R'}</text></g>${UI.ids?`<text x="${x-10}" y="${y+3.5}" text-anchor="end" font-size="9.5" fill="${bad?'#dc2626':'#15803d'}" font-family="Consolas,monospace">${esc(it.ref)}</text>`:''}`}
+function stereo(it){return it.stereo?'«'+String(it.stereo).replace(/^«|»$/g,'')+'»':''}
+function itemSVG(it){const nm=nameOf(it),f=it.fill,s=it.stroke;let g='';
+ if(it.kind==='system'){const st=stereo(it);g=`<rect x="${it.x}" y="${it.y}" width="${it.w}" height="${it.h}" rx="3" fill="${f||COL.sysFill}" stroke="${s||COL.sysStroke}" stroke-width="1.5"/>`+
+  (st?`<text x="${it.x+it.w/2}" y="${it.y+16}" text-anchor="middle" font-size="11" fill="#475569">${esc(st)}</text>`:'')+`<text x="${it.x+it.w/2}" y="${it.y+(st?32:22)}" text-anchor="middle" font-size="14" font-weight="700" fill="#0f172a">${esc(nm||'System')}</text>`+refBadge(it,it.x+it.w-12,it.y+12)}
+ else if(it.kind==='usecase'){const cx=it.x+it.w/2,cy=it.y+it.h/2,st=stereo(it),ext=(it.ext||[]).filter(Boolean);const maxCh=Math.max(6,Math.floor(it.w*0.78/6.6));
+  const lines=wrap(nm||'Use case',maxCh,ext.length?2:4),eh=ext.length?Math.min(ext.length,3)*12+14:0,th=(st?13:0)+lines.length*15;let ty=cy-(th+eh)/2+11;
+  g=`<ellipse cx="${cx}" cy="${cy}" rx="${it.w/2}" ry="${it.h/2}" fill="${f||COL.ucFill}" stroke="${s||COL.ucStroke}" stroke-width="1.5"/>`;
+  if(st){g+=`<text x="${cx}" y="${ty}" text-anchor="middle" font-size="10.5" fill="#475569">${esc(st)}</text>`;ty+=13}
+  g+=`<text text-anchor="middle" font-size="13" fill="#0f172a">${tspans(lines,cx,ty,15)}</text>`;
+  if(ext.length){const ly=ty+lines.length*15-8;const half=Math.sqrt(Math.max(0,1-((ly-cy)/(it.h/2))**2))*it.w/2;g+=`<line x1="${cx-half+4}" y1="${ly}" x2="${cx+half-4}" y2="${ly}" stroke="${s||COL.ucStroke}" stroke-width="1"/><text text-anchor="middle" font-size="10" fill="#475569" font-style="italic">${tspans(['extension points'].concat(ext.slice(0,2).map(e=>wrap(e,maxCh,1)[0]).concat(ext.length>2?['…']:[])),cx,ly+11,11)}</text>`}
+  if(it.spec&&it.spec.code&&UI.ids)g+=`<text x="${cx}" y="${it.y-4}" text-anchor="middle" font-size="9.5" fill="#64748b" font-family="Consolas,monospace">${esc(it.spec.code)}</text>`;
+  g+=refBadge(it,it.x+it.w-14,it.y+8)}
+ else if(it.kind==='actor'){const cx=it.x+it.w/2,lines=wrap(nm||'Actor',Math.max(8,Math.floor((it.w+50)/6.6)),3),st=stereo(it);
+  if(it.actorStyle==='box'){const lines2=wrap(nm||'Actor',Math.max(6,Math.floor(it.w/6.8)),3);g=`<rect x="${it.x}" y="${it.y}" width="${it.w}" height="${it.h}" rx="3" fill="${f||'#f1f5f9'}" stroke="${s||COL.actor}" stroke-width="1.5"/><text x="${cx}" y="${it.y+16}" text-anchor="middle" font-size="10.5" fill="#475569">${esc(st||'«actor»')}</text>`+
+   `<g transform="translate(${it.x+it.w-18},${it.y+6})" stroke="${COL.actor}" fill="none" stroke-width="1.1"><circle cx="6" cy="3" r="3"/><path d="M6,6 V13 M1,9 H11 M6,13 L2,19 M6,13 L10,19"/></g><text text-anchor="middle" font-size="13" font-weight="600" fill="#0f172a">${tspans(lines2,cx,it.y+34,15)}</text>`}
+  else{const y=it.y,hs=Math.min(it.h,78)/78,sc=v=>(v*hs).toFixed(1);g=`<rect x="${it.x}" y="${it.y}" width="${it.w}" height="${it.h}" fill="transparent"/><g stroke="${s||COL.actor}" stroke-width="2" fill="${f||'#fff'}" stroke-linecap="round"><circle cx="${cx}" cy="${y+ +sc(12)}" r="${sc(10)}"/><path fill="none" d="M${cx},${y+ +sc(22)} V${y+ +sc(50)} M${cx-it.w*0.3},${y+ +sc(32)} H${cx+it.w*0.3} M${cx},${y+ +sc(50)} L${cx-it.w*0.24},${y+ +sc(74)} M${cx},${y+ +sc(50)} L${cx+it.w*0.24},${y+ +sc(74)}"/></g>`+
+   (st?`<text x="${cx}" y="${y+Math.min(it.h,78)+12}" text-anchor="middle" font-size="10.5" fill="#475569">${esc(st)}</text>`:'')+`<text text-anchor="middle" font-size="13" font-weight="600" fill="#0f172a">${tspans(lines,cx,y+Math.min(it.h,78)+(st?26:14),15)}</text>`}
+  g+=refBadge(it,it.x+it.w-4,it.y+6)}
+ else if(it.kind==='note'){const lines=wrap(nm,Math.max(6,Math.floor((it.w-16)/6.4)),Math.max(1,Math.floor((it.h-10)/15)));g=`<path d="M${it.x},${it.y} H${it.x+it.w-14} L${it.x+it.w},${it.y+14} V${it.y+it.h} H${it.x} Z" fill="${f||COL.noteFill}" stroke="${s||COL.noteStroke}" stroke-width="1.2"/><path d="M${it.x+it.w-14},${it.y} V${it.y+14} H${it.x+it.w}" fill="none" stroke="${s||COL.noteStroke}" stroke-width="1.2"/><text font-size="12" fill="#422006">${lines.map((l,i)=>`<tspan x="${it.x+8}" y="${it.y+18+i*15}">${esc(l)}</tspan>`).join('')}</text>`}
+ return`<g class="it" data-id="${esc(it.id)}"><title>${esc((KINDS[it.kind].label)+': '+(nm||'(unnamed)')+(it.ref?' · '+it.ref:''))}</title>${g}</g>`}
+function linkGeom(l){const a=getIt(l.from),b=getIt(l.to);if(!a||!b)return null;const ca=ctr(figBox(a)),cb=ctr(figBox(b));
+ if(l.bend){const p1=clipPt(a,l.bend),p2=clipPt(b,l.bend);const c={x:2*l.bend.x-(p1.x+p2.x)/2,y:2*l.bend.y-(p1.y+p2.y)/2};return{p1,p2,c,mid:l.bend,d:`M${p1.x.toFixed(1)},${p1.y.toFixed(1)} Q${c.x.toFixed(1)},${c.y.toFixed(1)} ${p2.x.toFixed(1)},${p2.y.toFixed(1)}`}}
+ const p1=clipPt(a,cb),p2=clipPt(b,ca);return{p1,p2,mid:{x:(p1.x+p2.x)/2,y:(p1.y+p2.y)/2},d:`M${p1.x.toFixed(1)},${p1.y.toFixed(1)} L${p2.x.toFixed(1)},${p2.y.toFixed(1)}`}}
+function linkText(l){const k=l.kind;const a=[];if(k==='include')a.push('«include»');if(k==='extend')a.push('«extend»');if(k==='dependency'&&!l.label)a.push('«use»');if(l.label)a.push(l.label);return a}
+function linkSVG(l,on,part){const g=linkGeom(l);if(!g)return'';const k=l.kind,dash=['include','extend','dependency'].includes(k)?'7 5':k==='anchor'?'2 4':'',col=on?COL.sel:COL.line;
+ const end=k==='generalization'?(on?'url(#mTriS)':'url(#mTri)'):(['include','extend','dependency'].includes(k)||(k==='association'&&l.directed))?(on?'url(#mOpenS)':'url(#mOpen)'):'';
+ let t='';const lines=linkText(l);if(k==='extend'&&l.condition)lines.push('['+l.condition+']');if(k==='extend'&&l.extPoint)lines.push('('+l.extPoint+')');
+ if(lines.length){const w=Math.max(...lines.map(x=>x.length))*6.1+10,h=lines.length*13+4;t=`<rect x="${(g.mid.x-w/2).toFixed(1)}" y="${(g.mid.y-h/2).toFixed(1)}" width="${w.toFixed(1)}" height="${h}" rx="3" fill="#fff" fill-opacity=".9"/><text text-anchor="middle" font-size="11" fill="${on?COL.sel:'#334155'}">${tspans(lines,g.mid.x,g.mid.y-h/2+12,13)}</text>`}
+ const mult=(p,o,txt)=>{if(!txt)return'';const dx=o.x-p.x,dy=o.y-p.y,L=Math.hypot(dx,dy)||1;const x=p.x+dx/L*16-dy/L*10,y=p.y+dy/L*16+dx/L*10;return`<text x="${x.toFixed(1)}" y="${(y+4).toFixed(1)}" text-anchor="middle" font-size="11" fill="#334155">${esc(txt)}</text>`};
+ const rb=l.relationshipId&&HOST.on?`<circle cx="${(g.mid.x+(lines.length?0:0)).toFixed(1)}" cy="${(g.mid.y-(lines.length?lines.length*6.5+9:0)).toFixed(1)}" r="4" fill="${HOST.index.rels.some(r=>r.id===l.relationshipId)?'#16a34a':'#dc2626'}"><title>${esc('Repository relationship '+l.relationshipId)}</title></circle>`:'';
+ const line=`<g class="ln" data-link="${esc(l.id)}"><path d="${g.d}" fill="none" stroke="transparent" stroke-width="12"/><path d="${g.d}" fill="none" stroke="${col}" stroke-width="${on?2:1.4}" ${dash?`stroke-dasharray="${dash}"`:''} ${end?`marker-end="${end}"`:''}/></g>`,lab=t||l.fromMult||l.toMult||rb?`<g class="ll" data-link="${esc(l.id)}">${t}${mult(g.p1,g.p2,l.fromMult)}${mult(g.p2,g.p1,l.toMult)}${rb}</g>`:'';return part==='line'?line:part==='label'?lab:line+lab}
+function orderItems(){const sys=D.items.filter(i=>i.kind==='system').sort((a,b)=>b.w*b.h-a.w*a.h);return{sys,rest:D.items.filter(i=>i.kind!=='system')}}
+function diagramSVG(forExport){const{sys,rest}=orderItems();return sys.map(itemSVG).join('')+D.links.map(l=>linkSVG(l,!forExport&&l.id===selLink,'line')).join('')+rest.map(itemSVG).join('')+D.links.map(l=>linkSVG(l,!forExport&&l.id===selLink,'label')).join('')}
+function selSVG(){let h='';const one=sel.size===1?getIt([...sel][0]):null;
+ sel.forEach(id=>{const it=getIt(id);if(!it)return;h+=`<rect x="${it.x-4}" y="${it.y-4}" width="${it.w+8}" height="${it.h+8}" fill="none" stroke="${COL.sel}" stroke-dasharray="5 3" stroke-width="${1.2/VP.z}" pointer-events="none"/>`});
+ if(one){const r=6/VP.z,it=one;[['nw',it.x,it.y],['ne',it.x+it.w,it.y],['sw',it.x,it.y+it.h],['se',it.x+it.w,it.y+it.h]].forEach(([k,x,y])=>{h+=`<rect data-h="${k}" x="${x-r}" y="${y-r}" width="${2*r}" height="${2*r}" fill="#fff" stroke="${COL.sel}" stroke-width="${1.5/VP.z}" style="cursor:${k==='nw'||k==='se'?'nwse':'nesw'}-resize"/>`});
+  const hx=it.x+it.w+14/VP.z,hy=it.y+(it.kind==='actor'&&it.actorStyle!=='box'?Math.min(it.h,78)/2:it.kind==='system'?24:it.h/2);h+=`<g data-cx="1" style="cursor:crosshair"><title>Drag to another shape to connect (drop on empty canvas to create a new use case)</title><circle cx="${hx}" cy="${hy}" r="${9/VP.z}" fill="${COL.sel}" fill-opacity=".15"/><circle cx="${hx}" cy="${hy}" r="${5/VP.z}" fill="${COL.sel}"/></g>`}
+ if(selLink){const l=getLink(selLink),g=l&&linkGeom(l);if(g)h+=`<circle data-bend="1" cx="${g.mid.x}" cy="${g.mid.y}" r="${6/VP.z}" fill="#fff" stroke="${COL.sel}" stroke-width="${1.6/VP.z}" style="cursor:move"><title>Drag to bend · double-click to straighten</title></circle>`}
+ return h}
+function renderCanvas(){const svg=$('#cv');if(!D){svg.innerHTML='';return}
+ svg.innerHTML=defs()+(UI.grid?`<rect id="bg" x="-50000" y="-50000" width="100000" height="100000" fill="url(#gridP)" transform="translate(${VP.x%20},${VP.y%20})"/>`:'<rect id="bg" x="-50000" y="-50000" width="100000" height="100000" fill="#fff"/>')+
+  `<g id="vp" transform="translate(${VP.x},${VP.y}) scale(${VP.z})">${diagramSVG(false)}<g id="ov">${selSVG()}</g><g id="tmp"></g></g>`;
+ $('#zoomTxt').textContent=Math.round(VP.z*100)+'%';$('#empty').hidden=D.items.length>0}
+function renderAll(){renderCanvas();renderDiagrams();renderOutline();renderInspector();renderIssues();renderChrome()}
+/* ---------- viewport ---------- */
+function toWorld(cx,cy){const r=$('#cv').getBoundingClientRect();return{x:(cx-r.left-VP.x)/VP.z,y:(cy-r.top-VP.y)/VP.z}}
+var saveVP=function(){if(D){UI.vp[D.id]={x:VP.x,y:VP.y,z:VP.z};const k=Object.keys(UI.vp);if(k.length>60)delete UI.vp[k[0]];clearTimeout(saveVP.t);saveVP.t=setTimeout(saveUI,400)}}
+function zoomAt(f,cx,cy){const r=$('#cv').getBoundingClientRect();if(cx==null){cx=r.left+r.width/2;cy=r.top+r.height/2}const z=Math.min(4,Math.max(0.1,VP.z*f));const px=cx-r.left,py=cy-r.top;VP.x=px-(px-VP.x)*z/VP.z;VP.y=py-(py-VP.y)*z/VP.z;VP.z=z;saveVP();renderCanvas()}
+function fit(){const r=$('#cv').getBoundingClientRect();if(!D||!D.items.length||!r.width){VP={x:40,y:30,z:1};renderCanvas();return}const b=bbox(),pad=40;const z=Math.min(1.5,Math.max(0.1,Math.min((r.width-2*pad)/Math.max(b.w,1),(r.height-2*pad)/Math.max(b.h,1))));
+ VP={z,x:(r.width-b.w*z)/2-b.x*z,y:(r.height-b.h*z)/2-b.y*z};saveVP();renderCanvas()}
+function centerOn(it){const r=$('#cv').getBoundingClientRect();const c=ctr(it);VP.x=r.width/2-c.x*VP.z;VP.y=r.height/2-c.y*VP.z;saveVP();renderCanvas()}
+function viewCenter(){const r=$('#cv').getBoundingClientRect();return toWorld(r.left+r.width/2,r.top+r.height/2)}
+/* ---------- creation ---------- */
+function addItem(kind,x,y,o){const k=KINDS[kind];const it=Object.assign({id:nextId(k.pre),kind,name:kind==='usecase'?'New use case':kind==='actor'?'Actor':kind==='system'?'System':'Note',x:snapv(x-k.w/2),y:snapv(y-k.h/2),w:k.w,h:k.h,ref:null,parent:null,description:''},o||{});
+ if(kind==='usecase'){it.spec=Object.assign({code:nextCode()},it.spec||{});it.ext=it.ext||[]}D.items.push(it);if(kind!=='system')reparent([it.id]);else reparent(D.items.filter(i=>i!==it&&inside(i,it)).map(i=>i.id));return it}
+function defaultLinkKind(a,b){if(a.kind==='note'||b.kind==='note')return'anchor';if(a.kind==='actor'&&b.kind==='actor')return'generalization';if(a.kind==='usecase'&&b.kind==='usecase')return'include';if(a.kind==='system'||b.kind==='system')return'dependency';return'association'}
+function addLink(from,to,kind,o){const a=getIt(from),b=getIt(to);if(!a||!b||a===b)return null;kind=kind||defaultLinkKind(a,b);
+ if(D.links.some(l=>l.kind===kind&&((l.from===from&&l.to===to)||(kind==='association'&&l.from===to&&l.to===from)))){toast('These shapes are already connected');return null}
+ if(kind==='association'&&a.kind==='usecase'&&b.kind==='actor'){const t=from;from=to;to=t}
+ const l=Object.assign({id:nextId('L'),kind,from,to,label:'',relationshipId:null,bend:null},o||{});if(HOST.on)autoRel(l);D.links.push(l);return l}
+function autoRel(l){if(!['association','include','extend','dependency'].includes(l.kind))return;const a=getIt(l.from),b=getIt(l.to);if(!a||!b||!a.ref||!b.ref)return;const c=relCandidates(a.ref,b.ref);if(c.length===1)l.relationshipId=c[0].id}
+function relCandidates(x,y){return HOST.index.rels.filter(r=>(r.sourceId===x&&r.targetId===y)||(r.sourceId===y&&r.targetId===x))}
+function deleteSel(){if(selLink&&!sel.size){D.links=D.links.filter(l=>l.id!==selLink);selLink=null;commit();return}if(!sel.size)return;const ids=new Set(sel);
+ D.items.forEach(i=>{if(ids.has(i.parent))i.parent=null});D.items=D.items.filter(i=>!ids.has(i.id));D.links=D.links.filter(l=>!ids.has(l.from)&&!ids.has(l.to));sel.clear();selLink=null;reparent(D.items.map(i=>i.id));commit();toast(ids.size+' shape(s) deleted · Ctrl+Z to undo')}
+function copySel(){if(!sel.size)return false;const ids=new Set(sel);clip={items:clone(D.items.filter(i=>ids.has(i.id))),links:clone(D.links.filter(l=>ids.has(l.from)&&ids.has(l.to)))};return true}
+function pasteClip(dx,dy){if(!clip)return toast('Nothing to paste');const map={};sel.clear();selLink=null;
+ clip.items.forEach(i=>{const n=clone(i);n.id=nextId(KINDS[n.kind].pre);map[i.id]=n.id;n.x+=dx;n.y+=dy;if(n.kind==='usecase'){n.spec=Object.assign({},n.spec,{code:nextCode()})}D.items.push(n);sel.add(n.id)});
+ D.items.forEach(i=>{if(sel.has(i.id))i.parent=i.parent&&map[i.parent]?map[i.parent]:null});
+ clip.links.forEach(l=>{const n=clone(l);n.id=nextId('L');n.from=map[l.from];n.to=map[l.to];if(n.bend)n.bend={x:n.bend.x+dx,y:n.bend.y+dy};D.links.push(n)});
+ reparent([...sel].filter(id=>!map[getIt(id).parent]));commit()}
+/* ---------- pointer interaction ---------- */
+let drag=null,spaceDown=false;
+function svgEl(){return $('#cv')}
+function hitItem(cx,cy,exclude){const els=document.elementsFromPoint(cx,cy);for(const e of els){const g=e.closest&&e.closest('[data-id]');if(g&&!exclude.has(g.dataset.id)){return getIt(g.dataset.id)}}return null}
+let lastDown={t:0,x:0,y:0};
+function onDown(e){if(!D)return;if(e.button===0&&!spaceDown){const n=performance.now();if(n-lastDown.t<380&&Math.hypot(e.clientX-lastDown.x,e.clientY-lastDown.y)<6){lastDown.t=0;drag=null;e.preventDefault();onDbl(e);return}lastDown={t:n,x:e.clientX,y:e.clientY}}hideInline(true);const t=e.target,svg=svgEl();const p=toWorld(e.clientX,e.clientY);
+ if(e.button===1||(e.button===0&&spaceDown)){drag={mode:'pan',sx:e.clientX,sy:e.clientY,vx:VP.x,vy:VP.y};svg.classList.add('panning');svg.setPointerCapture(e.pointerId);e.preventDefault();return}
+ if(e.button!==0)return;
+ const h=t.closest('[data-h]');if(h&&sel.size===1){const it=getIt([...sel][0]);drag={mode:'resize',h:h.dataset.h,it,o:{x:it.x,y:it.y,w:it.w,h:it.h},p};svg.setPointerCapture(e.pointerId);return}
+ if(t.closest('[data-cx]')&&sel.size===1){drag={mode:'connect',from:getIt([...sel][0]),p};svg.setPointerCapture(e.pointerId);return}
+ if(t.closest('[data-bend]')&&selLink){drag={mode:'bend',l:getLink(selLink)};svg.setPointerCapture(e.pointerId);return}
+ const lg=t.closest('[data-link]');if(lg&&!t.closest('[data-id]')){sel.clear();selLink=lg.dataset.link;renderAll();drag={mode:'bendPending',l:getLink(selLink),p,sx:e.clientX,sy:e.clientY};svg.setPointerCapture(e.pointerId);return}
+ const g=t.closest('[data-id]');
+ if(g){const id=g.dataset.id;selLink=null;if(e.shiftKey||e.ctrlKey||e.metaKey){if(sel.has(id))sel.delete(id);else sel.add(id);renderAll();return}if(!sel.has(id)){sel.clear();sel.add(id)}
+  const moving=new Set(sel);[...sel].forEach(i=>{const it=getIt(i);if(it&&it.kind==='system')descendants(i).forEach(d=>moving.add(d))});
+  const orig={};moving.forEach(i=>{const it=getIt(i);orig[i]={x:it.x,y:it.y}});const bends={};D.links.forEach(l=>{if(l.bend&&moving.has(l.from)&&moving.has(l.to))bends[l.id]={x:l.bend.x,y:l.bend.y}});
+  drag={mode:'move',moving,orig,bends,p,moved:false,lead:getIt(id)};svg.setPointerCapture(e.pointerId);renderAll();return}
+ /* background */
+ if(!e.shiftKey){sel.clear();selLink=null}drag={mode:'marquee',p,add:e.shiftKey,base:new Set(sel)};svg.setPointerCapture(e.pointerId);renderAll()}
+function onMove(e){if(!drag)return;const p=toWorld(e.clientX,e.clientY);
+ switch(drag.mode){
+  case'pan':VP.x=drag.vx+e.clientX-drag.sx;VP.y=drag.vy+e.clientY-drag.sy;renderCanvas();break;
+  case'move':{let dx=p.x-drag.p.x,dy=p.y-drag.p.y;if(!drag.moved&&Math.hypot(dx,dy)*VP.z<3)return;drag.moved=true;const lo=drag.orig[drag.lead.id];if(UI.snap){dx=snapv(lo.x+dx)-lo.x;dy=snapv(lo.y+dy)-lo.y}
+   drag.moving.forEach(i=>{const it=getIt(i),o=drag.orig[i];it.x=o.x+dx;it.y=o.y+dy});Object.entries(drag.bends).forEach(([id,b])=>{const l=getLink(id);l.bend={x:b.x+dx,y:b.y+dy}});renderCanvas();break}
+  case'resize':{const it=drag.it,o=drag.o,k=drag.h,mw=it.kind==='actor'?40:60,mh=it.kind==='actor'?60:36;let x1=o.x,y1=o.y,x2=o.x+o.w,y2=o.y+o.h;
+   if(k.includes('w'))x1=Math.min(snapv(p.x),x2-mw);if(k.includes('e'))x2=Math.max(snapv(p.x),x1+mw);if(k.includes('n'))y1=Math.min(snapv(p.y),y2-mh);if(k.includes('s'))y2=Math.max(snapv(p.y),y1+mh);
+   Object.assign(it,{x:x1,y:y1,w:x2-x1,h:y2-y1});drag.moved=true;renderCanvas();break}
+  case'connect':{const tg=hitItem(e.clientX,e.clientY,new Set([drag.from.id]));drag.target=tg;const c=ctr(figBox(drag.from)),a=clipPt(drag.from,p);
+   $('#tmp').innerHTML=`<line x1="${a.x}" y1="${a.y}" x2="${p.x}" y2="${p.y}" stroke="${COL.sel}" stroke-width="${1.6/VP.z}" stroke-dasharray="6 4"/>`+(tg?`<rect x="${tg.x-5}" y="${tg.y-5}" width="${tg.w+10}" height="${tg.h+10}" rx="6" fill="none" stroke="#16a34a" stroke-width="${2.5/VP.z}"/>`:'');break}
+  case'bendPending':if(Math.hypot(e.clientX-drag.sx,e.clientY-drag.sy)<4)return;drag.mode='bend';/* fallthrough */
+  case'bend':drag.l.bend={x:snapv(p.x),y:snapv(p.y)};drag.moved=true;renderCanvas();break;
+  case'marquee':{const x=Math.min(p.x,drag.p.x),y=Math.min(p.y,drag.p.y),w=Math.abs(p.x-drag.p.x),h=Math.abs(p.y-drag.p.y);drag.r={x,y,w,h};
+   sel=new Set(drag.base);D.items.forEach(i=>{if(i.x<x+w&&i.x+i.w>x&&i.y<y+h&&i.y+i.h>y&&!(i.kind==='system'&&(i.x<x||i.y<y||i.x+i.w>x+w||i.y+i.h>y+h)))sel.add(i.id)});
+   renderCanvas();$('#tmp').innerHTML=`<rect x="${x}" y="${y}" width="${w}" height="${h}" fill="rgba(37,99,235,.08)" stroke="${COL.sel}" stroke-width="${1/VP.z}" stroke-dasharray="4 3"/>`;break}
+ }}
+function onUp(e){if(!drag)return;const d=drag;drag=null;const svg=svgEl();svg.classList.remove('panning');try{svg.releasePointerCapture(e.pointerId)}catch(x){}
+ switch(d.mode){
+  case'pan':saveVP();break;
+  case'move':if(d.moved){reparent([...d.moving].filter(i=>!d.moving.has((getIt(i)||{}).parent)||sel.has(i)));commit()}else renderAll();break;
+  case'resize':if(d.moved){if(d.it.kind==='system')reparent(D.items.filter(i=>i!==d.it).map(i=>i.id));else reparent([d.it.id]);commit()}break;
+  case'connect':{const p=toWorld(e.clientX,e.clientY);let tg=d.target;$('#tmp').innerHTML='';
+   if(tg&&tg.kind==='system'&&d.from.kind!=='note'&&d.from.kind!=='system')tg=null; /* drop inside a boundary = new use case there */
+   if(!tg){if(Math.hypot(p.x-d.p.x,p.y-d.p.y)*VP.z<24){renderAll();return}const n=addItem('usecase',p.x,p.y);addLink(d.from.id,n.id);sel=new Set([n.id]);selLink=null;commit();setTimeout(()=>startInline(n),30);return}
+   const l=addLink(d.from.id,tg.id);if(l){sel.clear();selLink=l.id;commit();toast(LINKS[l.kind]+' created — change the type in the Inspector')}else renderAll();break}
+  case'bend':if(d.moved)commit();break;
+  case'bendPending':break;
+  case'marquee':renderAll();break;
+ }}
+function onWheel(e){if(!D)return;e.preventDefault();const mouse=e.deltaMode!==0||(Math.abs(e.deltaY)>=50&&!e.deltaX);
+ if(e.ctrlKey||e.metaKey||mouse){zoomAt(Math.exp(-e.deltaY*(e.deltaMode?0.05:(e.ctrlKey&&!mouse?0.01:0.0015))),e.clientX,e.clientY);return}
+ VP.x-=e.shiftKey?e.deltaY:e.deltaX;VP.y-=e.shiftKey?0:e.deltaY;saveVP();renderCanvas()}
+/* ---------- inline rename ---------- */
+let inlFor=null;
+function startInline(it){if(!it)return;if(it.ref&&repoInfo(it)){toast('The name comes from the repository — rename “'+nameOf(it)+'” in Architecture Studio');return}const ta=$('#inl'),r=$('#cv').getBoundingClientRect(),cr=$('#center').getBoundingClientRect();
+ let x=it.x,y=it.y,w=it.w,h=it.h;if(it.kind==='actor'&&it.actorStyle!=='box'){x=it.x-40;w=it.w+80;y=it.y+Math.min(it.h,78)+2;h=44}else if(it.kind==='system'){h=40}
+ Object.assign(ta.style,{left:(r.left-cr.left+VP.x+x*VP.z)+'px',top:(r.top-cr.top+VP.y+y*VP.z)+'px',width:Math.max(120,w*VP.z)+'px',height:Math.max(36,h*VP.z)+'px',textAlign:it.kind==='note'?'left':'center'});
+ ta.value=it.name;ta.hidden=false;inlFor=it.id;ta.focus();ta.select()}
+function hideInline(save){const ta=$('#inl');if(ta.hidden)return;ta.hidden=true;const it=getIt(inlFor);inlFor=null;if(save&&it){const v=it.kind==='note'?ta.value:ta.value.replace(/\s*\n\s*/g,' ').trim();if(v!==it.name){it.name=v;commit()}}}
+/* ---------- keyboard ---------- */
+function typing(e){const t=e.target;return t&&(t.tagName==='INPUT'||t.tagName==='TEXTAREA'||t.tagName==='SELECT'||t.isContentEditable)}
+function onKey(e){if(e.target&&e.target.id==='inl'){if(e.key==='Escape'){hideInline(false);e.preventDefault()}else if(e.key==='Enter'&&!e.shiftKey&&(getIt(inlFor)||{}).kind!=='note'){hideInline(true);e.preventDefault()}else if(e.key==='Enter'&&e.ctrlKey){hideInline(true);e.preventDefault()}return}
+ if($('#modal').classList.contains('on')){if(e.key==='Escape')closeModal();return}
+ const c=e.ctrlKey||e.metaKey,k=e.key.toLowerCase();
+ if(c&&e.shiftKey&&k==='f'){e.preventDefault();return act('full')}
+ if(e.key==='F11'){e.preventDefault();return act('full')}
+ if(e.key==='F1'){e.preventDefault();return act('manual')}
+ if(c&&k==='s'){e.preventDefault();return act(HOST.on?'saveDoc':'saveWs')}
+ if(c&&k==='o'&&!HOST.on){e.preventDefault();return act('openWs')}
+ if(c&&(k==='['||k===']')){e.preventDefault();return act(k==='['?'tLeft':'tRight')}
+ if(typing(e))return;
+ if(e.key===' '){spaceDown=true;svgEl().classList.add('pan');e.preventDefault();return}
+ if(c&&e.shiftKey&&k==='l'){e.preventDefault();return act('layout')}
+ if(c&&e.shiftKey&&k==='a'){e.preventDefault();return act('pick')}
+ if(c&&!e.shiftKey&&k==='z'){e.preventDefault();return undo()}
+ if(c&&(k==='y'||(e.shiftKey&&k==='z'))){e.preventDefault();return redo()}
+ if(c&&k==='a'){e.preventDefault();sel=new Set(D.items.map(i=>i.id));selLink=null;return renderAll()}
+ if(c&&k==='c'){e.preventDefault();if(copySel())toast(sel.size+' shape(s) copied');return}
+ if(c&&k==='x'){e.preventDefault();if(copySel())deleteSel();return}
+ if(c&&k==='v'){e.preventDefault();return pasteClip(30,30)}
+ if(c&&k==='d'){e.preventDefault();if(copySel())pasteClip(30,30);return}
+ if(c&&(k==='='||k==='+')){e.preventDefault();return zoomAt(1.2)}
+ if(c&&k==='-'){e.preventDefault();return zoomAt(1/1.2)}
+ if(c&&k==='0'){e.preventDefault();return act('z100')}
+ if(e.shiftKey&&e.code==='Digit1'){e.preventDefault();return fit()}
+ if(e.altKey&&k==='n'&&!HOST.on){e.preventDefault();return act('newDiagram')}
+ if(e.key==='Delete'||e.key==='Backspace'){e.preventDefault();return deleteSel()}
+ if(e.key==='Escape'){sel.clear();selLink=null;return renderAll()}
+ if(e.key==='F2'||(e.key==='Enter'&&sel.size===1)){e.preventDefault();return startInline(getIt([...sel][0]))}
+ if(e.key.startsWith('Arrow')&&sel.size){e.preventDefault();const s=e.shiftKey?GRID*2:1,dx=e.key==='ArrowLeft'?-s:e.key==='ArrowRight'?s:0,dy=e.key==='ArrowUp'?-s:e.key==='ArrowDown'?s:0;const mv=new Set(sel);[...sel].forEach(i=>{if(getIt(i).kind==='system')descendants(i).forEach(d=>mv.add(d))});mv.forEach(i=>{const it=getIt(i);it.x+=dx;it.y+=dy});clearTimeout(onKey.t);renderCanvas();onKey.t=setTimeout(()=>{reparent([...sel]);commit()},350)}
+}
+/* ---------- modal ---------- */
+function openModal(title,body,foot,wide){$('#mTitle').textContent=title;$('#mbd').innerHTML=body;$('#mft').innerHTML=foot==null?'<button type="button" class="btn" data-close="1">Close</button>':foot;$('#mbox').classList.toggle('wide',!!wide);$('#modal').classList.add('on');const f=$('#mbd input,#mbd textarea,#mbd select');if(f)setTimeout(()=>f.focus(),20)}
+function closeModal(){$('#modal').classList.remove('on');const a=closeModal.after;closeModal.after=null;if(a)a()}
+/* ---------- palette ---------- */
+const PAL_ICON={actor:'<svg viewBox="0 0 44 30"><g stroke="#1e293b" stroke-width="1.6" fill="#fff"><circle cx="22" cy="6" r="4.5"/><path fill="none" d="M22,10.5 V20 M15,14 H29 M22,20 L17,28 M22,20 L27,28"/></g></svg>',
+ usecase:'<svg viewBox="0 0 44 30"><ellipse cx="22" cy="15" rx="19" ry="11" fill="#eef2ff" stroke="#4f46e5" stroke-width="1.5"/></svg>',
+ system:'<svg viewBox="0 0 44 30"><rect x="3" y="2" width="38" height="26" rx="2" fill="#f8fafc" stroke="#475569" stroke-width="1.5"/><path d="M8 8 H24" stroke="#475569" stroke-width="2"/></svg>',
+ note:'<svg viewBox="0 0 44 30"><path d="M6,3 H32 L38,9 V27 H6 Z" fill="#fef9c3" stroke="#ca8a04" stroke-width="1.3"/></svg>',
+ sysactor:'<svg viewBox="0 0 44 30"><rect x="4" y="4" width="36" height="22" rx="2" fill="#f1f5f9" stroke="#1e293b" stroke-width="1.4"/><text x="22" y="18" font-size="7.5" text-anchor="middle" fill="#475569">«actor»</text></svg>'};
+function renderPalette(){$('#pal').innerHTML=[['actor','Actor'],['usecase','Use case'],['system','System boundary'],['sysactor','System actor'],['note','Note']].map(([k,l])=>`<button type="button" draggable="true" data-pal="${k}" title="Click to add in the middle of the view, or drag onto the canvas">${PAL_ICON[k]}<span>${l}</span></button>`).join('')}
+function palAdd(k,x,y){if(!D)return;const kind=k==='sysactor'?'actor':k;const o=k==='sysactor'?{actorStyle:'box',w:130,h:70,name:'External system',stereo:'system'}:null;const it=addItem(kind,x,y,o);sel=new Set([it.id]);selLink=null;commit();setTimeout(()=>startInline(it),30)}
+/* ---------- diagrams (standalone) ---------- */
+function renderDiagrams(){if(HOST.on||!WSD)return;$('#diags').innerHTML=WSD.diagrams.map(d=>`<li data-d="${esc(d.id)}" class="${d.id===D.id?'cur':''}" title="${esc(d.description||d.name)}"><span>⬭</span><span class="nm">${esc(d.name)}</span><span class="n">${d.items.filter(i=>i.kind==='usecase').length}</span><button type="button" class="x" data-dd="dup" title="Duplicate">⧉</button><button type="button" class="x" data-dd="del" title="Delete">×</button></li>`).join('')}
+function switchDiagram(id){const d=WSD.diagrams.find(x=>x.id===id);if(!d||d===D)return;hideInline(true);D=d;WSD.current=id;sel.clear();selLink=null;const v=UI.vp[id];if(v)VP=Object.assign({},v);persist();renderAll();if(!v)setTimeout(fit,0)}
+function newDiagram(doc,quiet){hideInline(true);const d=doc||emptyDoc('Use case diagram '+(WSD.diagrams.length+1));WSD.diagrams.push(d);D=d;WSD.current=d.id;sel.clear();selLink=null;persist();renderAll();setTimeout(fit,0);if(!quiet)toast('Diagram created')}
+/* ---------- outline ---------- */
+function renderOutline(){if(!D)return;const q=($('#olQ').value||'').toLowerCase().trim();const grp=[['system','System boundaries'],['actor','Actors'],['usecase','Use cases'],['note','Notes']];let n=0;
+ $('#outline').innerHTML=grp.map(([k,l])=>{const its=D.items.filter(i=>i.kind===k&&(!q||(nameOf(i)+' '+(i.ref||'')+' '+((i.spec||{}).code||'')).toLowerCase().includes(q))).sort((a,b)=>nameOf(a).localeCompare(nameOf(b)));n+=its.length;if(!its.length)return'';
+  return`<div class="grp">${l} (${its.length})</div>`+its.map(i=>{const st=refState(i);return`<div class="it${sel.has(i.id)?' on':''}" data-ol="${esc(i.id)}" title="${esc(nameOf(i))}">${st==='broken'?'<b style="color:#dc2626">⚠</b>':st==='ok'||st==='ref'?'<b style="color:#16a34a" title="Repository object">●</b>':'<span class="muted" title="Local — not in the repository">○</span>'} <span style="overflow:hidden;text-overflow:ellipsis">${esc(k==='note'?wrap(i.name,40,1)[0]:nameOf(i)||'(unnamed)')}</span>${i.spec&&i.spec.code?` <span class="rf">${esc(i.spec.code)}</span>`:''}${i.ref?` <span class="rf">${esc(i.ref)}</span>`:''}</div>`}).join('')}).join('')||`<div class="muted sm">${q?'No match':'Nothing yet'}</div>`;
+ $('#olCnt').textContent=D.items.length+' · '+D.links.length+' links'}
+/* ---------- chrome ---------- */
+/* panel visibility is remembered separately for standalone and Studio mode; inside a narrow Studio frame the left panel starts hidden */
+function panelHidden(side){if(!HOST.on)return!!UI[side==='left'?'noleft':'noright'];const k=side==='left'?'hnoleft':'hnoright';return UI[k]==null?(side==='left'&&window.innerWidth<1100):!!UI[k]}
+function togglePanel(side){const k=HOST.on?(side==='left'?'hnoleft':'hnoright'):(side==='left'?'noleft':'noright');UI[k]=!panelHidden(side);saveUI();renderChrome();renderCanvas()}
+function renderChrome(){document.body.classList.toggle('host',HOST.on);const c=$('#conn');c.classList.toggle('on',HOST.on);c.textContent=HOST.on?'● Connected to Architecture Studio':'Standalone';c.title=HOST.on?'Diagram is stored in the Architecture Studio workspace (view '+HOST.viewId+')':'Diagrams are stored in this browser — use File › Save workspace JSON to keep a copy';
+ if(HOST.on){const els=Object.keys(HOST.index.els).length;$('#hostInfo').innerHTML=`View <b>${esc(HOST.viewId)}</b> · repository: ${els} objects, ${HOST.index.rels.length} relationships. Shapes marked <b style="color:#15803d">R</b> are repository objects.`}
+ $('#snapK').textContent=UI.snap?'on':'off';$('#gridK').textContent=UI.grid?'on':'off';$('#idsK').textContent=UI.ids?'on':'off';
+ const a=$('#app');a.classList.toggle('noleft',panelHidden('left'));a.classList.toggle('noright',panelHidden('right'));document.documentElement.style.setProperty('--lw',UI.lw+'px');document.documentElement.style.setProperty('--rw',UI.rw+'px');document.title=(D?D.name+' · ':'')+'Use Case Designer'}
+/* ---------- inspector ---------- */
+const fld=(label,key,val,type,opts)=>{const id='f_'+key.replace(/\W/g,'_');if(type==='area')return`<label class="f"><span>${label}</span><textarea data-k="${key}" rows="${(opts&&opts.rows)||3}" ${opts&&opts.ro?'readonly':''} placeholder="${esc((opts&&opts.ph)||'')}">${esc(val)}</textarea></label>`;
+ if(type==='sel')return`<label class="f"><span>${label}</span><select data-k="${key}">${opts.list.map(o=>{const[v,l]=Array.isArray(o)?o:[o,o||'—'];return`<option value="${esc(v)}"${String(v)===String(val==null?'':val)?' selected':''}>${esc(l)}</option>`}).join('')}</select></label>`;
+ if(type==='chk')return`<label class="fc"><input type="checkbox" data-k="${key}"${val?' checked':''}><span>${label}</span></label>`;
+ if(type==='color')return`<label class="f"><span>${label}</span><span style="display:flex;gap:6px;align-items:center"><input type="color" data-k="${key}" value="${esc(val||opts.def)}"><button type="button" class="btn sm" data-reset="${key}">Default</button></span></label>`;
+ return`<label class="f"><span>${label}</span><input data-k="${key}" value="${esc(val==null?'':val)}" ${opts&&opts.ro?'readonly':''} placeholder="${esc((opts&&opts.ph)||'')}"></label>`};
+function actorsOf(uc){const out=[];D.links.forEach(l=>{if(l.kind!=='association')return;const o=l.from===uc.id?getIt(l.to):l.to===uc.id?getIt(l.from):null;if(o&&o.kind==='actor')out.push(o)});return out}
+function primaryActors(uc){const a=actorsOf(uc);const p=a.filter(x=>x.actorStyle!=='box'&&!/system/i.test(x.stereo||''));return{primary:p.length?p:a.slice(0,1),secondary:a.filter(x=>!(p.length?p:a.slice(0,1)).includes(x))}}
+function repoSection(it){if(!HOST.on){return it.ref?`<div class="sh">Repository</div><div class="ref"><span>Linked to</span><b>${esc(it.ref)}</b><span class="muted sm">(resolved when opened in Architecture Studio)</span><button type="button" class="btn sm" data-ia="unlink">Unlink</button></div>`:''}
+ const st=refState(it),info=repoInfo(it);
+ if(st==='ok')return`<div class="sh">Repository</div><div class="ref"><span style="color:#15803d">●</span><b>${esc(it.ref)}</b><span class="muted sm">${esc(info.type)}${info.status?' · '+esc(info.status):''}</span></div><div class="btns"><button type="button" class="btn sm" data-ia="open">↗ Open in Studio</button><button type="button" class="btn sm" data-ia="link">Change link…</button><button type="button" class="btn sm" data-ia="unlink">Unlink</button></div>${info.description?`<div class="muted sm">${esc(info.description)}</div>`:''}`;
+ if(st==='broken')return`<div class="sh">Repository</div><div class="ref bad"><b style="color:#dc2626">⚠ ${esc(it.ref)}</b><span class="sm">no longer exists in the repository</span></div><div class="btns"><button type="button" class="btn sm pr" data-ia="link">Replace link…</button><button type="button" class="btn sm" data-ia="create">Create in repository…</button><button type="button" class="btn sm" data-ia="unlink">Unlink (keep local)</button></div>`;
+ return`<div class="sh">Repository</div><div class="ref loc"><span>○ Local shape — not in the repository</span></div><div class="btns"><button type="button" class="btn sm pr" data-ia="link">Link to repository object…</button><button type="button" class="btn sm" data-ia="create">Create in repository…</button></div>`}
+function itemLinksHTML(it){const ls=D.links.filter(l=>l.from===it.id||l.to===it.id);return`<div class="sh">Links (${ls.length})</div>`+(ls.map(l=>{const o=getIt(l.from===it.id?l.to:l.from);return`<div class="lk" data-sl="${esc(l.id)}">${l.from===it.id?'→':'←'} <b>${esc(LINKS[l.kind].split(' ')[0])}</b> ${esc(nameOf(o)||'(unnamed)')}${l.relationshipId?` <span class="muted mono sm">${esc(l.relationshipId)}</span>`:''}</div>`}).join('')||'<div class="muted sm">Drag the blue ● handle to another shape to connect.</div>')}
+function renderInspector(){const P=$('#ins');if(!D){P.innerHTML='';return}let h='';
+ if(sel.size>1){h=`<div class="sh" style="border:0;margin-top:0;padding-top:0">${sel.size} shapes selected</div><div class="btns"><button type="button" class="btn sm" data-a="al:l">Align left</button><button type="button" class="btn sm" data-a="al:c">Align centers</button><button type="button" class="btn sm" data-a="al:t">Align top</button><button type="button" class="btn sm" data-a="al:m">Align middles</button><button type="button" class="btn sm" data-a="dist:h">Distribute ↔</button><button type="button" class="btn sm" data-a="dist:v">Distribute ↕</button><button type="button" class="btn sm" data-a="same">Same size</button></div>
+  <div class="btns">${HOST.on&&[...sel].some(i=>!getIt(i).ref&&getIt(i).kind!=='note')?'<button type="button" class="btn sm" data-a="createSel">Create local ones in repository…</button>':''}<button type="button" class="btn sm" data-a="dup">Duplicate</button><button type="button" class="btn sm dg" data-a="del">Delete</button></div>`}
+ else if(sel.size===1){const it=getIt([...sel][0]),k=it.kind,linked=!!repoInfo(it);
+  h=`<div class="sh" style="border:0;margin-top:0;padding-top:0">${esc(KINDS[k].label)} <span class="muted mono">${esc(it.id)}</span></div>`+
+   fld('Kind','kind',k,'sel',{list:[['actor','Actor'],['usecase','Use case'],['system','System boundary'],['note','Note']]})+
+   (k==='note'?fld('Text','name',it.name,'area',{rows:5}):fld('Name'+(linked?' (from repository — rename in Studio)':''),'name',nameOf(it),'text',{ro:linked}))+
+   (k!=='note'?fld('Stereotype','stereo',it.stereo||'','text',{ph:k==='actor'?'e.g. system, timer, external':k==='system'?'e.g. system, subsystem, component':'e.g. business, CRUD'}):'')+
+   (k==='actor'?fld('Notation','actorStyle',it.actorStyle||'stick','sel',{list:[['stick','Stick figure (human)'],['box','Box «actor» (system / external)']]}):'')+
+   (k!=='note'?fld('Description','description',it.description||'','area',{rows:3}):'')+
+   (k==='usecase'?fld('Extension points — one per line','ext',(it.ext||[]).join('\n'),'area',{rows:2,ph:'e.g. Payment failed'}):'')+
+   `<div class="row2">${fld('Fill','fill',it.fill,'color',{def:k==='usecase'?COL.ucFill:k==='note'?COL.noteFill:k==='system'?COL.sysFill:'#ffffff'})}${fld('Line','stroke',it.stroke,'color',{def:k==='usecase'?COL.ucStroke:k==='note'?COL.noteStroke:k==='system'?COL.sysStroke:COL.actor})}</div>`+
+   (k!=='note'?repoSection(it):'');
+  if(k==='usecase'){const sp=it.spec||{},pa=primaryActors(it),inc=D.links.filter(l=>l.kind==='include'&&l.from===it.id).map(l=>nameOf(getIt(l.to))),ext=D.links.filter(l=>l.kind==='extend'&&l.to===it.id).map(l=>nameOf(getIt(l.from)));
+   h+=`<details class="spec" ${UI.specOpen?'open':''} data-spec="1"><summary>Use case specification</summary>
+    <div class="row2">${fld('ID','spec.code',sp.code||'','text')}${fld('Level','spec.level',sp.level||'','sel',{list:LEVELS})}</div>
+    <div class="row2">${fld('Priority','spec.priority',sp.priority||'','sel',{list:PRIOS})}${fld('Status','spec.status',sp.status||'','sel',{list:STATUSES})}</div>
+    <div class="muted sm"><b>Primary actor(s):</b> ${esc(pa.primary.map(nameOf).join(', ')||'—')}${pa.secondary.length?' · <b>Secondary:</b> '+esc(pa.secondary.map(nameOf).join(', ')):''}${inc.length?'<br><b>Includes:</b> '+esc(inc.join(', ')):''}${ext.length?'<br><b>Extended by:</b> '+esc(ext.join(', ')):''}</div>
+    ${fld('Goal / brief','spec.goal',sp.goal||'','area',{rows:2})}${fld('Trigger','spec.trigger',sp.trigger||'','text')}
+    ${fld('Preconditions','spec.pre',sp.pre||'','area',{rows:2})}${fld('Postconditions (success guarantee)','spec.post',sp.post||'','area',{rows:2})}
+    ${fld('Main success scenario — one step per line','spec.main',sp.main||'','area',{rows:5,ph:'1. Customer selects …\n2. System validates …'})}
+    ${fld('Alternative flows','spec.alt',sp.alt||'','area',{rows:3,ph:'3a. Card declined: …'})}${fld('Exceptions','spec.exc',sp.exc||'','area',{rows:2})}
+    ${fld('Business rules','spec.rules',sp.rules||'','area',{rows:2})}${fld('Non-functional requirements','spec.nfr',sp.nfr||'','area',{rows:2})}
+    ${fld('Frequency of use','spec.freq',sp.freq||'','text')}</details>`}
+  h+=itemLinksHTML(it)+`<div class="btns" style="margin-top:10px"><button type="button" class="btn sm" data-a="rename">Rename (F2)</button><button type="button" class="btn sm" data-a="dup">Duplicate</button><button type="button" class="btn sm dg" data-a="del">Delete</button></div>`}
+ else if(selLink){const l=getLink(selLink),a=getIt(l.from),b=getIt(l.to);
+  h=`<div class="sh" style="border:0;margin-top:0;padding-top:0">Link <span class="muted mono">${esc(l.id)}</span></div>`+fld('Type','kind',l.kind,'sel',{list:Object.entries(LINKS)})+
+   `<div class="ref" style="background:#f8fafc;border-color:var(--ln)"><span class="lk" data-si="${esc(a.id)}"><b>${esc(nameOf(a)||'(unnamed)')}</b></span><span>→</span><span class="lk" data-si="${esc(b.id)}"><b>${esc(nameOf(b)||'(unnamed)')}</b></span><button type="button" class="btn sm" data-la="swap" title="Swap direction">⇄</button></div>
+   <div class="muted sm" style="margin-top:4px">${esc(({association:'Actor takes part in the use case.',include:'Base use case always includes the target (arrow points to the included use case).',extend:'Source optionally extends the target base use case under the condition.',generalization:'Source is a specialised kind of the target (arrow points to the parent).',dependency:'Source depends on the target.',anchor:'Attaches a note.'})[l.kind])}</div>`+
+   fld('Label','label',l.label,'text',{ph:l.kind==='association'?'e.g. initiates':''})+
+   (l.kind==='association'?fld('Show direction arrow','directed',l.directed,'chk')+`<div class="row2">${fld('Multiplicity at source','fromMult',l.fromMult||'','text',{ph:'1'})}${fld('Multiplicity at target','toMult',l.toMult||'','text',{ph:'0..*'})}</div>`:'')+
+   (l.kind==='extend'?fld('Condition','condition',l.condition||'','text',{ph:'e.g. payment fails'})+fld('Extension point','extPoint',l.extPoint||'','sel',{list:[''].concat((b.ext||[]).filter(Boolean))}):'');
+  if(HOST.on&&['association','include','extend','dependency'].includes(l.kind)){h+=`<div class="sh">Repository relationship</div>`;
+   if(!a.ref||!b.ref||!repoInfo(a)||!repoInfo(b))h+=`<div class="muted sm">Both ends must be repository objects to back this link with a repository relationship.</div>`;
+   else{const c=relCandidates(a.ref,b.ref),cur=l.relationshipId,bad=cur&&!HOST.index.rels.some(r=>r.id===cur);
+    h+=`<label class="f"><span>Backed by</span><select data-k="relationshipId"><option value="">— none —</option>${bad?`<option value="${esc(cur)}" selected>⚠ ${esc(cur)} (deleted)</option>`:''}${c.map(r=>`<option value="${esc(r.id)}"${r.id===cur?' selected':''}>${esc(r.id)} · ${r.sourceId===a.ref?'→':'←'} ${esc(r.name||r.typeName||r.typeId)}</option>`).join('')}</select></label><div class="btns">${cur&&!bad?'<button type="button" class="btn sm" data-la="openRel">↗ Open in Studio</button>':''}<button type="button" class="btn sm" data-la="createRel">Create relationship…</button></div>`}}
+  h+=`<div class="btns" style="margin-top:10px">${l.bend?'<button type="button" class="btn sm" data-la="straight">Straighten</button>':''}<button type="button" class="btn sm dg" data-a="del">Delete link</button></div>`}
+ else{const c={a:D.items.filter(i=>i.kind==='actor').length,u:D.items.filter(i=>i.kind==='usecase').length,s:D.items.filter(i=>i.kind==='system').length,r:D.items.filter(i=>i.ref).length};
+  h=`<div class="sh" style="border:0;margin-top:0;padding-top:0">Diagram</div>`+fld('Name','d.name',D.name,'text')+fld('Description','d.description',D.description,'area',{rows:3})+
+   `<div class="muted sm">${c.a} actor(s) · ${c.u} use case(s) · ${c.s} system boundary(ies) · ${D.links.length} link(s)${HOST.on?' · '+c.r+' repository object(s)':''}</div>
+   <div class="sh">Tips</div><div class="muted sm">• Click a palette item, or drag it onto the canvas.<br>• Double-click empty canvas to add a use case (inside a boundary if you click in one).<br>• Select a shape and drag its blue ● handle to another shape to connect it; drop on empty canvas to create a connected use case.<br>• Shapes inside a system boundary move with it.<br>• Drag empty canvas to select several shapes · hold Space or the middle mouse button to pan · scroll to zoom.</div>`}
+ P.innerHTML=h}
+function setPath(o,k,v){const p=k.split('.');let t=o;for(let i=0;i<p.length-1;i++){t[p[i]]=t[p[i]]&&typeof t[p[i]]==='object'?t[p[i]]:{};t=t[p[i]]}t[p[p.length-1]]=v}
+function insTarget(){if(sel.size===1)return getIt([...sel][0]);if(selLink&&!sel.size)return getLink(selLink);return null}
+function onInsInput(e,final){const el=e.target.closest('[data-k]');if(!el)return;let k=el.dataset.k,v=el.type==='checkbox'?el.checked:el.value;
+ if(k.startsWith('d.')){D[k.slice(2)]=v;if(final)commit();else{renderDiagrams();renderChrome()}return}
+ const o=insTarget();if(!o)return;
+ if(k==='kind'&&o.from){o.kind=v;if(v!=='extend'){delete o.condition;delete o.extPoint}if(HOST.on&&!o.relationshipId)autoRel(o);commit();return}
+ if(k==='kind'){if(!final)return;const old=o.kind;o.kind=v;const K=KINDS[v];if(old!==v){if(v==='usecase'){o.spec=o.spec||{code:nextCode()};o.ext=o.ext||[]}if(v!=='actor')delete o.actorStyle;o.w=K.w;o.h=K.h;const nid=nextId(K.pre);D.links.forEach(l=>{if(l.from===o.id)l.from=nid;if(l.to===o.id)l.to=nid});D.items.forEach(i=>{if(i.parent===o.id)i.parent=v==='system'?nid:null});sel=new Set([nid]);o.id=nid;reparent(D.items.map(i=>i.id))}commit();return}
+ if(k==='ext')v=String(v).split('\n').map(x=>x.trim()).filter(Boolean);
+ if(k==='relationshipId')v=v||null;
+ if(k==='actorStyle'){o.actorStyle=v;if(v==='box'&&o.h>80){o.w=130;o.h=70}if(v==='stick'){o.w=KINDS.actor.w;o.h=KINDS.actor.h}commit();return}
+ setPath(o,k,v);if(final||el.tagName==='SELECT'||el.type==='checkbox'||el.type==='color')commit();else{renderCanvas();if(k==='name'||k==='spec.code')renderOutline()}}
+/* ---------- issues ---------- */
+function issues(){const out=[],add=(sev,code,msg,id,lid)=>out.push({sev,code,msg,id,lid});const assoc=i=>D.links.filter(l=>l.kind==='association'&&(l.from===i.id||l.to===i.id));
+ D.items.forEach(i=>{const nm=nameOf(i)||'(unnamed)';
+  if(i.kind!=='note'&&!String(nameOf(i)).trim())add('Warning','UC06',KINDS[i.kind].label+' has no name',i.id);
+  if(i.kind==='usecase'){const inc=D.links.some(l=>(l.kind==='include'&&l.to===i.id)||(l.kind==='extend'&&l.from===i.id)||(l.kind==='generalization'&&l.from===i.id));if(!assoc(i).some(l=>getIt(l.from===i.id?l.to:l.from).kind==='actor')&&!inc)add('Warning','UC01',`Use case “${nm}” has no actor`,i.id);if(!i.parent&&D.items.some(s=>s.kind==='system'))add('Info','UC09',`Use case “${nm}” is outside every system boundary`,i.id)}
+  if(i.kind==='actor'&&!D.links.some(l=>(l.from===i.id||l.to===i.id)&&l.kind!=='anchor'))add('Warning','UC02',`Actor “${nm}” is not connected to any use case`,i.id);
+  if(i.kind==='actor'&&i.parent)add('Warning','UC11',`Actor “${nm}” is drawn inside system boundary “${nameOf(getIt(i.parent))}” — actors are outside the system`,i.id);
+  if(refState(i)==='broken')add('Error','UC07',`“${nm}” references ${i.ref}, which no longer exists in the repository`,i.id);
+  if(HOST.on&&refState(i)==='local'&&i.kind!=='note')add('Info','UC12',`“${nm}” is local — not linked to a repository object`,i.id)});
+ const seen={};D.items.filter(i=>i.kind==='usecase').forEach(i=>{const key=(i.parent||'')+'|'+nameOf(i).trim().toLowerCase();if(!nameOf(i).trim())return;if(seen[key])add('Warning','UC08',`Duplicate use case name “${nameOf(i)}” in the same boundary`,i.id);seen[key]=1});
+ D.links.forEach(l=>{const a=getIt(l.from),b=getIt(l.to);const nm=`${nameOf(a)||'?'} → ${nameOf(b)||'?'}`;
+  if((l.kind==='include'||l.kind==='extend')&&(a.kind!=='usecase'||b.kind!=='usecase'))add('Error','UC03',`«${l.kind}» must connect two use cases (${nm})`,null,l.id);
+  if(l.kind==='generalization'&&a.kind!==b.kind)add('Error','UC04',`Generalization must connect two shapes of the same kind (${nm})`,null,l.id);
+  if(l.kind==='association'&&a.kind===b.kind&&a.kind!=='system')add('Warning','UC05',`Association between two ${a.kind==='actor'?'actors':'use cases'} (${nm}) — use generalization or include/extend`,null,l.id);
+  if(l.kind==='anchor'&&a.kind!=='note'&&b.kind!=='note')add('Warning','UC13',`Note anchor without a note (${nm})`,null,l.id);
+  if(HOST.on&&l.relationshipId&&!HOST.index.rels.some(r=>r.id===l.relationshipId))add('Error','UC10',`Link ${nm} references relationship ${l.relationshipId}, which no longer exists`,null,l.id);
+  else if(HOST.on&&!l.relationshipId&&['association','include','extend','dependency'].includes(l.kind)&&repoInfo(a)&&repoInfo(b))add('Info','UC14',`Link ${nm} is not backed by a repository relationship`,null,l.id)});
+ const cyc=new Set();D.items.filter(i=>i.kind==='usecase').forEach(st=>{const seenI=new Set(),dfs=id=>{if(id===st.id&&seenI.size)return true;if(seenI.has(id))return false;seenI.add(id);return D.links.some(l=>l.kind==='include'&&l.from===id&&dfs(l.to))};if(dfs(st.id))cyc.add(st.id)});cyc.forEach(id=>add('Error','UC15',`Circular «include» involving “${nameOf(getIt(id))}”`,id));
+ const ord={Error:0,Warning:1,Info:2};return out.sort((a,b)=>ord[a.sev]-ord[b.sev])}
+function renderIssues(){if(!D)return;const L=issues(),e=L.filter(x=>x.sev==='Error').length,w=L.filter(x=>x.sev==='Warning').length;const b=$('#issN');b.textContent=e+w||L.length;b.className='badge'+(e?' e':w?' w':'');b.title=`${e} error(s), ${w} warning(s), ${L.length-e-w} info`;
+ $('#iss').innerHTML=(L.length?L.map(x=>`<div class="iss ${x.sev}" ${x.id?`data-si="${esc(x.id)}"`:''} ${x.lid?`data-sl="${esc(x.lid)}"`:''}><span class="ic">${x.sev==='Error'?'✖':x.sev==='Warning'?'▲':'ℹ'}</span><span><span class="cd">${x.code}</span> ${esc(x.msg)}</span></div>`).join(''):'<div class="muted">✔ No issues found.</div>')+
+  `<div class="muted sm" style="margin-top:10px">UML checks: actors connected, use cases have actors, include/extend between use cases, no circular includes, actors outside boundaries${HOST.on?', repository references and relationships':''}.</div>`}
+/* ---------- arrange ---------- */
+function align(m){const its=[...sel].map(getIt).filter(Boolean);if(its.length<2)return toast('Select two or more shapes');const f=its[0];
+ its.forEach(i=>{if(m==='l')i.x=f.x;if(m==='t')i.y=f.y;if(m==='c')i.x=f.x+f.w/2-i.w/2;if(m==='m')i.y=f.y+f.h/2-i.h/2});reparent(its.map(i=>i.id));commit()}
+function distribute(ax){const its=[...sel].map(getIt).filter(Boolean);if(its.length<3)return toast('Select three or more shapes');const k=ax==='h'?'x':'y',s=ax==='h'?'w':'h';its.sort((a,b)=>a[k]-b[k]);
+ const tot=its.reduce((a,i)=>a+i[s],0),span=its[its.length-1][k]+its[its.length-1][s]-its[0][k],gap=(span-tot)/(its.length-1);let p=its[0][k];its.forEach(i=>{i[k]=Math.round(p);p+=i[s]+gap});reparent(its.map(i=>i.id));commit()}
+function sameSize(){const its=[...sel].map(getIt).filter(Boolean);if(its.length<2)return;const f=its[0];its.forEach(i=>{if(i.kind===f.kind){i.w=f.w;i.h=f.h}});commit()}
+function fitSystems(){D.items.filter(i=>i.kind==='system').forEach(s=>{const kids=D.items.filter(i=>i.parent===s.id);if(!kids.length)return;const b=bbox(kids);s.x=b.x-30;s.y=b.y-(s.stereo?56:46);s.w=Math.max(200,b.w+60);s.h=b.h+(s.stereo?86:76)});commit();toast('System boundaries fitted')}
+/* Auto layout: boundaries stacked vertically. Inside each boundary, base use cases (used directly by actors) form the first
+   column(s), grouped by their main actor; included / extending / specialised use cases form the next column(s), aligned with
+   their base. Human actors on the left (specialised actors one column further out), system actors on the right, ordered by the
+   use cases they touch; notes outside the boundary, next to what they annotate. */
+function autoLayout(){if(!D.items.length)return;const sys=D.items.filter(i=>i.kind==='system').sort((a,b)=>a.y-b.y||a.x-b.x);const ucs=D.items.filter(i=>i.kind==='usecase');
+ const actors=D.items.filter(i=>i.kind==='actor'),sysActor=a=>a.actorStyle==='box'||/system|external|timer|device/i.test(a.stereo||'');
+ const humans=actors.filter(a=>!sysActor(a)).sort((a,b)=>a.y-b.y),hIdx=new Map(humans.map((a,i)=>[a.id,i]));
+ const groups=sys.map(s=>({s,u:ucs.filter(u=>u.parent===s.id)}));const free=ucs.filter(u=>!u.parent||!sys.some(s=>s.id===u.parent));if(free.length)groups.push({s:null,u:free});
+ const childOf=u=>D.links.filter(l=>(l.kind==='include'&&l.to===u.id)||(l.kind==='extend'&&l.from===u.id)||(l.kind==='generalization'&&l.from===u.id)).map(l=>getIt(l.kind==='include'?l.from:l.to)).filter(x=>x&&x.kind==='usecase');
+ const humanAssoc=u=>D.links.some(l=>l.kind==='association'&&(l.from===u.id||l.to===u.id)&&hIdx.has(l.from===u.id?l.to:l.from));
+ const CW=200,RH=96,X0=260,PER=9;let y=40;
+ groups.forEach(g=>{const set=new Set(g.u.map(u=>u.id));const isChild=u=>!humanAssoc(u)&&childOf(u).some(b=>set.has(b.id));
+  const base=g.u.filter(u=>!isChild(u)),kids=g.u.filter(isChild);
+  const key=u=>{const a=D.links.filter(l=>l.kind==='association'&&(l.from===u.id||l.to===u.id)).map(l=>hIdx.get(l.from===u.id?l.to:l.from)).filter(x=>x!=null);return a.length?Math.min(...a):1e3};
+  base.sort((a,b)=>key(a)-key(b)||a.y-b.y);const top=g.s?(g.s.stereo?62:52):0;const bc=Math.max(1,Math.ceil(base.length/PER)),brows=Math.ceil(base.length/bc)||0;
+  base.forEach((u,i)=>{const c=Math.floor(i/brows),r=i%brows;u.w=Math.max(u.w,160);u.x=X0+30+c*CW+(CW-20-u.w)/2;u.y=y+top+r*RH+(RH-16-u.h)/2});
+  /* children: next to their bases, de-overlapped column by column (depth = include chain length) */
+  const depth=new Map();const dep=(u,seen)=>{if(depth.has(u.id))return depth.get(u.id);if(seen.has(u.id))return 1;seen.add(u.id);const bs=childOf(u).filter(b=>set.has(b.id));const d=bs.length&&isChild(u)?1+Math.max(...bs.map(b=>isChild(b)?dep(b,seen):0)):0;depth.set(u.id,d);return d};
+  kids.forEach(u=>dep(u,new Set()));const maxD=Math.max(0,...kids.map(u=>depth.get(u.id)));let colX=X0+30+bc*CW+(kids.length?70:0),bottom=y+top+brows*RH;
+  for(let d=1;d<=maxD;d++){const col=kids.filter(u=>depth.get(u.id)===d).map(u=>{const bs=childOf(u).filter(b=>set.has(b.id)&&(depth.get(b.id)||0)<d);return{u,t:bs.length?bs.reduce((s,b)=>s+b.y,0)/bs.length:u.y}}).sort((a,b)=>a.t-b.t);
+   let last=y+top-RH,cx=colX;col.forEach(({u,t},i)=>{u.w=Math.max(u.w,160);let yy=Math.max(t,last+RH);u.x=cx+(CW-20-u.w)/2;u.y=Math.round(yy);last=yy;bottom=Math.max(bottom,yy+RH)});colX+=CW}
+  const width=colX-X0+10;if(g.s){g.s.x=X0;g.s.y=y;g.s.w=Math.max(260,width);g.s.h=Math.max(bottom-y,top+RH)+10;y+=g.s.h+60}else y=bottom+40});
+ D.items.filter(i=>i.kind==='system'&&!groups.some(g=>g.s===i)).forEach(s=>{s.x=X0;s.y=y;y+=s.h+60});
+ const right=Math.max(X0+300,...sys.map(s=>s.x+s.w),...ucs.map(u=>u.x+u.w+30))+110;
+ const bary=a=>{const ys=D.links.filter(l=>l.from===a.id||l.to===a.id).map(l=>getIt(l.from===a.id?l.to:l.from)).filter(o=>o&&o.kind!=='actor'&&o.kind!=='note').map(o=>o.y+o.h/2);return ys.length?ys.reduce((s,v)=>s+v,0)/ys.length:null};
+ const parentActor=a=>{const l=D.links.find(l=>l.kind==='generalization'&&l.from===a.id&&(getIt(l.to)||{}).kind==='actor');return l?getIt(l.to):null};
+ const place=(arr,x,ref)=>{const s=arr.map(a=>({a,b:ref?ref(a):bary(a)})).map(o=>({a:o.a,b:o.b==null?1e6:o.b})).sort((p,q)=>p.b-q.b);let last=-1e9;s.forEach(({a,b})=>{const hh=a.actorStyle==='box'?a.h:Math.max(a.h,112);let yy=b>=1e6?last+24:b-Math.min(a.h,78)/2;yy=Math.max(yy,last+16,20);a.x=Math.round(x-a.w/2);a.y=Math.round(yy);last=a.y+hh})};
+ const Lh=humans.filter(a=>!parentActor(a)||sysActor(parentActor(a))),Lc=humans.filter(a=>!Lh.includes(a)),R=actors.filter(sysActor);
+ place(Lh,X0-130);if(Lc.length)place(Lc,X0-290,a=>{const b=bary(a),p=parentActor(a);return b!=null?b:p.y+Math.min(p.h,78)/2+60});place(R,right);
+ const noteX=right+(R.length?Math.max(...R.map(a=>a.w))/2+60:0);let ny=20;
+ D.items.filter(i=>i.kind==='note').sort((a,b)=>a.y-b.y).forEach(n=>{const anc=D.links.find(l=>l.kind==='anchor'&&(l.from===n.id||l.to===n.id));const t=anc&&getIt(anc.from===n.id?anc.to:anc.from);n.x=noteX;n.y=Math.max(ny,t&&t.kind!=='note'?t.y+t.h/2-n.h/2:ny);ny=n.y+n.h+20});
+ D.links.forEach(l=>l.bend=null);D.items.forEach(i=>{i.x=Math.round(i.x);i.y=Math.round(i.y)});reparent(D.items.filter(i=>i.kind!=='system').map(i=>i.id));commit();setTimeout(fit,0);toast('Auto layout applied · Ctrl+Z to undo')}
+/* ---------- download helpers ---------- */
+function download(data,name,type){const b=data instanceof Blob?data:new Blob([data],{type:type||'text/plain'});const a=document.createElement('a');a.href=URL.createObjectURL(b);a.download=name;document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},500)}
+const fileBase=()=>(D.name||'use-case-diagram').replace(/[\\/:*?"<>|]+/g,'_').trim()||'use-case-diagram';
+function showCode(title,code,name,type,extra){openModal(title,`${extra||''}<textarea class="code" readonly>${esc(code)}</textarea>`,`<button type="button" class="btn" id="cpy">Copy</button><button type="button" class="btn" id="dlc">Download</button><button type="button" class="btn pr" data-close="1">Close</button>`,true);
+ $('#cpy').onclick=()=>{const t=$('#mbd textarea');t.select();try{navigator.clipboard.writeText(code).then(()=>toast('Copied'),()=>{document.execCommand('copy');toast('Copied')})}catch(e){document.execCommand('copy');toast('Copied')}};$('#dlc').onclick=()=>download(code,name,type)}
+/* ---------- SVG / PNG ---------- */
+function exportSVGString(){const b=bbox(),pad=30,w=Math.ceil(b.w+2*pad),h=Math.ceil(b.h+2*pad+(D.name?28:0));const ox=pad-b.x,oy=pad-b.y+(D.name?28:0);
+ return`<svg xmlns="http://www.w3.org/2000/svg" width="${w}" height="${h}" viewBox="0 0 ${w} ${h}" font-family="Segoe UI, Arial, sans-serif">${defs()}<rect width="100%" height="100%" fill="#ffffff"/>${D.name?`<text x="${pad}" y="${pad+4}" font-size="16" font-weight="700" fill="#0f172a">${esc(D.name)}</text>`:''}<g transform="translate(${ox},${oy})">${diagramSVG(true).replace(/<title>[\s\S]*?<\/title>/g,'')}</g></svg>`}
+function exportPNG(){const s=exportSVGString(),img=new Image(),url=URL.createObjectURL(new Blob([s],{type:'image/svg+xml'}));img.onload=()=>{const k=2,c=document.createElement('canvas');c.width=img.width*k;c.height=img.height*k;const x=c.getContext('2d');x.scale(k,k);x.drawImage(img,0,0);URL.revokeObjectURL(url);c.toBlob(b=>{download(b,fileBase()+'.png');toast('PNG exported')},'image/png')};img.onerror=()=>toast('PNG export failed in this browser — use SVG');img.src=url}
+/* ---------- PlantUML ---------- */
+const pq=s=>'"'+String(s||'').replace(/"/g,"'").replace(/\n/g,'\\n')+'"';
+function toPlantUML(){const o=['@startuml',"' "+D.name,'left to right direction','skinparam packageStyle rectangle'];const al=i=>i.id.replace(/[^A-Za-z0-9_]/g,'_');
+ const st=i=>i.stereo?' <<'+String(i.stereo).replace(/^«|»$/g,'')+'>>':'';
+ const decl=(i,ind)=>{if(i.kind==='actor')return ind+(i.actorStyle==='box'?'rectangle':'actor')+' '+pq(nameOf(i))+' as '+al(i)+(i.actorStyle==='box'?' <<'+(i.stereo||'actor')+'>>':st(i));if(i.kind==='usecase')return ind+'usecase '+pq(nameOf(i)+((i.ext||[]).length?'\\n--\\nextension points\\n'+i.ext.join('\\n'):''))+' as '+al(i)+st(i);if(i.kind==='note')return ind+'note '+pq(i.name)+' as '+al(i);return''};
+ D.items.filter(i=>!i.parent&&i.kind!=='system').forEach(i=>o.push(decl(i,'')));
+ const box=(s,ind)=>{o.push(ind+'rectangle '+pq(nameOf(s))+' as '+al(s)+st(s)+' {');D.items.filter(i=>i.parent===s.id&&i.kind!=='system').forEach(i=>o.push(decl(i,ind+'  ')));D.items.filter(i=>i.parent===s.id&&i.kind==='system').forEach(c=>box(c,ind+'  '));o.push(ind+'}')};
+ D.items.filter(i=>i.kind==='system'&&!i.parent).forEach(s=>box(s,''));
+ D.links.forEach(l=>{const a=al(getIt(l.from)),b=al(getIt(l.to));const lab=[];if(l.kind==='include')lab.push('<<include>>');if(l.kind==='extend')lab.push('<<extend>>');if(l.label)lab.push(l.label);if(l.kind==='extend'&&l.condition)lab.push('['+l.condition+']');
+  const ar={association:l.directed?'-->':'--',include:'..>',extend:'..>',generalization:'--|>',dependency:'..>',anchor:'..'}[l.kind];o.push(`${a}${l.fromMult?' "'+l.fromMult+'"':''} ${ar}${l.toMult?' "'+l.toMult+'"':''} ${b}${lab.length?' : '+lab.join(' '):''}`)});
+ o.push('@enduml');return o.join('\n')}
+function parsePlantUML(src){const lines=String(src).replace(/\r/g,'').split('\n');const alias={},stack=[];let made=0,linked=0;const c=viewCenter();
+ const unq=s=>{s=String(s||'').trim();if(/^".*"$/.test(s))s=s.slice(1,-1);return s.replace(/\\n/g,'\n').trim()};
+ const ensure=(tok,kindHint)=>{tok=tok.trim();let m;if((m=/^\((.+)\)$/.exec(tok))){const nm=m[1].trim();if(alias[nm])return alias[nm];const it=addItem('usecase',0,0,{name:nm,parent:stack[stack.length-1]||null});alias[nm]=it;made++;return it}
+  if((m=/^:(.+):$/.exec(tok))){const nm=m[1].trim();if(alias[nm])return alias[nm];const it=addItem('actor',0,0,{name:nm});alias[nm]=it;made++;return it}
+  const k=unq(tok).replace(/\s*\n\s*/g,' ');if(alias[k])return alias[k];const it=addItem(kindHint||'usecase',0,0,{name:k,parent:kindHint==='actor'?null:stack[stack.length-1]||null});alias[k]=it;made++;return it};
+ const def=(kind,rest,extra)=>{let m=/^("[^"]*"|\([^)]*\)|:[^:]*:|[^\s{]+)(?:\s+as\s+("[^"]*"|[^\s{<]+))?\s*(<<([^>]+)>>)?\s*(\{)?\s*$/.exec(rest.trim());if(!m)return null;let nm=m[1],al=m[2];
+  if(/^\(.*\)$/.test(nm)||/^:.*:$/.test(nm))nm=nm.slice(1,-1);nm=unq(nm);if(al)al=unq(al);
+  let ext=[];if(kind==='usecase'&&/\n--\n/.test(nm)){const parts=nm.split(/\n--\n/);nm=parts[0];ext=(parts[1]||'').split('\n').map(x=>x.trim()).filter(x=>x&&!/^extension points$/i.test(x))}nm=nm.replace(/\s*\n\s*/g,' ').trim();
+  const o=Object.assign({name:nm,parent:kind==='system'?stack[stack.length-1]||null:(kind==='actor'?null:stack[stack.length-1]||null)},extra||{});if(m[4]){if(kind==='actor'&&/actor/i.test(m[4])&&extra&&extra.actorStyle==='box')o.stereo='';else o.stereo=m[4].trim()}if(ext.length)o.ext=ext;
+  const it=addItem(kind,0,0,o);it.parent=o.parent;alias[al||nm]=it;alias[nm]=alias[nm]||it;made++;if(m[5])stack.push(it.id);return it};
+ const LINK_RX=/^(".*?"|\(.*?\)|:.*?:|[\w.]+)\s*(?:"([^"]*)"\s*)?([.\-]+[|<>]*[.\-]*|<\|?[.\-]+|[.\-]+\|?>)\s*(?:"([^"]*)"\s*)?(".*?"|\(.*?\)|:.*?:|[\w.]+)\s*(?::\s*(.*))?$/;
+ const isDecl=t=>/^(actor|usecase|rectangle|package|frame|node|component|boundary|folder|note)\s/i.test(t)||t==='}'||/^:[^:]+:(\s+as\s+\S+)?$/.test(t)||/^\([^)]+\)(\s+as\s+\S+)?$/.test(t);
+ const later=[];
+ lines.forEach(raw=>{const t=raw.trim();if(!t||t.startsWith("'")||/^@(start|end)uml/i.test(t)||/^(left to right|top to bottom|skinparam|title|hide|show|!)/i.test(t))return;
+  if(!isDecl(t)&&LINK_RX.test(t)){later.push({t,parent:stack[stack.length-1]||null});return}
+  if(t==='}'){stack.pop();return}let m;
+  if((m=/^actor\s+(.+)$/i.exec(t))){def('actor',m[1]);return}
+  if((m=/^usecase\s+(.+)$/i.exec(t))){def('usecase',m[1]);return}
+  if((m=/^(rectangle|package|frame|node|component|boundary|folder)\s+(.+)$/i.exec(t))){const rest=m[2];if(/<<\s*(actor|system)\s*>>/i.test(rest)&&!/\{\s*$/.test(rest)){def('actor',rest,{actorStyle:'box',w:130,h:70});return}if(/\{\s*$/.test(rest)||m[1].toLowerCase()!=='component'){const it=def('system',rest.replace(/\{\s*$/,'')+(/\{\s*$/.test(rest)?' {':''));return}return}
+  if((m=/^note\s+"([^"]*)"\s+as\s+(\S+)/i.exec(t))){const it=addItem('note',0,0,{name:m[1].replace(/\\n/g,'\n')});alias[m[2]]=it;made++;return}
+  if(/^:[^:]+:(\s+as\s+\S+)?$/.test(t)){def('actor',t);return}if(/^\([^)]+\)(\s+as\s+\S+)?$/.test(t)){def('usecase',t);return}
+  });
+ later.forEach(({t,parent})=>{let m;stack.length=0;if(parent)stack.push(parent);
+  if((m=LINK_RX.exec(t))){
+   let a=ensure(m[1],/^:/.test(m[1])?'actor':null),b=ensure(m[5],/^:/.test(m[5])?'actor':null),ar=m[3].replace(/\[.*?\]/g,''),lab=(m[6]||'').trim(),kind='association',o={};
+   if(/<</.test(lab)){if(/<<\s*include\s*>>/i.test(lab))kind='include';else if(/<<\s*extend\s*>>/i.test(lab))kind='extend';lab=lab.replace(/<<[^>]*>>/g,'').trim()}
+   if(/\|>$/.test(ar))kind='generalization';else if(/^<\|/.test(ar)){kind='generalization';const x=a;a=b;b=x}
+   else if(kind==='association'&&/\./.test(ar)){kind=(a.kind==='note'||b.kind==='note')?'anchor':'dependency'}else if(kind==='association'&&/>$/.test(ar))o.directed=true;
+   if(kind!=='association'&&/^</.test(ar)&&!/^<\|/.test(ar)){const x=a;a=b;b=x}
+   const cm=/\[([^\]]+)\]/.exec(lab);if(cm&&kind==='extend'){o.condition=cm[1];lab=lab.replace(cm[0],'').trim()}o.label=lab;if(m[2])o.fromMult=m[2];if(m[4])o.toMult=m[4];
+   if(addLink(a.id,b.id,kind,o))linked++;return}
+ });return{made,linked}}
+/* ---------- Mermaid (flowchart approximation — Mermaid has no native use case diagram) ---------- */
+function toMermaid(){const o=['flowchart LR'],al=i=>i.id.replace(/[^A-Za-z0-9_]/g,'_'),q=s=>'"'+String(s||'').replace(/"/g,'#quot;')+'"';
+ const decl=(i,ind)=>{if(i.kind==='actor')return`${ind}${al(i)}${i.actorStyle==='box'?'['+q('«'+(i.stereo||'actor')+'» '+nameOf(i))+']':'(('+q('👤 '+nameOf(i))+'))'}`;if(i.kind==='usecase')return`${ind}${al(i)}([${q(nameOf(i))}])`;if(i.kind==='note')return`${ind}${al(i)}>${q(i.name)}]`;return''};
+ D.items.filter(i=>!i.parent&&i.kind!=='system').forEach(i=>o.push(decl(i,'  ')));
+ const box=(s,ind)=>{o.push(`${ind}subgraph ${al(s)}[${q(nameOf(s))}]`);D.items.filter(i=>i.parent===s.id&&i.kind!=='system').forEach(i=>o.push(decl(i,ind+'  ')));D.items.filter(i=>i.parent===s.id&&i.kind==='system').forEach(c=>box(c,ind+'  '));o.push(ind+'end')};
+ D.items.filter(i=>i.kind==='system'&&!i.parent).forEach(s=>box(s,'  '));
+ D.links.forEach(l=>{const a=al(getIt(l.from)),b=al(getIt(l.to)),t=linkText(l).join(' ');const ar={association:l.directed?'-->':'---',include:'-.->',extend:'-.->',generalization:'-->',dependency:'-.->',anchor:'-.-'}[l.kind];o.push(`  ${a} ${ar}${t||l.kind==='generalization'?'|'+q(t||'is a')+'|':''} ${b}`)});
+ o.push('  classDef actor fill:#fff,stroke:#1e293b;','  classDef uc fill:#eef2ff,stroke:#4f46e5;');const A=D.items.filter(i=>i.kind==='actor').map(al),U=D.items.filter(i=>i.kind==='usecase').map(al);if(A.length)o.push('  class '+A.join(',')+' actor;');if(U.length)o.push('  class '+U.join(',')+' uc;');return o.join('\n')}
+/* ---------- Markdown specification ---------- */
+function toMarkdown(){const o=[`# ${D.name}`,''];if(D.description)o.push(D.description,'');const cell=s=>String(s||'').replace(/\|/g,'\\|').replace(/\n/g,'<br>');
+ const acts=D.items.filter(i=>i.kind==='actor'),ucs=D.items.filter(i=>i.kind==='usecase').sort((a,b)=>String((a.spec||{}).code).localeCompare(String((b.spec||{}).code),undefined,{numeric:true})),sys=D.items.filter(i=>i.kind==='system');
+ o.push('## Overview','',`- **System boundaries:** ${sys.map(nameOf).join(', ')||'—'}`,`- **Actors:** ${acts.length}`,`- **Use cases:** ${ucs.length}`,'');
+ o.push('## Actors','','| Actor | Kind | Description | Repository | Use cases |','|---|---|---|---|---|');acts.forEach(a=>o.push(`| ${cell(nameOf(a))} | ${a.actorStyle==='box'||/system/i.test(a.stereo||'')?'System / external':'Human'}${a.stereo?' «'+cell(a.stereo)+'»':''} | ${cell(a.description)} | ${a.ref||'—'} | ${cell(D.links.filter(l=>l.kind==='association'&&(l.from===a.id||l.to===a.id)).map(l=>nameOf(getIt(l.from===a.id?l.to:l.from))).join(', '))} |`));o.push('');
+ o.push('## Use case catalogue','','| ID | Use case | Boundary | Primary actor | Level | Priority | Status |','|---|---|---|---|---|---|---|');ucs.forEach(u=>{const sp=u.spec||{};o.push(`| ${cell(sp.code)} | ${cell(nameOf(u))} | ${cell(nameOf(getIt(u.parent))||'—')} | ${cell(primaryActors(u).primary.map(nameOf).join(', '))} | ${cell(sp.level)} | ${cell(sp.priority)} | ${cell(sp.status)} |`)});o.push('');
+ o.push('## Use case specifications','');ucs.forEach(u=>{const sp=u.spec||{},pa=primaryActors(u);const inc=D.links.filter(l=>l.kind==='include'&&l.from===u.id).map(l=>nameOf(getIt(l.to))),incBy=D.links.filter(l=>l.kind==='include'&&l.to===u.id).map(l=>nameOf(getIt(l.from))),ext=D.links.filter(l=>l.kind==='extend'&&l.to===u.id).map(l=>nameOf(getIt(l.from))+(l.condition?' ['+l.condition+']':'')),extOf=D.links.filter(l=>l.kind==='extend'&&l.from===u.id).map(l=>nameOf(getIt(l.to))+(l.condition?' ['+l.condition+']':''));
+  o.push(`### ${sp.code?sp.code+' — ':''}${nameOf(u)}`,'','| Field | Value |','|---|---|');const row=(k,v)=>{if(v&&String(v).trim())o.push(`| ${k} | ${cell(v)} |`)};
+  row('Description',u.description);row('Goal',sp.goal);row('System',nameOf(getIt(u.parent)));row('Primary actor(s)',pa.primary.map(nameOf).join(', '));row('Secondary actor(s)',pa.secondary.map(nameOf).join(', '));row('Level',sp.level);row('Priority',sp.priority);row('Status',sp.status);row('Trigger',sp.trigger);row('Preconditions',sp.pre);row('Postconditions',sp.post);row('Includes',inc.join(', '));row('Included by',incBy.join(', '));row('Extended by',ext.join(', '));row('Extends',extOf.join(', '));row('Extension points',(u.ext||[]).join(', '));row('Frequency',sp.freq);row('Repository object',u.ref);o.push('');
+  const steps=t=>String(t||'').split('\n').map(x=>x.trim()).filter(Boolean);
+  if(steps(sp.main).length){o.push('**Main success scenario**','');steps(sp.main).forEach((s,i)=>o.push(/^\d+[.)]/.test(s)?s:`${i+1}. ${s}`));o.push('')}
+  [['Alternative flows',sp.alt],['Exceptions',sp.exc],['Business rules',sp.rules],['Non-functional requirements',sp.nfr]].forEach(([k,v])=>{if(steps(v).length){o.push(`**${k}**`,'');steps(v).forEach(s=>o.push(/^[-*]|\d+[a-z]?[.)]/.test(s)?s:'- '+s));o.push('')}})});
+ o.push('## Diagram source (PlantUML)','','```plantuml',toPlantUML(),'```','');return o.join('\n')}
+/* ---------- JSON open / save ---------- */
+function openJSON(txt,name){let j;try{j=JSON.parse(txt)}catch(e){return toast('Not a valid JSON file')}
+ if(j&&Array.isArray(j.diagrams)){const n=j.diagrams.map(normDoc);if(!n.length)return toast('The workspace has no diagrams');
+  if(WSD.diagrams.length&&!confirm(`Replace the ${WSD.diagrams.length} diagram(s) in this browser with the ${n.length} diagram(s) in “${name}”?\n\nCancel = add them to the current workspace.`)){n.forEach(d=>{if(WSD.diagrams.some(x=>x.id===d.id))d.id=emptyDoc().id;WSD.diagrams.push(d)});D=n[0]}else{WSD.diagrams=n;D=WSD.diagrams.find(d=>d.id===j.current)||n[0]}
+  sel.clear();selLink=null;persist();renderAll();setTimeout(fit,0);return toast(n.length+' diagram(s) opened')}
+ if(j&&Array.isArray(j.items)){const d=normDoc(j);if(WSD.diagrams.some(x=>x.id===d.id))d.id=emptyDoc().id;newDiagram(d,true);return toast('Diagram “'+d.name+'” opened')}
+ if(j&&j.model&&j.views)return toast('This is an Architecture Studio workspace — open it in Architecture Studio; use case views open this tool automatically');
+ toast('Unrecognised file — expected a Use Case Designer workspace or diagram')}
+/* ---------- sample ---------- */
+function sampleDoc(){const d=emptyDoc('Online Banking — sample');d.description='Retail customers manage accounts and payments through the online banking channel.';const it=(id,kind,name,x,y,o)=>Object.assign({id,kind,name,x,y,w:KINDS[kind].w,h:KINDS[kind].h,ref:null,parent:null,description:''},o||{});
+ d.items=[it('S1','system','Online Banking',260,40,{w:440,h:540,stereo:'system'}),
+  it('A1','actor','Retail Customer',95,150,{description:'Holder of one or more accounts.'}),it('A2','actor','Bank Clerk',95,380),it('A3','actor','Payment Network',800,250,{actorStyle:'box',w:140,h:70,stereo:'system'}),it('A4','actor','Business Customer',95,520),
+  it('U1','usecase','Log in',300,110,{parent:'S1',spec:{code:'UC-01',level:'Subfunction',priority:'Must'}}),
+  it('U2','usecase','View account balance',300,210,{parent:'S1',spec:{code:'UC-02',level:'User goal',priority:'Must'}}),
+  it('U3','usecase','Transfer funds',300,310,{parent:'S1',ext:['Limit exceeded'],h:84,spec:{code:'UC-03',level:'User goal',priority:'Must',status:'Approved',goal:'Move money between own accounts or to a beneficiary.',trigger:'Customer chooses “Transfer”.',pre:'Customer is authenticated.\nSource account is active.',post:'Amount is debited and credited; both parties are notified.',main:'Customer selects source account, beneficiary and amount.\nSystem validates balance and daily limit.\nCustomer confirms with a one-time password.\nSystem submits the payment to the payment network.\nSystem shows the confirmation and reference number.',alt:'2a. Insufficient balance: system rejects the transfer and shows the available balance.\n2b. Limit exceeded: Request limit increase is offered.',rules:'Daily transfer limit depends on the customer segment.',nfr:'Confirmation within 3 seconds for 95% of requests.'}}),
+  it('U4','usecase','Pay bill',300,420,{parent:'S1',spec:{code:'UC-04',level:'User goal',priority:'Should'}}),
+  it('U5','usecase','Authenticate with OTP',510,210,{parent:'S1',spec:{code:'UC-05',level:'Subfunction',priority:'Must'}}),
+  it('U6','usecase','Request limit increase',510,420,{parent:'S1',spec:{code:'UC-06',level:'User goal',priority:'Could'}}),
+  it('U7','usecase','Manage customer profile',300,500,{parent:'S1',spec:{code:'UC-07',level:'User goal',priority:'Should'}}),
+  it('N1','note','OTP is sent by SMS or the mobile app.',760,90)];
+ const L=(id,kind,from,to,o)=>Object.assign({id,kind,from,to,label:'',relationshipId:null,bend:null},o||{});
+ d.links=[L('L1','association','A1','U1'),L('L2','association','A1','U2'),L('L3','association','A1','U3'),L('L4','association','A1','U4'),L('L5','include','U3','U5'),L('L6','include','U4','U5'),L('L7','extend','U6','U3',{condition:'amount above daily limit',extPoint:'Limit exceeded'}),L('L8','association','U3','A3'),L('L9','association','A2','U7'),L('L10','generalization','A4','A1'),L('L11','anchor','N1','U5'),L('L12','association','U4','A3')];return d}
+/* ---------- help ---------- */
+function showManual(){openModal('Use Case Designer — user manual',`<p>Use Case Designer draws <b>UML use case diagrams</b>: actors, use cases, system boundaries, notes and the relationships between them, with a full use case specification for every use case. It works <b>on its own</b> (many diagrams stored in this browser) or <b>inside Architecture Studio</b>, where actors, systems and use cases can be repository objects.</p>
+<h4>Shapes</h4><table><tr><th>Shape</th><th>Use for</th></tr><tr><td>Actor (stick figure)</td><td>A human role that interacts with the system (Customer, Clerk).</td></tr><tr><td>System actor («actor» box)</td><td>An external system, device or timer that interacts with the system.</td></tr><tr><td>Use case (ellipse)</td><td>A goal an actor achieves with the system — name it verb + object (“Transfer funds”). Optional extension points.</td></tr><tr><td>System boundary</td><td>The subject (application, product, subsystem). Use cases inside it move with it. Boundaries can be nested.</td></tr><tr><td>Note</td><td>Free comment; attach it with a note anchor.</td></tr></table>
+<h4>Relationships</h4><table><tr><th>Type</th><th>Notation</th><th>Meaning</th></tr><tr><td>Association</td><td>solid line</td><td>Actor participates in a use case (optional arrow and multiplicities).</td></tr><tr><td>Include</td><td>dashed arrow «include»</td><td>Base use case always uses the included one (arrow points to the included use case).</td></tr><tr><td>Extend</td><td>dashed arrow «extend»</td><td>Optional behaviour added to a base use case under a condition, at an extension point (arrow points to the base).</td></tr><tr><td>Generalization</td><td>hollow triangle</td><td>Specialised actor/use case (arrow points to the parent).</td></tr><tr><td>Dependency</td><td>dashed arrow</td><td>Any other dependency.</td></tr></table>
+<h4>Drawing</h4><ul><li>Click a palette item to add it in the middle of the view, or drag it to a position. Double-click empty canvas to add a use case there.</li><li>Select a shape and drag its blue ● handle to another shape to connect them — the type is chosen automatically (actor→use case: association, use case→use case: include, actor→actor: generalization). Drop on empty canvas (or inside a boundary) to create a new connected use case.</li><li>Drag corners to resize. Drag a link's middle handle to bend it; “Straighten” resets it.</li><li>Double-click or F2 to rename. Drag empty canvas to select several shapes; Shift/Ctrl+click to add to the selection.</li><li><b>Arrange › Auto layout</b> puts use cases in their boundaries, human actors left and system actors right, ordered to reduce crossings.</li></ul>
+<h4>Use case specification</h4><p>Select a use case and open <b>Use case specification</b>: ID, level, priority, status, goal, trigger, pre/postconditions, main success scenario, alternative flows, exceptions, business rules and NFRs. Primary/secondary actors, includes and extends are derived from the diagram. <b>File › Export › Use case specification (Markdown)</b> produces the full document.</p>
+<h4>Inside Architecture Studio</h4><ul><li>The diagram is saved in the Studio workspace as a view; this tool shows <b>Connected to Architecture Studio</b>.</li><li><b>＋ Add from repository</b> picks existing objects: people/actor types become actors, use case and business process/function/service types become use cases, everything else becomes a system boundary.</li><li>Repository shapes show a green <b>R</b> badge and always use the repository name; a red <b>!</b> means the object was deleted. Select a shape to <b>Link</b>, <b>Unlink</b>, <b>Open in Studio</b> or <b>Create in repository</b> (Studio asks you to confirm the type).</li><li>Associations, include, extend and dependency links between repository objects can be backed by repository relationships — choose one, or <b>Create relationship…</b>. <b>Repository › Link links to repository relationships</b> does it for the whole diagram.</li></ul>
+<h4>Standalone</h4><p>Diagrams are kept in this browser. Use <b>File › Save workspace JSON</b> for backups and sharing, and <b>Open</b> to load a workspace or a single diagram. PlantUML can be imported into the current diagram and exported with SVG, PNG, Mermaid and Markdown.</p>
+<h4>Window</h4><p>◧ / ◨ show or hide the side panels (or double-click a splitter); drag splitters to resize; ⛶ toggles full screen.</p>`,null,true)}
+function showKeys(){const k=[['Ctrl+Z / Ctrl+Y','Undo / redo'],['Del / Backspace','Delete selection'],['Ctrl+C / Ctrl+V / Ctrl+X','Copy / paste / cut'],['Ctrl+D','Duplicate'],['Ctrl+A','Select all'],['F2 or Enter','Rename selected shape'],['Arrows (Shift = 20 px)','Move selection'],['Esc','Clear selection'],['Space + drag / middle mouse','Pan'],['Wheel · Ctrl+wheel','Zoom at the pointer (touchpad: two-finger pan)'],['Ctrl+ + / Ctrl+ − / Ctrl+0','Zoom in / out / 100%'],['Shift+1','Fit diagram'],['Ctrl+Shift+L','Auto layout'],['Ctrl+Shift+A','Add from repository (Studio)'],['Ctrl+[ / Ctrl+]','Toggle left / right panel'],['Ctrl+Shift+F / F11','Full screen'],['Ctrl+S','Save workspace JSON (standalone) / export diagram'],['Alt+N','New diagram (standalone)'],['F1','User manual']];
+ openModal('Keyboard shortcuts','<table>'+k.map(([a,b])=>`<tr><td><kbd>${esc(a)}</kbd></td><td>${esc(b)}</td></tr>`).join('')+'</table>')}
+function showAbout(){openModal('About Use Case Designer',`<div style="text-align:center;padding:6px 0"><div style="font-size:40px">⬭</div><h3 style="margin:4px 0">Use Case Designer</h3><div class="muted">Version ${VERSION} · Architecture Studio connector protocol ${UC_PROTO}</div><p>UML use case diagrams with use case specifications — standalone, or connected to Architecture Studio's repository.</p><p><b>Author:</b> Rasheed Gomaa</p><p class="muted sm">Runs fully offline — no data leaves your browser.</p></div>`)}
+/* ---------- Architecture Studio connector (channel "as-uc") ---------- */
+const PEND={};let ridN=0;
+function hostPost(m){if(!HOST.src)return;try{HOST.src.postMessage(Object.assign({ch:UC_CH},m),HOST.origin||'*')}catch(e){try{HOST.src.postMessage(Object.assign({ch:UC_CH},m),'*')}catch(x){}}}
+function ask(t,payload){return new Promise(res=>{const rid='r'+(++ridN);PEND[rid]=res;hostPost(Object.assign({t,rid},payload))})}
+function kindForInfo(info){if(!info)return'system';if(info.kind==='actor'||info.shape==='person')return'actor';if(info.typeId==='custom.use-case'||/use ?case/i.test(info.type||'')||/^business\.business-(process|function|service)$/.test(info.typeId||''))return'usecase';return'system'}
+function enterHost(m){const first=!HOST.on||HOST.viewId!==m.viewId;hideInline(false);HOST.on=true;HOST.viewId=String(m.viewId);HOST.index=m.index&&m.index.els?m.index:{els:{},rels:[]};
+ const nd=normDoc(m.doc);nd.id=HOST.viewId;D=nd;const h=HIST[nd.id];if(first||!h)HIST[nd.id]={u:[],r:[],last:JSON.stringify(D)};else h.last=JSON.stringify(D);
+ if(first){sel.clear();selLink=null}else pruneSel();const v=UI.vp['host:'+HOST.viewId];if(first){if(v)VP=Object.assign({},v);else setTimeout(fit,0)}renderAll()}
+function onHostMsg(e){const m=e.data;if(!m||typeof m!=='object'||m.ch!==UC_CH)return;if(window.parent===window||e.source!==window.parent)return;
+ switch(m.t){
+  case'hello':HOST.src=e.source;HOST.origin=(e.origin&&e.origin!=='null')?e.origin:'*';hostPost({t:'ready',proto:UC_PROTO,version:VERSION});break;
+  case'loadDoc':HOST.src=e.source;enterHost(m);break;
+  case'repoIndex':if(m.index&&m.index.els){HOST.index=m.index;if(D){D.links.forEach(l=>{if(!l.relationshipId)autoRel(l)});commit(true)}renderAll();if(m.sync)toast('Repository names refreshed')}break;
+  case'pickResult':case'createElsResult':case'createRelsResult':{if(m.index&&m.index.els)HOST.index=m.index;const r=PEND[m.rid];delete PEND[m.rid];if(r)r(m);break}
+ }}
+const saveVPHost=()=>{};
+async function pickFromRepo(){if(!HOST.on)return toast('Available when the diagram is opened from Architecture Studio');const r=await ask('pick',{title:'Add actors, use cases or systems from the repository',multi:true});const items=(r.items||[]).filter(x=>x&&x.id);if(!items.length)return;
+ const selSys=[...sel].map(getIt).find(i=>i&&i.kind==='system')||D.items.find(i=>i.kind==='system');const b=D.items.length?bbox():{x:200,y:40,w:0,h:0};let ax=0,uy=0,sx=0;const added=[];
+ items.forEach(info=>{const kind=kindForInfo(info),K=KINDS[kind];let x,y;
+  if(kind==='actor'){x=(selSys?selSys.x:b.x)-140;y=(selSys?selSys.y:b.y)+40+ax*130;ax++}
+  else if(kind==='usecase'){if(selSys){x=selSys.x+30+(uy%2)*190;y=selSys.y+selSys.h+10+Math.floor(uy/2)*96;}else{x=b.x+b.w+60+(uy%2)*190;y=b.y+Math.floor(uy/2)*96}uy++}
+  else{x=b.x+b.w+80+sx*420;y=b.y;sx++}
+  const it={id:nextId(K.pre),kind,name:info.name,x:Math.round(x),y:Math.round(y),w:K.w,h:K.h,ref:info.id,parent:null,description:''};if(kind==='usecase'){it.spec={code:nextCode()};it.ext=[]}if(kind==='actor'&&info.kind!=='actor'&&info.shape!=='person'){it.actorStyle='box';it.w=130;it.h=70}
+  D.items.push(it);added.push(it)});
+ if(selSys&&added.some(i=>i.kind==='usecase')){const kids=D.items.filter(i=>i.kind==='usecase'&&(i.parent===selSys.id||added.includes(i)));const need=Math.max(...kids.map(i=>i.y+i.h))-selSys.y+30;if(need>selSys.h)selSys.h=need}
+ reparent(added.map(i=>i.id));D.links.forEach(l=>{if(!l.relationshipId)autoRel(l)});sel=new Set(added.map(i=>i.id));selLink=null;commit();toast(added.length+' repository object(s) added')}
+async function linkSelected(){const it=sel.size===1&&getIt([...sel][0]);if(!it)return;const r=await ask('pick',{title:'Link “'+(nameOf(it)||'shape')+'” to a repository object',multi:false});const info=(r.items||[])[0];if(!info)return;
+ it.ref=info.id;it.name=info.name;D.links.forEach(l=>{if((l.from===it.id||l.to===it.id)&&l.relationshipId&&!relCandidates((getIt(l.from)||{}).ref,(getIt(l.to)||{}).ref).some(x=>x.id===l.relationshipId))l.relationshipId=null;if(!l.relationshipId)autoRel(l)});commit();toast('Linked to '+info.id)}
+async function createInRepo(items){items=items.filter(i=>i&&i.kind!=='note'&&(!i.ref||refState(i)==='broken'));if(!items.length)return toast('Nothing to create — the shapes are already repository objects');
+ const r=await ask('createEls',{items:items.map(i=>({key:i.id,kind:i.kind,name:String(nameOf(i)||i.name||KINDS[i.kind].label).trim(),description:i.description||'',actorStyle:i.actorStyle||'stick',stereo:i.stereo||''}))});
+ let n=0;(r.created||[]).forEach(c=>{const it=getIt(c.key);if(it&&c.id){it.ref=c.id;n++}});D.links.forEach(l=>{if(!l.relationshipId)autoRel(l)});commit();if(n)toast(n+' object(s) created in the repository')}
+async function createRels(links){links=links.filter(l=>{const a=getIt(l.from),b=getIt(l.to);return['association','include','extend','dependency'].includes(l.kind)&&repoInfo(a)&&repoInfo(b)&&(!l.relationshipId||!HOST.index.rels.some(r=>r.id===l.relationshipId))});
+ if(!links.length)return toast('Nothing to create — both ends of a link must be repository objects');
+ const r=await ask('createRels',{items:links.map(l=>{const a=getIt(l.from),b=getIt(l.to);return{key:l.id,from:a.ref,to:b.ref,kind:l.kind,label:l.label||(l.kind==='association'?'':'«'+l.kind+'»')}})});
+ let n=0;(r.created||[]).forEach(c=>{const l=getLink(c.key);if(l&&c.relId){l.relationshipId=c.relId;n++}});commit();if(n)toast(n+' link(s) now backed by repository relationships')}
+function relinkAll(){let n=0;D.links.forEach(l=>{const had=l.relationshipId;if(had&&!HOST.index.rels.some(r=>r.id===had))l.relationshipId=null;if(!l.relationshipId){autoRel(l);if(l.relationshipId)n++}});commit();
+ const rest=D.links.filter(l=>!l.relationshipId&&['association','include','extend','dependency'].includes(l.kind)&&repoInfo(getIt(l.from))&&repoInfo(getIt(l.to)));
+ if(rest.length){openModal('Back links with repository relationships',`<p>${n} link(s) were matched to existing relationships.</p><p><b>${rest.length}</b> link(s) between repository objects have no matching relationship:</p><ul>${rest.map(l=>`<li>${esc(nameOf(getIt(l.from)))} → ${esc(nameOf(getIt(l.to)))} <span class="muted">(${esc(l.kind)})</span></li>`).join('')}</ul><p class="muted sm">Architecture Studio will ask you to confirm before anything is created.</p>`,`<button type="button" class="btn" data-close="1">Not now</button><button type="button" class="btn pr" id="rlGo">Ask Studio to create ${rest.length}</button>`);$('#rlGo').onclick=()=>{closeModal();createRels(rest)}}else toast(n?n+' link(s) matched to existing relationships':'All eligible links are already backed by relationships')}
+/* ---------- actions ---------- */
+function act(a){const[k,arg]=a.split(':');
+ switch(k){
+  case'newDiagram':return newDiagram();case'sample':newDiagram(sampleDoc(),true);return toast('Sample diagram created');
+  case'openWs':return $('#fileIn').click();
+  case'saveWs':download(JSON.stringify(Object.assign({format:'usecase-designer-workspace',version:1,savedAt:nowIso()},WSD),null,1),'use-case-workspace.json','application/json');return toast('Workspace saved');
+  case'saveDoc':return download(JSON.stringify(exportDoc(),null,1),fileBase()+'.ucd.json','application/json');
+  case'importPuml':return openModal('Import PlantUML into this diagram',`<div class="muted sm">Paste PlantUML use case syntax (actor, usecase, (Use case), :Actor:, rectangle/package { … }, note, -- / --> / ..> : &lt;&lt;include&gt;&gt; / &lt;&lt;extend&gt;&gt; / --|&gt;). Shapes are added to the current diagram and auto-laid out.</div><textarea class="code" id="pumlTx" style="min-height:260px" spellcheck="false">@startuml\nleft to right direction\nactor Customer\nactor "Payment Gateway" as PG &lt;&lt;system&gt;&gt;\nrectangle "Web Shop" {\n  usecase "Place order" as UC1\n  usecase "Pay" as UC2\n  usecase "Apply voucher" as UC3\n}\nCustomer --&gt; UC1\nUC1 ..&gt; UC2 : &lt;&lt;include&gt;&gt;\nUC3 ..&gt; UC1 : &lt;&lt;extend&gt;&gt;\nUC2 -- PG\n@enduml</textarea>`,`<button type="button" class="btn" id="pumlFile">Load file…</button><button type="button" class="btn" data-close="1">Cancel</button><button type="button" class="btn pr" id="pumlGo">Import</button>`,true);
+  case'svg':download(exportSVGString(),fileBase()+'.svg','image/svg+xml');return toast('SVG exported');
+  case'png':return exportPNG();
+  case'puml':return showCode('PlantUML',toPlantUML(),fileBase()+'.puml','text/plain');
+  case'mermaid':return showCode('Mermaid (flowchart)',toMermaid(),fileBase()+'.mmd','text/plain','<div class="muted sm" style="margin-bottom:6px">Mermaid has no native use case diagram; this is a flowchart approximation (actors as circles, use cases as stadiums, boundaries as subgraphs).</div>');
+  case'md':return showCode('Use case specification (Markdown)',toMarkdown(),fileBase()+'.md','text/markdown');
+  case'undo':return undo();case'redo':return redo();
+  case'copy':if(copySel())toast(sel.size+' shape(s) copied');return;case'paste':return pasteClip(30,30);case'dup':if(copySel())pasteClip(30,30);return;
+  case'del':return deleteSel();case'selAll':sel=new Set(D.items.map(i=>i.id));selLink=null;return renderAll();
+  case'rename':return startInline(getIt([...sel][0]));
+  case'layout':return autoLayout();case'fitSys':return fitSystems();
+  case'al':return align(arg);case'dist':return distribute(arg);case'same':return sameSize();
+  case'snap':UI.snap=!UI.snap;saveUI();return renderChrome();case'grid':UI.grid=!UI.grid;saveUI();renderCanvas();return renderChrome();
+  case'ids':UI.ids=!UI.ids;saveUI();renderCanvas();return renderChrome();
+  case'zin':return zoomAt(1.2);case'zout':return zoomAt(1/1.2);case'fit':return fit();case'z100':{const c=viewCenter();VP.z=1;const r=$('#cv').getBoundingClientRect();VP.x=r.width/2-c.x;VP.y=r.height/2-c.y;saveVP();return renderCanvas()}
+  case'tLeft':return togglePanel('left');case'tRight':return togglePanel('right');
+  case'full':{const fe=document.fullscreenElement;if(fe){document.exitFullscreen&&document.exitFullscreen()}else{const p=document.documentElement.requestFullscreen&&document.documentElement.requestFullscreen();if(p&&p.catch)p.catch(()=>toast('Full screen is blocked here — use the full-screen button of Architecture Studio'))}return}
+  case'manual':return showManual();case'keys':return showKeys();case'about':return showAbout();
+  case'pick':return pickFromRepo();case'createAll':return createInRepo(D.items.slice());case'createSel':return createInRepo([...sel].map(getIt));
+  case'relinkAll':return HOST.on?relinkAll():toast('Available inside Architecture Studio');
+  case'refresh':return hostPost({t:'refresh'});
+ }}
+/* ---------- wiring ---------- */
+function onDbl(e){const svg=$('#cv');const hits=document.elementsFromPoint(e.clientX,e.clientY).filter(x=>svg.contains(x)),pick=q=>{for(const x of hits){const c=x.closest(q);if(c)return c}return null};const g=pick('[data-id]'),lb=pick('[data-bend]');if(lb&&selLink){const l=getLink(selLink);l.bend=null;commit();return}
+  if(g){const it=getIt(g.dataset.id),p=toWorld(e.clientX,e.clientY);if(it.kind==='system'&&p.y>it.y+(it.stereo?40:32)){palAdd('usecase',p.x,p.y);return}startInline(it);return}const lk=pick('[data-link]');if(lk){selLink=lk.dataset.link;sel.clear();renderAll();setTimeout(()=>{const f=$('#ins [data-k=label]');if(f)f.focus()},20);return}const p=toWorld(e.clientX,e.clientY);palAdd('usecase',p.x,p.y)}
+
+function wire(){
+ document.addEventListener('click',e=>{const m=e.target.closest('.menu>button');if(m){const p=m.parentElement,o=p.classList.contains('open');$$('.menu.open').forEach(x=>x.classList.remove('open'));if(!o)p.classList.add('open');return}
+  if(!e.target.closest('.dd'))$$('.menu.open').forEach(x=>x.classList.remove('open'));
+  const b=e.target.closest('[data-a]');if(b&&!b.disabled){$$('.menu.open').forEach(x=>x.classList.remove('open'));act(b.dataset.a);return}
+  if(e.target.closest('[data-close]')){closeModal();return}});
+ $$('.menu').forEach(m=>m.addEventListener('mouseenter',()=>{if($('.menu.open')&&!m.classList.contains('open')){$$('.menu.open').forEach(x=>x.classList.remove('open'));m.classList.add('open')}}));
+ $('#mX').onclick=closeModal;$('#modal').addEventListener('mousedown',e=>{if(e.target.id==='modal')closeModal()});
+ $('#mbd').addEventListener('click',e=>{if(e.target.id==='pumlGo'){const t=$('#pumlTx').value;const r=parsePlantUML(t);closeModal();if(!r.made&&!r.linked)return toast('Nothing recognised in the PlantUML text');commit(true);autoLayout();toast(`Imported ${r.made} shape(s) and ${r.linked} link(s)`)}if(e.target.id==='pumlFile')$('#pumlIn').click()});
+ $('#pumlIn').onchange=e=>{const f=e.target.files[0];if(!f)return;const rd=new FileReader();rd.onload=()=>{const t=$('#pumlTx');if(t)t.value=String(rd.result||'')};rd.readAsText(f);e.target.value=''};
+ $('#fileIn').onchange=e=>{const f=e.target.files[0];if(!f)return;const rd=new FileReader();rd.onload=()=>openJSON(String(rd.result||''),f.name);rd.readAsText(f);e.target.value=''};
+ const svg=$('#cv');svg.addEventListener('pointerdown',onDown);svg.addEventListener('pointermove',onMove);svg.addEventListener('pointerup',onUp);svg.addEventListener('pointercancel',onUp);svg.addEventListener('wheel',onWheel,{passive:false});
+ svg.addEventListener('contextmenu',e=>e.preventDefault());
+ document.addEventListener('keydown',onKey);document.addEventListener('keyup',e=>{if(e.key===' '){spaceDown=false;$('#cv').classList.remove('pan')}});
+ window.addEventListener('blur',()=>{spaceDown=false;$('#cv').classList.remove('pan')});
+ $('#inl').addEventListener('blur',()=>hideInline(true));
+ /* palette: click or drag */
+ $('#pal').addEventListener('click',e=>{const b=e.target.closest('[data-pal]');if(!b)return;const c=viewCenter();palAdd(b.dataset.pal,c.x+(Math.random()*40-20),c.y+(Math.random()*40-20))});
+ $('#pal').addEventListener('dragstart',e=>{const b=e.target.closest('[data-pal]');if(!b)return;e.dataTransfer.setData('text/x-ucd',b.dataset.pal);e.dataTransfer.effectAllowed='copy'});
+ const cen=$('#center');cen.addEventListener('dragover',e=>{if([...e.dataTransfer.types].includes('text/x-ucd')){e.preventDefault();e.dataTransfer.dropEffect='copy'}});
+ cen.addEventListener('drop',e=>{const k=e.dataTransfer.getData('text/x-ucd');if(!k)return;e.preventDefault();const p=toWorld(e.clientX,e.clientY);palAdd(k,p.x,p.y)});
+ /* left panel */
+ $('#diags').addEventListener('click',e=>{const li=e.target.closest('[data-d]');if(!li)return;const id=li.dataset.d,b=e.target.closest('[data-dd]');
+  if(b&&b.dataset.dd==='del'){const d=WSD.diagrams.find(x=>x.id===id);if(!confirm('Delete diagram “'+d.name+'”?'))return;WSD.diagrams=WSD.diagrams.filter(x=>x.id!==id);if(!WSD.diagrams.length)WSD.diagrams.push(emptyDoc());if(D.id===id){D=WSD.diagrams[0];sel.clear();selLink=null}persist();renderAll();return}
+  if(b&&b.dataset.dd==='dup'){const d=clone(WSD.diagrams.find(x=>x.id===id));d.id=emptyDoc().id;d.name+=' (copy)';newDiagram(d,true);return toast('Diagram duplicated')}switchDiagram(id)});
+ $('#diags').addEventListener('dblclick',e=>{const li=e.target.closest('[data-d]');if(!li||e.target.closest('[data-dd]'))return;const d=WSD.diagrams.find(x=>x.id===li.dataset.d);const n=prompt('Diagram name',d.name);if(n&&n.trim()){switchDiagram(d.id);D.name=n.trim();commit()}});
+ $('#olQ').addEventListener('input',renderOutline);
+ $('#outline').addEventListener('click',e=>{const r=e.target.closest('[data-ol]');if(!r)return;const it=getIt(r.dataset.ol);if(e.shiftKey||e.ctrlKey){sel.has(it.id)?sel.delete(it.id):sel.add(it.id)}else sel=new Set([it.id]);selLink=null;renderAll();if(!e.shiftKey&&!e.ctrlKey)centerOn(it)});
+ $('#outline').addEventListener('dblclick',e=>{const r=e.target.closest('[data-ol]');if(r)startInline(getIt(r.dataset.ol))});
+ /* right panel */
+ $$('.tabs button').forEach(b=>b.addEventListener('click',()=>{$$('.tabs button').forEach(x=>x.classList.toggle('on',x===b));$('#ins').hidden=b.dataset.tab!=='ins';$('#iss').hidden=b.dataset.tab!=='iss'}));
+ const ins=$('#ins');ins.addEventListener('input',e=>onInsInput(e,false));ins.addEventListener('change',e=>onInsInput(e,true));
+ ins.addEventListener('toggle',e=>{if(e.target.dataset&&e.target.dataset.spec){UI.specOpen=e.target.open;saveUI()}},true);
+ ins.addEventListener('click',e=>{const r=e.target.closest('[data-reset]');if(r){const o=insTarget();if(o){delete o[r.dataset.reset];commit()}return}
+  const ia=e.target.closest('[data-ia]');if(ia){const it=getIt([...sel][0]);if(!it)return;const a=ia.dataset.ia;if(a==='open')hostPost({t:'open',ref:it.ref});if(a==='link')linkSelected();if(a==='create')createInRepo([it]);if(a==='unlink'){it.name=nameOf(it);it.ref=null;D.links.forEach(l=>{if(l.from===it.id||l.to===it.id)l.relationshipId=null});commit();toast('Unlinked — the shape is now local')}return}
+  const la=e.target.closest('[data-la]');if(la){const l=getLink(selLink);if(!l)return;const a=la.dataset.la;if(a==='swap'){const t=l.from;l.from=l.to;l.to=t;const m=l.fromMult;l.fromMult=l.toMult;l.toMult=m;commit()}if(a==='straight'){l.bend=null;commit()}if(a==='openRel')hostPost({t:'open',ref:l.relationshipId});if(a==='createRel')createRels([l]);return}
+  const sl=e.target.closest('[data-sl]');if(sl){sel.clear();selLink=sl.dataset.sl;renderAll();return}const si=e.target.closest('[data-si]');if(si){sel=new Set([si.dataset.si]);selLink=null;renderAll();centerOn(getIt(si.dataset.si))}});
+ $('#iss').addEventListener('click',e=>{const x=e.target.closest('.iss');if(!x)return;if(x.dataset.si){sel=new Set([x.dataset.si]);selLink=null;renderAll();centerOn(getIt(x.dataset.si))}else if(x.dataset.sl){sel.clear();selLink=x.dataset.sl;renderAll();const l=getLink(selLink);centerOn({x:(getIt(l.from).x+getIt(l.to).x)/2,y:(getIt(l.from).y+getIt(l.to).y)/2,w:0,h:0})}});
+ /* splitters */
+ $$('.split').forEach(sp=>{sp.addEventListener('dblclick',()=>act(sp.dataset.s==='left'?'tLeft':'tRight'));sp.addEventListener('pointerdown',e=>{e.preventDefault();sp.classList.add('on');sp.setPointerCapture(e.pointerId);const left=sp.dataset.s==='left',x0=e.clientX,w0=left?UI.lw:UI.rw;
+  const mv=ev=>{const w=Math.max(160,Math.min(600,w0+(left?ev.clientX-x0:x0-ev.clientX)));if(left)UI.lw=w;else UI.rw=w;renderChrome()};const up=()=>{sp.classList.remove('on');sp.removeEventListener('pointermove',mv);sp.removeEventListener('pointerup',up);saveUI();renderCanvas()};sp.addEventListener('pointermove',mv);sp.addEventListener('pointerup',up)})});
+ window.addEventListener('resize',()=>renderCanvas());
+ window.addEventListener('message',onHostMsg);
+ /* keep viewport memory per Studio view */
+ const sv=saveVP;saveVP=function(){if(HOST.on&&D){UI.vp['host:'+HOST.viewId]={x:VP.x,y:VP.y,z:VP.z};clearTimeout(saveVP.t);saveVP.t=setTimeout(saveUI,400)}else sv()};
+}
+function init(){renderPalette();let w=null;try{w=JSON.parse(localStorage.getItem(LS_KEY)||'null')}catch(e){}
+ if(w&&Array.isArray(w.diagrams)&&w.diagrams.length){w.diagrams=w.diagrams.map(normDoc);WSD=w}else WSD={format:'usecase-designer-workspace',version:1,diagrams:[sampleDoc()],current:null};
+ D=WSD.diagrams.find(d=>d.id===WSD.current)||WSD.diagrams[0];const v=UI.vp[D.id];if(v)VP=Object.assign({},v);wire();renderAll();if(!v)setTimeout(fit,30);
+ if(window.parent!==window)try{window.parent.postMessage({ch:UC_CH,t:'ready',proto:UC_PROTO,version:VERSION},'*')}catch(e){}}
+init();
+</script>
+</body>
+</html>

@@ -267,6 +267,7 @@ body.spdrag.col,body.spdrag.col *{cursor:col-resize!important}body.spdrag.row,bo
 #vgMenu button{display:block;width:100%;text-align:start;border:0;background:none;padding:6px 10px;border-radius:4px;color:var(--tx)}#vgMenu button:hover{background:var(--ac2)}#vgMenu button.dg{color:var(--er)}#vgMenu hr{border:0;border-top:1px solid var(--bd);margin:4px 0}
 .rfo{align-items:flex-start}.rfprev{background:#f0f9ff;border:1px solid #bae6fd;border-radius:6px;padding:8px;font-size:12.5px}
 .mgopts .f{margin-bottom:4px}.mgt td,.mgt th{text-align:center}.mgt td:first-child,.mgt th:first-child{text-align:start}.mgren{margin-top:6px}.mgren table{max-height:260px;display:block;overflow:auto}
+#ucFrame{position:absolute;inset:0;width:100%;height:100%;border:0;background:#fff;z-index:6;display:none}#ucOverlay{position:absolute;inset:0;z-index:7;background:var(--bg);display:flex;align-items:center;justify-content:center;padding:20px;overflow:auto}#ucOverlay .cdo{max-width:560px;background:var(--pn);border:1px solid var(--bd);border-radius:10px;padding:18px 20px;box-shadow:0 6px 24px #0002}#ucOverlay h3{margin:0 0 8px}#ucOverlay code{background:#f1f5f9;padding:1px 5px;border-radius:4px;word-break:break-all}#ucOverlay .btns{display:flex;flex-wrap:wrap;gap:6px;margin-top:12px}.ucct td{vertical-align:middle}.ucct input,.ucct select{padding:3px 5px}
 </style>
 </head>
 <body>
@@ -286,7 +287,7 @@ body.spdrag.col,body.spdrag.col *{cursor:col-resize!important}body.spdrag.row,bo
    <button type="button" data-a="md"><span data-i="Export Markdown HLD">Export Markdown HLD</span></button>
    <button type="button" data-a="png"><span data-i="Export current view as PNG">Export current view as PNG</span></button>
    <button type="button" data-a="svg"><span data-i="Export current view as SVG">Export current view as SVG</span></button>
-<button type="button" data-a="pdf"><span>Print / save current view as PDF</span></button><button type="button" data-a="drawio"><span>Export current view to draw.io</span></button><button type="button" data-a="puml"><span>Export current view to PlantUML</span></button><button type="button" data-a="mmdfile"><span>Export current view to Mermaid (.mmd)</span></button><button type="button" data-a="csvout"><span>Export CSV (components &amp; relationships)</span></button><hr><button type="button" data-a="docs"><span>Generate documentation…</span></button><hr><button type="button" data-a="templates"><span>Templates…</span></button><hr><button type="button" data-a="viewExport"><span>Export current view (repository references)</span></button><button type="button" data-a="viewImport"><span>Import view / Canvas Designer JSON…</span></button><button type="button" data-a="cdSettings"><span>Canvas Designer connection…</span></button><button type="button" data-a="sdSettings"><span>Sequence Designer connection…</span></button><button type="button" data-a="c4Settings"><span>C4 Designer connection…</span></button><button type="button" data-a="lndSettings"><span>Logical Network Designer connection…</span></button>  </div></div>
+<button type="button" data-a="pdf"><span>Print / save current view as PDF</span></button><button type="button" data-a="drawio"><span>Export current view to draw.io</span></button><button type="button" data-a="puml"><span>Export current view to PlantUML</span></button><button type="button" data-a="mmdfile"><span>Export current view to Mermaid (.mmd)</span></button><button type="button" data-a="csvout"><span>Export CSV (components &amp; relationships)</span></button><hr><button type="button" data-a="docs"><span>Generate documentation…</span></button><hr><button type="button" data-a="templates"><span>Templates…</span></button><hr><button type="button" data-a="viewExport"><span>Export current view (repository references)</span></button><button type="button" data-a="viewImport"><span>Import view / Canvas Designer JSON…</span></button><button type="button" data-a="cdSettings"><span>Canvas Designer connection…</span></button><button type="button" data-a="sdSettings"><span>Sequence Designer connection…</span></button><button type="button" data-a="c4Settings"><span>C4 Designer connection…</span></button><button type="button" data-a="lndSettings"><span>Logical Network Designer connection…</span></button><button type="button" data-a="ucSettings"><span>Use Case Designer connection…</span></button>  </div></div>
   <div class="menu" data-m="edit"><button type="button" data-i="Edit">Edit</button><div class="dd">
    <button type="button" data-a="undo"><span data-i="Undo">Undo</span><kbd>Ctrl+Z</kbd></button>
    <button type="button" data-a="redo"><span data-i="Redo">Redo</span><kbd>Ctrl+Y</kbd></button>
@@ -329,6 +330,7 @@ body.spdrag.col,body.spdrag.col *{cursor:col-resize!important}body.spdrag.row,bo
    <hr>
    <button type="button" data-a="newSeq"><span>New sequence diagram</span></button>
    <button type="button" data-a="newDF"><span>New Auto Data-First view (Logical Network Designer)</span></button>
+   <button type="button" data-a="newUC"><span>New use case diagram (Use Case Designer)</span></button>
   </div></div>
   <div class="menu" data-m="window"><button type="button">Window</button><div class="dd">
    <button type="button" data-a="winL" data-wa="L"><span>Views &amp; palette panel</span><kbd>Alt+1</kbd></button>
@@ -344,7 +346,7 @@ body.spdrag.col,body.spdrag.col *{cursor:col-resize!important}body.spdrag.row,bo
  </div>
 
  <aside id="left">
-  <div class="sec"><h3><span data-i="Views">Views</span><span><button type="button" id="addSeq" title="New sequence diagram">⇅</button> <button type="button" id="addView" title="New view">+</button></span></h3><input class="srch" id="viewQ" placeholder="Search views…"><div id="views"></div></div>
+  <div class="sec"><h3><span data-i="Views">Views</span><span><button type="button" id="addSeq" title="New sequence diagram">⇅</button> <button type="button" id="addUC" title="New use case diagram">⬭</button> <button type="button" id="addView" title="New view">+</button></span></h3><input class="srch" id="viewQ" placeholder="Search views…"><div id="views"></div></div>
   <div class="sec"><h3><span data-i="Palette">Palette</span></h3><div id="palette"></div></div>
   <div class="sec"><h3><span data-i="Model elements">Model elements</span><span id="elCount" class="muted"></span></h3>
    <input class="srch" id="treeQ" data-ph="Search elements…" placeholder="Search elements…"><div id="tree"></div></div>
@@ -689,6 +691,7 @@ function renderProps(){
   h+=S('General',F(c,'Text','text','area')+F(c,'Color','color','color')+`<div class="row2">${F(c,'Width','w','num')+F(c,'Height','h','num')}</div>`)+`<div class="btns"><button type="button" class="btn dg" data-act="delNote">${t('Delete note')}</button></div>`;
  }else if(isC4V(v)&&c4Use()){h=c4Panel(v);title='C4 view';sub=v.id;
  }else if(isDF(v)&&lndUse()){h=lndPanel(v);title='Logical network view';sub=v.id;
+ }else if(isUC(v)){h=ucPanel(v);title='Use case diagram';sub=v.id;
  }else if(isSeq(v)){h=sdUse()?sdPanel(v):sdBuiltinNote()+seqPanel(v);title='Sequence diagram';sub=v.id;
  }else if(v&&v.id===EXPID){h=explorerPanel();title='Dependency Explorer';sub=expFocus()?elName(expFocus()):'Landscape';
  }else if(v&&v.viewType==='canvas'){title='Canvas';sub=v.id;h+=canvasPanel(v);
@@ -753,6 +756,7 @@ function onAct(a,arg){
  if(eaAct(a,arg)||rpAct(a,arg)||cvAct(a,arg))return;
  if(a==='mermaid')return showMermaid();
  if(seqAct(a,arg))return;
+ if(isUC(v)&&a==='addElView')return ucAddEl(v,sel.id);
  if(isSeq(v)&&a==='addElView')return seqAddPart(v,sel.id);
  if(isSeq(v)&&a==='addEdgeView'){const r=getRel(sel.id);return seqAddMsg(v,seqPartFor(v,r.sourceId),seqPartFor(v,r.targetId),v.messages.length,r.id)}
  if(a==='explore')return openExplorer(sel&&sel.id);if(a==='saveExp')return saveExplorer();if(a==='clearExp')return openExplorer('');
@@ -822,6 +826,7 @@ document.addEventListener('dragstart',e=>{const p=e.target.closest&&e.target.clo
 $('#props').addEventListener('change',onPropChange);
 $('#props').addEventListener('click',e=>{const b=e.target.closest('button[data-act]');if(b)return onAct(b.dataset.act,b.dataset.arg);const ss=e.target.closest('[data-seqsel]');if(ss)return setSel({k:'msg',id:ss.dataset.seqsel});const gv=e.target.closest('[data-goview]');if(gv){curView=gv.dataset.goview;renderAll();setTimeout(fit,0);return}const g=e.target.closest('[data-go]');if(g){const[k,id]=g.dataset.go.split(':');selectTarget(k,id)}});
 /* #views click handling: see "View folders" block */
+$('#addUC').addEventListener('click',()=>ucNew());
 $('#addSeq').addEventListener('click',()=>{const P=sel&&sel.k==='el'?[sel.id]:[];newSeq(P,[],'New sequence diagram')});
 $('#addView').addEventListener('click',()=>{snap();const v={id:nextId('VW',WS.views),name:{en:'New view '+(WS.views.length+1)},description:{en:''},viewType:'free',scopeElementId:null,environmentId:null,plateauId:null,nodes:[],edges:[],notes:[],canvas:{zoom:1,panX:0,panY:0,grid:20,snap:true}};WS.views.push(v);curView=v.id;sel=null;commit()});
 $('#tree').addEventListener('click',e=>{const it=e.target.closest('[data-tel]');if(!it)return;if(curView===EXPID)openExplorer(it.dataset.tel);else selectTarget('el',it.dataset.tel)});
@@ -1685,7 +1690,7 @@ function inspectorEl(e,v){if(/^code\./.test(e.typeId||'')&&!inspectorEl.inner)re
  h+=`<div class="itabs">${INSP_TABS.map(tb=>`<button type="button" data-itab="${esc(tb)}" class="${tb===inspTab?'on':''}">${esc(tb)}${errBy[tb]?` <b class="ebad">${errBy[tb]}</b>`:''}${cnt[tb]&&!errBy[tb]?` <i>${cnt[tb]}</i>`:''}</button>`).join('')}</div><div class="fs itab">`;
  if(inspTab==='Relationships'){const rr=M().relationships.filter(r=>r.sourceId===e.id||r.targetId===e.id);
   h+=relTabGroups(e)+`<div class="btns"><button type="button" class="btn sm" data-act="rpRel">＋ Add relationship (reuse or create)</button></div><div class="sh">All relationships (${rr.length})</div>`+(rr.length?rr.map(r=>`<a class="rl" data-go="rel:${esc(r.id)}">${r.sourceId===e.id?'→ '+esc(elName(r.targetId)):'← '+esc(elName(r.sourceId))} <span class="muted">${esc(r.interface?r.interface.code+' · '+(r.interface.protocol||''):L(getRType(r.typeId).label))}${r.conn&&r.conn.destinationPort?' :'+r.conn.destinationPort:''}</span></a>`).join(''):'<span class="muted">No relationships. Drag from the blue handle on the canvas to connect.</span>');
-  const inV=WS.views.filter(x=>nodeOf(x,e.id));h+=`<div class="sh">Used in views (${inV.length})</div>`+(inV.length?inV.map(x=>`<a class="rl" data-goview="${esc(x.id)}">${x.viewType==='sequence'?'⇅':'▦'} ${esc(L(x.name))}${x.id===curView?' <span class="muted">(current)</span>':''}</a>`).join(''):'<span class="muted">Not in any view</span>');
+  const inV=WS.views.filter(x=>nodeOf(x,e.id));h+=`<div class="sh">Used in views (${inV.length})</div>`+(inV.length?inV.map(x=>`<a class="rl" data-goview="${esc(x.id)}">${x.viewType==='sequence'?'⇅':x.viewType==='usecase'?'⬭':'▦'} ${esc(L(x.name))}${x.id===curView?' <span class="muted">(current)</span>':''}</a>`).join(''):'<span class="muted">Not in any view</span>');
   const kids=M().elements.filter(x=>x.parentId===e.id);if(kids.length)h+=`<div class="sh">Contains (${kids.length})</div>`+kids.map(x=>`<a class="rl" data-go="el:${esc(x.id)}">▫ ${esc(L(x.name))} <span class="muted">${esc(typeName(x.typeId))}</span></a>`).join('');
  }else if(inspTab==='Appearance'){
   if(n&&!isSeq(v)&&!isDF(v)){const cn={k:'node',id:e.id,o:n};h+=`<div class="row2">${F(cn,'Width','w','num')+F(cn,'Height','h','num')}</div><div class="row2">${F(cn,'Position X','x','num')+F(cn,'Position Y','y','num')}</div>`+F(cn,'Label override (this view only)','label')+F(cn,'Hidden on this view','hidden','bool')+`<div class="row2"><div class="row2">${F(cn,'Fill','style.fill','color')+F(cn,'Stroke','style.stroke','color')}</div>`+F(cn,'Hide icon','style.hideIcon','bool')+F(cn,'Locked (cannot be moved)','locked','bool')+`<div class="btns"><button type="button" class="btn" data-act="resetStyle">Reset style</button>${M().elements.some(x=>x.parentId===e.id)?`<button type="button" class="btn" data-act="eaCollapse">${n.collapsed?'⊞ Expand':'⊟ Collapse'} container</button>`:''}</div>`}
@@ -2373,7 +2378,8 @@ function techIndex(){const m={};M().elements.forEach(e=>(e.technology||[]).conca
 function envName(id){const x=(M().environments||[]).find(e=>e.id===id);return x?L(x.name):''}
 function repoRow(e){const z=zoneOfEl(e),d=dcOfEl(e),own=getSH(e.ownerId);return{id:e.id,kind:'el',name:L(e.name)||e.id,type:typeName(e.typeId),typeId:e.typeId,cat:catOf(getType(e.typeId)),tech:(e.technology||[]).join(', '),env:envName(getPath(e,'props.environmentId')),envId:getPath(e,'props.environmentId')||'',dc:d?L(d.name):'',dcId:d?d.id:'',zone:z?z.name:'',zoneId:z?z.id:'',status:e.status||'',owner:own?L(own.name):(getPath(e,'props.technicalOwner')||''),app:appRoot(e.id)}}
 function techRows(){return Object.entries(techIndex()).map(([t,ids])=>({id:'TECH:'+t,kind:'tech',name:t,type:'Technology',typeId:'technology',cat:'',tech:t,env:'',dc:'',zone:'',status:'',owner:'',users:ids}))}
-function whereUsed(id){const out=[];WS.views.forEach(v=>{if(v.viewType==='canvas'){const hits=[];((v.canvasDoc||{}).boxes||[]).forEach(b=>(b.entries||[]).forEach((t,i)=>{if(String(t).includes('⟦'+id+'⟧'))hits.push(b.title+' #'+(i+1))}));if(hits.length)out.push({v,how:'Canvas entry: '+hits.join(', ')})}else if(nodeOf(v,id))out.push({v,how:isSeq(v)?'Sequence participant':'Diagram shape'});else if(id.startsWith('RL-')&&(v.edges||[]).some(e=>e.relationshipId===id))out.push({v,how:'Connector'});else if(isSeq(v)&&(v.messages||[]).some(m=>m.relationshipId===id))out.push({v,how:'Sequence message'})});return out}
+function whereUsed(id){const out=[];WS.views.forEach(v=>{if(v.viewType==='canvas'){const hits=[];((v.canvasDoc||{}).boxes||[]).forEach(b=>(b.entries||[]).forEach((t,i)=>{if(String(t).includes('⟦'+id+'⟧'))hits.push(b.title+' #'+(i+1))}));if(hits.length)out.push({v,how:'Canvas entry: '+hits.join(', ')})}else if(v.viewType==='usecase'&&v.ucDoc){const its=(v.ucDoc.items||[]).filter(i=>i.ref===id),lk=(v.ucDoc.links||[]).filter(l=>l.relationshipId===id);if(its.length)out.push({v,how:'Use case diagram: '+its.map(i=>({actor:'actor',usecase:'use case',system:'system boundary'}[i.kind]||i.kind)).join(', ')});else if(lk.length)out.push({v,how:'Use case link ('+lk.map(l=>l.kind).join(', ')+')'})}
+ else if(nodeOf(v,id))out.push({v,how:isSeq(v)?'Sequence participant':'Diagram shape'});else if(id.startsWith('RL-')&&(v.edges||[]).some(e=>e.relationshipId===id))out.push({v,how:'Connector'});else if(isSeq(v)&&(v.messages||[]).some(m=>m.relationshipId===id))out.push({v,how:'Sequence message'})});return out}
 /* ---------- Universal Repository Picker ---------- */
 function openPicker(o){o=Object.assign({title:'Select from Repository',multi:true,techs:false,onlyTech:false,exclude:[],allowCreate:true,preset:{}},o||{});
  const opts=(arr)=>arr.map(([k,l])=>`<option value="${esc(k)}">${esc(l)}</option>`).join('');
@@ -2441,7 +2447,7 @@ function recordHTML(e,compact){if(!e)return'<div class="issue Error">Repository 
  <div class="sh">Hosting</div>${host.map(x=>`<div>${esc(x)}</div>`).join('')}${g.host.map(x=>`<div class="rl2">${esc(elName(x.sourceId))} → ${esc(elName(x.targetId))} <span class="muted">${esc(L(getRType(x.typeId).label))}</span></div>`).join('')||(host.length?'':'<span class="muted">—</span>')}
  <div class="sh">Technology</div>${esc(r.tech)||'<span class="muted">—</span>'}
  <div class="sh">DR relationships</div>${dr.map(x=>`<div>${esc(x)}</div>`).join('')}${g.dr.map(x=>`<div class="rl2">${esc(elName(x.sourceId))} → ${esc(elName(x.targetId))} <span class="muted">${esc(L(getRType(x.typeId).label))}</span></div>`).join('')||(dr.length?'':'<span class="muted">—</span>')}
- <div class="sh">Where used (${wu.length})</div>${wu.map(w=>`<div>${w.v.viewType==='canvas'?'▤':isSeq(w.v)?'⇅':'▦'} ${esc(L(w.v.name))} <span class="muted">${esc(w.how)}</span></div>`).join('')||'<span class="muted">Not referenced by any view or canvas</span>'}`}
+ <div class="sh">Where used (${wu.length})</div>${wu.map(w=>`<div>${w.v.viewType==='canvas'?'▤':isSeq(w.v)?'⇅':w.v.viewType==='usecase'?'⬭':'▦'} ${esc(L(w.v.name))} <span class="muted">${esc(w.how)}</span></div>`).join('')||'<span class="muted">Not referenced by any view or canvas</span>'}`}
 function openRecord(id){const e=getEl(id);if(!e)return toast('Repository object '+id+' not found');
  openModal('Repository Record · '+id,recordHTML(e,false),`<button type="button" class="btn" id="mOk">Close</button><button type="button" class="btn" id="rcWU">Where used / open views</button><button type="button" class="btn pr" id="rcEdit">Edit source record</button>`);
  $('#rcEdit').onclick=()=>{closeModal();inspTab='General';selectTarget('el',id)};$('#rcWU').onclick=()=>openWhereUsed(id)}
@@ -2726,6 +2732,7 @@ function showManual(){
  ['Model vs. views',['Each element is defined once in the model and can appear in many views. Renaming it updates every view.','“Remove from view” removes only the shape; “Delete from model” removes the element and its relationships everywhere.','Model › and Governance › menus open table editors for zones, stakeholders, data objects, environments, deployments, ADRs, requirements and risks.']],
  ['Enterprise landscape (100+ applications)',['<b>Explore › Dependency Explorer</b> (Ctrl+E) builds the diagram automatically from the model — no manual drawing. With no focus it shows the whole landscape grouped by zone, layer, status, owner or type.','<b>Filter on one application:</b> choose it in the Focus box, press Ctrl+K and search, double-click any shape, or click it in the Model tree. You see its incoming (who uses it) and outgoing (what it uses) links 1–3 hops away, laid out left-to-right.','“Applications (roll-up)” lifts links of containers and components up to their parent application, so 100+ apps stay readable. Filter further by layer, status, link type (or “Interfaces only”) and free text / tags / technology.','“Save as view” turns the explorer result into a normal, editable view.','<b>Highlight links</b> (toolbar) dims everything that is not connected to the selected element, in every view.','Every element lists “Used in views” — click to jump. Use the search box above the Views list when you have many views.','<b>Explore › Applications / Relationships</b> open bulk table editors with a row filter. <b>Import CSV</b> accepts a file or cells pasted from Excel to create or update apps and links in one go (Ctrl+Z undoes the whole import).']],
  ['C4 views',['System Context, Container and Component views (and the C4 presets) open in the standalone c4-designer.html file (keep it in the same folder, or set File › C4 Designer connection…). It also works on its own with a local C4 model and many views. Inside Studio, elements and relationships are repository references; new ones are created only after you confirm; drill-down and Up navigate Studio views. If the file is unavailable you can use the built-in diagram editor.']],
+ ['Use case diagrams',['Use case diagrams open in the standalone usecase-designer.html file (keep it in the same folder, or set File › Use Case Designer connection…). It also works on its own with many diagrams. Create one with ⬭ in the Views header or Explore › New use case diagram (if an element is selected it becomes the system boundary or first actor).','Inside Studio, actors, use cases and system boundaries can be repository objects (Add from repository, Link, Create in repository — new objects are created only after you confirm the type; use cases get the custom type “Use Case”). Associations, include, extend and dependency links can be backed by repository relationships. Where used, Refresh from model, Duplicate and Append model all include use case views.']],
  ['Sequence diagrams',['Sequence diagrams open in the standalone sequence-designer.html file (keep it in the same folder, or set File › Sequence Designer connection…). It also works on its own; inside Studio the diagram is saved in the workspace, participants are repository references, messages link to repository relationships, and new relationships are created only after you confirm. If the file is unavailable you can switch to the built-in editor below.','Create one with ⇅ in the Views header, Explore › New sequence diagram, or “⇅ New sequence” on an element (pre-filled with everything it is linked to).','Participants are model elements: drag them from the Model tree, drop a Library type to create a new element, or use “Add” in the side panel. Renaming or retyping an element updates every sequence diagram.','Drag from one lifeline to another to add a message; it links automatically to the matching model relationship and shows its interface code and protocol. Change the link, kind (sync, async, reply, note), label or order in the side panel; drag messages up/down and headers sideways.','<b>Blocks:</b> loop, alt / else, opt, par / and (parallel), critical / option and rect (coloured background). Blocks nest freely — e.g. an alt inside the else branch of another alt. Select a message and use “Wrap in”, or “Add block” in the side panel; add else / and / option branches to alt / par / critical; select a block or branch to add a nested block inside it; drag a block’s bottom edge to change what it contains; Unwrap keeps the steps. <b>Notes</b> can be over one or two participants, or left/right of one. <b>Boxes</b> group neighbouring participants under a coloured, labelled background.','Messages without a relationship are amber (⚠ not in model) and reported by validation rule R09; “Create relationship in model” fixes them one by one or all at once. “Add from model links” generates messages from existing relationships.','Relationships list the sequence diagrams that use them. Sequences export to Markdown as Mermaid sequenceDiagram, to Excel (Sequences sheet), PNG and SVG.']],
  ['Mermaid text editing',['Every view can be opened as Mermaid text: ⟨/⟩ Mermaid in the toolbar, Edit › Edit view as Mermaid, or Ctrl+M. Flowchart for normal views, sequenceDiagram for sequence diagrams (including box, loop, alt/else, opt, par/and, critical/option, rect and notes).','<b>Apply to model</b> reads your text back into the model: IDs such as EL0005 or exact names map to existing elements; a new name creates an element; a changed label renames it; arrows link to the matching relationship (by interface code, name or endpoints) or create one. Elements left out are removed from this view only. A report lists every change and Ctrl+Z undoes it.','<b>Save as custom text</b> keeps the text exactly as you wrote it and uses it in the Markdown HLD export without changing the model.','Preview renders the diagram with Mermaid (loaded from the internet on first use). Tab indents, Ctrl+Enter applies.']],
  ['Drawing',['Drag a type from the Palette to create a new element, or drag an existing element from the Model tree.','Select an element, then drag its blue dot onto another element to create a relationship.','Drop a shape fully inside a larger shape to nest it (e.g. containers inside a cluster); moving the parent moves its children.','Double-click an element that has children to drill down into its container/component view (created automatically).','Double-click a line to add a bend point; drag it to move, double-click it to remove.','Mouse wheel zooms, drag the background to pan, “Fit” shows everything. Color by Status / Criticality / Zone trust for heatmaps.']],
@@ -4170,7 +4177,7 @@ const _eaMenuLAY=eaMenu;eaMenu=function(a){const m={winL:()=>layToggle('L'),winB
 layInit();
 
 /* ===================================================================
-   View folders, duplicate and refresh-from-model (v2.9.5)
+   View folders, duplicate and refresh-from-model (v2.9.6)
    - Folders: WS.viewGroups [{id,name,parentId,collapsed}], view.groupId
    - Every view: ⧉ duplicate, ↻ refresh from model, move to folder
    =================================================================== */
@@ -4180,7 +4187,7 @@ function vgOf(v){return v.groupId&&getVG(v.groupId)?v.groupId:null}
 function vgPath(id){const out=[];let g=getVG(id),n=0;while(g&&n++<30){out.unshift(L(g.name)||g.id);g=g.parentId?getVG(g.parentId):null}return out.join(' / ')}
 function vgDesc(id){const out=new Set([id]);let grow=true;while(grow){grow=false;vg().forEach(g=>{if(g.parentId&&out.has(g.parentId)&&!out.has(g.id)){out.add(g.id);grow=true}})}return out}
 function vgCount(id){const d=vgDesc(id);return WS.views.filter(v=>d.has(vgOf(v))).length}
-const VT_ICON=v=>v.viewType==='canvas'?'▤':v.viewType==='sequence'?'⇅':v.viewType==='datafirst'?'⛓':(typeof isC4V==='function'&&isC4V(v))?'◫':'▦';
+const VT_ICON=v=>v.viewType==='canvas'?'▤':v.viewType==='sequence'?'⇅':v.viewType==='datafirst'?'⛓':v.viewType==='usecase'?'⬭':(typeof isC4V==='function'&&isC4V(v))?'◫':'▦';
 let vgDrag=null;
 function renderViews(){const q=($('#viewQ').value||'').toLowerCase().trim(),G=vg();
  const row=(v,d,path)=>`<div class="vitem${v.id===curView?' on':''}" data-view="${esc(v.id)}" draggable="true" style="padding-inline-start:${10+d*14}px" title="${esc(L(v.name)||v.id)} · ${esc(v.id)}${path?' · in '+esc(path):''}"><span class="vic">${VT_ICON(v)}</span><span class="vnm">${esc(L(v.name)||v.id)}</span>${path?`<span class="vpath">${esc(path)}</span>`:''}<span class="tag">${esc(v.viewType||'free')}</span><span class="vacts"><button type="button" data-vact="refresh" title="Refresh from model">↻</button><button type="button" data-vact="dup" title="Duplicate view">⧉</button><button type="button" data-vact="menu" title="More: move to folder, rename, delete">⋯</button></span></div>`;
@@ -4216,8 +4223,8 @@ function dupView(id){const v=WS.views.find(x=>x.id===id);if(!v)return;snap();con
  WS.views.splice(WS.views.indexOf(v)+1,0,c);curView=c.id;sel=null;commit();setTimeout(fit,40);toast('Duplicated as '+c.id+' — layout and content are independent; elements still reference the same repository objects')}
 /* ---------- refresh from model ---------- */
 const RF_REF=/^(EL|RL|ZN|EN|SH|DO)-\d{4,}$/;
-function rfKind(v){return isCanvas(v)?'canvas':isSeq(v)?'seq':isDF(v)?'df':'diagram'}
-function rfDefaults(v){const k=rfKind(v);return{prune:true,edges:k==='diagram',nest:false,kids:false,related:false,relink:k==='seq',layout:false,preset:false}}
+function rfKind(v){return isCanvas(v)?'canvas':isSeq(v)?'seq':isDF(v)?'df':v&&v.viewType==='usecase'?'uc':'diagram'}
+function rfDefaults(v){const k=rfKind(v);return{prune:true,edges:k==='diagram',nest:false,kids:false,related:false,relink:k==='seq'||k==='uc',layout:false,preset:false}}
 function rfNodeSize(id){const el=getEl(id),t=getType(el.typeId),ds=t.defaultSize||{w:t.shape==='rect-dashed'?320:170,h:t.shape==='rect-dashed'?200:(t.shape==='person'?100:80)};return{w:ds.w,h:ds.h}}
 function rfApply(v,o){const k=rfKind(v),st={nodesRemoved:0,edgesRemoved:0,edgesAdded:0,nodesAdded:0,renested:0,msgsRemoved:0,msgsRelinked:0,relsCleared:0,itemsRemoved:0,itemsAdded:0,unresolved:0};
  if(k==='canvas'){((v.canvasDoc||{}).boxes||[]).forEach(b=>(b.entries||[]).forEach(t=>{for(const m of String(t).matchAll(REF_RXG))if(!window.__CDH.info(m[1]).exists)st.unresolved++}));return st}
@@ -4227,6 +4234,10 @@ function rfApply(v,o){const k=rfKind(v),st={nodesRemoved:0,edgesRemoved:0,edgesA
   if(o.related){const ids=new Set(dfFlat(v).map(i=>i.elementId));M().relationships.forEach(r=>{[[r.sourceId,r.targetId],[r.targetId,r.sourceId]].forEach(([a,b])=>{if(ids.has(a)&&!ids.has(b)&&getEl(b)&&dfAdd(v,b)){ids.add(b);st.itemsAdded++}})})}
   if(o.nest){const before=JSON.stringify(dfFlat(v).map(i=>i.elementId+'>'+(dfFind(v,i.elementId).parent||{}).elementId));const ids=dfFlat(v).map(i=>i.elementId),set=new Set(ids);dfBuild(v,ids,id=>dfModelAnc(v,id,set),true);const after=dfFlat(v).map(i=>i.elementId+'>'+(dfFind(v,i.elementId).parent||{}).elementId);const b=JSON.parse(before);st.renested=after.filter(x=>!b.includes(x)).length}
   return st}
+ if(k==='uc'){const d=v.ucDoc=v.ucDoc||{items:[],links:[],opts:{}};d.items=d.items||[];d.links=d.links||[];
+  if(o.prune){const gone=new Set(d.items.filter(i=>i.ref&&!getEl(i.ref)).map(i=>i.id));st.itemsRemoved=gone.size;d.items=d.items.filter(i=>!gone.has(i.id));d.items.forEach(i=>{if(gone.has(i.parent))i.parent=null});const n0=d.links.length;d.links=d.links.filter(l=>!gone.has(l.from)&&!gone.has(l.to));st.edgesRemoved=n0-d.links.length;d.links.forEach(l=>{if(l.relationshipId&&!getRel(l.relationshipId)){l.relationshipId=null;st.relsCleared++}})}
+  if(o.relink){const ref=id=>(d.items.find(i=>i.id===id)||{}).ref;d.links.forEach(l=>{if(l.relationshipId||!UC_REL_KINDS.includes(l.kind))return;const a=ref(l.from),b=ref(l.to);if(!a||!b||!getEl(a)||!getEl(b))return;const c=M().relationships.filter(r=>(r.sourceId===a&&r.targetId===b)||(r.sourceId===b&&r.targetId===a));if(c.length===1){l.relationshipId=c[0].id;st.msgsRelinked++}})}
+  st.unresolved=d.items.filter(i=>i.ref&&!getEl(i.ref)).length;ucRebuildNodes(v);return st}
  if(k==='seq'){if(o.prune){const gone=new Set(v.nodes.filter(n=>!getEl(n.elementId)).map(n=>n.elementId));st.nodesRemoved=gone.size;v.nodes=v.nodes.filter(n=>!gone.has(n.elementId));
    const bad=m=>[m.from,m.to].some(x=>x&&RF_REF.test(x)&&!getEl(x));const n0=v.messages.length;v.messages=v.messages.filter(m=>!bad(m));st.msgsRemoved=n0-v.messages.length;
    v.messages.forEach(m=>{if(m.relationshipId&&!getRel(m.relationshipId)){m.relationshipId=null;st.relsCleared++}})}
@@ -4259,6 +4270,7 @@ function refreshViewDialog(id){const v=WS.views.find(x=>x.id===id);if(!v)return;
  const opt=(key,label,hint)=>`<label class="f fb rfo"><input type="checkbox" data-rf="${key}"${o[key]?' checked':''}><span>${label}${hint?`<span class="muted sm"> — ${hint}</span>`:''}</span></label>`;
  let body='';
  if(k==='canvas')body=`<div class="muted">Canvas entries are refreshed in Canvas Designer: linked entries take the current repository names, and broken references are flagged.</div>`;
+ else if(k==='uc')body=opt('prune','Remove shapes of deleted elements and their links','also clears links to deleted relationships')+opt('relink','Back links with existing relationships','when exactly one relationship connects the two repository objects')+`<div class="muted sm">Names of repository shapes always follow the repository; Use Case Designer shows them automatically.</div>`;
  else if(k==='seq')body=opt('prune','Remove participants and messages of deleted elements')+opt('relink','Link messages to existing relationships','for messages without one');
  else if(k==='df')body=opt('prune','Remove view elements whose model element was deleted')+opt('nest','Re-nest by model parent / child','rebuilds the tree, keeps layout settings')+opt('kids','Add model children of elements in the view')+opt('related','Add directly related elements','one hop');
  else body=(hasPreset?opt('preset','Regenerate from preset “'+esc(p.name)+'”','re-runs the preset query; other options are skipped'):'')+opt('prune','Remove deleted elements and connections whose relationship was deleted')+opt('edges','Add relationships between elements in the view')+opt('nest','Update nesting from model parent / child')+opt('kids','Add model children of containers in the view')+opt('related','Add directly related elements','one hop')+opt('layout','Apply auto-layout after adding elements','otherwise new elements are placed below the diagram or inside their parent');
@@ -4306,7 +4318,7 @@ function vgNewView(gid){snap();const v={id:nextId('VW',WS.views),name:{en:'New v
  window.addEventListener('keydown',e=>{if($('#modal').classList.contains('on')||/INPUT|TEXTAREA|SELECT/.test(document.activeElement.tagName))return;if((e.ctrlKey||e.metaKey)&&e.shiftKey&&e.key.toLowerCase()==='d'){const v=view();if(v&&v.id!==EXPID){e.preventDefault();dupView(v.id)}}},true)})();
 
 /* ===================================================================
-   Append model (v2.9.5): merge another workspace JSON into the open
+   Append model (v2.9.6): merge another workspace JSON into the open
    one. Matching objects are reused, clashing IDs are renumbered and
    every reference in the appended content is rewritten to match.
    =================================================================== */
@@ -4400,6 +4412,140 @@ function appendModelDialog(raw,fname){let inc;try{if(!raw||!raw.model||!Array.is
  inp.addEventListener('change',()=>{const f=inp.files[0];inp.value='';if(!f)return;const rd=new FileReader();rd.onload=()=>{let j;try{j=JSON.parse(rd.result)}catch(e){return alert('Not valid JSON: '+e.message)}appendModelDialog(j,f.name)};rd.readAsText(f)});
  const _ea=eaMenu;eaMenu=function(a){if(a==='appendModel'){$('#mgIn').click();return true}return _ea(a)};
  window.addEventListener('keydown',e=>{if((e.ctrlKey||e.metaKey)&&e.shiftKey&&e.key.toLowerCase()==='o'&&!$('#modal').classList.contains('on')){e.preventDefault();e.stopPropagation();$('#mgIn').click()}},true)})();
+
+/* ===================================================================
+   Use Case Designer connector (v2.9.6)
+   Use case views (viewType "usecase") are edited in the standalone
+   usecase-designer.html file, loaded in a frame — same pattern as the
+   Sequence, C4, Canvas and Logical Network Designers. The diagram is
+   stored in the view (v.ucDoc); shapes can reference repository
+   elements (ref) and links can reference relationships.
+   =================================================================== */
+const UC_PROTO=1,UC_CH='as-uc',UC_LOC_KEY='archStudio.uc.location',UC_CACHE_KEY='archStudio.uc.cachedHtml',UC_CACHE_META='archStudio.uc.cachedMeta',UC_MODE_KEY='archStudio.uc.mode',UC_DEFAULT='usecase-designer.html',UC_TYPE='custom.use-case';
+const UC_ITEM_KINDS=['actor','usecase','system','note'],UC_LINK_KINDS=['association','include','extend','generalization','dependency','anchor'],UC_REL_KINDS=['association','include','extend','dependency'];
+const isUC=v=>!!v&&v.viewType==='usecase';
+const ucState={ready:false,version:'',proto:0,timer:null,failed:false};
+let ucCur=null,ucSig=null,ucRepoSig=null,ucRepoT=null;
+const ucLocation=()=>lsGet(UC_LOC_KEY)||UC_DEFAULT;
+const ucCached=()=>lsGet(UC_CACHE_KEY)||'';
+const ucMode=()=>(lsGet(UC_MODE_KEY)==='cached'&&ucCached())?'cached':'path';
+function ucTargetOrigin(){if(ucMode()==='cached')return'*';try{const o=new URL(ucLocation(),location.href).origin;return(o&&/^https?:/.test(o))?o:'*'}catch(e){return'*'}}
+function ucPost(m){const f=$('#ucFrame');if(f&&f.contentWindow)try{f.contentWindow.postMessage(Object.assign({ch:UC_CH},m),ucTargetOrigin())}catch(e){}}
+function ucHandshake(){clearInterval(ucState.timer);let n=0;ucState.failed=false;
+ ucState.timer=setInterval(()=>{if(ucState.ready){clearInterval(ucState.timer);return}ucPost({t:'hello',proto:UC_PROTO});if(++n>24){clearInterval(ucState.timer);ucState.failed=true;const v=view();if(isUC(v)){ucOverlay(true);renderProps()}}},250)}
+function ensureUcFrame(){let f=$('#ucFrame');if(f)return f;f=document.createElement('iframe');f.allow='fullscreen';f.setAttribute('allowfullscreen','');f.id='ucFrame';f.title='Use Case Designer';
+ f.addEventListener('load',()=>{ucState.ready=false;ucCur=null;ucHandshake()});$('#center').appendChild(f);
+ if(ucMode()==='cached')f.srcdoc=ucCached();else f.src=ucLocation();ucHandshake();return f}
+function ucReconnect(){const f=$('#ucFrame');if(f)f.remove();clearInterval(ucState.timer);Object.assign(ucState,{ready:false,version:'',proto:0,failed:false});ucCur=null;ucOverlay(false);renderAll()}
+/* repository snapshot sent to the tool */
+function ucElInfo(e){const ty=getType(e.typeId)||{};return{id:e.id,name:L(e.name)||e.id,type:L(ty.label)||typeName(e.typeId),typeId:e.typeId,kind:ty.kind||'',shape:ty.shape||'rect',status:e.status||'',description:String(L(e.description)||'').slice(0,400)}}
+function ucIndex(){const els={};M().elements.forEach(e=>els[e.id]=ucElInfo(e));const rn={};allRelTypes().forEach(t=>rn[t.id]=t.name||L(t.label)||t.id);
+ return{els,rels:M().relationships.map(r=>({id:r.id,name:L(r.name)||'',sourceId:r.sourceId,targetId:r.targetId,typeId:r.typeId,typeName:rn[r.typeId]||r.typeId}))}}
+function ucRepoMark(){return M().elements.map(e=>e.id+'\u0001'+L(e.name)+'\u0001'+e.typeId+'\u0001'+(e.status||'')).join('\u0002')+'|'+M().relationships.map(r=>r.id+'\u0001'+r.sourceId+'\u0001'+r.targetId+'\u0001'+L(r.name)).join('\u0002')}
+/* view ⇄ document */
+function ucDocOf(v){const d=v.ucDoc||{};return{format:'usecase-designer',version:1,id:v.id,name:L(v.name),description:L(v.description),items:JSON.parse(JSON.stringify(d.items||[])),links:JSON.parse(JSON.stringify(d.links||[])),opts:JSON.parse(JSON.stringify(d.opts||{}))}}
+function ucRebuildNodes(v){const d=v.ucDoc||{items:[]},seen=new Map();(d.items||[]).forEach(i=>{if(i.ref&&i.kind!=='note'&&!seen.has(i.ref))seen.set(i.ref,i)});
+ const old=new Map((v.nodes||[]).map(n=>[n.elementId,n]));v.nodes=[...seen.values()].map(i=>Object.assign(old.get(i.ref)||{style:{},collapsed:false},{elementId:i.ref,x:Math.round(+i.x||0),y:Math.round(+i.y||0),w:Math.round(+i.w||170),h:Math.round(+i.h||80),parentNodeId:null}));v.edges=[]}
+function ucFromDoc(v,d){if(!d||!Array.isArray(d.items)||!Array.isArray(d.links))return false;const ids=new Set(),num=x=>Number.isFinite(+x)?+x:0;
+ const items=d.items.filter(i=>i&&typeof i.id==='string'&&UC_ITEM_KINDS.includes(i.kind)&&!ids.has(i.id)&&ids.add(i.id)).map(i=>Object.assign(JSON.parse(JSON.stringify(i)),{x:num(i.x),y:num(i.y),w:num(i.w)||170,h:num(i.h)||80,name:String(i.name==null?'':i.name),ref:typeof i.ref==='string'&&i.ref?i.ref:null,parent:typeof i.parent==='string'&&i.parent?i.parent:null}));
+ const links=d.links.filter(l=>l&&typeof l.id==='string'&&UC_LINK_KINDS.includes(l.kind)&&ids.has(l.from)&&ids.has(l.to)).map(l=>Object.assign(JSON.parse(JSON.stringify(l)),{relationshipId:typeof l.relationshipId==='string'&&l.relationshipId?l.relationshipId:null}));
+ v.ucDoc={items,links,opts:d.opts&&typeof d.opts==='object'?JSON.parse(JSON.stringify(d.opts)):{}};
+ if(typeof d.name==='string'&&d.name.trim())v.name=Object.assign({},v.name,{en:d.name});if(typeof d.description==='string')v.description=Object.assign({},v.description,{en:d.description});
+ ucRebuildNodes(v);v.updatedAt=now();return true}
+const ucSignature=v=>JSON.stringify([L(v.name),L(v.description),v.ucDoc||null]);
+function ucSendDoc(v){ucSig=ucSignature(v);ucRepoSig=ucRepoMark();ucPost({t:'loadDoc',viewId:v.id,doc:ucDocOf(v),index:ucIndex()})}
+function showUcFrame(v){const f=ensureUcFrame();f.style.display='block';$('#cv').style.visibility='hidden';$('#tools').style.visibility='hidden';const lg=$('#legend');if(lg)lg.style.visibility='hidden';
+ if(!ucState.ready){if(ucState.failed)ucOverlay(true);return}ucOverlay(false);if(ucCur!==v.id||ucSignature(v)!==ucSig){ucCur=v.id;ucSendDoc(v)}}
+function hideUcFrame(){const f=$('#ucFrame');if(!f||f.style.display==='none'){ucOverlay(false);return}f.style.display='none';ucOverlay(false);$('#cv').style.visibility='';$('#tools').style.visibility='';const lg=$('#legend');if(lg)lg.style.visibility='';ucCur=null}
+function ucPushRepo(){if(!ucState.ready||!ucCur)return;const m=ucRepoMark();if(m===ucRepoSig)return;ucRepoSig=m;ucPost({t:'repoIndex',index:ucIndex()})}
+function ucOverlay(on){let o=$('#ucOverlay');if(!on){if(o)o.remove();return}if(!o){o=document.createElement('div');o.id='ucOverlay';$('#center').appendChild(o)}
+ const cached=ucCached(),mode=ucMode(),v=view(),d=(isUC(v)&&v.ucDoc)||{items:[]},cnt=k=>(d.items||[]).filter(i=>i.kind===k).length;
+ o.innerHTML=`<div class="cdo"><h3>Use Case Designer is not connected</h3><p>Architecture Studio opens use case diagrams with the standalone <b>Use Case Designer</b> file. It was not found or did not answer at:</p><p><code>${esc(mode==='cached'?'copy stored in this browser':ucLocation())}</code></p><p class="muted">Put <code>${UC_DEFAULT}</code> in the same folder as this Architecture Studio file, change the location, or load the file once so it is stored in this browser. Your diagram is safe in the workspace${isUC(v)?` (${cnt('actor')} actors, ${cnt('usecase')} use cases, ${cnt('system')} system boundaries)`:''}.</p>
+ <div class="btns"><button type="button" class="btn pr" data-uco="retry">↻ Retry</button><button type="button" class="btn" data-uco="file">Load Use Case Designer file…</button><button type="button" class="btn" data-uco="settings">Change location…</button>${cached&&mode!=='cached'?'<button type="button" class="btn" data-uco="cached">Use stored copy</button>':''}</div></div>`;
+ o.onclick=e=>{const b=e.target.closest('[data-uco]');if(!b)return;const a=b.dataset.uco;if(a==='retry')ucReconnect();if(a==='settings')openUcSettings();if(a==='file')ucPickFile();if(a==='cached'){lsSet(UC_MODE_KEY,'cached');ucReconnect()}}}
+function ucPickFile(after){const inp=document.createElement('input');inp.type='file';inp.accept='.html,.htm,text/html';inp.onchange=()=>{const fl=inp.files[0];if(!fl)return;const rd=new FileReader();rd.onload=()=>{const txt=String(rd.result||'');
+  if(!/__ucConnector/.test(txt)||!/as-uc/.test(txt)||!/<html/i.test(txt))return toast('This file is not a Use Case Designer with the Architecture Studio connector');
+  if(!lsSet(UC_CACHE_KEY,txt))return toast('The browser refused to store the file (storage full or blocked)');lsSet(UC_CACHE_META,JSON.stringify({name:fl.name,size:fl.size,at:now()}));lsSet(UC_MODE_KEY,'cached');toast('Use Case Designer stored in this browser: '+fl.name);closeModal();ucReconnect();after&&after()};rd.readAsText(fl)};inp.click()}
+function ucStatusHTML(){const meta=(()=>{try{return JSON.parse(lsGet(UC_CACHE_META)||'null')}catch(e){return null}})();const src=ucMode()==='cached'?'Stored copy'+(meta?' ('+esc(meta.name)+')':''):'File: '+esc(ucLocation());
+ return ucState.ready?`<span style="color:#15803d">● Connected</span> · Use Case Designer ${esc(ucState.version)} · ${src}`:ucState.failed?`<span style="color:#dc2626">● Not connected</span> · ${src}`:ucState.timer?`<span style="color:#b45309">● Connecting…</span> · ${src}`:`<span style="color:#475569">● Idle</span> · ${src} <span class="muted">(connects when a use case view is opened)</span>`}
+function openUcSettings(){const meta=(()=>{try{return JSON.parse(lsGet(UC_CACHE_META)||'null')}catch(e){return null}})(),mode=ucMode(),cached=!!ucCached();
+ openModal('Use Case Designer connection',`<div class="muted" style="margin-bottom:8px">Use Case Designer is a separate HTML file that also works on its own. Architecture Studio loads it in a frame and exchanges the diagram, repository picks and create requests through browser messages. Use case diagrams are always saved in this workspace as views.</div>
+ <div style="margin-bottom:10px"><b>Status:</b> ${ucStatusHTML()}</div>
+ <div style="font-weight:600;margin:6px 0 2px">Use Case Designer source</div>
+ <label class="f fb"><input type="radio" name="ucm" value="path"${mode==='path'?' checked':''}><span>Load from file location (recommended — always uses the latest version of the file)</span></label>
+ <label class="f"><span>Location (relative to this Architecture Studio file, or a full URL)</span><input id="ucLoc" value="${esc(ucLocation())}" placeholder="${UC_DEFAULT}"></label>
+ <label class="f fb"><input type="radio" name="ucm" value="cached"${mode==='cached'?' checked':''}${cached?'':' disabled'}><span>Use the copy stored in this browser ${meta?'— '+esc(meta.name)+' · '+Math.round(meta.size/1024)+' KB · '+esc(String(meta.at).slice(0,16)):'(none stored)'}</span></label>
+ <div class="btns"><button type="button" class="btn" id="ucFile">Load Use Case Designer file…</button>${cached?'<button type="button" class="btn" id="ucClear">Remove stored copy</button>':''}<button type="button" class="btn" id="ucOpen">Open Use Case Designer standalone</button></div>`,
+ `<button type="button" class="btn" id="mOk">Cancel</button><button type="button" class="btn pr" id="ucSave">Save &amp; reconnect</button>`);
+ $('#ucFile').onclick=()=>ucPickFile(()=>openUcSettings());
+ const cl=$('#ucClear');if(cl)cl.onclick=()=>{lsSet(UC_CACHE_KEY,null);lsSet(UC_CACHE_META,null);lsSet(UC_MODE_KEY,'path');toast('Stored copy removed');closeModal();ucReconnect()};
+ $('#ucOpen').onclick=()=>{try{window.open(new URL(($('#ucLoc').value||UC_DEFAULT).trim(),location.href).href,'_blank')}catch(e){toast('Invalid location')}};
+ $('#ucSave').onclick=()=>{const loc=($('#ucLoc').value||'').trim()||UC_DEFAULT;const m=($('input[name=ucm]:checked')||{}).value||'path';lsSet(UC_LOC_KEY,loc===UC_DEFAULT?null:loc);lsSet(UC_MODE_KEY,m==='cached'&&cached?'cached':'path');closeModal();ucReconnect();toast('Reconnecting to Use Case Designer…')}}
+/* new view / add element */
+function ucKindOf(e){const ty=getType(e.typeId)||{};if(ty.kind==='actor'||ty.shape==='person')return'actor';if(e.typeId===UC_TYPE||/^business\.business-(process|function|service)$/.test(e.typeId))return'usecase';return'system'}
+function ucNewItem(v,e,x,y){const d=v.ucDoc=v.ucDoc||{items:[],links:[],opts:{}};const k=ucKindOf(e),pre={actor:'A',usecase:'U',system:'S'}[k];let n=0;d.items.forEach(i=>{const r=new RegExp('^'+pre+'(\\d+)$').exec(i.id);if(r)n=Math.max(n,+r[1])});
+ const sz={actor:[70,104],usecase:[170,76],system:[380,440]}[k];const it={id:pre+(n+1),kind:k,name:L(e.name),x,y,w:sz[0],h:sz[1],ref:e.id,parent:null,description:''};
+ if(k==='usecase'){let c=0;d.items.forEach(i=>{const r=/^UC-(\d+)$/.exec((i.spec||{}).code||'');if(r)c=Math.max(c,+r[1])});it.spec={code:'UC-'+String(c+1).padStart(2,'0')};it.ext=[]}
+ if(k==='actor'&&!['actor'].includes((getType(e.typeId)||{}).kind)&&(getType(e.typeId)||{}).shape!=='person'){it.actorStyle='box';it.w=130;it.h=70}d.items.push(it);return it}
+function ucNew(){const s=sel&&sel.k==='el'?getEl(sel.id):null;snap();const v=mkView(s?'Use cases — '+L(s.name):'New use case diagram','usecase',{ucDoc:{items:[],links:[],opts:{}}});v.canvas.snap=true;
+ if(s){const it=ucNewItem(v,s,260,40);if(it.kind!=='system'){it.x=300;it.y=120}}ucRebuildNodes(v);WS.views.push(v);curView=v.id;sel=null;commit();toast('Use case diagram created'+(s?' with '+L(s.name):''))}
+function ucAddEl(v,id){const e=getEl(id);if(!e)return;snap();const d=v.ucDoc=v.ucDoc||{items:[],links:[],opts:{}};const xs=(d.items||[]).map(i=>i.x+i.w);ucNewItem(v,e,xs.length?Math.max(...xs)+80:260,60);ucRebuildNodes(v);commit();toast(L(e.name)+' added to the use case diagram')}
+/* panel */
+function ucPanel(v){const c={k:'view',id:v.id,o:v},d=v.ucDoc||{items:[],links:[]},its=d.items||[],lks=d.links||[];
+ const row=i=>{if(i.ref&&getEl(i.ref))return`<a class="rl" data-go="el:${esc(i.ref)}">${esc(L(getEl(i.ref).name))} <span class="muted">${esc(i.ref)}</span></a>`;if(i.ref)return`<div class="rl2"><b style="color:#dc2626">⚠</b> ${esc(i.name||i.ref)} <span class="muted">${esc(i.ref)} — deleted</span></div>`;return`<div class="rl2"><b style="color:#d97706">◌</b> ${esc(i.name||'(unnamed)')} <span class="muted">local</span></div>`};
+ const grp=(k,t)=>{const a=its.filter(i=>i.kind===k);return a.length?S(t+' ('+a.length+')',a.map(i=>row(i)+(k==='usecase'&&i.spec&&i.spec.code?'':'')).join(''),k!=='usecase'||a.length<15):''};
+ const loc=its.filter(i=>i.kind!=='note'&&!i.ref).length,bad=its.filter(i=>i.ref&&!getEl(i.ref)).length,rb=lks.filter(l=>l.relationshipId&&!getRel(l.relationshipId)).length,unb=lks.filter(l=>UC_REL_KINDS.includes(l.kind)&&!l.relationshipId).length;
+ return S('Use case diagram',F(c,'Name','name.en')+F(c,'Description','description.en','area')+`<div class="sm" style="margin:4px 0">${ucStatusHTML()}</div><div class="muted sm">Edited in the standalone Use Case Designer: actors, use cases, system boundaries, notes, association / include / extend / generalization links and full use case specifications. Shapes can be repository objects; links can be backed by repository relationships.</div>
+ <div class="btns"><button type="button" class="btn" data-act="ucRefresh">↻ Send repository</button><button type="button" class="btn" data-act="ucSettings">Connection…</button><button type="button" class="btn" data-act="ucReconnect">Reconnect</button></div>`)+
+  grp('system','System boundaries')+grp('actor','Actors')+grp('usecase','Use cases')+
+  (loc||bad||rb?`<div class="issue Warning">${loc?loc+' local shape(s) not in the repository. ':''}${bad?bad+' reference(s) to deleted elements. ':''}${rb?rb+' link(s) reference deleted relationships. ':''}Fix them in Use Case Designer (select the shape › Link / Create in repository).</div>`:'')+(unb?`<div class="issue Info">${unb} link(s) are not backed by a repository relationship.</div>`:'')+
+  S('Export',`<div class="muted sm">SVG, PNG, PlantUML, Mermaid and the Markdown use case specification are in Use Case Designer's File menu.</div>`,false)}
+function ucAct(a){if(a==='ucRefresh'){if(!ucState.ready){toast('Use Case Designer is not connected');return true}ucRepoSig=ucRepoMark();ucPost({t:'repoIndex',index:ucIndex(),sync:true});return true}
+ if(a==='ucSettings'){openUcSettings();return true}if(a==='ucReconnect'){ucReconnect();return true}if(a==='ucNew'){ucNew();return true}return false}
+/* create requests from the tool (always confirmed here) */
+function ucTypeOptions(kind,cur){const all=allTypes().filter(t=>t&&!t.deprecated),pick=f=>all.filter(f).map(t=>t.id);
+ const pref=kind==='actor'?pick(t=>t.kind==='actor'||t.shape==='person').concat(['users.third-party-application','business.application']):kind==='usecase'?[UC_TYPE,'business.business-process','business.business-function','business.business-service','business.business-capability']:['business.application','c4.system','application.monolithic-application','application.business-service','web.customer-portal','business.system-software'];
+ const seen=new Set(),o=[];const add=(id,g)=>{if(seen.has(id))return;const t=id===UC_TYPE&&!regType(UC_TYPE)?{id:UC_TYPE,displayName:'Use Case (new custom type)'}:regType(id);if(!t)return;seen.add(id);o.push(`<option value="${esc(id)}"${id===cur?' selected':''}>${esc(t.displayName||L(t.label)||id)}</option>`)};
+ pref.forEach(id=>add(id));const rest=all.filter(t=>!seen.has(t.id)).sort((a,b)=>String(a.displayName).localeCompare(String(b.displayName)));return o.join('')+`<optgroup label="All types">${rest.map(t=>`<option value="${esc(t.id)}">${esc(t.displayName)} · ${esc(t.cat)}</option>`).join('')}</optgroup>`}
+function ucEnsureType(){if(regType(UC_TYPE))return;WS.registry=WS.registry||{};WS.registry.customTypes=WS.registry.customTypes||[];WS.registry.customTypes.push(mkCustomType({id:UC_TYPE,name:'Use Case',cat:'R',shape:'rect-rounded',kind:'concept',fill:'#eef2ff',stroke:'#4f46e5',description:'UML use case — a goal an actor achieves with a system. Created by Use Case Designer.'}))}
+function ucMkEl(typeId,name,desc){const ty=getType(typeId)||{};const el=meta({id:nextId('EL',M().elements),typeId,parentId:null,layer:ty.layer||'Business',zoneId:null,ownerId:null,status:'Planned',technology:[],vendor:'',version:'',license:'',criticality:'Medium',nfr:{availability:'',rto:'',rpo:'',throughput:'',latencyMs:null},cost:{capex:0,opexYearly:0,currency:'SAR'},external:false});
+ el.name={en:String(name||'').slice(0,300)||'New element'};el.description={en:String(desc||'').slice(0,4000)};el.props=Object.assign({},ty.defaultProperties||{});el.customProps=[];el.updatedBy=el.createdBy;M().elements.push(el);try{libTouch(typeId)}catch(x){}return el}
+function ucCreateEls(m){const items=(Array.isArray(m.items)?m.items:[]).filter(x=>x&&typeof x.key==='string'&&['actor','usecase','system'].includes(x.kind)).slice(0,200);let answered=false;const reply=created=>{if(answered)return;answered=true;ucPost({t:'createElsResult',rid:m.rid,created,index:ucIndex()})};
+ if(!items.length){reply([]);return}
+ const def=x=>x.kind==='actor'?(x.actorStyle==='box'||/system/i.test(x.stereo||'')?'users.third-party-application':'users.internal-user'):x.kind==='usecase'?UC_TYPE:'business.application';
+ const same=x=>M().elements.filter(e=>L(e.name).trim().toLowerCase()===String(x.name).trim().toLowerCase());
+ openModal('Create in the repository',`<div class="issue Info">Use Case Designer asks to create <b>${items.length}</b> repository object(s). Choose the type of each one, or link to an existing object with the same name instead. Nothing is created until you confirm.</div>
+ <table class="g ucct"><tr><th>Shape</th><th>Name</th><th>Create as</th></tr>${items.map((x,i)=>{const sm=same(x);return`<tr><td>${esc(x.kind==='usecase'?'Use case':x.kind==='actor'?'Actor':'System')}</td><td><input data-ucn="${i}" value="${esc(x.name)}" style="width:100%"></td><td><select data-uct="${i}" style="width:100%">${sm.map(e=>`<option value="use:${esc(e.id)}">↪ Link existing ${esc(e.id)} · ${esc(typeName(e.typeId))}</option>`).join('')}${ucTypeOptions(x.kind,def(x))}</select></td></tr>`}).join('')}</table>`,
+  `<button type="button" class="btn" id="mOk">Cancel</button><button type="button" class="btn pr" id="ucCrOk">Create / link ${items.length}</button>`);
+ $('#mbox').classList.add('wide');closeModal.after=()=>reply([]);
+ $('#ucCrOk').onclick=()=>{snap();const created=[];items.forEach((x,i)=>{const t=$('[data-uct="'+i+'"]').value,nm=$('[data-ucn="'+i+'"]').value.trim()||x.name;if(t.startsWith('use:')){created.push({key:x.key,id:t.slice(4)});return}if(t===UC_TYPE)ucEnsureType();const el=ucMkEl(t,nm,x.description);created.push({key:x.key,id:el.id})});
+  save();reply(created);closeModal.after=null;closeModal();renderAll();toast(created.length+' object(s) created or linked in the repository')}}
+function ucCreateRels(m){const items=(Array.isArray(m.items)?m.items:[]).filter(x=>x&&getEl(x.from)&&getEl(x.to)&&x.from!==x.to).slice(0,200);let answered=false;const reply=created=>{if(answered)return;answered=true;ucPost({t:'createRelsResult',rid:m.rid,created,index:ucIndex()})};
+ if(!items.length){reply([]);return toast('Nothing to create: both ends must be repository objects')}
+ const tid=k=>k==='association'?'uses':'rel.dependency',hasT=id=>allRelTypes().some(t=>t.id===id);
+ openModal('Create relationship(s) in the repository',`<div class="issue Info">Use Case Designer asks to create <b>${items.length}</b> relationship(s) so these links are backed by the model. Associations become <b>${esc(hasT('uses')?'uses':'rel.dependency')}</b>; include / extend / dependency become <b>rel.dependency</b>. Existing relationships of the same type are reused, never duplicated.</div>${items.map(x=>{const ex=M().relationships.filter(r=>(r.sourceId===x.from&&r.targetId===x.to)||(r.sourceId===x.to&&r.targetId===x.from)).length;return`<div class="rl2">• ${esc(elName(x.from))} → ${esc(elName(x.to))} <span class="muted">${esc(x.kind)}${x.label?' “'+esc(x.label)+'”':''}${ex?' · '+ex+' existing relationship(s) between them':''}</span></div>`}).join('')}`,
+  `<button type="button" class="btn" id="mOk">Cancel</button><button type="button" class="btn pr" id="ucRelOk">Create ${items.length} relationship(s)</button>`);
+ closeModal.after=()=>reply([]);
+ $('#ucRelOk').onclick=()=>{snap();const created=items.map(x=>{let t=tid(x.kind);if(!hasT(t))t='rel.dependency';const ex=M().relationships.find(r=>r.sourceId===x.from&&r.targetId===x.to&&r.typeId===t);if(ex)return{key:String(x.key),relId:ex.id};
+   const r=meta({id:nextId('RL',M().relationships),typeId:t,sourceId:x.from,targetId:x.to,direction:'uni',dataObjectIds:[],interface:null,conn:{}});r.name={en:String(x.label||'').slice(0,300)};try{relTypeDefaults(r)}catch(e){}M().relationships.push(r);return{key:String(x.key),relId:r.id}});
+  save();reply(created);closeModal.after=null;closeModal();renderAll();toast(created.length+' relationship(s) ready')}}
+window.addEventListener('message',e=>{const f=$('#ucFrame');if(!f||e.source!==f.contentWindow)return;const m=e.data;if(!m||typeof m!=='object'||m.ch!==UC_CH)return;
+ switch(m.t){
+  case 'ready':{const first=!ucState.ready;ucState.ready=true;ucState.failed=false;ucState.version=String(m.version||'?');ucState.proto=m.proto;clearInterval(ucState.timer);ucOverlay(false);
+   if(m.proto!==UC_PROTO)toast('Use Case Designer protocol '+m.proto+' differs from '+UC_PROTO+' — update usecase-designer.html');
+   if(first){ucCur=null;const v=view();if(isUC(v)){showUcFrame(v);renderProps()}}break}
+  case 'docChanged':{const v=WS.views.find(x=>x.id===m.viewId);if(!v||!isUC(v)||m.viewId!==ucCur)return;const n0=L(v.name);if(!ucFromDoc(v,m.doc))return;ucSig=ucSignature(v);save();if(L(v.name)!==n0)renderAll();else if(!sel)renderProps();break}
+  case 'pick':{const rid=m.rid;openPicker({title:String(m.title||'Add from Repository'),multi:!!m.multi,techs:false,onPick:ids=>{const arr=(Array.isArray(ids)?ids:[ids]).filter(id=>typeof id==='string'&&getEl(id)).map(id=>ucElInfo(getEl(id)));ucPost({t:'pickResult',rid,items:arr,index:ucIndex()})}});
+   const ca=closeModal.after;closeModal.after=()=>{if(ca)ca();setTimeout(()=>ucPost({t:'pickResult',rid,items:[]}),0)};break}
+  case 'createEls':ucCreateEls(m);break;
+  case 'createRels':ucCreateRels(m);break;
+  case 'open':{const r=String(m.ref||'');if(getRel(r)){selectTarget('rel',r);toast('Relationship '+r+' selected in the Inspector')}else if(getEl(r))openRecord(r);else toast(r+' not found in the repository');break}
+  case 'refresh':ucRepoSig=ucRepoMark();ucPost({t:'repoIndex',index:ucIndex(),sync:true});break;
+ }});
+const _rcUC=renderCanvas;renderCanvas=function(){const v=view();if(isUC(v)){hideCanvasFrame();hideSeqFrame();hideC4Frame();if(typeof dfHide==='function')dfHide();if(typeof hideLndFrame==='function')hideLndFrame();$('#vTitle').textContent=L(v.name);showUcFrame(v);return}hideUcFrame();_rcUC()};
+const _saveUC=save;save=function(){_saveUC();clearTimeout(ucRepoT);ucRepoT=setTimeout(()=>{const v=view();if(isUC(v)&&v.id===ucCur)ucPushRepo()},150)};
+const _lndActUC=lndAct;lndAct=function(a){return ucAct(a)||_lndActUC(a)};
+const _eaMenuUC=eaMenu;eaMenu=function(a){if(a==='newUC'){ucNew();return true}if(a==='ucSettings'){openUcSettings();return true}return _eaMenuUC(a)};
 
 /* ---------- init ---------- */
 renderDefs();
